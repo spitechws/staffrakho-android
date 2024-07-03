@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/whiteScreenBackground"
+    tools:context=".activity.OnBoardingActivity">
+
+    <View
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_120sdp"
+        android:background="@drawable/upper_header_bg"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewpager"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_380sdp"
+        android:layout_marginHorizontal="@dimen/_30sdp"
+        app:layout_constraintBottom_toTopOf="@+id/tabLayoutForIndicator"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header" />
+
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayoutForIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_18sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_20sdp"
+        android:background="@color/trans"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/viewpager"
+        app:tabBackground="@drawable/tab_pager_selector"
+        app:tabGravity="center"
+        app:tabIndicatorHeight="0dp"
+        app:tabPaddingEnd="@dimen/_8sdp"
+        app:tabPaddingStart="@dimen/_8sdp" />
+
+
+    <TextView
+        android:id="@+id/btSkip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Skip"
+        app:layout_constraintTop_toBottomOf="@id/tabLayoutForIndicator"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:textSize="@dimen/_15sdp"
+        android:textColor="@color/lightTextColor"
+        android:fontFamily="@font/subhead_text"
+        android:paddingLeft="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:paddingRight="@dimen/_5sdp"
+        android:paddingVertical="@dimen/_5sdp" />
+
+
+    <TextView
+        android:id="@+id/btNext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Next"
+        app:layout_constraintTop_toBottomOf="@id/tabLayoutForIndicator"
+        app:layout_constraintRight_toRightOf="parent"
+        android:textSize="@dimen/_15sdp"
+        android:background="@drawable/btdark_blue_bg"
+        android:textColor="@color/whiteTextColor"
+        android:fontFamily="@font/subhead_text"
+        android:paddingHorizontal="@dimen/_40sdp"
+        android:layout_marginRight="@dimen/_50sdp"
+        android:paddingVertical="@dimen/_10sdp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

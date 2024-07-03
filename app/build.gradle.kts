@@ -3,7 +3,6 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.android)
     id ("kotlin-kapt")
     id("dagger.hilt.android.plugin")
-    id ("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
 }
 
@@ -17,7 +16,6 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -37,6 +35,13 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+
+    buildFeatures {
+        viewBinding = true
+        dataBinding =  true
+    }
+
 }
 
 dependencies {
@@ -70,6 +75,9 @@ dependencies {
     // Fragment NavController
     implementation(libs.androidx.navigation.fragment.ktx)
 
+
+    //OTP View
+    implementation (libs.otpview)
 
 
     implementation(libs.ssp.android)
