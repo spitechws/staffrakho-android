@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">Staff Rakho</string>
+
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="register_account">Haven’t an account? Register</string>
+    <string name="login_account">Have an account? Log in</string>
+    <string name="by_signing_up_you_agree_to_our_term_amp_condition">By Signing up you agree to our term &amp; Condition</string>
+    <string name="successfully">Your account has been created\n successfully.</string>
+    <string name="password_change">Your password has been changed successfully.</string>
+
+    <!-- job Person Text -->
+    <string name="jobRegisterText">Let’s Register. Apply to jobs!</string>
+    <string name="jobLogInText">Let’s log in. Apply to jobs!</string>
+
+
+    <!-- business Person Text -->
+    <string name="businessRegisterText">Let’s Register. find the employee!</string>
+    <string name="businessLogInText">Let’s log in. find the employee!</string>
+
+
+    <!-- Error Message-->
+    <string name="server_error">Server Error!</string>
+    <string name="no_internet">Check  your internet connection</string>
+    <string name="fill_name">Name field can\'t be empty!</string>
+    <string name="fill_email">Email field can\'t be empty!</string>
+    <string name="fill_valid_email">Please enter the valid email</string>
+    <string name="fill_valid_email_phone">Please enter valid email/phone</string>
+    <string name="fill_phone">Phone Number field can\'t be empty!</string>
+    <string name="fill_location">Location field can\'t be empty!</string>
+    <string name="fill_area_practice">Please Select Area of practice</string>
+    <string name="fill_registration_number">Registration Number field can\'t be empty!</string>
+    <string name="fill_about">About field can\'t be empty!</string>
+    <string name="fill_valid_phone">Please enter the valid phone number</string>
+    <string name="fill_password">Password field can\'t be empty!</string>
+    <string name="password_validation_text">Enter atLeast 1 number, 1 alphabet and 1 special character..</string>
+    <string name="fill_message">Message field can\'t be empty!</string>
+    <string name="accept_term_condition">"Please accept the terms and condition"</string>
+    <string name="fill_otp">Otp field can\'t be empty!</string>
+    <string name="fill_complete_otp">enter correct OTP</string>
+    <string name="fill_new_password">New Password field can\'t be empty!</string>
+    <string name="fill_confirm_new_password">Confirm New Password field can\'t be empty!</string>
+    <string name="password_not_match">Password can\'t match</string>
+    <string name="otp_Send">Otp Send Successfully</string>
+    <string name="user_type_not_found">User Type Not Found</string>
+    <string name="valid_card_number">Please Enter valid card number</string>
+    <string name="valid_card_type">Please enter details of valid card</string>
+    <string name="valid_expireDate">Please enter valid expiration date</string>
+    <string name="valid_cvv">Please enter valid CVV Code</string>
+    <string name="userType_not_found">We are not found your user type . Please Try Again!</string>
+</resources>
