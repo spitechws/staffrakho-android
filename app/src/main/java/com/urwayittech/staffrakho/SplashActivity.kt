@@ -23,7 +23,7 @@ class SplashActivity : AppCompatActivity() {
             val intent = Intent(this, IdentityActivity::class.java)
             startActivity(intent)
             finish()
-        }, 1000)
+        }, 3000)
 
     }
 

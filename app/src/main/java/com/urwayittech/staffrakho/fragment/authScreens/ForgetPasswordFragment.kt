@@ -1,18 +1,15 @@
 package com.urwayittech.staffrakho.fragment.authScreens
 
 import android.annotation.SuppressLint
-import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.urwayittech.staffrakho.R
-import com.urwayittech.staffrakho.activity.IdentityActivity
 import com.urwayittech.staffrakho.databinding.FragmentForgetPasswordBinding
-import com.urwayittech.staffrakho.databinding.FragmentRegisterBinding
 import com.urwayittech.staffrakho.utility.AppConstant
 import com.urwayittech.staffrakho.utility.SessionManager
 import com.urwayittech.staffrakho.utility.ValidationData
@@ -62,6 +59,8 @@ class ForgetPasswordFragment : Fragment() , View.OnClickListener{
                 }else{
                     val bundle = Bundle()
                     bundle.putString(AppConstant.SOURCE_FRAGMENT , AppConstant.FORGET_PASSWORD_SCREEN)
+                    bundle.putString(AppConstant.EMAIL, binding.etEmail.text.toString())
+                    bundle.putString(AppConstant.OTP, "1234")
                     findNavController().navigate(R.id.openOtpVerificationScreen,bundle)
                 }
 

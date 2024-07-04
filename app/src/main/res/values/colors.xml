@@ -1,15 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
+    <color name="black">#000000</color>
     <color name="white">#FFFFFFFF</color>
 
+    <color name="transparent">#00FFFFFF</color>
+
     <color name="screenBackground">#356899</color>
-    <color name="whiteScreenBackground">#FAFAFD</color>
+    <color name="whiteScreenBackground">#FFFFFFFF</color>
     <color name="trans">#00000000</color>
 
     <color name="blackTextColor">#FF000000</color>
     <color name="lightTextColor">#95969D</color>
     <color name="whiteTextColor">#FFFFFFFF</color>
     <color name="blueTextColor">#356899</color>
+
+    <color name="unSelectMenuColor">#CACBCE</color>
+    <color name="selectMenuColor">#356899</color>
+    <color name="line">#22070707</color>
+
 
 </resources>
