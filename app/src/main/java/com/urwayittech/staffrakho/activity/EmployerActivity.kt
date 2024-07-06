@@ -7,8 +7,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import com.urwayittech.staffrakho.R
 import com.urwayittech.staffrakho.databinding.ActivityEmpolyeerActivotyBinding
+import com.urwayittech.staffrakho.utility.BaseActivity
 
-class EmployerActivity : AppCompatActivity(), View.OnClickListener {
+class EmployerActivity : BaseActivity(), View.OnClickListener {
 
     lateinit var binding: ActivityEmpolyeerActivotyBinding
 

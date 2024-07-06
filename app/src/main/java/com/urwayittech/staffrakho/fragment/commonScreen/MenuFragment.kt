@@ -93,8 +93,8 @@ class MenuFragment : Fragment(), View.OnClickListener {
             binding.btBecomeAJobSeeker.visibility = View.GONE
             binding.btBecomeAEmployer.visibility = View.VISIBLE
         } else {
-            binding.btMySubcription.visibility = View.VISIBLE
-            binding.btMyTransaction.visibility = View.VISIBLE
+            binding.btMySubcription.visibility = View.GONE
+            binding.btMyTransaction.visibility = View.GONE
             binding.btBecomeAJobSeeker.visibility = View.VISIBLE
             binding.btBecomeAEmployer.visibility = View.GONE
         }

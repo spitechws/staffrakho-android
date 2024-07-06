@@ -69,9 +69,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_marginRight="@dimen/_10sdp"
+            android:layout_height="@dimen/_40sdp"
             android:layout_marginTop="@dimen/_20sdp"
-            android:layout_height="@dimen/_40sdp">
+            android:layout_marginRight="@dimen/_10sdp">
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -131,78 +131,78 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="@drawable/icon_bg"
                 android:layout_marginRight="@dimen/_10sdp"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:background="@drawable/icon_bg"
+                android:gravity="center"
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/subhead_text"
+                    android:gravity="center"
                     android:text="Applied"
-                    android:gravity="center"
                     android:textColor="@color/blackTextColor"
-                    android:fontFamily="@font/subhead_text"
-                    android:textSize="@dimen/_14sdp"/>
+                    android:textSize="@dimen/_14sdp" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="15"
-                    android:gravity="center"
-                    android:textColor="@color/blueTextColor"
                     android:fontFamily="@font/subhead_text"
-                    android:textSize="@dimen/_30sdp"/>
+                    android:gravity="center"
+                    android:text="15"
+                    android:textColor="@color/blueTextColor"
+                    android:textSize="@dimen/_30sdp" />
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="center"
+                android:layout_weight="1"
                 android:background="@drawable/icon_bg"
-                android:layout_weight="1">
+                android:gravity="center"
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/subhead_text"
+                    android:gravity="center"
                     android:text="In Progress"
-                    android:gravity="center"
                     android:textColor="@color/blackTextColor"
-                    android:fontFamily="@font/subhead_text"
-                    android:textSize="@dimen/_14sdp"/>
+                    android:textSize="@dimen/_14sdp" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="06"
-                    android:gravity="center"
-                    android:textColor="@color/blueTextColor"
                     android:fontFamily="@font/subhead_text"
-                    android:textSize="@dimen/_30sdp"/>
+                    android:gravity="center"
+                    android:text="06"
+                    android:textColor="@color/blueTextColor"
+                    android:textSize="@dimen/_30sdp" />
 
             </LinearLayout>
 
-         </LinearLayout>
+        </LinearLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_marginTop="@dimen/_20sdp"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp">
 
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Recommanded Job"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                android:textSize="@dimen/_15sdp"
-                android:textColor="@color/blackTextColor"
                 android:fontFamily="@font/normal_text"
-                app:layout_constraintBottom_toBottomOf="parent"/>
+                android:text="Recommanded Job"
+                android:textColor="@color/blackTextColor"
+                android:textSize="@dimen/_15sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -211,11 +211,10 @@
             android:id="@+id/recomandedJobRecycleView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            tools:listitem="@layout/applied_job_item"
-            tools:itemCount="3"
+            android:orientation="vertical"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            android:orientation="vertical"/>
-
+            tools:itemCount="3"
+            tools:listitem="@layout/applied_job_item" />
 
 
     </LinearLayout>

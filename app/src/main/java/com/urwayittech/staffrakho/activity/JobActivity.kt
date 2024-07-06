@@ -7,8 +7,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import com.urwayittech.staffrakho.R
 import com.urwayittech.staffrakho.databinding.ActivityJobBinding
+import com.urwayittech.staffrakho.utility.BaseActivity
 
-class JobActivity : AppCompatActivity() ,View.OnClickListener{
+class JobActivity : BaseActivity() ,View.OnClickListener{
     
     lateinit var binding : ActivityJobBinding
     

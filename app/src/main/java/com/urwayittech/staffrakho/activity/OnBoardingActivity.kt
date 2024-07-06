@@ -10,9 +10,10 @@ import com.urwayittech.staffrakho.adapter.OnBoarding
 import com.urwayittech.staffrakho.dataModel.OnBoardingModel
 import com.urwayittech.staffrakho.databinding.ActivityOnBoardingBinding
 import com.urwayittech.staffrakho.utility.AppConstant
+import com.urwayittech.staffrakho.utility.BaseActivity
 import com.urwayittech.staffrakho.utility.SessionManager
 
-class OnBoardingActivity : AppCompatActivity() {
+class OnBoardingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOnBoardingBinding
 
