@@ -8,11 +8,11 @@ import android.text.SpannableString
 import android.text.TextPaint
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
@@ -126,7 +126,7 @@ class SignInFragment : Fragment() , View.OnClickListener {
         val registerPageStart = object : ClickableSpan() {
 
             override fun onClick(p0: View) {
-                findNavController().navigate(R.id.btOpenRegisterScreen)
+                findNavController().navigate(R.id.openRegistrationScreen)
             }
 
             override fun updateDrawState(ds: TextPaint) {
@@ -138,9 +138,11 @@ class SignInFragment : Fragment() , View.OnClickListener {
         }
 
 
-        val registerPageStartIndex = spannedString.toString().indexOf("Log in")
-        val registerPageEndIndex = registerPageStartIndex + "Log in".length
+        val registerPageStartIndex = spannedString.toString().indexOf("Register")
+        val registerPageEndIndex = registerPageStartIndex + "Register`".length -1
 
+        Log.e("Start",registerPageStartIndex.toString())
+        Log.e("End",registerPageEndIndex.toString())
 
         spannedString.setSpan(
             registerPageStart,

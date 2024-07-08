@@ -6,9 +6,10 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import com.urwayittech.staffrakho.databinding.ActivityIdentityBinding
 import com.urwayittech.staffrakho.utility.AppConstant
+import com.urwayittech.staffrakho.utility.BaseActivity
 import com.urwayittech.staffrakho.utility.SessionManager
 
-class IdentityActivity : AppCompatActivity() {
+class IdentityActivity : BaseActivity() {
 
     private lateinit var binding: ActivityIdentityBinding
     private lateinit var sessionManager: SessionManager

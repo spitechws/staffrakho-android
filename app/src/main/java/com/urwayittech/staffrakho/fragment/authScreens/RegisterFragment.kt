@@ -8,6 +8,7 @@ import android.text.SpannableString
 import android.text.TextPaint
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -77,6 +78,8 @@ class RegisterFragment : Fragment(), View.OnClickListener {
                 if (checkValidation()) {
                     val bundle = Bundle()
                     bundle.putString(AppConstant.SOURCE_FRAGMENT, AppConstant.REGISTRATION_SCREEN)
+                    bundle.putString(AppConstant.EMAIL, binding.etEmail.text.toString())
+                    bundle.putString(AppConstant.OTP, "1234")
                     findNavController().navigate(R.id.openOtpVerificationScreen, bundle)
                 }
             }
@@ -132,6 +135,7 @@ class RegisterFragment : Fragment(), View.OnClickListener {
         val loginPageEndIndex = loginPageStartIndex + "Log in".length
 
 
+
         spannedString.setSpan(
             loginPageStart,
             loginPageStartIndex,
@@ -162,8 +166,8 @@ class RegisterFragment : Fragment(), View.OnClickListener {
         } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
             sessionManager.alertErrorDialog(getString(R.string.password_validation_text))
             return false
-        } else if (binding.etPassword.text.toString() == binding.etConfirmPassword.text.toString()) {
-            sessionManager.alertErrorDialog(getString(R.string.password_validation_text))
+        } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
+            sessionManager.alertErrorDialog(getString(R.string.confirm_password_validation_text))
             return false
         } else if (!binding.checkbox.isChecked) {
             sessionManager.alertErrorDialog(getString(R.string.accept_term_condition))

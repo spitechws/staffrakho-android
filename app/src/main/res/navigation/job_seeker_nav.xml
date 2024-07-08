@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/job_seeker_nav"
+    app:startDestination="@id/HomeScreen">
+
+    <fragment
+        android:id="@+id/HomeScreen"
+        android:name="com.urwayittech.staffrakho.fragment.jobScreen.JobHomeFragment"
+        android:label="Home Screen"
+        tools:layout="@layout/fragment_job_home">
+
+        <action
+            android:id="@+id/openJobDetailsScreen"
+            app:destination="@id/jobDetailsScreen" />
+
+        <action
+            android:id="@+id/openSearchJobScreen"
+            app:destination="@id/searchJobScreen" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/appliedJobScreen"
+        android:name="com.urwayittech.staffrakho.fragment.jobScreen.AppliedJobFragment"
+        android:label="Applied Job Screen"
+        tools:layout="@layout/fragment_applied_job">
+
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+        <action
+            android:id="@+id/openJobDetailsScreen"
+            app:destination="@id/jobDetailsScreen" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/messageScreen"
+        android:name="com.urwayittech.staffrakho.fragment.commonScreen.MessageFragment"
+        android:label="Message Screen"
+        tools:layout="@layout/fragment_message">
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/menuScreen"
+        android:name="com.urwayittech.staffrakho.fragment.commonScreen.MenuFragment"
+        android:label="MenuScreen"
+        tools:layout="@layout/fragment_menu">
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+        <action
+            android:id="@+id/openAboutUsScreen"
+            app:destination="@id/aboutUsScreen" />
+
+        <action
+            android:id="@+id/openTermAndConditionScreen"
+            app:destination="@id/termAndConditionScreen" />
+
+        <action
+            android:id="@+id/openPrivacyAndPolicyScreen"
+            app:destination="@id/privacyAndPolicyScreen" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/jobDetailsScreen"
+        android:name="com.urwayittech.staffrakho.fragment.jobScreen.JobDetailsFragment"
+        android:label="Job Details Screen"
+        tools:layout="@layout/fragment_job_details">
+
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+        <action
+            android:id="@+id/openAppliedJobScreen"
+            app:destination="@id/appliedJobScreen" />
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/searchJobScreen"
+        android:name="com.urwayittech.staffrakho.fragment.jobScreen.SearchJobFragment"
+        android:label="Search Job Screen"
+        tools:layout="@layout/fragment_search_job">
+
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+        <action
+            android:id="@+id/openSearchJobScreen"
+            app:destination="@id/searchJobScreen" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/aboutUsScreen"
+        android:name="com.urwayittech.staffrakho.fragment.commonScreen.AboutUsFragment"
+        android:label="About Us Screen"
+        tools:layout="@layout/fragment_about_us">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/termAndConditionScreen"
+        android:name="com.urwayittech.staffrakho.fragment.commonScreen.TermAndConditionFragment"
+        android:label="Term And Condition Screen"
+        tools:layout="@layout/fragment_term_and_condition">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/privacyAndPolicyScreen"
+        android:name="com.urwayittech.staffrakho.fragment.commonScreen.PrivacyAndPolicyFragment"
+        android:label="Privacy And Policy Screen"
+        tools:layout="@layout/fragment_privacy_and_policy">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+    </fragment>
+
+</navigation>

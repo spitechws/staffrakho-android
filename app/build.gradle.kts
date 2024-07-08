@@ -64,6 +64,12 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.hilt.navigation.compose)
 
+    // retrofit
+    implementation (libs.retrofit)
+    implementation (libs.converter.gson)
+    implementation (libs.gson)
+    implementation(libs.logging.interceptor)
+
     //Image picker
     implementation(libs.imagepicker)
 
@@ -78,6 +84,9 @@ dependencies {
 
     //OTP View
     implementation (libs.otpview)
+
+    //Swipe Refresh Layout
+    implementation (libs.androidx.swiperefreshlayout)
 
 
     implementation(libs.ssp.android)
