@@ -7,14 +7,14 @@
 
     <fragment
         android:id="@+id/HomeScreen"
-        android:name="com.urwayittech.staffrakho.fragment.businessScreen.EmployerHomeFragment"
+        android:name="com.staffrakho.fragment.businessScreen.EmployerHomeFragment"
         android:label="Home Screen"
         tools:layout="@layout/fragment_employer_home" />
 
 
     <fragment
         android:id="@+id/postJobScreen"
-        android:name="com.urwayittech.staffrakho.fragment.businessScreen.PostJobFragment"
+        android:name="com.staffrakho.fragment.businessScreen.PostJobFragment"
         android:label="Post Job Screen"
         tools:layout="@layout/fragment_post_job">
 
@@ -27,7 +27,7 @@
 
     <fragment
         android:id="@+id/messageScreen"
-        android:name="com.urwayittech.staffrakho.fragment.commonScreen.MessageFragment"
+        android:name="com.staffrakho.fragment.commonScreen.MessageFragment"
         android:label="Message Screen"
         tools:layout="@layout/fragment_message">
         <action
@@ -39,7 +39,7 @@
 
     <fragment
         android:id="@+id/menuScreen"
-        android:name="com.urwayittech.staffrakho.fragment.commonScreen.MenuFragment"
+        android:name="com.staffrakho.fragment.commonScreen.MenuFragment"
         android:label="MenuScreen"
         tools:layout="@layout/fragment_menu">
         <action
@@ -63,7 +63,7 @@
 
     <fragment
         android:id="@+id/aboutUsScreen"
-        android:name="com.urwayittech.staffrakho.fragment.commonScreen.AboutUsFragment"
+        android:name="com.staffrakho.fragment.commonScreen.AboutUsFragment"
         android:label="About Us Screen"
         tools:layout="@layout/fragment_about_us">
         <action
@@ -74,7 +74,7 @@
 
     <fragment
         android:id="@+id/termAndConditionScreen"
-        android:name="com.urwayittech.staffrakho.fragment.commonScreen.TermAndConditionFragment"
+        android:name="com.staffrakho.fragment.commonScreen.TermAndConditionFragment"
         android:label="Term And Condition Screen"
         tools:layout="@layout/fragment_term_and_condition">
         <action
@@ -85,7 +85,7 @@
 
     <fragment
         android:id="@+id/privacyAndPolicyScreen"
-        android:name="com.urwayittech.staffrakho.fragment.commonScreen.PrivacyAndPolicyFragment"
+        android:name="com.staffrakho.fragment.commonScreen.PrivacyAndPolicyFragment"
         android:label="Privacy And Policy Screen"
         tools:layout="@layout/fragment_privacy_and_policy">
         <action

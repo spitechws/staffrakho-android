@@ -1,17 +1,17 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.android)
+    id ("com.android.application")
+    id ("org.jetbrains.kotlin.android")
     id ("kotlin-kapt")
     id("dagger.hilt.android.plugin")
     id("com.google.firebase.crashlytics")
 }
 
 android {
-    namespace = "com.urwayittech.staffrakho"
+    namespace = "com.staffrakho"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.urwayittech.staffrakho"
+        applicationId = "com.staffrakho"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
@@ -91,6 +91,7 @@ dependencies {
 
     implementation(libs.ssp.android)
     implementation(libs.sdp.android)
+    implementation(kotlin("script-runtime"))
 
 
 }
