@@ -1,5 +1,9 @@
 [versions]
-agp = "8.4.1"
+<<<<<<< HEAD
+agp = "8.4.2"
+=======
+agp = "8.5.0"
+>>>>>>> c29bc9c8f034fcc2c6742bc6762e6ec48644e8a0
 compiler = "4.12.0"
 converterGson = "2.9.0"
 glide = "4.14.2"
@@ -8,7 +12,7 @@ hiltAndroid = "2.51.1"
 hiltAndroidCompiler = "2.44"
 hiltNavigationCompose = "1.2.0"
 imagepicker = "2.1"
-kotlin = "1.9.0"
+kotlin = "1.8.0"
 coreKtx = "1.13.1"
 junit = "4.13.2"
 junitVersion = "1.2.1"
@@ -24,6 +28,7 @@ sdpAndroid = "1.0.6"
 sspAndroid = "1.0.6"
 swiperefreshlayout = "1.1.0"
 workRuntimeKtx = "2.9.0"
+
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
