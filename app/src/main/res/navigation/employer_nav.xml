@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/employer_nav"
+    app:startDestination="@id/HomeScreen">
+
+    <fragment
+        android:id="@+id/HomeScreen"
+        android:name="com.staffrakho.fragment.businessScreen.EmployerHomeFragment"
+        android:label="Home Screen"
+        tools:layout="@layout/fragment_employer_home" />
+
+
+    <fragment
+        android:id="@+id/postJobScreen"
+        android:name="com.staffrakho.fragment.businessScreen.PostJobFragment"
+        android:label="Post Job Screen"
+        tools:layout="@layout/fragment_post_job">
+
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/messageScreen"
+        android:name="com.staffrakho.fragment.commonScreen.MessageFragment"
+        android:label="Message Screen"
+        tools:layout="@layout/fragment_message">
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/menuScreen"
+        android:name="com.staffrakho.fragment.commonScreen.MenuFragment"
+        android:label="MenuScreen"
+        tools:layout="@layout/fragment_menu">
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+        <action
+            android:id="@+id/openAboutUsScreen"
+            app:destination="@id/aboutUsScreen" />
+
+        <action
+            android:id="@+id/openTermAndConditionScreen"
+            app:destination="@id/termAndConditionScreen" />
+
+        <action
+            android:id="@+id/openPrivacyAndPolicyScreen"
+            app:destination="@id/privacyAndPolicyScreen" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/aboutUsScreen"
+        android:name="com.staffrakho.fragment.commonScreen.AboutUsFragment"
+        android:label="About Us Screen"
+        tools:layout="@layout/fragment_about_us">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/termAndConditionScreen"
+        android:name="com.staffrakho.fragment.commonScreen.TermAndConditionFragment"
+        android:label="Term And Condition Screen"
+        tools:layout="@layout/fragment_term_and_condition">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/privacyAndPolicyScreen"
+        android:name="com.staffrakho.fragment.commonScreen.PrivacyAndPolicyFragment"
+        android:label="Privacy And Policy Screen"
+        tools:layout="@layout/fragment_privacy_and_policy">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+    </fragment>
+
+
+</navigation>

@@ -31,9 +31,10 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:paddingLeft="@dimen/_10sdp"
         android:paddingRight="@dimen/_10sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/header">
 
         <LinearLayout
@@ -90,7 +91,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     app:layout_constraintTop_toTopOf="parent"
-                    android:background="null"
+                    android:background="@color/transparent"
                     android:hint="E-mail"
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:textSize="@dimen/_14sdp"
@@ -129,7 +130,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
-                    android:background="null"
+                    android:background="@color/transparent"
                     android:hint="Password"
                     android:inputType="textEmailAddress"
                     android:singleLine="true"
@@ -180,28 +181,33 @@
             <LinearLayout
                 android:layout_width="@dimen/_250sdp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="@dimen/_20sdp"
                 android:layout_gravity="center"
-                android:gravity="center">
+                android:layout_marginTop="@dimen/_20sdp"
+                android:gravity="center"
+                android:weightSum="4"
+                android:orientation="horizontal">
 
                 <View
-                    android:layout_width="@dimen/_55sdp"
+                    android:layout_width="0dp"
                     android:layout_height="@dimen/_1sdp"
-                    android:background="@color/lightTextColor"/>
+                    android:layout_weight="1"
+                    android:background="@color/lightTextColor" />
 
                 <TextView
-                    android:layout_width="110dp"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_10sdp"
                     android:text="Or continue with"
-                    android:textSize="@dimen/_11sdp"
-                    android:textColor="@color/lightTextColor"/>
+                    android:gravity="center"
+                    android:layout_weight="2"
+                    android:textColor="@color/lightTextColor"
+                    android:textSize="@dimen/_11sdp" />
 
                 <View
-                    android:layout_width="@dimen/_55sdp"
+                    android:layout_width="0dp"
                     android:layout_height="@dimen/_1sdp"
-                    android:background="@color/lightTextColor"/>
+                    android:layout_weight="1"
+                    android:background="@color/lightTextColor" />
 
             </LinearLayout>
 
