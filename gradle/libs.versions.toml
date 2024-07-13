@@ -1,5 +1,9 @@
 [versions]
+<<<<<<< HEAD
 agp = "8.4.2"
+=======
+agp = "8.5.0"
+>>>>>>> c29bc9c8f034fcc2c6742bc6762e6ec48644e8a0
 compiler = "4.12.0"
 converterGson = "2.9.0"
 glide = "4.14.2"

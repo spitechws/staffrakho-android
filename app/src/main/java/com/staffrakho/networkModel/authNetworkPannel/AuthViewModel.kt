@@ -22,7 +22,6 @@ class AuthViewModel @Inject constructor(private val authRepository: AuthReposito
         return authRepository.login(emailOrPhone, getPassword ,userType)
     }
 
-
     suspend fun register(
         name: String,
         email: String,
@@ -33,7 +32,5 @@ class AuthViewModel @Inject constructor(private val authRepository: AuthReposito
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return authRepository.register(name, email ,mobile , password,gender,dob)
     }
-
-
 
 }
