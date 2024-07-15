@@ -9,10 +9,11 @@ import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.TextPaint
+import android.text.method.HideReturnsTransformationMethod
 import android.text.method.LinkMovementMethod
+import android.text.method.PasswordTransformationMethod
 import android.text.style.ClickableSpan
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -32,16 +33,16 @@ import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import com.staffrakho.utility.ValidationData
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
-@AndroidEntryPoint
 class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentRegisterBinding
     private lateinit var sessionManager: SessionManager
 
     private lateinit var authViewModel: AuthViewModel
+    private var confirmEye = false
+    private var eye = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -72,15 +73,12 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
 
-        binding.etDob.setOnClickListener(){
-            openDatePicker { selectedDate ->
-                binding.etDob.text = selectedDate
-            }
-        }
-
+        binding.etDob.setOnClickListener(this)
         binding.btBack.setOnClickListener(this)
         binding.btRegisterAccount.setOnClickListener(this)
         binding.btGmailLogin.setOnClickListener(this)
+        binding.confirmEye.setOnClickListener(this)
+        binding.Eye.setOnClickListener(this)
 
         screenText()
         logInButtonClickable()
@@ -90,6 +88,12 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(view: View?) {
 
         when (view!!.id) {
+
+            R.id.etDob -> {
+                openDatePicker { selectedDate ->
+                    binding.etDob.text = selectedDate
+                }
+            }
 
             R.id.btBack -> {
                 val intent = Intent(requireContext(), IdentityActivity::class.java)
@@ -107,19 +111,52 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
             }
 
+            R.id.Eye -> {
+                if (eye) {
+                    eye = false
+                    binding.Eye.setImageResource(R.drawable.hidepass_icon)
+                    binding.etPassword.transformationMethod =
+                        PasswordTransformationMethod.getInstance()
+                } else {
+                    eye = true
+                    binding.Eye.setImageResource(R.drawable.showpass_icon)
+                    binding.etPassword.transformationMethod =
+                        HideReturnsTransformationMethod.getInstance()
+                }
+
+            }
+
+            R.id.confirmEye -> {
+                if (confirmEye) {
+                    confirmEye = false
+                    binding.confirmEye.setImageResource(R.drawable.hidepass_icon)
+                    binding.etConfirmPassword.transformationMethod =
+                        PasswordTransformationMethod.getInstance()
+
+                } else {
+                    confirmEye = true
+                    binding.confirmEye.setImageResource(R.drawable.showpass_icon)
+                    binding.etConfirmPassword.transformationMethod =
+                        HideReturnsTransformationMethod.getInstance()
+                }
+
+            }
+
         }
 
     }
 
     private fun signUpAccount() {
 
-        val gender = if (binding.btMale.isChecked){
-            "Male"
-        }else{
-            "Female"
+
+        val gender = if (binding.btMale.isChecked) {
+            "male"
+        } else {
+            "female"
         }
 
         lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
 
             authViewModel.register(
                 binding.etName.text.toString(),
@@ -130,14 +167,17 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 binding.etDob.text.toString(),
             ).observe(viewLifecycleOwner) { jsonObject ->
 
+                binding.tvProgressBar.visibility = View.GONE
 
                 val jsonObjectData = checkResponse(jsonObject)
 
-                if (jsonObjectData != null){
+                if (jsonObjectData != null) {
                     try {
-                        Log.e("Sign Up Response",jsonObjectData.toString())
-                        sessionManager.setBearerToken(jsonObjectData["data"].asJsonObject.get("token").asString)
-                        Log.e("Bearer Token", sessionManager.getBearerToken())
+                        Log.e("Sign Up Response", jsonObjectData.toString())
+                        val data = jsonObjectData["data"].asJsonObject
+                        sessionManager.setBearerToken(data["token"].asString)
+                        sessionManager.setUserType(data["user_type"].asString)
+                        Log.e("Token",sessionManager.getBearerToken())
                         userRegisterSuccessFullAlertBox()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
@@ -161,26 +201,15 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
         submit.setOnClickListener {
             postDialog.dismiss()
-            openHomeScreen()
+            val intent = Intent(requireContext(), JobActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
         }
 
         postDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         postDialog.show()
     }
 
-    private fun openHomeScreen() {
-        if (sessionManager.getUserType() == AppConstant.JOB_PERSON){
-            val intent = Intent(requireContext() , JobActivity::class.java)
-            startActivity(intent)
-            requireActivity().finish()
-        }else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON){
-            val intent = Intent(requireContext() , EmployerActivity::class.java)
-            startActivity(intent)
-            requireActivity().finish()
-        }else{
-            sessionEndDialog(getString(R.string.userType_not_found))
-        }
-    }
 
 
     private fun screenText() {

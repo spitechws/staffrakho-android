@@ -73,7 +73,7 @@
         android:layout_marginTop="50dp"
         app:activeColor="#AFB0B6"
         app:autoFocusEnabled="false"
-        app:digits="4"
+        app:digits="6"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvPageDescription"

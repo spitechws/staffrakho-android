@@ -3,14 +3,11 @@ package com.staffrakho.activity
 import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import com.staffrakho.R
 import com.staffrakho.databinding.ActivityJobBinding
 import com.staffrakho.utility.BaseActivity
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class JobActivity : BaseActivity() ,View.OnClickListener{
     
     lateinit var binding : ActivityJobBinding

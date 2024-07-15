@@ -1,18 +1,21 @@
 package com.staffrakho.networkModel.authNetworkPannel
 
 import com.google.gson.JsonObject
-import com.staffrakho.networkModel.ApiRequest
+import com.staffrakho.networkModel.ApiInterface
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.SingleLiveEvent
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-import javax.inject.Inject
 
 
-class AuthRepositoryImplement @Inject constructor(private val apiInterface: ApiRequest) : AuthRepository {
+class AuthRepositoryImplement {
 
-    override suspend fun login(
+
+    private val apiInterface: ApiInterface = ApiInterface()
+
+
+    fun login(
         emailOrPhone: String,
         getPassword: String,
         userType: String,
@@ -33,18 +36,18 @@ class AuthRepositoryImplement @Inject constructor(private val apiInterface: ApiR
             ) {
                 try {
 
-                    if (  response.body() != null) {
-                       obj.setResponseAlt(response.body()!!)
-                       obj.setIsErrorAlt(false)
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
                     } else {
-                       obj.setMessageAlt("Server error")
-                       obj.setIsErrorAlt(true)
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
                     }
-                   data.value =obj
+                    data.value = obj
                 } catch (e: Exception) {
-                   obj.setIsErrorAlt(true)
-                   obj.setMessageAlt(e.message.toString())
-                   data.value =obj
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
                 }
             }
 
@@ -52,9 +55,9 @@ class AuthRepositoryImplement @Inject constructor(private val apiInterface: ApiR
                 call: Call<JsonObject?>,
                 t: Throwable
             ) {
-               obj.setIsErrorAlt(true)
-               obj.setMessageAlt(t.message.toString())
-               data.value =obj
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
             }
 
         })
@@ -62,7 +65,7 @@ class AuthRepositoryImplement @Inject constructor(private val apiInterface: ApiR
         return data
     }
 
-    override suspend fun register(
+    fun register(
         name: String,
         email: String,
         mobile: String,
@@ -90,18 +93,18 @@ class AuthRepositoryImplement @Inject constructor(private val apiInterface: ApiR
             ) {
                 try {
 
-                    if (  response.body() != null) {
+                    if (response.body() != null) {
                         obj.setResponseAlt(response.body()!!)
                         obj.setIsErrorAlt(false)
                     } else {
                         obj.setMessageAlt("Server error")
                         obj.setIsErrorAlt(true)
                     }
-                    data.value =obj
+                    data.value = obj
                 } catch (e: Exception) {
                     obj.setIsErrorAlt(true)
                     obj.setMessageAlt(e.message.toString())
-                    data.value =obj
+                    data.value = obj
                 }
             }
 
@@ -111,12 +114,114 @@ class AuthRepositoryImplement @Inject constructor(private val apiInterface: ApiR
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
-                data.value =obj
+                data.value = obj
             }
 
         })
 
         return data
+
+    }
+
+    fun forgetPassword(
+        username: String,
+        userType: String
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.forgetPassword(
+            username, userType
+        ).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+
+    }
+
+    fun resetPassword(
+        username: String,
+        userType: String,
+        password: String,
+        passwordConfirmation: String,
+        otp: String
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.resetPassword(
+            username, userType ,password,passwordConfirmation,otp
+        ).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
 
     }
 

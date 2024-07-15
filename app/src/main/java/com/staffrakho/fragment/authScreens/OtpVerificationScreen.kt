@@ -108,6 +108,7 @@ class OtpVerificationScreen : BaseFragment(), View.OnClickListener {
                     }else if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.FORGET_PASSWORD_SCREEN) {
                         val bundle = Bundle()
                         bundle.putString(AppConstant.EMAIL, email)
+                        bundle.putString(AppConstant.OTP, receiveOtp)
                         findNavController().navigate(R.id.resetPasswordScreen, bundle)
                     }else {
                         Toast.makeText(requireContext(), "Path Not Find", Toast.LENGTH_SHORT).show()
@@ -122,7 +123,7 @@ class OtpVerificationScreen : BaseFragment(), View.OnClickListener {
         if (otpValue.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_otp))
             return false
-        } else if (otpValue.length <= 3) {
+        } else if (otpValue.length <= 5) {
             alertErrorDialog(getString(R.string.fill_complete_otp))
             return false
         } else if (otpValue != receiveOtp) {
