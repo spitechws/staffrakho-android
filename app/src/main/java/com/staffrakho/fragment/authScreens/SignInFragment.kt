@@ -15,38 +15,46 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.staffrakho.R
 import com.staffrakho.activity.EmployerActivity
 import com.staffrakho.activity.IdentityActivity
 import com.staffrakho.activity.JobActivity
 import com.staffrakho.databinding.FragmentSignInBinding
+import com.staffrakho.networkModel.authNetworkPannel.AuthViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import com.staffrakho.utility.ValidationData
+import kotlinx.coroutines.launch
 
-class SignInFragment : BaseFragment() , View.OnClickListener {
+class SignInFragment : BaseFragment(), View.OnClickListener {
 
-    private lateinit var binding : FragmentSignInBinding
+    private lateinit var binding: FragmentSignInBinding
     private lateinit var sessionManager: SessionManager
+    private lateinit var authViewModel: AuthViewModel
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View{
-        binding = FragmentSignInBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
+    ): View {
+        binding =
+            FragmentSignInBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
-
-        val callback: OnBackPressedCallback = object : OnBackPressedCallback(true /* enabled by default */) {
-            override fun handleOnBackPressed() {
-                findNavController().navigate(R.id.openRegistrationScreen)
+        authViewModel = ViewModelProvider(this)[AuthViewModel::class.java]
+        val callback: OnBackPressedCallback =
+            object : OnBackPressedCallback(true /* enabled by default */) {
+                override fun handleOnBackPressed() {
+                    findNavController().navigate(R.id.openRegistrationScreen)
+                }
             }
-        }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
@@ -63,23 +71,23 @@ class SignInFragment : BaseFragment() , View.OnClickListener {
     @SuppressLint("UseRequireInsteadOfGet")
     override fun onClick(view: View?) {
 
-        when(view!!.id){
+        when (view!!.id) {
 
-            R.id.btBack ->{
+            R.id.btBack -> {
                 findNavController().navigate(R.id.openRegistrationScreen)
             }
 
-            R.id.btOpenForgetPasswordScreen ->{
+            R.id.btOpenForgetPasswordScreen -> {
                 findNavController().navigate(R.id.openForgetPasswordScreen)
             }
 
-            R.id.btGmailLogin ->{
+            R.id.btGmailLogin -> {
 
             }
 
-            R.id.btLogin ->{
-                if (checkValidation()){
-                    openHomeScreen()
+            R.id.btLogin -> {
+                if (checkValidation()) {
+                    login()
                 }
             }
 
@@ -87,23 +95,49 @@ class SignInFragment : BaseFragment() , View.OnClickListener {
 
     }
 
-    private fun openHomeScreen() {
-        if (sessionManager.getUserType() == AppConstant.JOB_PERSON){
-            val intent = Intent(requireContext() , JobActivity::class.java)
-            startActivity(intent)
-            requireActivity().finish()
-        }else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON){
-            val intent = Intent(requireContext() , EmployerActivity::class.java)
-            startActivity(intent)
-            requireActivity().finish()
-        }else{
-           sessionEndDialog(getString(R.string.userType_not_found))
+    private fun login() {
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
+
+            authViewModel.login(
+                binding.etMail.text.toString(),
+                binding.etPassword.text.toString(),
+                sessionManager.getUserType()
+            ).observe(viewLifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(jsonObject)
+                if (jsonObjectData != null) {
+                    binding.tvProgressBar.visibility = View.GONE
+                    try {
+                        val data = jsonObjectData["data"].asJsonObject
+                        sessionManager.setBearerToken(data["token"].asString)
+                        sessionManager.setUserType(data["user_type"].asString)
+                        Log.e("Token",sessionManager.getBearerToken())
+                        openHomeScreen()
+                    }catch (e :Exception){
+                        alertErrorDialog(e.toString())
+                    }
+                }
+            }
+
         }
     }
 
+    private fun openHomeScreen() {
+        if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
+            val intent = Intent(requireContext(), JobActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
+        } else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON) {
+            val intent = Intent(requireContext(), EmployerActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
+        } else {
+            sessionEndDialog(getString(R.string.userType_not_found))
+        }
+    }
 
-    private fun screenText(){
-        when (sessionManager.getUserType()){
+    private fun screenText() {
+        when (sessionManager.getUserType()) {
             AppConstant.JOB_PERSON -> {
                 binding.tvPageDescription.text = getString(R.string.jobLogInText)
             }
@@ -111,8 +145,9 @@ class SignInFragment : BaseFragment() , View.OnClickListener {
             AppConstant.BUSINESS_PERSON -> {
                 binding.tvPageDescription.text = getString(R.string.businessLogInText)
             }
-            else ->{
-                val intent = Intent(requireContext(),IdentityActivity::class.java)
+
+            else -> {
+                val intent = Intent(requireContext(), IdentityActivity::class.java)
                 startActivity(intent)
                 requireActivity().finish()
             }
@@ -121,11 +156,9 @@ class SignInFragment : BaseFragment() , View.OnClickListener {
 
     // This function is used for register button Clickable
     private fun registerButtonClickable() {
-
         val spannedString = SpannableString(getString(R.string.register_account))
 
         val registerPageStart = object : ClickableSpan() {
-
             override fun onClick(p0: View) {
                 findNavController().navigate(R.id.openRegistrationScreen)
             }
@@ -140,10 +173,10 @@ class SignInFragment : BaseFragment() , View.OnClickListener {
 
 
         val registerPageStartIndex = spannedString.toString().indexOf("Register")
-        val registerPageEndIndex = registerPageStartIndex + "Register`".length -1
+        val registerPageEndIndex = registerPageStartIndex + "Register`".length - 1
 
-        Log.e("Start",registerPageStartIndex.toString())
-        Log.e("End",registerPageEndIndex.toString())
+        Log.e("Start", registerPageStartIndex.toString())
+        Log.e("End", registerPageEndIndex.toString())
 
         spannedString.setSpan(
             registerPageStart,
@@ -156,7 +189,7 @@ class SignInFragment : BaseFragment() , View.OnClickListener {
         binding.btOpenRegisterScreen.movementMethod = LinkMovementMethod.getInstance()
     }
 
-    private fun checkValidation() : Boolean{
+    private fun checkValidation(): Boolean {
         if (binding.etMail.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_email))
             binding.etMail.requestFocus()
@@ -172,7 +205,7 @@ class SignInFragment : BaseFragment() , View.OnClickListener {
         } else if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
             return false
-        }else{
+        } else {
             return true
         }
     }

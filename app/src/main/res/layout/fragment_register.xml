@@ -27,7 +27,6 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -168,7 +167,7 @@
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
                     android:hint="Phone"
-                    android:inputType="textEmailAddress"
+                    android:inputType="phone"
                     android:singleLine="true"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_14sdp"
@@ -241,7 +240,7 @@
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
                     android:hint="yyyy-mm-ddd"
-                    android:inputType="textEmailAddress"
+                    android:inputType="date"
                     android:singleLine="true"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_14sdp"
@@ -279,7 +278,7 @@
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
                     android:hint="Password"
-                    android:inputType="textEmailAddress"
+                    android:inputType="textPassword"
                     android:singleLine="true"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_14sdp"
@@ -327,7 +326,7 @@
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
                     android:hint="Confirm Password"
-                    android:inputType="textEmailAddress"
+                    android:inputType="textPassword"
                     android:singleLine="true"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_14sdp"
@@ -438,6 +437,21 @@
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
+
+
+
+    <ProgressBar
+        android:id="@+id/tvProgressBar"
+        android:layout_width="@dimen/_50sdp"
+        android:layout_height="@dimen/_50sdp"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:indeterminateTint="@color/screenBackground"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"/>
+
+
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

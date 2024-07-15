@@ -3,14 +3,11 @@ package com.staffrakho.activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.AppCompatActivity
 import com.staffrakho.databinding.ActivityIdentityBinding
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseActivity
 import com.staffrakho.utility.SessionManager
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class IdentityActivity : BaseActivity() {
 
     private lateinit var binding: ActivityIdentityBinding
