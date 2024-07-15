@@ -133,7 +133,7 @@
             android:orientation="vertical"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:itemCount="10"
-            tools:listitem="@layout/applied_job_item" />
+            tools:listitem="@layout/item_applied_job" />
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
