@@ -2,7 +2,6 @@ plugins {
     id ("com.android.application")
     id ("org.jetbrains.kotlin.android")
     id ("kotlin-kapt")
-    id("dagger.hilt.android.plugin")
     id("com.google.firebase.crashlytics")
 }
 
@@ -56,13 +55,6 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
 
 
-    // Dagger - Hilt
-    implementation(libs.hilt.android)
-    kapt(libs.hilt.android.compiler)
-    kapt(libs.androidx.hilt.compiler)
-    implementation(libs.androidx.hilt.work)
-    implementation(libs.androidx.work.runtime.ktx)
-    implementation(libs.androidx.hilt.navigation.compose)
 
     // retrofit
     implementation (libs.retrofit)

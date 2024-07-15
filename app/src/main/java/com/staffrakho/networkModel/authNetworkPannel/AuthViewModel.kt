@@ -1,28 +1,26 @@
 package com.staffrakho.networkModel.authNetworkPannel
 
-import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.ViewModel
 import com.google.gson.JsonObject
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.SingleLiveEvent
-import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 
 
-@HiltViewModel
-class AuthViewModel @Inject constructor(private val authRepository: AuthRepository) : ViewModel() {
+class AuthViewModel : ViewModel() {
 
-    var isLoading = ObservableBoolean(false)
+    private val authRepositoryImplement: AuthRepositoryImplement = AuthRepositoryImplement()
 
-    suspend fun login(
+
+
+    fun login(
         emailOrPhone: String,
         getPassword: String,
         userType : String
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return authRepository.login(emailOrPhone, getPassword ,userType)
+        return authRepositoryImplement.login(emailOrPhone, getPassword ,userType)
     }
 
-    suspend fun register(
+    fun register(
         name: String,
         email: String,
         mobile: String,
@@ -30,7 +28,26 @@ class AuthViewModel @Inject constructor(private val authRepository: AuthReposito
         gender: String,
         dob: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return authRepository.register(name, email ,mobile , password,gender,dob)
+        return authRepositoryImplement.register(name, email ,mobile , password,gender,dob)
+    }
+
+
+    fun forgetPassword(
+        username: String,
+        userType: String,
+      ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return authRepositoryImplement.forgetPassword(username,userType)
+    }
+
+
+    fun resetPassword(
+        username: String,
+        userType: String,
+        password: String,
+        passwordConfirmation: String,
+        otp: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return authRepositoryImplement.resetPassword(username,userType,password,passwordConfirmation,otp)
     }
 
 }

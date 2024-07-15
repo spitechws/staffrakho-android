@@ -7,9 +7,7 @@ import androidx.navigation.findNavController
 import com.staffrakho.R
 import com.staffrakho.databinding.ActivityEmpolyeerActivotyBinding
 import com.staffrakho.utility.BaseActivity
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class EmployerActivity : BaseActivity(), View.OnClickListener {
 
     lateinit var binding: ActivityEmpolyeerActivotyBinding

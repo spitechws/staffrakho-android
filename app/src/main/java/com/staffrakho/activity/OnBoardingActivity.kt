@@ -11,9 +11,7 @@ import com.staffrakho.databinding.ActivityOnBoardingBinding
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseActivity
 import com.staffrakho.utility.SessionManager
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class OnBoardingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOnBoardingBinding

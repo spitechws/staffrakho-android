@@ -15,7 +15,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.staffrakho.R
 import com.staffrakho.databinding.BottomSheetFilterBinding
 import com.staffrakho.utility.SessionManager
-import dagger.hilt.android.AndroidEntryPoint
 
 class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickListener {
 
