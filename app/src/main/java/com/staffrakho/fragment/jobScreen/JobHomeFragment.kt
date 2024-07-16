@@ -149,7 +149,7 @@ class JobHomeFragment : BaseFragment() {
                         binding.tvUserName.text = jsonObjectData["data"].asJsonObject["name"].asString + " \uD83D\uDC4B"
 
                         Glide.with(requireActivity())
-                            .load(AppConstant.IMAGE_BASE_URL + jsonObjectData["data"].asJsonObject["avatar"].asString)
+                            .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["avatar"].asString)
                             .placeholder(R.drawable.demo_user)
                             .into(binding.tvProfile)
 

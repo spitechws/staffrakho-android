@@ -3,7 +3,7 @@ package com.staffrakho.utility
 object AppConstant {
 
     const val API_BASE_URL = "https://staffrakho.pronerostaging.in/api/"
-    const val IMAGE_BASE_URL = "https://staffrakho.pronerostaging.in/"
+    const val MEDIA_BASE_URL = "https://staffrakho.pronerostaging.in/"
 
 
     const val JOB_DETAIL = "jobDetails"

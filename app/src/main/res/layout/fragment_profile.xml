@@ -80,7 +80,7 @@
 
 
                 <androidx.cardview.widget.CardView
-                    android:id="@+id/upload"
+                    android:id="@+id/btProfileUpload"
                     android:layout_width="@dimen/_25sdp"
                     android:layout_height="@dimen/_25sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
@@ -110,6 +110,7 @@
                 android:weightSum="2">
 
                 <TextView
+                    android:id="@+id/btPersonal"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="Personal"
@@ -125,6 +126,7 @@
                     android:background="@color/black"/>
 
                 <TextView
+                    android:id="@+id/btProfessional"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="Professional"
@@ -261,44 +263,34 @@
                     android:layout_marginTop="@dimen/_5sdp"
                     android:background="@drawable/etbox_bg">
 
-                    <RadioGroup
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_marginHorizontal="@dimen/_10sdp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:weightSum="2">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/subhead_text"
-                            android:hint="Gender"
-                            android:textSize="@dimen/_14sdp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintLeft_toLeftOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                    <ImageView
+                        android:id="@+id/genderIcon"
+                        android:layout_width="@dimen/_20sdp"
+                        android:layout_height="@dimen/_20sdp"
+                        android:layout_marginLeft="@dimen/_15sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:src="@drawable/profile_icon"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintLeft_toLeftOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                        <RadioButton
-                            android:id="@+id/btMale"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginLeft="@dimen/_5sdp"
-                            android:layout_weight="1"
-                            android:paddingLeft="@dimen/_10sdp"
-                            android:text="Male" />
-
-
-                        <RadioButton
-                            android:id="@+id/btFemale"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:paddingLeft="@dimen/_10sdp"
-                            android:text="Female" />
-
-                    </RadioGroup>
-
+                    <TextView
+                        android:id="@+id/etGender"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:background="@color/transparent"
+                        android:hint="Gender"
+                        android:inputType="phone"
+                        android:singleLine="true"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintLeft_toRightOf="@id/genderIcon"
+                        app:layout_constraintRight_toRightOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -357,7 +349,7 @@
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <EditText
+                    <TextView
                         android:id="@+id/etBio"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -394,7 +386,7 @@
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <EditText
+                    <TextView
                         android:id="@+id/etSkill"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -431,7 +423,7 @@
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <EditText
+                    <TextView
                         android:id="@+id/etTransport"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -468,7 +460,7 @@
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <EditText
+                    <TextView
                         android:id="@+id/etPhysically"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -505,7 +497,7 @@
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <EditText
+                    <TextView
                         android:id="@+id/etProfileType"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -542,7 +534,7 @@
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <EditText
+                    <TextView
                         android:id="@+id/etDisability"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -573,7 +565,7 @@
                     android:background="@drawable/btdark_blue_bg"
                     android:fontFamily="@font/normal_text"
                     android:gravity="center"
-                    android:text="Save"
+                    android:text="Edit"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_13ssp"
                     android:textStyle="bold" />
@@ -584,6 +576,7 @@
                 android:id="@+id/tvProfessionalDeatils"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:visibility="visible"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:orientation="vertical">
 
@@ -663,7 +656,29 @@
                         android:textColor="@color/black"
                         android:textSize="@dimen/_13sdp" />
 
+
+                    <TextView
+                        android:id="@+id/btAddExpriecne"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2"
+                        android:paddingVertical="@dimen/_2sdp"
+                        android:fontFamily="@font/normal_text"
+                        android:paddingLeft="@dimen/_15sdp"
+                        android:text="Add"
+                        android:textColor="@color/screenBackground"
+                        android:textSize="@dimen/_9ssp"
+                        android:textStyle="bold" />
+
+
                 </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/workExprienceRecycleView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:listitem="@layout/item_work_exprience"
+                    tools:itemCount="1"/>
 
 
                 <LinearLayout
@@ -680,7 +695,27 @@
                         android:textColor="@color/black"
                         android:textSize="@dimen/_13sdp" />
 
+                    <TextView
+                        android:id="@+id/btAddFamilyBackground"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2"
+                        android:paddingVertical="@dimen/_2sdp"
+                        android:fontFamily="@font/normal_text"
+                        android:paddingLeft="@dimen/_15sdp"
+                        android:text="Add"
+                        android:textColor="@color/screenBackground"
+                        android:textSize="@dimen/_9ssp"
+                        android:textStyle="bold" />
+
                 </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/familyBackgroundRecycleView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:listitem="@layout/item_familly_background"
+                    tools:itemCount="1"/>
 
 
             </LinearLayout>

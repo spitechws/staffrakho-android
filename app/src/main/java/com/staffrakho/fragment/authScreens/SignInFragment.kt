@@ -6,7 +6,9 @@ import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.TextPaint
+import android.text.method.HideReturnsTransformationMethod
 import android.text.method.LinkMovementMethod
+import android.text.method.PasswordTransformationMethod
 import android.text.style.ClickableSpan
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -35,6 +37,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
     private lateinit var binding: FragmentSignInBinding
     private lateinit var sessionManager: SessionManager
     private lateinit var authViewModel: AuthViewModel
+    private var eye = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -63,6 +66,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
         binding.btOpenForgetPasswordScreen.setOnClickListener(this)
         binding.btGmailLogin.setOnClickListener(this)
         binding.btLogin.setOnClickListener(this)
+        binding.Eye.setOnClickListener(this)
 
         screenText()
         registerButtonClickable()
@@ -89,6 +93,21 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                 if (checkValidation()) {
                     login()
                 }
+            }
+
+            R.id.Eye -> {
+                if (eye) {
+                    eye = false
+                    binding.Eye.setImageResource(R.drawable.hidepass_icon)
+                    binding.etPassword.transformationMethod =
+                        PasswordTransformationMethod.getInstance()
+                } else {
+                    eye = true
+                    binding.Eye.setImageResource(R.drawable.showpass_icon)
+                    binding.etPassword.transformationMethod =
+                        HideReturnsTransformationMethod.getInstance()
+                }
+
             }
 
         }

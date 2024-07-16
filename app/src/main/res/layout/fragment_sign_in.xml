@@ -132,7 +132,7 @@
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
                     android:hint="Password"
-                    android:inputType="textEmailAddress"
+                    android:inputType="textPassword"
                     android:singleLine="true"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_14sdp"
