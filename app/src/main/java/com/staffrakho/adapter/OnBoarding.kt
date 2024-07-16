@@ -5,11 +5,12 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.staffrakho.dataModel.OnBoardingModel
-import com.staffrakho.databinding.LayoutItemOnbaordingBinding
+import com.staffrakho.databinding.ItemOnbaordingBinding
+
 
 
 class OnBoarding(private var dataList: ArrayList<OnBoardingModel>) : RecyclerView.Adapter<OnBoarding.ViewHolder>() {
-    class ViewHolder(private val binding: LayoutItemOnbaordingBinding) : RecyclerView.ViewHolder(binding.root) {
+    class ViewHolder(private val binding: ItemOnbaordingBinding) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(textList: OnBoardingModel) {
             binding.tvItemDescription.text = textList.itemDescription
@@ -23,7 +24,7 @@ class OnBoarding(private var dataList: ArrayList<OnBoardingModel>) : RecyclerVie
 
     @SuppressLint("SuspiciousIndentation")
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) : ViewHolder {
-      val binding =  LayoutItemOnbaordingBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+      val binding =  ItemOnbaordingBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return ViewHolder(binding)
     }
 

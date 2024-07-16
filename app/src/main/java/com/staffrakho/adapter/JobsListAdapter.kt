@@ -5,14 +5,13 @@ import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.dataModel.AppliedJobDataModel
-import com.staffrakho.databinding.AppliedJobItemBinding
+import com.staffrakho.databinding.ItemAppliedJobBinding
 import com.staffrakho.utility.AppConstant
 
 class JobsListAdapter(
@@ -24,7 +23,7 @@ class JobsListAdapter(
 
 
 
-    class Holder(val binding: AppliedJobItemBinding) : RecyclerView.ViewHolder(binding.root) {
+    class Holder(val binding: ItemAppliedJobBinding) : RecyclerView.ViewHolder(binding.root) {
 
 
         @SuppressLint("SetTextI18n")
@@ -42,30 +41,9 @@ class JobsListAdapter(
             binding.tvCompanyName.text = dataItem.companyName
             binding.tvLoaction.text = dataItem.location
             binding.tvSalary.text = dataItem.minSalary + " - " + dataItem.maxSalary
+            binding.jobType.text = "Full Time"
 
-            if (dataItem.jobStatus == 0){
-                binding.jobStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-                binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.white))
-                binding.jobStatus.text = "Apply"
 
-                binding.jobStatus.setOnClickListener {
-                    Toast.makeText(requireContext, "Apply SuccessFully", Toast.LENGTH_SHORT).show()
-                }
-            }
-            
-            if (dataItem.jobStatus == 1){
-                binding.jobStatus.setBackgroundResource(R.color.white)
-                binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.blueTextColor))
-                binding.jobStatus.text = "Applied"
-            }
-            
-            if (dataItem.jobStatus == 2){
-                binding.jobStatus.setBackgroundResource(R.color.white)
-                binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.blueTextColor))
-                binding.jobStatus.text = "In Review"
-            }
-           
-            
             Glide.with(requireContext)
                 .load(dataItem.jobImage)
                 .placeholder(R.drawable.demo_user)
@@ -77,7 +55,7 @@ class JobsListAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
-        val binding = AppliedJobItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding = ItemAppliedJobBinding.inflate(LayoutInflater.from(parent.context), parent, false)
 
         return Holder(binding)
 
@@ -95,11 +73,5 @@ class JobsListAdapter(
         holder.bind(dataItem, requireContext , sourceFragment)
     }
 
-
-    @SuppressLint("NotifyDataSetChanged")
-    fun updateData(filterList: ArrayList<AppliedJobDataModel>) {
-        attorneyList = filterList
-        notifyDataSetChanged()
-    }
 
 }

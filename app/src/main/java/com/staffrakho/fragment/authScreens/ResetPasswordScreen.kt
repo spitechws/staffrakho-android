@@ -137,7 +137,6 @@ class ResetPasswordScreen : BaseFragment()  , View.OnClickListener {
 
                 val jsonObjectData = checkResponse(jsonObject)
                 if (jsonObjectData != null) {
-                    binding.tvProgressBar.visibility = View.GONE
                     try {
                         passwordChangeAlertBox()
                     } catch (e: Exception) {

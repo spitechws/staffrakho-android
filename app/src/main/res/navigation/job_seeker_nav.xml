@@ -67,6 +67,9 @@
         <action
             android:id="@+id/openTermAndConditionScreen"
             app:destination="@id/termAndConditionScreen" />
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
 
         <action
             android:id="@+id/openPrivacyAndPolicyScreen"
@@ -108,6 +111,17 @@
 
     </fragment>
 
+
+    <fragment
+        android:id="@+id/profileScreen"
+        android:name="com.staffrakho.fragment.commonScreen.ProfileFragment"
+        android:label="Profile  Screen"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/aboutUsScreen"

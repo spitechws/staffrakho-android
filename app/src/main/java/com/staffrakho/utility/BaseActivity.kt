@@ -113,5 +113,9 @@ open class BaseActivity : AppCompatActivity() {
         finish()
     }
 
+    fun getToken(): String {
+        return  SessionManager(this).getBearerToken()
+     }
+
 
 }

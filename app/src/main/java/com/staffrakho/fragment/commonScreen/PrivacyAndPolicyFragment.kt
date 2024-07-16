@@ -22,7 +22,7 @@ class PrivacyAndPolicyFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         binding = FragmentPrivacyAndPolicyBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
         return binding.root
     }
