@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.staffrakho.R
 import com.staffrakho.dataModel.NotificationData
-import com.staffrakho.databinding.ItemNotificationBinding
+import com.staffrakho.databinding.NotificationItemBinding
 import com.staffrakho.utility.AppConstant
 import java.time.Instant
 import java.time.ZoneId
@@ -19,13 +19,13 @@ import java.time.temporal.ChronoUnit
 
 class NotificationAdapter(private var notificationList: ArrayList<NotificationData>, var requireContext : Activity):RecyclerView.Adapter<NotificationAdapter.Holder>() {
 
-    class  Holder(val binding : ItemNotificationBinding):RecyclerView.ViewHolder(binding.root){
+    class  Holder(val binding : NotificationItemBinding):RecyclerView.ViewHolder(binding.root){
 
 
         fun bind(dataItem: NotificationData, requireContext : Activity) {
 
             Glide.with(requireContext)
-                .load(AppConstant.API_BASE_URL + dataItem.profile_picture)
+                .load(AppConstant.BASE_URL + dataItem.profile_picture)
                 .placeholder(R.drawable.demo_user)
                 .into(binding.tvProfilePicture)
 
@@ -77,7 +77,7 @@ class NotificationAdapter(private var notificationList: ArrayList<NotificationDa
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
-        val binding = ItemNotificationBinding.inflate(LayoutInflater.from(parent.context),parent, false)
+        val binding = NotificationItemBinding.inflate(LayoutInflater.from(parent.context),parent, false)
 
      return Holder(binding)
     }

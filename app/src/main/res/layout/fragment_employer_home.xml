@@ -160,7 +160,7 @@
             android:orientation="vertical"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:itemCount="3"
-            tools:listitem="@layout/item_applied_job" />
+            tools:listitem="@layout/applied_job_item" />
 
 
     </LinearLayout>

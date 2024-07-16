@@ -12,7 +12,6 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
-import retrofit2.http.Header
 import retrofit2.http.Headers
 import retrofit2.http.POST
 import java.util.concurrent.TimeUnit
@@ -28,7 +27,8 @@ class ApiInterface {
         val headerInterceptor = Interceptor { chain ->
             val originalRequest: Request = chain.request()
             val requestWithHeaders: Request = originalRequest.newBuilder()
-                .build()
+                /*   .header("Authorization",  SessionManager(context).getBearerToken())
+                */.build()
             chain.proceed(requestWithHeaders)
         }
 
@@ -46,7 +46,7 @@ class ApiInterface {
             .build()
 
         val retrofit = Retrofit.Builder()
-            .baseUrl(AppConstant.API_BASE_URL)
+            .baseUrl(AppConstant.BASE_URL)
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
@@ -83,18 +83,6 @@ class ApiInterface {
         otp: String
     ): Call<JsonObject?> {
         return apiRequest.resetPassword(username, userType, password, passwordConfirmation, otp)
-    }
-
-    fun getUserProfile(
-        bearerToken: String
-    ): Call<JsonObject?> {
-        return apiRequest.getUserProfile(bearerToken)
-    }
-
-    fun getAllJobs(
-        bearerToken: String
-    ): Call<JsonObject?> {
-        return apiRequest.getAllJobs(bearerToken)
     }
 
 
@@ -141,20 +129,14 @@ interface ApiRequest {
         @Field("username") userName: String,
         @Field("user_type") userType: String,
         @Field("password") password: String,
-        @Field("password_confirmation") passwordConfirmation: String,
+        @Field("password_confirmation")passwordConfirmation: String,
         @Field("otp") otp: String,
     ): Call<JsonObject?>
 
 
-    @GET("jobseeker/profile")
-    fun getUserProfile(
-        @Header("Authorization") bearerToken: String,
-    ): Call<JsonObject?>
-
-    @GET("jobseeker/profile")
-    fun getAllJobs(
-        @Header("Authorization") bearerToken: String,
-    ): Call<JsonObject?>
+    /*  @GET("get-online-status")
+      fun getOnlineStatus(): Call<JsonObject?>
+  */
 
 
 }

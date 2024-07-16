@@ -49,7 +49,6 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         binding.btAboutUS.setOnClickListener(this)
         binding.btPrivacyAndPolicy.setOnClickListener(this)
         binding.btTermAndCondition.setOnClickListener(this)
-        binding.btMyProfile.setOnClickListener(this)
 
 
         setScreen()
@@ -59,10 +58,6 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(view: View?) {
 
         when (view!!.id) {
-
-            R.id.btMyProfile -> {
-                findNavController().navigate(R.id.openProfileScreen)
-            }
 
             R.id.btAboutUS -> {
                 findNavController().navigate(R.id.openAboutUsScreen)
@@ -94,9 +89,13 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
     private fun setScreen() {
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
-             binding.btBecomeAJobSeeker.visibility = View.GONE
+            binding.btMySubcription.visibility = View.GONE
+            binding.btMyTransaction.visibility = View.GONE
+            binding.btBecomeAJobSeeker.visibility = View.GONE
             binding.btBecomeAEmployer.visibility = View.VISIBLE
         } else {
+            binding.btMySubcription.visibility = View.GONE
+            binding.btMyTransaction.visibility = View.GONE
             binding.btBecomeAJobSeeker.visibility = View.VISIBLE
             binding.btBecomeAEmployer.visibility = View.GONE
         }
