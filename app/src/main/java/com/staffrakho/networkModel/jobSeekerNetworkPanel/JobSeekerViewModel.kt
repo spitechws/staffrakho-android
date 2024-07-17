@@ -1,0 +1,223 @@
+package com.staffrakho.networkModel.jobSeekerNetworkPanel
+
+import androidx.lifecycle.ViewModel
+import com.google.gson.JsonObject
+import com.staffrakho.networkModel.BaseResponse
+import com.staffrakho.networkModel.SingleLiveEvent
+import okhttp3.MultipartBody
+
+
+class JobSeekerViewModel : ViewModel() {
+
+    private val jobSeekerRepositoryImplement = JobSeekerRepositoryImplement()
+
+
+    fun getUserProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getUserProfile(bearerToken)
+    }
+
+    fun getPopularCategory(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getPopularCategory(bearerToken)
+    }
+
+
+    fun editProfile(
+        bearerToken: String,
+        dob: String,
+        gender: String,
+        stateId: String,
+        cityId: String,
+        address: String,
+        zip: String,
+        skills: String,
+        transportFacility: String,
+        physicallyFit: String,
+        disability: String,
+        profileType: String,
+        bio: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.editProfile(
+            bearerToken,
+            dob,
+            gender,
+            stateId,
+            cityId,
+            address,
+            zip,
+            skills,
+            transportFacility,
+            physicallyFit,
+            disability,
+            profileType,
+            bio
+        )
+    }
+
+
+    fun addWorkExperience(
+        bearerToken: String,
+        categoryId: String,
+        subCategoryId: String,
+        fromDate: String,
+        toDate: String,
+        reasonForChange: String,
+        shopName: String,
+        role: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.addWorkExperience(
+            bearerToken,
+            categoryId,
+            subCategoryId,
+            fromDate,
+            toDate,
+            reasonForChange,
+            shopName,
+            role
+        )
+    }
+
+    fun updateWorkExperience(
+        bearerToken: String,
+        id: Int,
+        categoryId: String,
+        subCategoryId: String,
+        fromDate: String,
+        toDate: String,
+        reasonForChange: String,
+        shopName: String,
+        role: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.updateWorkExperience(
+            bearerToken,
+            id,
+            categoryId,
+            subCategoryId,
+            fromDate,
+            toDate,
+            reasonForChange,
+            shopName,
+            role
+        )
+    }
+
+    fun deleteWorkExperience(
+        bearerToken: String,
+        id: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.deleteWorkExperience(
+            bearerToken,
+            id,
+        )
+    }
+
+
+    fun addFamilyMember(
+        bearerToken: String,
+        name: String,
+        relation: String,
+        livingWithYou: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.addFamilyMember(
+            bearerToken,
+            name,
+            relation,
+            livingWithYou,
+        )
+    }
+
+    fun updateFamilyMember(
+        bearerToken: String,
+        id: Int,
+        name: String,
+        relation: String,
+        livingWithYou: String
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.updateFamilyMember(
+            bearerToken,
+            id,
+            name,
+            relation,
+            livingWithYou,
+        )
+    }
+
+    fun deleteFamilyMember(
+        bearerToken: String,
+        id: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.deleteFamilyMember(
+            bearerToken,
+            id,
+        )
+    }
+
+    fun getAllJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getAllJobs(bearerToken)
+    }
+
+    fun getAllFilterList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getAllFilterList(bearerToken)
+    }
+
+    fun getStateList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getStateList(bearerToken)
+    }
+
+
+    fun getCityList(
+        bearerToken: String,
+        stateId: String
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getCityList(bearerToken, stateId)
+    }
+
+
+    fun getCategoryList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getCategoryList(bearerToken)
+    }
+
+    fun recentJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.recentJobs(bearerToken)
+    }
+
+
+    fun getSubCategoryList(
+        bearerToken: String,
+        categoryId: String
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getSubCategoryList(bearerToken, categoryId)
+    }
+
+    fun updateProfilePicture(
+        bearerToken: String,
+        profilePicture: MultipartBody.Part?
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.updateProfilePicture(bearerToken, profilePicture)
+    }
+
+    fun updateResume(
+        bearerToken: String, pdfPart: MultipartBody.Part?
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.updateResume(bearerToken, pdfPart)
+    }
+
+    fun findJobList(
+        bearerToken: String,
+        categoryId: String,
+        subCategoryId: String,
+        jobType: String,
+        stateId: String,
+        cityId: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.findJobList(
+            bearerToken,
+            categoryId,
+            subCategoryId,
+            jobType,
+            stateId,
+            cityId
+        )
+    }
+
+
+}

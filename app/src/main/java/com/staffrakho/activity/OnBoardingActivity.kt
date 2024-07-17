@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import androidx.viewpager2.widget.ViewPager2
 import com.staffrakho.R
-import com.staffrakho.adapter.OnBoarding
+import com.staffrakho.adapter.OnBoardingAdapter
 import com.staffrakho.dataModel.OnBoardingModel
 import com.staffrakho.databinding.ActivityOnBoardingBinding
 import com.staffrakho.utility.AppConstant
@@ -17,7 +17,7 @@ class OnBoardingActivity : BaseActivity() {
     private lateinit var binding: ActivityOnBoardingBinding
 
     private lateinit var sessionManager: SessionManager
-    private lateinit var adapter: OnBoarding
+    private lateinit var adapter: OnBoardingAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,7 +37,7 @@ class OnBoardingActivity : BaseActivity() {
         onBackPressedDispatcher.addCallback(this, callback)
 
 
-        adapter = OnBoarding(getOnBoardingData())
+        adapter = OnBoardingAdapter(getOnBoardingData())
         binding.viewpager.adapter = adapter
         binding.viewpager.orientation = ViewPager2.ORIENTATION_HORIZONTAL
 

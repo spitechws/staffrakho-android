@@ -26,7 +26,7 @@
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
-                android:id="@+id/ImageAttorney"
+                android:id="@+id/tvLogo"
                 android:layout_width="@dimen/_68sdp"
                 android:layout_height="@dimen/_80sdp"
                 android:scaleType="fitXY"

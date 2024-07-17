@@ -2,7 +2,9 @@ package com.staffrakho.utility
 
 object AppConstant {
 
-    const val BASE_URL = "https://staffrakho.pronerostaging.in/api/"
+    const val API_BASE_URL = "https://staffrakho.pronerostaging.in/api/"
+    const val MEDIA_BASE_URL = "https://staffrakho.pronerostaging.in/"
+
 
     const val JOB_DETAIL = "jobDetails"
     const val EMAIL = "email"
@@ -15,5 +17,16 @@ object AppConstant {
     const val HOME_SCREEN = "homeScreen"
     const val JOB_APPLIED_SCREEN = "jobAppliedScreen"
     const val OTP = "otp"
+
+
+    // Validation On Search
+
+    const val CATEGORY_ID = "categoryId"
+    const val SUB_CATEGORY_ID = "subCategoryId"
+    const val JOB_TYPE = "jobType"
+    const val STATE_ID = "stateId"
+    const val CITY_ID = "cityId"
+
+
 
 }
