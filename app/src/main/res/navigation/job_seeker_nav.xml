@@ -109,6 +109,11 @@
             android:id="@+id/openSearchJobScreen"
             app:destination="@id/searchJobScreen" />
 
+        <action
+            android:id="@+id/openJobDetailsScreen"
+            app:destination="@id/jobDetailsScreen" />
+
+
     </fragment>
 
 

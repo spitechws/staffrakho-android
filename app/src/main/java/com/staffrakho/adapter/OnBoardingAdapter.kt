@@ -7,19 +7,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.staffrakho.dataModel.OnBoardingModel
 import com.staffrakho.databinding.ItemOnbaordingBinding
 
-
-
-class OnBoarding(private var dataList: ArrayList<OnBoardingModel>) : RecyclerView.Adapter<OnBoarding.ViewHolder>() {
+class OnBoardingAdapter(private var dataList: ArrayList<OnBoardingModel>) : RecyclerView.Adapter<OnBoardingAdapter.ViewHolder>() {
     class ViewHolder(private val binding: ItemOnbaordingBinding) : RecyclerView.ViewHolder(binding.root) {
-
         fun bind(textList: OnBoardingModel) {
             binding.tvItemDescription.text = textList.itemDescription
             binding.tvTitle.text = textList.itemTitle
             binding.ivItem.setImageResource(textList.itemImage)
-
-
         }
-
     }
 
     @SuppressLint("SuspiciousIndentation")

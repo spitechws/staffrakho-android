@@ -61,3 +61,24 @@ data class CityDataModel(
     val created_at : String,
     val updated_at : String,
 )
+
+data class CategoryList(
+    val data : ArrayList<CategoryDataModel>
+)
+
+data class CategoryDataModel(
+    val id : String,
+    val name : String,
+    val slug : String,
+    val status : String,
+)
+data class SubCategoryList(
+    val data : ArrayList<CategoryDataModel>
+)
+
+data class SubCategoryDataModel(
+    val id : String,
+    val name : String,
+    val slug : String,
+    val category_id : String,
+)

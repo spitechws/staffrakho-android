@@ -10,7 +10,7 @@
     android:paddingVertical="@dimen/_5sdp">
 
     <TextView
-        android:id="@+id/tvCompanyName"
+        android:id="@+id/tvCategoryName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_3sdp"

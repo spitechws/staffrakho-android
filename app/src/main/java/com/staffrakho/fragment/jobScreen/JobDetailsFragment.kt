@@ -14,6 +14,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.staffrakho.R
 import com.staffrakho.dataModel.AppliedJobDataModel
+import com.staffrakho.dataModel.JobList
 import com.staffrakho.databinding.FragmentJobDetailsBinding
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
@@ -53,8 +54,8 @@ class JobDetailsFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         val arrayListJson = requireArguments().getString(AppConstant.JOB_DETAIL)
-        val type = object : TypeToken<AppliedJobDataModel>() {}.type
-        val jobDetails: AppliedJobDataModel =  Gson().fromJson(arrayListJson, type)
+        val type = object : TypeToken<JobList>() {}.type
+        val jobDetails: JobList =  Gson().fromJson(arrayListJson, type)
 
         Log.e("Attorney Detail",jobDetails.toString())
 
@@ -64,19 +65,19 @@ class JobDetailsFragment : BaseFragment() {
 
     }
 
-    private fun setScreen(dataItem: AppliedJobDataModel) {
-        binding.tvJobTitle.text = dataItem.jobTitle
-        binding.tvCompanyName.text = dataItem.companyName
-        binding.tvLocation.text = dataItem.location
-        binding.tvSalary.text = "Rs.${dataItem.minSalary} - Rs.${dataItem.maxSalary} "
+    private fun setScreen(dataItem: JobList) {
+        binding.tvJobTitle.text = dataItem.title
+        binding.tvCompanyName.text = dataItem.company_name
+        binding.tvLocation.text = dataItem.address
+        binding.tvSalary.text = dataItem.salary
 
         Glide.with(requireActivity())
-            .load(dataItem.jobImage)
+            .load(dataItem.company_logo)
             .placeholder(R.drawable.demo_user)
             .into(binding.tvProfile)
 
 
-        if (dataItem.jobStatus == 0){
+        if (dataItem.already_applied == "0"){
             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
             binding.btStatus.setTextColor(resources.getColor(R.color.white))
             binding.btStatus.text = "Apply"
@@ -86,22 +87,18 @@ class JobDetailsFragment : BaseFragment() {
             }
         }
 
-        if (dataItem.jobStatus == 1){
+        if (dataItem.already_applied == "1"){
             binding.btStatus.setBackgroundResource(R.color.white)
             binding.btStatus.setTextColor(resources.getColor(R.color.blueTextColor))
             binding.btStatus.text = "Applied"
         }
 
-        if (dataItem.jobStatus == 2){
-            binding.btStatus.setBackgroundResource(R.color.white)
-            binding.btStatus.setTextColor(resources.getColor(R.color.blueTextColor))
-            binding.btStatus.text = "In Review"
-        }
 
-        binding.tvJobDescription.text = dataItem.jobDescription
-        binding.tvJobExprience.text = "${dataItem.minExperience} - ${dataItem.maxExperience} Year"
-        binding.tvCategory.text = dataItem.jobCategory
-        binding.tvWorkingDay.text ="${dataItem.startWorkingDay} - ${dataItem.endWorkingDay}"
+        binding.tvJobDescription.text = dataItem.description
+        binding.tvJobExprience.text = dataItem.experience
+
+        binding.tvCategory.text = dataItem.category_name
+    /*    binding.tvWorkingDay.text ="${dataItem.startWorkingDay} - ${dataItem.endWorkingDay}"
         binding.tvWorkingHours.text ="${dataItem.startWorkingHours} - ${dataItem.endWorkingHours}"
         binding.tvQualification.text = dataItem.qualification
         binding.tvCompanyDetails.text = dataItem.aboutTheCompany
@@ -109,7 +106,7 @@ class JobDetailsFragment : BaseFragment() {
         binding.tvPhoneNumber.text = dataItem.companyMobileNumber
         binding.tvCompanyWebsiite.text = dataItem.companyWebsite
         binding.tvCompanyAddress.text = dataItem.companyFullAdress
-
+*/
     }
 
 

@@ -11,11 +11,12 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.dataModel.AppliedJobDataModel
+import com.staffrakho.dataModel.JobList
 import com.staffrakho.databinding.ItemAppliedJobBinding
 import com.staffrakho.utility.AppConstant
 
 class JobsListAdapter(
-    private var attorneyList: ArrayList<AppliedJobDataModel>,
+    private var attorneyList: ArrayList<JobList>,
     var requireContext: Context,
     private val sourceFragment : String
 ) : RecyclerView.Adapter<JobsListAdapter.Holder>() {
@@ -25,29 +26,26 @@ class JobsListAdapter(
 
     class Holder(val binding: ItemAppliedJobBinding) : RecyclerView.ViewHolder(binding.root) {
 
-
         @SuppressLint("SetTextI18n")
-        fun bind(dataItem: AppliedJobDataModel, requireContext: Context ,sourceFragment :String) {
+        fun bind(dataItem: JobList, requireContext: Context ,sourceFragment :String) {
 
             binding.btOpenProfile.setOnClickListener {
                 val bundle = Bundle()
                 bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(dataItem))
                 bundle.putString(AppConstant.SOURCE_FRAGMENT,sourceFragment)
                 Navigation.findNavController(binding.root).navigate(R.id.openJobDetailsScreen, bundle)
-
             }
 
-            binding.tvJobTitle.text = dataItem.jobTitle
-            binding.tvCompanyName.text = dataItem.companyName
-            binding.tvLoaction.text = dataItem.location
-            binding.tvSalary.text = dataItem.minSalary + " - " + dataItem.maxSalary
-            binding.jobType.text = "Full Time"
+            binding.tvJobTitle.text = dataItem.roles
+            binding.tvCompanyName.text = dataItem.company_name
+            binding.tvLoaction.text = dataItem.address
+            binding.tvSalary.text = dataItem.salary
+            binding.jobType.text = dataItem.type
 
 
             Glide.with(requireContext)
-                .load(dataItem.jobImage)
-                .placeholder(R.drawable.demo_user)
-                .into(binding.ImageAttorney)
+                .load(AppConstant.MEDIA_BASE_URL + dataItem.company_logo)
+                .into(binding.tvLogo)
 
         }
 

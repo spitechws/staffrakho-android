@@ -6,7 +6,6 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.database.Cursor
-import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
@@ -28,9 +27,13 @@ import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.adapter.FamilyRelationAdapter
 import com.staffrakho.adapter.WorkExprienceAdapter
+import com.staffrakho.dataModel.FamilyDataModel
 import com.staffrakho.dataModel.FamilyList
+import com.staffrakho.dataModel.WorkExperienceDataModel
 import com.staffrakho.databinding.FragmentProfileBinding
+import com.staffrakho.fragment.bottomSheetFilter.BottomSheetFamilyMemberDialog
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetProfileEditDialog
+import com.staffrakho.fragment.bottomSheetFilter.BottomSheetWorkExperienceDialog
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
@@ -75,9 +78,9 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
     @SuppressLint("Range")
     fun getFileFromUri(uri: Uri, contentResolver: ContentResolver): File? {
         val cursor: Cursor? = contentResolver.query(uri, null, null, null, null, null)
-        cursor?.use {
+        cursor?.use { it ->
             it.moveToFirst()
-            val displayName = it.getString(it.getColumnIndex(OpenableColumns.DISPLAY_NAME))
+            it.getString(it.getColumnIndex(OpenableColumns.DISPLAY_NAME))
             val file = File.createTempFile("temp", null)
             val outputStream = FileOutputStream(file)
             val inputStream = contentResolver.openInputStream(uri)
@@ -124,6 +127,9 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
         binding.btEdit.setOnClickListener(this)
         binding.btProfileUpload.setOnClickListener(this)
         binding.btUpdateResume.setOnClickListener(this)
+        binding.btAddExpriecne.setOnClickListener(this)
+        binding.btAddFamilyBackground.setOnClickListener(this)
+
         showPersonal()
         getUserProfile()
     }
@@ -151,6 +157,22 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
             R.id.btEdit -> {
                 val bottomSheetFragment = BottomSheetProfileEditDialog()
+                bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
+            }
+
+
+            R.id.btAddExpriecne -> {
+                val bottomSheetFragment = BottomSheetWorkExperienceDialog(null)
+                bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
+            }
+
+            R.id.btAddFamilyBackground -> {
+                val bottomSheetFragment = BottomSheetFamilyMemberDialog(
+                    null,
+                    null,
+                    null,
+                    null,
+                )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
 
@@ -207,14 +229,13 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                             binding.etDisability.text =
                                 jsonObjectData["data"].asJsonObject["disability"].asString
 
-                            resumeUrl = AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["resume"].asString
+                            resumeUrl =
+                                AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["resume"].asString
 
-                            if (resumeUrl != "") {
-                                binding.btDownload.text = "View"
-                                binding.btDownload.setTextColor(resources.getColor(R.color.blueTextColor))
-                                binding.tvFileName.text =
-                                    resumeUrl.substring(resumeUrl.lastIndexOf('/') + 1)
-                            }
+                            binding.btDownload.text = "View"
+                            binding.btDownload.setTextColor(resources.getColor(R.color.blueTextColor))
+                            binding.tvFileName.text =
+                                resumeUrl.substring(resumeUrl.lastIndexOf('/') + 1)
 
 
 
@@ -230,23 +251,62 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
                             Log.e("Family Backgrounding", dataList.toString())
 
-                            binding.workExprienceRecycleView.adapter = WorkExprienceAdapter(
+                            val workExperienceAdapter = WorkExprienceAdapter(
                                 dataList.workExperience,
                                 requireContext()
                             )
-
+                            binding.workExprienceRecycleView.adapter = workExperienceAdapter
                             binding.workExprienceRecycleView.layoutManager =
                                 LinearLayoutManager(requireContext())
 
+                            workExperienceAdapter.setOnRequestAction(object :
+                                WorkExprienceAdapter.OnRequestAction {
 
-                            binding.familyBackgroundRecycleView.adapter = FamilyRelationAdapter(
+                                override fun editItem(item: WorkExperienceDataModel) {
+                                    val bottomSheetFragment =
+                                        BottomSheetWorkExperienceDialog(item)
+                                    bottomSheetFragment.show(
+                                        childFragmentManager,
+                                        bottomSheetFragment.tag
+                                    )
+                                }
+
+                                override fun deleteItem(item: WorkExperienceDataModel) {
+                                    deleteWorkExperience(item.id)
+                                }
+
+                            })
+
+
+                            val familyAdapter = FamilyRelationAdapter(
                                 dataList.family,
                                 requireContext()
                             )
+                            binding.familyBackgroundRecycleView.adapter = familyAdapter
 
                             binding.familyBackgroundRecycleView.layoutManager =
                                 LinearLayoutManager(requireContext())
 
+                            familyAdapter.setOnRequestAction(object :
+                                FamilyRelationAdapter.OnRequestAction {
+                                override fun editItem(item: FamilyDataModel) {
+                                    val bottomSheetFragment = BottomSheetFamilyMemberDialog(
+                                        item.id,
+                                        item.name,
+                                        item.relation_name,
+                                        item.living_with_you
+                                    )
+                                    bottomSheetFragment.show(
+                                        childFragmentManager,
+                                        bottomSheetFragment.tag
+                                    )
+                                }
+
+                                override fun deleteItem(item: FamilyDataModel) {
+                                    deleteFamilyBackground(item.id)
+                                }
+
+                            })
                             showPersonal()
 
                         } catch (e: Exception) {
@@ -255,6 +315,49 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                     }
                 }
 
+        }
+    }
+
+    private fun deleteFamilyBackground(id: Int) {
+        lifecycleScope.launch {
+            jobSeekerViewModel.deleteFamilyMember(
+                sessionManager.getBearerToken(),
+                id
+            ).observe(viewLifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(jsonObject)
+                Log.e("Edit Profile", "True")
+                if (jsonObjectData != null) {
+                    try {
+                        alertErrorDialog(jsonObjectData["message"].asString)
+                        getUserProfile()
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.toString())
+                    }
+                }
+
+            }
+        }
+
+    }
+
+    private fun deleteWorkExperience(id: Int) {
+        lifecycleScope.launch {
+            jobSeekerViewModel.deleteWorkExperience(
+                sessionManager.getBearerToken(),
+                id
+            ).observe(viewLifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(jsonObject)
+                Log.e("Edit Profile", "True")
+                if (jsonObjectData != null) {
+                    try {
+                        alertErrorDialog(jsonObjectData["message"].asString)
+                        getUserProfile()
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.toString())
+                    }
+                }
+
+            }
         }
     }
 
