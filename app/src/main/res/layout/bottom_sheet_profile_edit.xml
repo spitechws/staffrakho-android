@@ -49,7 +49,6 @@
             app:layout_constraintTop_toBottomOf="@+id/ViewOrange" />
 
 
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -59,15 +58,43 @@
             android:text="Date of Birth"
             android:textColor="@color/lightTextColor" />
 
-        <TextView
-            android:id="@+id/tvDate"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:hint="yyyy-mm-dd"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:background="@drawable/etbox_bg"
+            android:paddingVertical="@dimen/_2sdp">
+
+            <ImageView
+                android:id="@+id/calenderIcon"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_marginLeft="@dimen/_15sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:src="@drawable/calender_icon"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:background="@color/transparent"
+                android:hint="yyyy-mm-ddd"
+                android:inputType="date"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toRightOf="@id/calenderIcon"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -78,14 +105,23 @@
             android:text="Gender"
             android:textColor="@color/lightTextColor" />
 
-        <Spinner
-            android:id="@+id/spinnerGender"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:background="@drawable/editext_bg">
+
+
+            <Spinner
+                android:id="@+id/spinnerGender"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/_10sdp" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         <TextView
             android:layout_width="match_parent"
@@ -96,14 +132,21 @@
             android:text="State"
             android:textColor="@color/lightTextColor" />
 
-        <Spinner
-            android:id="@+id/spinnerState"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:background="@drawable/editext_bg">
+
+            <Spinner
+                android:id="@+id/spinnerState"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/_10sdp" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -114,14 +157,21 @@
             android:text="City"
             android:textColor="@color/lightTextColor" />
 
-        <Spinner
-            android:id="@+id/spinnerCity"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:background="@drawable/editext_bg">
+
+            <Spinner
+                android:id="@+id/spinnerCity"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/_10sdp" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -186,14 +236,20 @@
             android:text="Transport Facility"
             android:textColor="@color/lightTextColor" />
 
-        <Spinner
-            android:id="@+id/spinnerTransportFacility"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:background="@drawable/editext_bg">
+
+            <Spinner
+                android:id="@+id/spinnerTransportFacility"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/_10sdp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -204,14 +260,21 @@
             android:text="Physically Fit"
             android:textColor="@color/lightTextColor" />
 
-        <Spinner
-            android:id="@+id/spinnerPhysicallyFit"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:background="@drawable/editext_bg">
+
+            <Spinner
+                android:id="@+id/spinnerPhysicallyFit"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/_10sdp" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -240,14 +303,20 @@
             android:text="Profile Type"
             android:textColor="@color/lightTextColor" />
 
-        <Spinner
-            android:id="@+id/spinnerProfileType"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:background="@drawable/editext_bg">
+
+            <Spinner
+                android:id="@+id/spinnerProfileType"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/_10sdp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
 
         <TextView
@@ -265,8 +334,8 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            android:minHeight="@dimen/_50sdp"
             android:gravity="center_vertical"
+            android:minHeight="@dimen/_50sdp"
             android:paddingLeft="@dimen/_10sdp" />
 
 

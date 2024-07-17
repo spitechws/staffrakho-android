@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.staffrakho.dataModel.FamilyDataModel
 import com.staffrakho.databinding.ItemFamillyBackgroundBinding
@@ -15,7 +14,16 @@ class FamilyRelationAdapter(
 ) : RecyclerView.Adapter<FamilyRelationAdapter.Holder>() {
 
 
+    interface OnRequestAction {
+        fun editItem(item: FamilyDataModel)
+        fun deleteItem(item: FamilyDataModel)
+    }
 
+    private var listener: OnRequestAction? = null
+
+    fun setOnRequestAction(listener: OnRequestAction) {
+        this.listener = listener
+    }
 
     class Holder(val binding: ItemFamillyBackgroundBinding) : RecyclerView.ViewHolder(binding.root) {
 
@@ -27,9 +35,7 @@ class FamilyRelationAdapter(
             binding.tvRelation.text = dataItem.relation_name
             binding.tvLivingWithYou.text = dataItem.living_with_you
 
-            binding.btEdit.setOnClickListener(){
-                Toast.makeText(requireContext, "Edit", Toast.LENGTH_SHORT).show()
-            }
+
 
         }
 
@@ -50,6 +56,16 @@ class FamilyRelationAdapter(
     @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = dataList[position]
+
+        holder.binding.btEdit.setOnClickListener(){
+            listener?.editItem(dataItem)
+        }
+
+        holder.binding.btDelete.setOnClickListener(){
+            listener?.deleteItem(dataItem)
+        }
+
+
         holder.bind(dataItem,requireContext)
     }
 

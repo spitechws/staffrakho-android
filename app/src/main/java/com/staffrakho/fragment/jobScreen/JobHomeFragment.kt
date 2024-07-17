@@ -8,12 +8,16 @@ import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
+import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.activity.JobActivity
+import com.staffrakho.adapter.CategoryAdapter
 import com.staffrakho.adapter.JobsListAdapter
 import com.staffrakho.dataModel.AppliedJobDataModel
+import com.staffrakho.dataModel.PopularCategoryDataModel
 import com.staffrakho.databinding.FragmentJobHomeBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
@@ -58,75 +62,32 @@ class JobHomeFragment : BaseFragment() {
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
-        binding.recentJobRecycleView.layoutManager = LinearLayoutManager(requireContext())
-        binding.recentJobRecycleView.adapter = JobsListAdapter(getJobList(), requireContext(), AppConstant.HOME_SCREEN)
 
+        getPopularCategory()
         getUserProfile()
+        findMoreJobs()
     }
 
-    private fun getJobList(): ArrayList<AppliedJobDataModel> {
-        val appliedJobList = ArrayList<AppliedJobDataModel>()
+    private fun getPopularCategory() {
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
 
-        for (i in 0..5) {
+            jobSeekerViewModel.getPopularCategory(sessionManager.getBearerToken()).observe(viewLifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(jsonObject)
+                if (jsonObjectData != null) {
+                    binding.tvProgressBar.visibility = View.GONE
+                    try {
+                        val category = Gson().fromJson(jsonObjectData,PopularCategoryDataModel::class.java)
+                        binding.popularCategoriesRecycleView.adapter = CategoryAdapter(category.data , requireActivity())
+                        binding.popularCategoriesRecycleView.layoutManager = GridLayoutManager(requireContext() , 3 , GridLayoutManager.VERTICAL , false)
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.toString())
+                    }
+                }
+            }
 
-            appliedJobList.add(
-                AppliedJobDataModel(
-                    1,
-                    "https://miro.medium.com/v2/resize:fit:750/1*aUT1pcBqSFsq-cNvKK3UHg.jpeg",
-                    "Android Developer",
-                    "IT and Software",
-                    "3 Year",
-                    "5 Year",
-                    "Pronero Consultancy Services Pvt. Ltd.",
-                    "Work Form Home",
-                    "+91 9517401302",
-                    "Mon",
-                    "Fri",
-                    "10:00AM",
-                    "08:00PM",
-                    0,
-                    "We are seeking a highly skilled and experienced Senior Android Developer to join our dynamic team. The ideal candidate will have a deep understanding of Android development and a passion for creating innovative and high-quality mobile applications. You will work closely with our product and design teams to deliver top-notch Android applications that provide an exceptional user experience.",
-                    "BCA , BTech",
-                    "35000",
-                    "50000",
-                    "We are seeking a highly skilled and experienced Senior Android Developer to join our dynamic team. The ideal candidate will have a deep understanding of Android development and a passion for creating innovative and high-quality mobile applications. You will work closely with our product and design teams to deliver top-notch Android applications that provide an exceptional user experience.",
-                    "https://www.urwayitttech.com",
-                    "rhishabhgupta123456@gmail.com",
-                    "+91 9517401302",
-                    "Noida Sec 60 Uttar Pradesh  , India"
-                )
-            )
-
-            appliedJobList.add(
-                AppliedJobDataModel(
-                    1,
-                    "https://miro.medium.com/v2/resize:fit:750/1*aUT1pcBqSFsq-cNvKK3UHg.jpeg",
-                    "Android Developer",
-                    "IT and Software",
-                    "3 Year",
-                    "5 Year",
-                    "Pronero Consultancy Services Pvt. Ltd.",
-                    "Work Form Home",
-                    "+91 9517401302",
-                    "Mon",
-                    "Fri",
-                    "10:00AM",
-                    "08:00PM",
-                    0,
-                    "We are seeking a highly skilled and experienced Senior Android Developer to join our dynamic team. The ideal candidate will have a deep understanding of Android development and a passion for creating innovative and high-quality mobile applications. You will work closely with our product and design teams to deliver top-notch Android applications that provide an exceptional user experience.",
-                    "BCA , BTech",
-                    "35000",
-                    "50000",
-                    "We are seeking a highly skilled and experienced Senior Android Developer to join our dynamic team. The ideal candidate will have a deep understanding of Android development and a passion for creating innovative and high-quality mobile applications. You will work closely with our product and design teams to deliver top-notch Android applications that provide an exceptional user experience.",
-                    "https://www.urwayitttech.com",
-                    "rhishabhgupta123456@gmail.com",
-                    "+91 9517401302",
-                    "Noida Sec 60 Uttar Pradesh  , India"
-                )
-            )
         }
 
-        return appliedJobList
     }
 
     override fun onResume() {
@@ -134,7 +95,6 @@ class JobHomeFragment : BaseFragment() {
         val activity = requireActivity() as JobActivity
         activity.openHomeScreen()
     }
-
 
     @SuppressLint("SetTextI18n")
     private fun getUserProfile() {
@@ -162,6 +122,33 @@ class JobHomeFragment : BaseFragment() {
 
         }
     }
+
+    private fun findMoreJobs() {
+        binding.tvProgressBar.visibility = View.VISIBLE
+
+        lifecycleScope.launch {
+            jobSeekerViewModel.recentJobs(
+                sessionManager.getBearerToken(),
+             ).observe(viewLifecycleOwner){ jsonObject ->
+
+                binding.tvProgressBar.visibility = View.GONE
+
+                val jsonObjectData = checkResponse(jsonObject)
+                if (jsonObjectData != null){
+                    try {
+                        val jobList = Gson().fromJson(jsonObjectData , AppliedJobDataModel::class.java)
+                        binding.recentJobRecycleView.layoutManager = LinearLayoutManager(requireContext())
+                        binding.recentJobRecycleView.adapter = JobsListAdapter(jobList.data, requireContext(), AppConstant.HOME_SCREEN)
+                    }catch (e :Exception){
+                        alertErrorDialog(e.message.toString())
+                    }
+                }
+
+            }
+
+        }
+    }
+
 
 
 }

@@ -17,7 +17,16 @@ class WorkExprienceAdapter(
 ) : RecyclerView.Adapter<WorkExprienceAdapter.Holder>() {
 
 
+    interface OnRequestAction {
+        fun editItem(item: WorkExperienceDataModel)
+        fun deleteItem(item: WorkExperienceDataModel)
+    }
 
+    private var listener: OnRequestAction? = null
+
+    fun setOnRequestAction(listener: OnRequestAction) {
+        this.listener = listener
+    }
 
     class Holder(val binding: ItemWorkExprienceBinding) : RecyclerView.ViewHolder(binding.root) {
 
@@ -32,9 +41,7 @@ class WorkExprienceAdapter(
             binding.tvReason.text = dataItem.reason_for_change
             binding.tvShopName.text = dataItem.shop_name
 
-            binding.btEdit.setOnClickListener(){
-                Toast.makeText(requireContext, "Edit", Toast.LENGTH_SHORT).show()
-            }
+
 
         }
 
@@ -55,6 +62,15 @@ class WorkExprienceAdapter(
     @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = dataList[position]
+
+        holder.binding.btEdit.setOnClickListener(){
+            listener?.editItem(dataItem)
+        }
+
+        holder.binding.btDelete.setOnClickListener(){
+            listener?.deleteItem(dataItem)
+        }
+
         holder.bind(dataItem,requireContext)
     }
 

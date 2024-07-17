@@ -10,6 +10,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Call
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.http.DELETE
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
@@ -19,6 +20,7 @@ import retrofit2.http.Multipart
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Part
+import retrofit2.http.Path
 import retrofit2.http.Query
 import java.util.concurrent.TimeUnit
 
@@ -96,6 +98,12 @@ class ApiInterface {
         return apiRequest.getUserProfile(bearerToken)
     }
 
+    fun getPopularCategory(
+        bearerToken: String
+    ): Call<JsonObject?> {
+        return apiRequest.getPopularCategory(bearerToken)
+    }
+
     fun editProfile(
         bearerToken: String,
         dob: String,
@@ -129,11 +137,113 @@ class ApiInterface {
     }
 
 
+    fun addWorkExperience(
+        bearerToken: String,
+        categoryId: String,
+        subCategoryId: String,
+        fromDate: String,
+        toDate: String,
+        reasonForChange: String,
+        shopName: String,
+        role: String,
+    ): Call<JsonObject?> {
+        return apiRequest.addWorkExperience(
+            bearerToken,
+            categoryId,
+            subCategoryId,
+            fromDate,
+            toDate,
+            reasonForChange,
+            shopName,
+            role,
+        )
+
+    }
+
+    fun updateWorkExperience(
+        bearerToken: String,
+        id: Int,
+        categoryId: String,
+        subCategoryId: String,
+        fromDate: String,
+        toDate: String,
+        reasonForChange: String,
+        shopName: String,
+        role: String,
+    ): Call<JsonObject?> {
+        return apiRequest.updateWorkExperience(
+            bearerToken,
+            id,
+            categoryId,
+            subCategoryId,
+            fromDate,
+            toDate,
+            reasonForChange,
+            shopName,
+            role,
+        )
+
+    }
+
+    fun deleteWorkExperience(
+        bearerToken: String,
+        id: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.deleteWorkExperience(
+            bearerToken,
+            id,
+        )
+
+    }
+
+    fun addFamilyMember(
+        bearerToken: String,
+        name: String,
+        relation: String,
+        livingWithYou: String,
+    ): Call<JsonObject?> {
+        return apiRequest.addFamilyMember(
+            bearerToken,
+            name,
+            relation,
+            livingWithYou,
+        )
+    }
+
+
+    fun updateFamilyMember(
+        bearerToken: String,
+        id: Int,
+        name: String,
+        relation: String,
+        livingWithYou: String,
+    ): Call<JsonObject?> {
+        return apiRequest.updateFamilyMember(
+            bearerToken,
+            id,
+            name,
+            relation,
+            livingWithYou,
+        )
+    }
+
+    fun deleteFamilyMember(
+        bearerToken: String,
+        id: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.deleteFamilyMember(
+            bearerToken,
+            id,
+        )
+    }
+
+
     fun getAllJobs(
         bearerToken: String
     ): Call<JsonObject?> {
         return apiRequest.getAllJobs(bearerToken)
     }
+
 
     fun getAllFilterList(bearerToken: String): Call<JsonObject?> {
         return apiRequest.getAllFilterList(bearerToken)
@@ -147,6 +257,14 @@ class ApiInterface {
         return apiRequest.getCityList(bearerToken, stateId)
     }
 
+    fun getCategoryList(bearerToken: String): Call<JsonObject?> {
+        return apiRequest.getCategoryList(bearerToken)
+    }
+
+    fun getSubCategoryList(bearerToken: String, categoryId: String): Call<JsonObject?> {
+        return apiRequest.getSubCategoryList(bearerToken, categoryId)
+    }
+
 
     fun updateProfilePicture(
         bearerToken: String,
@@ -157,6 +275,32 @@ class ApiInterface {
 
     fun updateResume(bearerToken: String, updateResume: MultipartBody.Part?): Call<JsonObject?> {
         return apiRequest.updateResume(bearerToken, updateResume)
+    }
+
+    fun findJobList(
+        bearerToken: String,
+        categoryId: String,
+        subCategoryId: String,
+        jobType: String,
+        stateId: String,
+        cityId: String,
+    ): Call<JsonObject?> {
+        return apiRequest.findJobList(
+            bearerToken,
+            categoryId,
+            subCategoryId,
+            jobType,
+            stateId,
+            cityId
+        )
+    }
+
+    fun recentJobs(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.recentJobs(
+            bearerToken,
+        )
     }
 
 
@@ -226,9 +370,79 @@ interface ApiRequest {
         @Field("bio") bio: String,
     ): Call<JsonObject?>
 
+    @Headers("Accept: application/json")
+    @POST("jobseeker/work-experience")
+    @FormUrlEncoded
+    fun addWorkExperience(
+        @Header("Authorization") bearerToken: String,
+        @Field("category_id") categoryId: String,
+        @Field("sub_category_id") subCategoryId: String,
+        @Field("from_date") fromDate: String,
+        @Field("to_date") toDate: String,
+        @Field("reason_for_change") reasonForChange: String,
+        @Field("shop_name") shopName: String,
+        @Field("role") role: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @PATCH("jobseeker/work-experience/{id}")
+    @FormUrlEncoded
+    fun updateWorkExperience(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+        @Field("category_id") categoryId: String,
+        @Field("sub_category_id") subCategoryId: String,
+        @Field("from_date") fromDate: String,
+        @Field("to_date") toDate: String,
+        @Field("reason_for_change") reasonForChange: String,
+        @Field("shop_name") shopName: String,
+        @Field("role") role: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @DELETE("jobseeker/work-experience/{id}")
+    fun deleteWorkExperience(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
+
+    @Headers("Accept: application/json")
+    @POST("jobseeker/family")
+    @FormUrlEncoded
+    fun addFamilyMember(
+        @Header("Authorization") bearerToken: String,
+        @Field("name") name: String,
+        @Field("relation") relation: String,
+        @Field("living_with_you") livingWithYou: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @PATCH("jobseeker/family/{id}")
+    @FormUrlEncoded
+    fun updateFamilyMember(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+        @Field("name") name: String,
+        @Field("relation") relation: String,
+        @Field("living_with_you") livingWithYou: String,
+    ): Call<JsonObject?>
+
+
+    @Headers("Accept: application/json")
+    @DELETE("jobseeker/family/{id}")
+    fun deleteFamilyMember(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
 
     @GET("jobseeker/profile")
     fun getUserProfile(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @GET("popular-categories")
+    fun getPopularCategory(
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
@@ -245,6 +459,18 @@ interface ApiRequest {
     @GET("data/state")
     fun getStateList(
         @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+
+    @GET("data/category")
+    fun getCategoryList(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @GET("data/sub-category")
+    fun getSubCategoryList(
+        @Header("Authorization") bearerToken: String,
+        @Query("category_id") categoryId: String,
     ): Call<JsonObject?>
 
 
@@ -268,6 +494,22 @@ interface ApiRequest {
     fun updateResume(
         @Header("Authorization") bearerToken: String,
         @Part resume: MultipartBody.Part?
+    ): Call<JsonObject?>
+
+    @GET("jobs")
+    fun findJobList(
+        @Header("Authorization") bearerToken: String,
+        @Query("category_id") categoryId: String,
+        @Query("sub_category_id") subCategoryId: String,
+        @Query("type") jobType: String,
+        @Query("state_id") stateId: String,
+        @Query("city_id") cityId: String,
+    ): Call<JsonObject?>
+
+
+    @GET("recent-jobs")
+    fun recentJobs(
+        @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
 }

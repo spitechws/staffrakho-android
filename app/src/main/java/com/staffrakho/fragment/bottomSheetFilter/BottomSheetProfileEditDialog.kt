@@ -44,7 +44,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
     var selectedTransportId: String = "1"
-    var selectedGenderId: String = "1"
+    var selectedGenderId: String = "male"
     var profileTypeId: String = "1"
     var physicalFitId: String = "1"
     var selectedStateId: String = "1"

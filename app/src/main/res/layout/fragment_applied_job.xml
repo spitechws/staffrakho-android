@@ -41,82 +41,6 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-    <LinearLayout
-        android:id="@+id/TabLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:weightSum="2"
-        app:layout_constraintTop_toBottomOf="@id/header">
-
-        <LinearLayout
-            android:id="@+id/btAppliedJob"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/appliedText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:fontFamily="@font/subhead_text"
-                android:text="Applied"
-                android:gravity="center"
-                android:textColor="@color/blueTextColor"
-                android:textSize="@dimen/_16ssp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <View
-                android:id="@+id/tvAppliedLine"
-                android:layout_width="@dimen/_43sdp"
-                android:layout_height="@dimen/_2sdp"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:background="@color/blueTextColor"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/Accepted" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/btInReviewJob"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/inReviewText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:fontFamily="@font/subhead_text"
-                android:text="In Progress"
-                android:gravity="center"
-                android:textColor="@color/blueTextColor"
-                android:textSize="@dimen/_16ssp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toEndOf="@id/Accepted"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <View
-                android:id="@+id/tvInReviewLine"
-                android:layout_width="@dimen/_43sdp"
-                android:layout_height="@dimen/_2sdp"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:background="@color/blueTextColor"
-                android:visibility="visible"
-                app:layout_constraintStart_toEndOf="@id/Accepted"
-                app:layout_constraintTop_toBottomOf="@+id/Declined" />
-
-        </LinearLayout>
-
-    </LinearLayout>
 
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -124,7 +48,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/TabLayout">
+        app:layout_constraintTop_toBottomOf="@+id/header">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/appliedJobRecyclerView"

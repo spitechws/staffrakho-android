@@ -18,4 +18,15 @@ object AppConstant {
     const val JOB_APPLIED_SCREEN = "jobAppliedScreen"
     const val OTP = "otp"
 
+
+    // Validation On Search
+
+    const val CATEGORY_ID = "categoryId"
+    const val SUB_CATEGORY_ID = "subCategoryId"
+    const val JOB_TYPE = "jobType"
+    const val STATE_ID = "stateId"
+    const val CITY_ID = "cityId"
+
+
+
 }

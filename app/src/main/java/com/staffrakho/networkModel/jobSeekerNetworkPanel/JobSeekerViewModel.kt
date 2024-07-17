@@ -16,6 +16,10 @@ class JobSeekerViewModel : ViewModel() {
         return jobSeekerRepositoryImplement.getUserProfile(bearerToken)
     }
 
+    fun getPopularCategory(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getPopularCategory(bearerToken)
+    }
+
 
     fun editProfile(
         bearerToken: String,
@@ -45,7 +49,106 @@ class JobSeekerViewModel : ViewModel() {
             physicallyFit,
             disability,
             profileType,
-            bio)
+            bio
+        )
+    }
+
+
+    fun addWorkExperience(
+        bearerToken: String,
+        categoryId: String,
+        subCategoryId: String,
+        fromDate: String,
+        toDate: String,
+        reasonForChange: String,
+        shopName: String,
+        role: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.addWorkExperience(
+            bearerToken,
+            categoryId,
+            subCategoryId,
+            fromDate,
+            toDate,
+            reasonForChange,
+            shopName,
+            role
+        )
+    }
+
+    fun updateWorkExperience(
+        bearerToken: String,
+        id: Int,
+        categoryId: String,
+        subCategoryId: String,
+        fromDate: String,
+        toDate: String,
+        reasonForChange: String,
+        shopName: String,
+        role: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.updateWorkExperience(
+            bearerToken,
+            id,
+            categoryId,
+            subCategoryId,
+            fromDate,
+            toDate,
+            reasonForChange,
+            shopName,
+            role
+        )
+    }
+
+    fun deleteWorkExperience(
+        bearerToken: String,
+        id: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.deleteWorkExperience(
+            bearerToken,
+            id,
+        )
+    }
+
+
+    fun addFamilyMember(
+        bearerToken: String,
+        name: String,
+        relation: String,
+        livingWithYou: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.addFamilyMember(
+            bearerToken,
+            name,
+            relation,
+            livingWithYou,
+        )
+    }
+
+    fun updateFamilyMember(
+        bearerToken: String,
+        id: Int,
+        name: String,
+        relation: String,
+        livingWithYou: String
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.updateFamilyMember(
+            bearerToken,
+            id,
+            name,
+            relation,
+            livingWithYou,
+        )
+    }
+
+    fun deleteFamilyMember(
+        bearerToken: String,
+        id: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.deleteFamilyMember(
+            bearerToken,
+            id,
+        )
     }
 
     fun getAllJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
@@ -68,6 +171,23 @@ class JobSeekerViewModel : ViewModel() {
         return jobSeekerRepositoryImplement.getCityList(bearerToken, stateId)
     }
 
+
+    fun getCategoryList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getCategoryList(bearerToken)
+    }
+
+    fun recentJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.recentJobs(bearerToken)
+    }
+
+
+    fun getSubCategoryList(
+        bearerToken: String,
+        categoryId: String
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getSubCategoryList(bearerToken, categoryId)
+    }
+
     fun updateProfilePicture(
         bearerToken: String,
         profilePicture: MultipartBody.Part?
@@ -79,6 +199,24 @@ class JobSeekerViewModel : ViewModel() {
         bearerToken: String, pdfPart: MultipartBody.Part?
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.updateResume(bearerToken, pdfPart)
+    }
+
+    fun findJobList(
+        bearerToken: String,
+        categoryId: String,
+        subCategoryId: String,
+        jobType: String,
+        stateId: String,
+        cityId: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.findJobList(
+            bearerToken,
+            categoryId,
+            subCategoryId,
+            jobType,
+            stateId,
+            cityId
+        )
     }
 
 
