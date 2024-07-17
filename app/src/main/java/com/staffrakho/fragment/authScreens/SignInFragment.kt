@@ -213,8 +213,8 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
             alertErrorDialog(getString(R.string.fill_email))
             binding.etMail.requestFocus()
             return false
-        } else if (!ValidationData.isEmail(binding.etMail.text.toString()) && !ValidationData.isPhoneNumber(binding.etMail.text.toString()) ) {
-            alertErrorDialog(getString(R.string.fill_valid_email_phone))
+        } else if (!ValidationData.isEmail(binding.etMail.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_email))
             binding.etMail.requestFocus()
             return false
         } else if (binding.etPassword.text.isEmpty()) {

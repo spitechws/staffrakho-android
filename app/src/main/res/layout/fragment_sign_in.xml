@@ -92,7 +92,7 @@
                     android:layout_height="wrap_content"
                     app:layout_constraintTop_toTopOf="parent"
                     android:background="@color/transparent"
-                    android:hint="E-mail or Phone"
+                    android:hint="E-mail"
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:textSize="@dimen/_14sdp"
                     android:singleLine="true"
