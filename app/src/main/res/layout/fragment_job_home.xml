@@ -126,117 +126,25 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <LinearLayout
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/dashboardCounterRecycleView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="@dimen/_10sdp"
-                android:orientation="horizontal"
-                android:weightSum="2">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_10sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/icon_bg"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/subhead_text"
-                        android:gravity="center"
-                        android:text="Jobs"
-                        android:textColor="@color/blackTextColor"
-                        android:textSize="@dimen/_14sdp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_margin="@dimen/_5sdp"
-                        android:background="@color/white"
-                        android:fontFamily="@font/subhead_text"
-                        android:gravity="center"
-                        android:text="15"
-                        android:textColor="@color/blueTextColor"
-                        android:textSize="@dimen/_30sdp" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_10sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/icon_bg"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/subhead_text"
-                        android:gravity="center"
-                        android:text="Applications"
-                        android:textColor="@color/blackTextColor"
-                        android:textSize="@dimen/_14sdp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_margin="@dimen/_5sdp"
-                        android:background="@color/white"
-                        android:fontFamily="@font/subhead_text"
-                        android:gravity="center"
-                        android:text="15"
-                        android:textColor="@color/blueTextColor"
-                        android:textSize="@dimen/_30sdp" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/_10sdp"
-                android:layout_weight="1"
-                android:background="@drawable/icon_bg"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/subhead_text"
-                    android:gravity="center"
-                    android:text="My Subscriptions"
-                    android:textColor="@color/blackTextColor"
-                    android:textSize="@dimen/_14sdp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="@dimen/_5sdp"
-                    android:background="@color/white"
-                    android:fontFamily="@font/subhead_text"
-                    android:gravity="center"
-                    android:text="15"
-                    android:textColor="@color/blueTextColor"
-                    android:textSize="@dimen/_30sdp" />
-
-            </LinearLayout>
+                android:orientation="vertical"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:itemCount="2"
+                tools:listitem="@layout/item_dashboard_counter" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/subhead_text"
-                android:text="Popular Categories"
                 android:layout_marginTop="@dimen/_40sdp"
+                android:fontFamily="@font/subhead_text"
+                android:gravity="center"
+                android:text="Popular Categories"
                 android:textColor="@color/blackTextColor"
                 android:textSize="@dimen/_15sdp"
-                android:gravity="center"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
@@ -250,8 +158,8 @@
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/filterBox"
-                tools:itemCount="5"
                 app:spanCount="3"
+                tools:itemCount="5"
                 tools:listitem="@layout/item_categories" />
 
 
