@@ -56,7 +56,7 @@
             tools:itemCount="10"
             android:orientation="vertical"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/item_notification" />
+            tools:listitem="@layout/notification_item" />
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 

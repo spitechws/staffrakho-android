@@ -24,7 +24,7 @@ class SessionManager(var context: Context) {
 
 
     fun getBearerToken(): String {
-        return "Bearer " + sharedPreferences.getString("token","").toString()
+        return sharedPreferences.getString("token","").toString()
     }
 
 

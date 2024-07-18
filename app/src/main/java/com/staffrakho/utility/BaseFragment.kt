@@ -11,13 +11,8 @@ import android.graphics.drawable.ColorDrawable
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
-import android.text.Editable
-import android.text.TextWatcher
 import android.util.Log
 import android.view.WindowManager
-import android.widget.ArrayAdapter
-import android.widget.EditText
-import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -173,42 +168,5 @@ open class BaseFragment : Fragment() {
 
         datePickerDialog.show()
     }
-
-    fun searchableAlertDialog(searchList: List<String>, textView: TextView)  {
-
-        val dialog = Dialog(requireActivity())
-        dialog.setContentView(R.layout.dialog_searchable_spinner)
-
-        dialog.window!!.setLayout(
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.WRAP_CONTENT
-        )
-
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        dialog.show()
-
-        val editText: EditText = dialog.findViewById(R.id.edit_text)
-        val listView: ListView = dialog.findViewById(R.id.list_view)
-
-        val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, searchList)
-        listView.adapter = adapter
-
-        editText.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                adapter.filter.filter(s)
-            }
-
-            override fun afterTextChanged(s: Editable?) {}
-        })
-
-        listView.setOnItemClickListener { _, _, position, _ ->
-            textView.text = adapter.getItem(position)
-            dialog.dismiss()
-        }
-
-    }
-
 
 }
