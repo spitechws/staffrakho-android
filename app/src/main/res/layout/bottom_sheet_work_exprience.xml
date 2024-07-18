@@ -57,7 +57,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/category"
+            android:text="Category"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -83,7 +83,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/sub_category"
+            android:text="Sub Category"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -109,7 +109,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/shop_name"
+            android:text="Shop Name "
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -128,7 +128,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/reason_for_leave"
+            android:text="Reason For Leave"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -146,7 +146,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/roles_amp_responsibilities"
+            android:text="Roles &amp; Responsibilities"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -164,7 +164,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/from_date"
+            android:text="From Date"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -211,7 +211,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/to_date"
+            android:text="To Date"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout

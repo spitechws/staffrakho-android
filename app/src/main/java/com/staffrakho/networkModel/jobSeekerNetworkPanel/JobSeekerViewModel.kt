@@ -176,25 +176,8 @@ class JobSeekerViewModel : ViewModel() {
         return jobSeekerRepositoryImplement.getCategoryList(bearerToken)
     }
 
-    fun getAppliedJob(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepositoryImplement.getAppliedJob(bearerToken)
-    }
-
-    fun getDashboardCounter(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepositoryImplement.getDashboardCounter(bearerToken)
-    }
-
-
-    fun getCMS(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepositoryImplement.getCMS(bearerToken)
-    }
-
     fun recentJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.recentJobs(bearerToken)
-    }
-
-    fun applyTheJob(bearerToken: String, jobId: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepositoryImplement.applyTheJob(bearerToken, jobId)
     }
 
 
@@ -234,10 +217,6 @@ class JobSeekerViewModel : ViewModel() {
             stateId,
             cityId
         )
-    }
-
-    fun deleteAccount(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>>  {
-        return jobSeekerRepositoryImplement.deleteAccount(bearerToken)
     }
 
 
