@@ -1,94 +1,58 @@
 package com.staffrakho.fragment.jobScreen
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.lifecycleScope
+import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.activity.JobActivity
 import com.staffrakho.adapter.JobsListAdapter
 import com.staffrakho.dataModel.AppliedJobDataModel
 import com.staffrakho.databinding.FragmentAppliedJobBinding
-import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
-import kotlinx.coroutines.launch
 
 
-class AppliedJobFragment : BaseFragment() {
+class AppliedJobFragment : BaseFragment(){
 
-    lateinit var binding: FragmentAppliedJobBinding
+    lateinit var binding : FragmentAppliedJobBinding
     private lateinit var sessionManager: SessionManager
-    lateinit var jobSeekerViewModel: JobSeekerViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentAppliedJobBinding.inflate(
-            LayoutInflater.from(requireActivity()),
-            container,
-            false
-        )
+        binding = FragmentAppliedJobBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
-        jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
-        val callback: OnBackPressedCallback =
-            object : OnBackPressedCallback(true /* enabled by default */) {
-                override fun handleOnBackPressed() {
-                    findNavController().navigate(R.id.openHomeScreen)
-                }
+
+        val callback: OnBackPressedCallback = object : OnBackPressedCallback(true /* enabled by default */) {
+            override fun handleOnBackPressed() {
+                findNavController().navigate(R.id.openHomeScreen)
             }
+        }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        binding.appliedJobRefresh.setOnRefreshListener {
+        binding.appliedJobRefresh.setOnRefreshListener{
             binding.appliedJobRefresh.isRefreshing = false
         }
 
         getAppliedJob()
 
-    }
+     }
 
     private fun getAppliedJob() {
-        binding.tvProgressBar.visibility = View.VISIBLE
-        lifecycleScope.launch {
-            jobSeekerViewModel.getAppliedJob(sessionManager.getBearerToken())
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    binding.tvProgressBar.visibility = View.GONE
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-                            val jobList =
-                                Gson().fromJson(jsonObjectData, AppliedJobDataModel::class.java)
 
-                            Log.e("Applied Job",jobList.toString())
-
-                            binding.appliedJobRecyclerView.layoutManager =
-                                LinearLayoutManager(requireContext())
-                            binding.appliedJobRecyclerView.adapter = JobsListAdapter(
-                                jobList.data,
-                                requireContext(),
-                                AppConstant.HOME_SCREEN
-                            )
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.message)
-                        }
-                    }
-                }
-        }
 
     }
 

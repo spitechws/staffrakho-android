@@ -34,7 +34,8 @@ class ApiInterface {
         // Create an interceptor that adds the header
         val headerInterceptor = Interceptor { chain ->
             val originalRequest: Request = chain.request()
-            val requestWithHeaders: Request = originalRequest.newBuilder().build()
+            val requestWithHeaders: Request = originalRequest.newBuilder()
+                .build()
             chain.proceed(requestWithHeaders)
         }
 
@@ -42,13 +43,20 @@ class ApiInterface {
             this.level = HttpLoggingInterceptor.Level.BODY
         }
 
-        val okHttpClient = OkHttpClient().newBuilder().connectTimeout(40, TimeUnit.SECONDS)
-            .readTimeout(40, TimeUnit.SECONDS).writeTimeout(40, TimeUnit.SECONDS)
-            .retryOnConnectionFailure(true).addInterceptor(loggingInterceptor)
-            .addInterceptor(headerInterceptor).build()
+        val okHttpClient = OkHttpClient().newBuilder()
+            .connectTimeout(40, TimeUnit.SECONDS)
+            .readTimeout(40, TimeUnit.SECONDS)
+            .writeTimeout(40, TimeUnit.SECONDS)
+            .retryOnConnectionFailure(true)
+            .addInterceptor(loggingInterceptor)
+            .addInterceptor(headerInterceptor)
+            .build()
 
-        val retrofit = Retrofit.Builder().baseUrl(AppConstant.API_BASE_URL).client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create()).build()
+        val retrofit = Retrofit.Builder()
+            .baseUrl(AppConstant.API_BASE_URL)
+            .client(okHttpClient)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
 
         apiRequest = retrofit.create(ApiRequest::class.java)
 
@@ -60,21 +68,15 @@ class ApiInterface {
     }
 
     fun register(
-        name: String, email: String, mobile: String, password: String, gender: String, dob: String
+        name: String,
+        email: String,
+        mobile: String,
+        password: String,
+        gender: String,
+        dob: String
     ): Call<JsonObject?> {
         return apiRequest.register(name, email, mobile, password, gender, dob)
     }
-
-    fun socialLogIn(
-        name: String,
-        email: String,
-        socialType: String,
-        socialId: String,
-        userType: String,
-    ): Call<JsonObject?> {
-        return apiRequest.socialLogIn(name, email, socialType, socialId, userType)
-    }
-
 
     fun forgetPassword(username: String, userType: String): Call<JsonObject?> {
         return apiRequest.forgetPassword(username, userType)
@@ -259,25 +261,14 @@ class ApiInterface {
         return apiRequest.getCategoryList(bearerToken)
     }
 
-    fun getAppliedJob(bearerToken: String): Call<JsonObject?> {
-        return apiRequest.getAppliedJob(bearerToken)
-    }
-
-    fun getDashboardCounter(bearerToken: String): Call<JsonObject?> {
-        return apiRequest.getDashboardCounter(bearerToken)
-    }
-
-    fun getCMS(bearerToken: String): Call<JsonObject?> {
-        return apiRequest.getCMS(bearerToken)
-    }
-
     fun getSubCategoryList(bearerToken: String, categoryId: String): Call<JsonObject?> {
         return apiRequest.getSubCategoryList(bearerToken, categoryId)
     }
 
 
     fun updateProfilePicture(
-        bearerToken: String, profilePicture: MultipartBody.Part?
+        bearerToken: String,
+        profilePicture: MultipartBody.Part?
     ): Call<JsonObject?> {
         return apiRequest.updateProfilePicture(bearerToken, profilePicture)
     }
@@ -295,7 +286,12 @@ class ApiInterface {
         cityId: String,
     ): Call<JsonObject?> {
         return apiRequest.findJobList(
-            bearerToken, categoryId, subCategoryId, jobType, stateId, cityId
+            bearerToken,
+            categoryId,
+            subCategoryId,
+            jobType,
+            stateId,
+            cityId
         )
     }
 
@@ -304,22 +300,6 @@ class ApiInterface {
     ): Call<JsonObject?> {
         return apiRequest.recentJobs(
             bearerToken,
-        )
-    }
-
-    fun deleteAccount(
-        bearerToken: String,
-    ): Call<JsonObject?> {
-        return apiRequest.deleteAccount(
-            bearerToken,
-        )
-    }
-
-    fun applyTheJob(
-        bearerToken: String, jobId: String
-    ): Call<JsonObject?> {
-        return apiRequest.applyTheJob(
-            bearerToken, jobId
         )
     }
 
@@ -349,17 +329,6 @@ interface ApiRequest {
         @Field("password") password: String,
         @Field("gender") gender: String,
         @Field("dob") dob: String,
-    ): Call<JsonObject?>
-
-    @Headers("Accept: application/json")
-    @POST("social-login")
-    @FormUrlEncoded
-    fun socialLogIn(
-        @Field("name") name: String,
-        @Field("email") email: String,
-        @Field("social_type") socialType: String,
-        @Field("social_id") socialId: String,
-        @Field("user_type") userType: String,
     ): Call<JsonObject?>
 
 
@@ -498,25 +467,6 @@ interface ApiRequest {
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
-    @GET("jobseeker/applied-jobs")
-    fun getAppliedJob(
-        @Header("Authorization") bearerToken: String,
-    ): Call<JsonObject?>
-
-
-    @GET("jobseeker/dashboard")
-    fun getDashboardCounter(
-        @Header("Authorization") bearerToken: String,
-    ): Call<JsonObject?>
-
-
-    @GET("data/cms")
-    fun getCMS(
-        @Header("Authorization") bearerToken: String,
-    ): Call<JsonObject?>
-
-
-
     @GET("data/sub-category")
     fun getSubCategoryList(
         @Header("Authorization") bearerToken: String,
@@ -534,14 +484,16 @@ interface ApiRequest {
     @POST("jobseeker/photo")
     @Multipart
     fun updateProfilePicture(
-        @Header("Authorization") bearerToken: String, @Part avatar: MultipartBody.Part?
+        @Header("Authorization") bearerToken: String,
+        @Part avatar: MultipartBody.Part?
     ): Call<JsonObject?>
 
 
     @POST("jobseeker/resume")
     @Multipart
     fun updateResume(
-        @Header("Authorization") bearerToken: String, @Part resume: MultipartBody.Part?
+        @Header("Authorization") bearerToken: String,
+        @Part resume: MultipartBody.Part?
     ): Call<JsonObject?>
 
     @GET("jobs")
@@ -557,22 +509,7 @@ interface ApiRequest {
 
     @GET("recent-jobs")
     fun recentJobs(
-        @Header("Authorization") bearerToken: String
-    ): Call<JsonObject?>
-
-
-    @DELETE("delete-account")
-    fun deleteAccount(
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
-
-    @Headers("Accept: application/json")
-    @POST("jobseeker/apply-job")
-    @FormUrlEncoded
-    fun applyTheJob(
-        @Header("Authorization") bearerToken: String,
-        @Field("job_id") name: String,
-    ): Call<JsonObject?>
-
 
 }

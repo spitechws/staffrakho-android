@@ -2,7 +2,6 @@ plugins {
     id ("com.android.application")
     id ("org.jetbrains.kotlin.android")
     id ("kotlin-kapt")
-    id ("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
 }
 
@@ -86,12 +85,5 @@ dependencies {
     implementation(libs.sdp.android)
     implementation(kotlin("script-runtime"))
 
-    // Import the BoM for the Firebase platform
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth.ktx)
-    implementation(libs.firebase.crashlytics)
-    implementation(libs.firebase.analytics)
-    implementation(libs.play.services.auth)
-    implementation (libs.firebase.messaging.ktx)
 
 }

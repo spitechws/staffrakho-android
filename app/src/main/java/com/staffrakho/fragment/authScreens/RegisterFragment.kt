@@ -1,7 +1,6 @@
 package com.staffrakho.fragment.authScreens
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.app.Dialog
 import android.content.Intent
 import android.graphics.Color
@@ -20,17 +19,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.google.android.gms.auth.api.signin.GoogleSignIn
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount
-import com.google.android.gms.common.api.ApiException
-import com.google.firebase.messaging.FirebaseMessaging
 import com.staffrakho.R
+import com.staffrakho.activity.EmployerActivity
 import com.staffrakho.activity.IdentityActivity
 import com.staffrakho.activity.JobActivity
 import com.staffrakho.databinding.FragmentRegisterBinding
@@ -49,7 +43,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
     private lateinit var authViewModel: AuthViewModel
     private var confirmEye = false
     private var eye = false
-    private lateinit var activityResultLauncher: ActivityResultLauncher<Intent>
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -78,39 +71,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
-
-        activityResultLauncher =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-                if (result.data != null) {
-                    try {
-                        if (result.resultCode == Activity.RESULT_OK) {
-                            Log.e("Result Code ", result.toString())
-                            val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
-                            val account: GoogleSignInAccount? =
-                                task.getResult(ApiException::class.java)
-
-
-                            if (account != null) {
-                                if (isNetworkAvailable()) {
-                                    Log.e("Google Sign In Email", account.email.toString())
-                                    getDeviceToken(account.displayName!!, account.email!!)
-                                } else {
-                                    alertErrorDialog(getString(R.string.no_internet))
-                                }
-                            }
-                        } else if (result.resultCode == Activity.RESULT_CANCELED) {
-                            alertErrorDialog("Sign in failed !")
-                            Log.e("Social Login", "User canceled autocomplete")
-                        }
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
-                        Log.e("Auth Error", result.resultCode.toString())
-                    }
-                } else {
-                    alertErrorDialog("Gmail Not Found !")
-                }
-
-            }
 
 
         binding.etDob.setOnClickListener(this)
@@ -218,9 +178,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token",sessionManager.getBearerToken())
-                        val intent = Intent(requireContext(), JobActivity::class.java)
-                        startActivity(intent)
-                        requireActivity().finish()
+                        userRegisterSuccessFullAlertBox()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -354,46 +312,5 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
-    // This function is used for get device token of firebase
-    private fun getDeviceToken(displayName: String, email: String) {
-
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                socialLogIn(displayName, email, task.result!!)
-            } else {
-                Log.e("Token Error", task.exception?.message.toString())
-            }
-        }
-
-    }
-
-    private fun socialLogIn(name: String, email: String, token: String) {
-        lifecycleScope.launch {
-            binding.tvProgressBar.visibility = View.VISIBLE
-
-            authViewModel.socialLogIn(
-                name,
-                email,
-                "google",
-                token,
-                "seeker",
-            ).observe(viewLifecycleOwner) { jsonObject ->
-                binding.tvProgressBar.visibility = View.GONE
-                val jsonObjectData = checkResponse(jsonObject)
-                if (jsonObjectData != null) {
-                    try {
-                        val data = jsonObjectData["data"].asJsonObject
-                        sessionManager.setBearerToken(data["token"].asString)
-                        sessionManager.setUserType(data["user_type"].asString)
-                        Log.e("Token", sessionManager.getBearerToken())
-                        userRegisterSuccessFullAlertBox()
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
-                    }
-                }
-            }
-
-        }
-    }
 
 }
