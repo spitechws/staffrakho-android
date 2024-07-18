@@ -51,4 +51,30 @@
     <string name="valid_expireDate">Please enter valid expiration date</string>
     <string name="valid_cvv">Please enter valid CVV Code</string>
     <string name="userType_not_found">We are not found your user type . Please Try Again!</string>
+
+
+    <string name="date_of_birth">Date of Birth<font color="#EE1D1D"> *</font></string>
+    <string name="gender">Gender<font color="#EE1D1D"> *</font></string>
+    <string name="state">State<font color="#EE1D1D"> *</font></string>
+    <string name="city">City<font color="#EE1D1D"> *</font></string>
+    <string name="address">Address<font color="#EE1D1D"> *</font></string>
+    <string name="zip">Zip<font color="#EE1D1D"> *</font></string>
+    <string name="skill">Skill<font color="#EE1D1D"> *</font></string>
+    <string name="transport_facility">Transport Facility<font color="#EE1D1D"> *</font></string>
+    <string name="physically_fit">Physically Fit<font color="#EE1D1D"> *</font></string>
+    <string name="any_disability">Any Disability<font color="#EE1D1D"> *</font></string>
+    <string name="profile_type">Profile Type<font color="#EE1D1D"> *</font></string>
+    <string name="about">About<font color="#EE1D1D"> *</font></string>
+    <string name="name">Name<font color="#EE1D1D"> *</font></string>
+    <string name="relation">Relation<font color="#EE1D1D"> *</font></string>
+    <string name="living_with_you">Living With You<font color="#EE1D1D"> *</font></string>
+    <string name="category">Category<font color="#EE1D1D"> *</font></string>
+    <string name="sub_category">Sub Category<font color="#EE1D1D"> *</font></string>
+    <string name="shop_name">Shop Name<font color="#EE1D1D"> *</font></string>
+    <string name="reason_for_leave">Reason For Leave<font color="#EE1D1D"> *</font></string>
+    <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]><font color="#EE1D1D"> *</font></string>
+    <string name="from_date">From Date<font color="#EE1D1D"> *</font></string>
+    <string name="to_date">To Date<font color="#EE1D1D"> *</font></string>
+
+
 </resources>
