@@ -28,9 +28,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import com.google.firebase.messaging.FirebaseMessaging
 import com.staffrakho.R
+import com.staffrakho.activity.EmployerActivity
 import com.staffrakho.activity.IdentityActivity
 import com.staffrakho.activity.JobActivity
 import com.staffrakho.databinding.FragmentRegisterBinding
@@ -142,12 +144,30 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btRegisterAccount -> {
-                if (checkValidation()) {
-                    signUpAccount()
+                if (sessionManager.getUserType() == AppConstant.USER_TYPE){
+                    if (checkValidation()) {
+                        signUpAccount()
+                    }
+                }else{
+                    if (checkValidationForEmployer()) {
+                        userRegisterSuccessFullAlertBox()
+                    }
                 }
-            }
+             }
 
             R.id.btGmailLogin -> {
+                binding.tvProgressBar.visibility = View.VISIBLE
+                val mGoogleSignInClient = GoogleSignIn.getClient(
+                    requireActivity(),
+                    GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                        .requestEmail()
+                        .build()
+                )
+
+                mGoogleSignInClient.signOut().addOnCompleteListener(requireActivity()) {
+                    val signInIntent: Intent = mGoogleSignInClient.signInIntent
+                    activityResultLauncher.launch(signInIntent)
+                }
 
             }
 
@@ -182,6 +202,49 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
             }
 
+        }
+    }
+
+    private fun checkValidationForEmployer(): Boolean {
+        if (binding.etName.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_name))
+            binding.etName.requestFocus()
+            return false
+        } else if (binding.etEmail.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_email))
+            binding.etEmail.requestFocus()
+            return false
+        } else if (!ValidationData.isEmail(binding.etEmail.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_email))
+            return false
+        } else if (binding.etPhone.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_phone))
+            binding.etEmail.requestFocus()
+            return false
+        } else if (!ValidationData.isPhoneNumber(binding.etPhone.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_phone))
+            return false
+        } else if (binding.etCompnayName.text.toString().isEmpty()) {
+            alertErrorDialog("Please enter the company nae ")
+            return false
+        } else if (binding.etPassword.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_password))
+            binding.etPassword.requestFocus()
+            return false
+        } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
+            alertErrorDialog(getString(R.string.password_validation_text))
+            return false
+        } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
+            alertErrorDialog(getString(R.string.confirm_password_validation_text))
+            return false
+        } else if (!binding.checkbox.isChecked) {
+            alertErrorDialog(getString(R.string.accept_term_condition))
+            return false
+        } else if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+            return false
+        } else {
+            return true
         }
 
     }
@@ -243,27 +306,44 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
         submit.setOnClickListener {
             postDialog.dismiss()
-            val intent = Intent(requireContext(), JobActivity::class.java)
-            startActivity(intent)
-            requireActivity().finish()
+            openHomeScreen()
         }
 
         postDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         postDialog.show()
     }
 
+    private fun openHomeScreen() {
+        if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
+            val intent = Intent(requireContext(), JobActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
+        } else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON) {
+            val intent = Intent(requireContext(), EmployerActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
+        } else {
+            sessionEndDialog(getString(R.string.userType_not_found))
+        }
+    }
 
 
     private fun screenText() {
         when (sessionManager.getUserType()) {
             AppConstant.JOB_PERSON -> {
+                binding.genderBox.visibility = View.VISIBLE
+                binding.dobBox.visibility = View.VISIBLE
+                binding.companyBox.visibility = View.GONE
+                binding.btGmailLogin.visibility = View.VISIBLE
                 binding.tvPageDescription.text = getString(R.string.jobRegisterText)
             }
-
             AppConstant.BUSINESS_PERSON -> {
+                binding.genderBox.visibility = View.GONE
+                binding.dobBox.visibility = View.GONE
+                binding.companyBox.visibility = View.VISIBLE
+                binding.btGmailLogin.visibility = View.GONE
                 binding.tvPageDescription.text = getString(R.string.businessRegisterText)
             }
-
             else -> {
                 val intent = Intent(requireContext(), IdentityActivity::class.java)
                 startActivity(intent)

@@ -33,8 +33,8 @@ class IdentityActivity : BaseActivity() {
         }
 
         binding.btBusinessMan.setOnClickListener{
-           /* sessionManager.setUserType(AppConstant.BUSINESS_PERSON)
-            openAuthPanel()*/
+            sessionManager.setUserType(AppConstant.BUSINESS_PERSON)
+            openAuthPanel()
         }
 
 
