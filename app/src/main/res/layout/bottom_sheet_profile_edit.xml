@@ -62,7 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/etbox_bg"
+            android:background="@drawable/editext_bg"
             android:paddingVertical="@dimen/_2sdp">
 
             <ImageView
