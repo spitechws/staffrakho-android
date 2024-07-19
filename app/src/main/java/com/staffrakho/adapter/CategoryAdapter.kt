@@ -1,25 +1,15 @@
 package com.staffrakho.adapter
 
 import android.app.Activity
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
-import com.google.gson.Gson
 import com.staffrakho.R
-import com.staffrakho.dataModel.NotificationData
 import com.staffrakho.dataModel.PopularCategoryList
 import com.staffrakho.databinding.ItemCategoriesBinding
-import com.staffrakho.databinding.ItemNotificationBinding
 import com.staffrakho.utility.AppConstant
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
 
 
 class CategoryAdapter(

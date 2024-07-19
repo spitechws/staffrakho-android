@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.staffrakho.R
-import com.staffrakho.dataModel.AppliedJobDataModel
 import com.staffrakho.dataModel.JobList
 import com.staffrakho.databinding.ItemAppliedJobBinding
 import com.staffrakho.utility.AppConstant

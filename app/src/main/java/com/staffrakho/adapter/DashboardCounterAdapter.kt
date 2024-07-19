@@ -10,8 +10,6 @@ import com.staffrakho.R
 import com.staffrakho.dataModel.Counters
 import com.staffrakho.dataModel.NotificationData
 import com.staffrakho.databinding.ItemDashboardCounterBinding
-import com.staffrakho.databinding.ItemNotificationBinding
-import com.staffrakho.utility.AppConstant
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
