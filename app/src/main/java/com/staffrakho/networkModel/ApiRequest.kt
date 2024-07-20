@@ -1,5 +1,6 @@
 package com.staffrakho.networkModel
 
+import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
 import com.staffrakho.utility.AppConstant
 import okhttp3.Interceptor
@@ -31,10 +32,11 @@ class ApiInterface {
 
     init {
 
-        // Create an interceptor that adds the header
-        val headerInterceptor = Interceptor { chain ->
+            val headerInterceptor = Interceptor { chain ->
             val originalRequest: Request = chain.request()
-            val requestWithHeaders: Request = originalRequest.newBuilder().build()
+            val requestWithHeaders: Request = originalRequest.newBuilder()
+                .addHeader("Accept", "application/json")
+                .build()
             chain.proceed(requestWithHeaders)
         }
 
@@ -42,13 +44,25 @@ class ApiInterface {
             this.level = HttpLoggingInterceptor.Level.BODY
         }
 
-        val okHttpClient = OkHttpClient().newBuilder().connectTimeout(40, TimeUnit.SECONDS)
-            .readTimeout(40, TimeUnit.SECONDS).writeTimeout(40, TimeUnit.SECONDS)
-            .retryOnConnectionFailure(true).addInterceptor(loggingInterceptor)
-            .addInterceptor(headerInterceptor).build()
 
-        val retrofit = Retrofit.Builder().baseUrl(AppConstant.API_BASE_URL).client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create()).build()
+        val okHttpClient = OkHttpClient.Builder()
+            .connectTimeout(40, TimeUnit.SECONDS)
+            .readTimeout(40, TimeUnit.SECONDS)
+            .writeTimeout(40, TimeUnit.SECONDS)
+            .retryOnConnectionFailure(true)
+            .addInterceptor(loggingInterceptor)
+            .addInterceptor(headerInterceptor)
+            .build()
+
+        val gson = GsonBuilder()
+            .setLenient()
+            .create()
+
+        val retrofit = Retrofit.Builder()
+                       .baseUrl(AppConstant.API_BASE_URL)
+                       .client(okHttpClient)
+                       .addConverterFactory(GsonConverterFactory.create(gson))
+                       .build()
 
         apiRequest = retrofit.create(ApiRequest::class.java)
 
@@ -514,7 +528,6 @@ interface ApiRequest {
     fun getCMS(
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
-
 
 
     @GET("data/sub-category")

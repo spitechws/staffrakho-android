@@ -177,9 +177,9 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                 binding.etPassword.text.toString(),
                 sessionManager.getUserType()
             ).observe(viewLifecycleOwner) { jsonObject ->
+                binding.tvProgressBar.visibility = View.GONE
                 val jsonObjectData = checkResponse(jsonObject)
                 if (jsonObjectData != null) {
-                    binding.tvProgressBar.visibility = View.GONE
                     try {
                         val data = jsonObjectData["data"].asJsonObject
                         sessionManager.setBearerToken(data["token"].asString)

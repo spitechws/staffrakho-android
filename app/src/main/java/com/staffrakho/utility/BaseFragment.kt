@@ -136,7 +136,7 @@ open class BaseFragment : Fragment() {
                     }
 
                 }catch (e:Exception){
-                    alertErrorDialog(e.toString())
+                    alertErrorDialog("Exception : $e")
                 }
 
             }

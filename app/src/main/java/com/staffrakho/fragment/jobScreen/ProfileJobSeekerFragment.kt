@@ -1,4 +1,4 @@
-package com.staffrakho.fragment.commonScreen
+package com.staffrakho.fragment.jobScreen
 
 import android.annotation.SuppressLint
 import android.content.ContentResolver
@@ -47,7 +47,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 
-class ProfileFragment : BaseFragment(), View.OnClickListener {
+class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentProfileBinding
     private lateinit var sessionManager: SessionManager

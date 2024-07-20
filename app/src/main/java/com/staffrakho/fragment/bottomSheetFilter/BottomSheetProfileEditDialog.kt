@@ -43,12 +43,12 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
-    var selectedTransportId: String = "1"
-    var selectedGenderId: String = "male"
-    var profileTypeId: String = "1"
-    var physicalFitId: String = "1"
-    var selectedStateId: String = "1"
-    var selectCityId: String = "1"
+    var selectedTransportId: String? = null
+    var selectedGenderId: String? = null
+    var profileTypeId: String? = null
+    var physicalFitId: String? = null
+    var selectedStateId: String? = null
+    var selectCityId: String? = null
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -74,7 +74,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = BottomSheetProfileEditBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -196,10 +196,8 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
                             // Set Genders
-                            if (allFilterList.data.gender.isNotEmpty()) {
-                                selectedGenderId = allFilterList.data.gender[0].id
-                            }
-                            val genderNames = allFilterList.data.gender.map { it.name.toString() }
+                            val genderNames = mutableListOf("Select")
+                            genderNames.addAll(allFilterList.data.gender.map { it.name.toString() })
                             val adapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -213,9 +211,14 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        selectedGenderId = allFilterList.data.gender[position].id
+                                        if (position > 0) {
+                                            selectedGenderId =
+                                                allFilterList.data.gender[position].id
+                                        } else {
+                                            selectCityId = null
+                                        }
 
                                     }
 
@@ -226,11 +229,8 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
 
                             // Set Transport
-                            if (allFilterList.data.transportFacility.isNotEmpty()) {
-                                selectedGenderId = allFilterList.data.transportFacility[0].id
-                            }
-                            val transportName =
-                                allFilterList.data.transportFacility.map { it.name.toString() }
+                            val transportName = mutableListOf("Select")
+                            transportName.addAll(allFilterList.data.transportFacility.map { it.name.toString() })
                             val transportAdapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -244,11 +244,13 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        selectedTransportId =
+                                        selectedTransportId = if (position > 0) {
                                             allFilterList.data.transportFacility[position].id
-
+                                        } else {
+                                            null
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -257,11 +259,8 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                 }
 
                             // Set Physically Fit
-                            if (allFilterList.data.physicalFit.isNotEmpty()) {
-                                physicalFitId = allFilterList.data.physicalFit[0].id
-                            }
-                            val physicalFitName =
-                                allFilterList.data.physicalFit.map { it.name.toString() }
+                            val physicalFitName = mutableListOf("Select")
+                            physicalFitName.addAll(allFilterList.data.physicalFit.map { it.name.toString() })
                             val physicalFitAdapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -275,11 +274,13 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        physicalFitId =
+                                        physicalFitId = if (position > 0) {
                                             allFilterList.data.physicalFit[position].id
-
+                                        } else {
+                                            null
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -289,11 +290,8 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
 
                             // Set Profile Type
-                            if (allFilterList.data.profileType.isNotEmpty()) {
-                                profileTypeId = allFilterList.data.profileType[0].id
-                            }
-                            val profileTypeName =
-                                allFilterList.data.profileType.map { it.name.toString() }
+                            val profileTypeName = mutableListOf("Select")
+                            profileTypeName.addAll(allFilterList.data.profileType.map { it.name.toString() })
                             val profileTypeAdapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -307,10 +305,14 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        profileTypeId =
-                                            allFilterList.data.profileType[position].id
+                                        if (position > 0) {
+                                            profileTypeId =
+                                                allFilterList.data.profileType[position].id
+                                        } else {
+                                            profileTypeId = null
+                                        }
 
                                     }
 
@@ -340,12 +342,8 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
                             val stateList = Gson().fromJson(jsonObjectData, StateList::class.java)
 
-                            if (stateList.data.isNotEmpty()) {
-                                selectedStateId = stateList.data[0].id
-
-                            }
-
-                            val stateNames = stateList.data.map { it.state_name.toString() }
+                            val stateNames = mutableListOf("Select")
+                            stateNames.addAll(stateList.data.map { it.state_name.toString() })
 
                             val adapter = ArrayAdapter(
                                 requireContext(),
@@ -361,10 +359,14 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        selectedStateId = stateList.data[position].id
-                                        getCityList(selectedStateId)
+                                        if (position > 0) {
+                                            selectedStateId = stateList.data[position].id
+                                            getCityList(selectedStateId!!)
+                                        } else {
+                                            selectedStateId = null
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -393,11 +395,9 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
                             val cityList = Gson().fromJson(jsonObjectData, CityList::class.java)
 
-                            if (cityList.data.isNotEmpty()) {
-                                selectCityId = cityList.data[0].id
-                            }
 
-                            val cityNames = cityList.data.map { it.city_name.toString() }
+                            val cityNames = mutableListOf("Select")
+                               cityNames.addAll(cityList.data.map { it.city_name.toString() })
                             val adapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -413,9 +413,13 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        selectCityId = cityList.data[position].id
+                                        if (position > 0){
+                                            selectCityId = cityList.data[position].id
+                                        }else{
+                                            selectCityId != null
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
