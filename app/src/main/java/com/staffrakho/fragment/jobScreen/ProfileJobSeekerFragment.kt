@@ -131,7 +131,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         binding.btAddFamilyBackground.setOnClickListener(this)
 
         showPersonal()
-        getUserProfile()
+        getUserProfile(1)
     }
 
     override fun onClick(v: View?) {
@@ -195,7 +195,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     }
 
     @SuppressLint("SetTextI18n")
-    private fun getUserProfile() {
+    private fun getUserProfile(showPage : Int) { // 1 - personal //2 - Professional
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -307,7 +307,12 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 }
 
                             })
-                            showPersonal()
+
+                            if (showPage == 1){
+                                showPersonal()
+                            }else{
+                                showProfessional()
+                            }
 
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
@@ -328,8 +333,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        alertErrorDialog(jsonObjectData["message"].asString)
-                        getUserProfile()
+                        getUserProfile(2)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -350,8 +354,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        alertErrorDialog(jsonObjectData["message"].asString)
-                        getUserProfile()
+                        getUserProfile(2)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -497,8 +500,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        alertErrorDialog(jsonObjectData["message"].asString)
-                        getUserProfile()
+                        getUserProfile(2)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }

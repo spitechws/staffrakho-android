@@ -55,7 +55,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = FragmentRegisterBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -144,16 +144,16 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btRegisterAccount -> {
-                if (sessionManager.getUserType() == AppConstant.USER_TYPE){
+                if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
                     if (checkValidation()) {
                         signUpAccount()
                     }
-                }else{
+                } else {
                     if (checkValidationForEmployer()) {
                         userRegisterSuccessFullAlertBox()
                     }
                 }
-             }
+            }
 
             R.id.btGmailLogin -> {
                 binding.tvProgressBar.visibility = View.VISIBLE
@@ -280,7 +280,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                         val data = jsonObjectData["data"].asJsonObject
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
-                        Log.e("Token",sessionManager.getBearerToken())
+                        Log.e("Token", sessionManager.getBearerToken())
                         val intent = Intent(requireContext(), JobActivity::class.java)
                         startActivity(intent)
                         requireActivity().finish()
@@ -334,16 +334,20 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 binding.genderBox.visibility = View.VISIBLE
                 binding.dobBox.visibility = View.VISIBLE
                 binding.companyBox.visibility = View.GONE
+                binding.tvGoogleLoginLine.visibility = View.VISIBLE
                 binding.btGmailLogin.visibility = View.VISIBLE
                 binding.tvPageDescription.text = getString(R.string.jobRegisterText)
             }
+
             AppConstant.BUSINESS_PERSON -> {
                 binding.genderBox.visibility = View.GONE
                 binding.dobBox.visibility = View.GONE
                 binding.companyBox.visibility = View.VISIBLE
+                binding.tvGoogleLoginLine.visibility = View.GONE
                 binding.btGmailLogin.visibility = View.GONE
                 binding.tvPageDescription.text = getString(R.string.businessRegisterText)
             }
+
             else -> {
                 val intent = Intent(requireContext(), IdentityActivity::class.java)
                 startActivity(intent)

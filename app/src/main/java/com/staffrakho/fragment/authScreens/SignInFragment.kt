@@ -213,10 +213,15 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
         when (sessionManager.getUserType()) {
             AppConstant.JOB_PERSON -> {
                 binding.tvPageDescription.text = getString(R.string.jobLogInText)
+                binding.tvGoogleLoginLine.visibility = View.VISIBLE
+                binding.btGmailLogin.visibility = View.VISIBLE
             }
 
             AppConstant.BUSINESS_PERSON -> {
                 binding.tvPageDescription.text = getString(R.string.businessLogInText)
+                binding.tvGoogleLoginLine.visibility = View.GONE
+                binding.btGmailLogin.visibility = View.GONE
+
             }
 
             else -> {

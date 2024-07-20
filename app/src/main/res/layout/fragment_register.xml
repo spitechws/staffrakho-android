@@ -414,6 +414,7 @@
                 android:textSize="@dimen/_15sdp" />
 
             <LinearLayout
+                android:id="@+id/tvGoogleLoginLine"
                 android:layout_width="@dimen/_250sdp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
