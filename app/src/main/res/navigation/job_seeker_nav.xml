@@ -112,7 +112,7 @@
 
     <fragment
         android:id="@+id/profileScreen"
-        android:name="com.staffrakho.fragment.commonScreen.ProfileFragment"
+        android:name="com.staffrakho.fragment.jobScreen.ProfileJobSeekerFragment"
         android:label="Profile  Screen"
         tools:layout="@layout/fragment_profile">
         <action
@@ -121,8 +121,6 @@
         <action
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
-
-
 
     </fragment>
 

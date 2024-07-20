@@ -63,7 +63,7 @@
                 android:layout_width="@dimen/_80sdp"
                 android:layout_height="@dimen/_30sdp"
                 android:layout_alignParentEnd="true"
-                android:background="@drawable/btdark_blue_bg"
+                android:background="@drawable/btdark_red_bg"
                 android:fontFamily="@font/normal_text"
                 android:gravity="center"
                 android:text="No"

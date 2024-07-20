@@ -43,11 +43,11 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
 
 
-    private var categoryId: String = ""
-    private var subCategoryId: String = ""
-    private var jobType: String = ""
-    private var stateId: String = ""
-    private var cityId: String = ""
+    private var categoryId: String? = null
+    private var subCategoryId: String? = null
+    private var jobType: String? = null
+    private var stateId: String? = null
+    private var cityId: String? = null
 
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -74,7 +74,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = BottomSheetFilterBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -101,7 +101,6 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
     }
 
 
-
     @SuppressLint("UseRequireInsteadOfGet")
     override fun onClick(view: View?) {
 
@@ -110,7 +109,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                 dismiss()
                 val bundle = Bundle()
                 bundle.putString(AppConstant.CATEGORY_ID, categoryId)
-                bundle.putString(AppConstant.CITY_ID,cityId)
+                bundle.putString(AppConstant.CITY_ID, cityId)
                 bundle.putString(AppConstant.STATE_ID, stateId)
                 bundle.putString(AppConstant.JOB_TYPE, jobType)
                 bundle.putString(AppConstant.SUB_CATEGORY_ID, subCategoryId)
@@ -139,13 +138,10 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                             val allFilterList =
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
-                            // Set Profile Type
-                            if (allFilterList.data.jobType.isNotEmpty()) {
-                                jobType = allFilterList.data.jobType[0].id
-                            }
 
-                            val relationsName =
-                                allFilterList.data.jobType.map { it.name.toString() }
+                            val relationsName = mutableListOf("Select")
+                            relationsName.addAll(allFilterList.data.jobType.map { it.name.toString() })
+
                             val relationsAdapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -159,9 +155,13 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        jobType = allFilterList.data.jobType[position].id
+                                        if (position > 0) {
+                                            jobType = allFilterList.data.jobType[position].id
+                                        } else {
+                                            jobType = null
+                                        }
 
                                     }
 
@@ -179,7 +179,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
         }
 
     }
-    
+
     private fun getCategoryList() {
         lifecycleScope.launch {
 
@@ -192,12 +192,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                             val categoryList =
                                 Gson().fromJson(jsonObjectData, CategoryList::class.java)
 
-                            if (categoryList.data.isNotEmpty()) {
-                                categoryId = categoryList.data[0].id
 
-                            }
-
-                            val categoryName = categoryList.data.map { it.name }
+                            val categoryName = mutableListOf("Select")
+                            categoryName.addAll(categoryList.data.map { it.name })
 
                             val adapter = ArrayAdapter(
                                 requireContext(),
@@ -213,10 +210,14 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        categoryId = categoryList.data[position].id
-                                        getSubCategoryList(categoryList.data[position].id)
+                                        if (position > 0) {
+                                            categoryId = categoryList.data[position].id
+                                            getSubCategoryList(categoryList.data[position].id)
+                                        } else {
+                                            categoryId = null
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -248,11 +249,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                             val subCategoryList =
                                 Gson().fromJson(jsonObjectData, SubCategoryList::class.java)
 
-                            if (subCategoryList.data.isNotEmpty()) {
-                                subCategoryId = subCategoryList.data[0].id
-                            }
 
-                            val subCategoryName = subCategoryList.data.map { it.name }
+                            val subCategoryName = mutableListOf("Select")
+                            subCategoryName.addAll(subCategoryList.data.map { it.name })
                             val adapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -268,9 +267,14 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        subCategoryId = subCategoryList.data[position].id
+                                        subCategoryId = if (position > 0) {
+                                            subCategoryList.data[position].id
+                                        }else{
+                                            null
+                                        }
+
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -299,12 +303,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
                             val stateList = Gson().fromJson(jsonObjectData, StateList::class.java)
 
-                            if (stateList.data.isNotEmpty()) {
-                                stateId = stateList.data[0].id
 
-                            }
-
-                            val stateNames = stateList.data.map { it.state_name.toString() }
+                            val stateNames = mutableListOf("select")
+                            stateNames.addAll(stateList.data.map { it.state_name.toString() })
 
                             val adapter = ArrayAdapter(
                                 requireContext(),
@@ -320,10 +321,14 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        stateId = stateList.data[position].id
-                                        getCityList(stateId)
+                                        if (position > 0) {
+                                            stateId = stateList.data[position].id
+                                            getCityList(stateId!!)
+                                        } else {
+                                            stateId = null
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -352,11 +357,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
                             val cityList = Gson().fromJson(jsonObjectData, CityList::class.java)
 
-                            if (cityList.data.isNotEmpty()) {
-                                cityId = cityList.data[0].id
-                            }
 
-                            val cityNames = cityList.data.map { it.city_name.toString() }
+                            val cityNames = mutableListOf("Select")
+                            cityNames.addAll(cityList.data.map { it.city_name.toString() })
                             val adapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -372,9 +375,14 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        cityId = cityList.data[position].id
+                                        if (position > 0) {
+                                            cityId = cityList.data[position].id
+
+                                        } else {
+                                            cityId = null
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {

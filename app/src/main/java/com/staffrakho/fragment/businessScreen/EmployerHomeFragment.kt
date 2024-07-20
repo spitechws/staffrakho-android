@@ -6,6 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.staffrakho.activity.EmployerActivity
+import com.staffrakho.adapter.UserProfileAdapter
+import com.staffrakho.dataModel.UserProfileDataModel
 import com.staffrakho.databinding.FragmentEmployerHomeBinding
 import com.staffrakho.utility.BaseFragment
 
@@ -20,6 +22,25 @@ class EmployerHomeFragment : BaseFragment() {
     ): View {
         binding = FragmentEmployerHomeBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
         return binding.root
+    }
+
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.recentProfileRecycleView.adapter = UserProfileAdapter(getProfiles() , requireActivity())
+    }
+
+    private fun getProfiles(): ArrayList<UserProfileDataModel> {
+
+        val demoList = ArrayList<UserProfileDataModel>()
+
+        for (i in 0..10){
+            demoList.add(UserProfileDataModel("Fazil Mark"))
+        }
+
+        return demoList
+
     }
 
     override fun onResume() {

@@ -25,6 +25,7 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.staffrakho.R
 import com.staffrakho.dataModel.AllFilterList
+import com.staffrakho.dataModel.Model1
 import com.staffrakho.databinding.BottomSheetFamilyMemberBinding
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
@@ -35,7 +36,7 @@ class BottomSheetFamilyMemberDialog(
     val id: Int?,
     val name: String?,
     val relationName: String?,
-    val livingWithYou: String?
+    val livingWithYou: String?,
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetFamilyMemberBinding
@@ -71,7 +72,7 @@ class BottomSheetFamilyMemberDialog(
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = BottomSheetFamilyMemberBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -97,6 +98,7 @@ class BottomSheetFamilyMemberDialog(
 
 
         val livingWithYou = ArrayList<String>()
+        livingWithYou.add("Select")
         livingWithYou.add("Yes")
         livingWithYou.add("No")
 
@@ -113,7 +115,7 @@ class BottomSheetFamilyMemberDialog(
                     parent: AdapterView<*>,
                     view: View?,
                     position: Int,
-                    id: Long
+                    id: Long,
                 ) {
                     livingWithYoouId = livingWithYou[position]
 
@@ -189,17 +191,16 @@ class BottomSheetFamilyMemberDialog(
                             val allFilterList =
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
-                            // Set Profile Type
-                            if (allFilterList.data.relations.isNotEmpty()) {
-                                relationId = allFilterList.data.relations[0].id
-                            }
-                            val relationsName =
-                                allFilterList.data.relations.map { it.name.toString() }
+
+                            val relationsName = mutableListOf("Select")
+                            relationsName.addAll(allFilterList.data.relations.map { it.name.toString() })
+
                             val relationsAdapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
                                 relationsName
                             )
+
                             relationsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                             binding.spinnerRelation.adapter = relationsAdapter
                             binding.spinnerRelation.onItemSelectedListener =
@@ -208,10 +209,13 @@ class BottomSheetFamilyMemberDialog(
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        relationId = allFilterList.data.relations[position].id
-
+                                        relationId = if (position > 0) {
+                                            allFilterList.data.relations[position - 1].id
+                                        } else {
+                                            null // or any other default value
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {

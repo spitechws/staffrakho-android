@@ -64,8 +64,6 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         binding.btContactUs.setOnClickListener(this)
         binding.btLogOut.setOnClickListener(this)
 
-
-        setScreen()
     }
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -125,15 +123,6 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
     }
 
 
-    private fun setScreen() {
-        if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
-            binding.btBecomeAJobSeeker.visibility = View.GONE
-            binding.btBecomeAEmployer.visibility = View.GONE
-        } else {
-            binding.btBecomeAJobSeeker.visibility = View.GONE
-            binding.btBecomeAEmployer.visibility = View.GONE
-        }
-    }
 
     private fun deleteAccountAlertBox() {
         val deleteAccountDialog = Dialog(requireContext())

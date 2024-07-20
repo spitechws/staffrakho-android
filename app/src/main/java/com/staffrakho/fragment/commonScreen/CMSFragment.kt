@@ -104,6 +104,7 @@ class CMSFragment : BaseFragment() {
 
                 val jsonObjectData = checkResponse(jsonObject)
                 if (jsonObjectData != null) {
+
                     try {
                         val cmsData = Gson().fromJson(jsonObjectData, CMSDataModel::class.java)
 

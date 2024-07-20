@@ -81,7 +81,7 @@
                 android:text="No"
                 android:gravity="center"
                 android:textSize="@dimen/_13ssp"
-                android:background="@drawable/btdark_blue_bg"/>
+                android:background="@drawable/btdark_red_bg"/>
 
         </RelativeLayout>
 

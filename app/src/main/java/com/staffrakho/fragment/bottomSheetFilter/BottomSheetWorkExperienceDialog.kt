@@ -37,7 +37,8 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-class BottomSheetWorkExperienceDialog(private var workExperienceDataModel : WorkExperienceDataModel?) : BottomSheetDialogFragment(), View.OnClickListener {
+class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkExperienceDataModel?) :
+    BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetWorkExprienceBinding
 
@@ -72,7 +73,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel : Work
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = BottomSheetWorkExprienceBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -94,7 +95,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel : Work
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
 
-        if (workExperienceDataModel != null){
+        if (workExperienceDataModel != null) {
             binding.etShopName.setText(workExperienceDataModel!!.shop_name)
             binding.etReasonForLeave.setText(workExperienceDataModel!!.reason_for_change)
             binding.etRolesResponsibilities.setText(workExperienceDataModel!!.role)
@@ -111,9 +112,9 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel : Work
         when (view!!.id) {
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
-                    if (workExperienceDataModel != null){
+                    if (workExperienceDataModel != null) {
                         updateWorkExperience()
-                    }else{
+                    } else {
                         addWorkExperience()
                     }
 
@@ -268,12 +269,9 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel : Work
                             val categoryList =
                                 Gson().fromJson(jsonObjectData, CategoryList::class.java)
 
-                            if (categoryList.data.isNotEmpty()) {
-                                selectedCategoryId = categoryList.data[0].id
 
-                            }
-
-                            val categoryName = categoryList.data.map { it.name }
+                            val categoryName = mutableListOf("Select")
+                            categoryName.addAll(categoryList.data.map { it.name })
 
                             val adapter = ArrayAdapter(
                                 requireContext(),
@@ -289,18 +287,22 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel : Work
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        selectedCategoryId = categoryList.data[position].id
-                                        getSubCategoryList(categoryList.data[position].id)
+                                        if (position > 0) {
+                                            selectedCategoryId = categoryList.data[position].id
+                                            getSubCategoryList(categoryList.data[position].id)
+                                        } else {
+                                            selectedCategoryId = null
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
+
                                     }
                                 }
 
-                            if (workExperienceDataModel != null){
+                            if (workExperienceDataModel != null) {
                                 val defaultRelation = workExperienceDataModel!!.category
                                 val defaultIndex = categoryName.indexOf(defaultRelation)
                                 if (defaultIndex != -1) {
@@ -333,11 +335,9 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel : Work
                             val subCategoryList =
                                 Gson().fromJson(jsonObjectData, SubCategoryList::class.java)
 
-                            if (subCategoryList.data.isNotEmpty()) {
-                                selectedSubCategoryId = subCategoryList.data[0].id
-                            }
 
-                            val subCategoryName = subCategoryList.data.map { it.name }
+                            val subCategoryName = mutableListOf("Select")
+                            subCategoryName.addAll(subCategoryList.data.map { it.name })
                             val adapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -353,9 +353,14 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel : Work
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        selectedSubCategoryId = subCategoryList.data[position].id
+                                        if (position > 0) {
+                                            selectedSubCategoryId =
+                                                subCategoryList.data[position].id
+                                        } else {
+                                            selectedSubCategoryId = null
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -363,7 +368,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel : Work
                                     }
                                 }
 
-                            if (workExperienceDataModel != null){
+                            if (workExperienceDataModel != null) {
                                 val defaultRelation = workExperienceDataModel!!.sub_category
                                 val defaultIndex = subCategoryName.indexOf(defaultRelation)
                                 if (defaultIndex != -1) {

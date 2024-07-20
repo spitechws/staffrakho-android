@@ -50,6 +50,24 @@
             android:id="@+id/openCMSScreen"
             app:destination="@id/CMSScreen" />
 
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileScreen"
+        android:name="com.staffrakho.fragment.businessScreen.ProfileBusinessFragment"
+        android:label="Profile  Screen"
+        tools:layout="@layout/fragment_profile_business">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
 
     </fragment>
 
