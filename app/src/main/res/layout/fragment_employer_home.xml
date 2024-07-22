@@ -98,6 +98,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_40sdp"
             android:fontFamily="@font/subhead_text"
+            android:gravity="center"
             android:text="Recent Profile"
             android:textColor="@color/blackTextColor"
             android:textSize="@dimen/_15sdp"

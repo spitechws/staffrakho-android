@@ -1,11 +1,14 @@
 package com.staffrakho.fragment.jobScreen
 
 import android.annotation.SuppressLint
+import android.app.Dialog
 import android.content.ContentResolver
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.database.Cursor
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
@@ -13,6 +16,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -131,7 +136,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         binding.btAddFamilyBackground.setOnClickListener(this)
 
         showPersonal()
-        getUserProfile()
+        getUserProfile(1)
     }
 
     override fun onClick(v: View?) {
@@ -195,7 +200,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     }
 
     @SuppressLint("SetTextI18n")
-    private fun getUserProfile() {
+    private fun getUserProfile(showPage : Int) { // 1 - personal //2 - Professional
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -272,7 +277,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 }
 
                                 override fun deleteItem(item: WorkExperienceDataModel) {
-                                    deleteWorkExperience(item.id)
+                                    deleteAccountAlertBox(1 , item.id)
                                 }
 
                             })
@@ -303,11 +308,16 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 }
 
                                 override fun deleteItem(item: FamilyDataModel) {
-                                    deleteFamilyBackground(item.id)
+                                    deleteAccountAlertBox(2 , item.id)
                                 }
 
                             })
-                            showPersonal()
+
+                            if (showPage == 1){
+                                showPersonal()
+                            }else{
+                                showProfessional()
+                            }
 
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
@@ -328,8 +338,8 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        alertErrorDialog(jsonObjectData["message"].asString)
-                        getUserProfile()
+                        Toast.makeText(requireContext(), "Family Background Deleted Successfully", Toast.LENGTH_SHORT).show()
+                        getUserProfile(2)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -350,8 +360,8 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        alertErrorDialog(jsonObjectData["message"].asString)
-                        getUserProfile()
+                        Toast.makeText(requireContext(), "Work Experience Deleted Successfully", Toast.LENGTH_SHORT).show()
+                        getUserProfile(2)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -497,8 +507,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        alertErrorDialog(jsonObjectData["message"].asString)
-                        getUserProfile()
+                        getUserProfile(2)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -535,6 +544,45 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         binding.btProfessional.setTextColor(resources.getColor(R.color.blueTextColor))
         binding.tvProfessionalDeatils.visibility = View.VISIBLE
         binding.tvPersonalDetail.visibility = View.GONE
+    }
+
+
+    @SuppressLint("SetTextI18n")
+    private fun deleteAccountAlertBox(work: Int, id: Int) {
+        val deleteAccountDialog = Dialog(requireContext())
+        deleteAccountDialog.setContentView(R.layout.delete_item_alert_dialog)
+        deleteAccountDialog.setCancelable(true)
+
+        val btYes: TextView = deleteAccountDialog.findViewById(R.id.yes)
+        val btNo: TextView = deleteAccountDialog.findViewById(R.id.no)
+        val title: TextView = deleteAccountDialog.findViewById(R.id.title)
+
+        if (work == 1){
+            title.text = "Are you want to delete this work experience"
+        }else{
+            title.text = "Are you want to delete this family background"
+        }
+
+        btNo.setOnClickListener {
+            deleteAccountDialog.dismiss()
+        }
+
+        btYes.setOnClickListener {
+            deleteAccountDialog.dismiss()
+            if (!isNetworkAvailable()) {
+                alertErrorDialog(getString(R.string.no_internet))
+            } else {
+                if (work == 1){
+                    deleteWorkExperience(id)
+                }else{
+                    deleteFamilyBackground(id)
+                }
+            }
+
+        }
+
+        deleteAccountDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        deleteAccountDialog.show()
     }
 
 

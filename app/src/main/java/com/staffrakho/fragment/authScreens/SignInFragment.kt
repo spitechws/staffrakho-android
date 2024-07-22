@@ -51,7 +51,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding =
             FragmentSignInBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
@@ -213,10 +213,15 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
         when (sessionManager.getUserType()) {
             AppConstant.JOB_PERSON -> {
                 binding.tvPageDescription.text = getString(R.string.jobLogInText)
+                binding.tvGoogleLoginLine.visibility = View.VISIBLE
+                binding.btGmailLogin.visibility = View.VISIBLE
             }
 
             AppConstant.BUSINESS_PERSON -> {
                 binding.tvPageDescription.text = getString(R.string.businessLogInText)
+                binding.tvGoogleLoginLine.visibility = View.GONE
+                binding.btGmailLogin.visibility = View.GONE
+
             }
 
             else -> {
@@ -267,11 +272,8 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
             alertErrorDialog(getString(R.string.fill_email))
             binding.etMail.requestFocus()
             return false
-        } else if (!ValidationData.isEmail(binding.etMail.text.toString()) && !ValidationData.isPhoneNumber(
-                binding.etMail.text.toString()
-            )
-        ) {
-            alertErrorDialog(getString(R.string.fill_valid_email_phone))
+        } else if (!ValidationData.isPhoneNumber(binding.etMail.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_phone))
             binding.etMail.requestFocus()
             return false
         } else if (binding.etPassword.text.isEmpty()) {

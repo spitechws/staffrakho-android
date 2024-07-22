@@ -32,7 +32,7 @@ class ApiInterface {
 
     init {
 
-            val headerInterceptor = Interceptor { chain ->
+        val headerInterceptor = Interceptor { chain ->
             val originalRequest: Request = chain.request()
             val requestWithHeaders: Request = originalRequest.newBuilder()
                 .addHeader("Accept", "application/json")
@@ -59,10 +59,10 @@ class ApiInterface {
             .create()
 
         val retrofit = Retrofit.Builder()
-                       .baseUrl(AppConstant.API_BASE_URL)
-                       .client(okHttpClient)
-                       .addConverterFactory(GsonConverterFactory.create(gson))
-                       .build()
+            .baseUrl(AppConstant.API_BASE_URL)
+            .client(okHttpClient)
+            .addConverterFactory(GsonConverterFactory.create(gson))
+            .build()
 
         apiRequest = retrofit.create(ApiRequest::class.java)
 
@@ -74,7 +74,7 @@ class ApiInterface {
     }
 
     fun register(
-        name: String, email: String, mobile: String, password: String, gender: String, dob: String
+        name: String, email: String, mobile: String, password: String, gender: String, dob: String,
     ): Call<JsonObject?> {
         return apiRequest.register(name, email, mobile, password, gender, dob)
     }
@@ -99,19 +99,25 @@ class ApiInterface {
         userType: String,
         password: String,
         passwordConfirmation: String,
-        otp: String
+        otp: String,
     ): Call<JsonObject?> {
         return apiRequest.resetPassword(username, userType, password, passwordConfirmation, otp)
     }
 
     fun getUserProfile(
-        bearerToken: String
+        bearerToken: String,
     ): Call<JsonObject?> {
         return apiRequest.getUserProfile(bearerToken)
     }
 
+    fun getUserEmployerProfile(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getUserEmployerProfile(bearerToken)
+    }
+
     fun getPopularCategory(
-        bearerToken: String
+        bearerToken: String,
     ): Call<JsonObject?> {
         return apiRequest.getPopularCategory(bearerToken)
     }
@@ -251,7 +257,7 @@ class ApiInterface {
 
 
     fun getAllJobs(
-        bearerToken: String
+        bearerToken: String,
     ): Call<JsonObject?> {
         return apiRequest.getAllJobs(bearerToken)
     }
@@ -291,7 +297,7 @@ class ApiInterface {
 
 
     fun updateProfilePicture(
-        bearerToken: String, profilePicture: MultipartBody.Part?
+        bearerToken: String, profilePicture: MultipartBody.Part?,
     ): Call<JsonObject?> {
         return apiRequest.updateProfilePicture(bearerToken, profilePicture)
     }
@@ -330,7 +336,7 @@ class ApiInterface {
     }
 
     fun applyTheJob(
-        bearerToken: String, jobId: String
+        bearerToken: String, jobId: String,
     ): Call<JsonObject?> {
         return apiRequest.applyTheJob(
             bearerToken, jobId
@@ -486,6 +492,11 @@ interface ApiRequest {
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
+    @GET("employer/profile")
+    fun getUserEmployerProfile(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
     @GET("popular-categories")
     fun getPopularCategory(
         @Header("Authorization") bearerToken: String,
@@ -547,14 +558,14 @@ interface ApiRequest {
     @POST("jobseeker/photo")
     @Multipart
     fun updateProfilePicture(
-        @Header("Authorization") bearerToken: String, @Part avatar: MultipartBody.Part?
+        @Header("Authorization") bearerToken: String, @Part avatar: MultipartBody.Part?,
     ): Call<JsonObject?>
 
 
     @POST("jobseeker/resume")
     @Multipart
     fun updateResume(
-        @Header("Authorization") bearerToken: String, @Part resume: MultipartBody.Part?
+        @Header("Authorization") bearerToken: String, @Part resume: MultipartBody.Part?,
     ): Call<JsonObject?>
 
     @GET("jobs")
@@ -570,7 +581,7 @@ interface ApiRequest {
 
     @GET("recent-jobs")
     fun recentJobs(
-        @Header("Authorization") bearerToken: String
+        @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
 
