@@ -237,9 +237,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))
             return false
-        } else if (!binding.checkbox.isChecked) {
-            alertErrorDialog(getString(R.string.accept_term_condition))
-            return false
         } else if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
             return false
@@ -333,6 +330,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             AppConstant.JOB_PERSON -> {
                 binding.genderBox.visibility = View.VISIBLE
                 binding.dobBox.visibility = View.VISIBLE
+                binding.tvCompanyHead.visibility = View.GONE
                 binding.companyBox.visibility = View.GONE
                 binding.tvGoogleLoginLine.visibility = View.VISIBLE
                 binding.btGmailLogin.visibility = View.VISIBLE
@@ -342,6 +340,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             AppConstant.BUSINESS_PERSON -> {
                 binding.genderBox.visibility = View.GONE
                 binding.dobBox.visibility = View.GONE
+                binding.tvCompanyHead.visibility = View.VISIBLE
                 binding.companyBox.visibility = View.VISIBLE
                 binding.tvGoogleLoginLine.visibility = View.GONE
                 binding.btGmailLogin.visibility = View.GONE
@@ -426,9 +425,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))
-            return false
-        } else if (!binding.checkbox.isChecked) {
-            alertErrorDialog(getString(R.string.accept_term_condition))
             return false
         } else if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))

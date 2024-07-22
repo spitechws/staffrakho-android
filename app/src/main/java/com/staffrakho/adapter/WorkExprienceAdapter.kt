@@ -4,12 +4,14 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
-import com.staffrakho.dataModel.FamilyDataModel
+import com.staffrakho.R
 import com.staffrakho.dataModel.WorkExperienceDataModel
-import com.staffrakho.databinding.ItemFamillyBackgroundBinding
 import com.staffrakho.databinding.ItemWorkExprienceBinding
+
 
 class WorkExprienceAdapter(
     private var dataList: ArrayList<WorkExperienceDataModel>,
@@ -63,15 +65,42 @@ class WorkExprienceAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = dataList[position]
 
-        holder.binding.btEdit.setOnClickListener(){
-            listener?.editItem(dataItem)
-        }
-
-        holder.binding.btDelete.setOnClickListener(){
-            listener?.deleteItem(dataItem)
+        holder.binding.btMenu.setOnClickListener(){
+            openMenu(holder.binding.btMenu , dataItem)
         }
 
         holder.bind(dataItem,requireContext)
+    }
+
+    private fun openMenu(item: ImageView, dataItem: WorkExperienceDataModel) {
+        val popupMenu: PopupMenu = PopupMenu(requireContext, item)
+
+
+        popupMenu.menuInflater.inflate(R.menu.profile_menu, popupMenu.menu)
+
+        popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
+
+            when(menuItem.itemId){
+                R.id.btEdit ->{
+                    listener?.editItem(dataItem)
+                }
+
+                R.id.btDelete ->{
+                    listener?.deleteItem(dataItem)
+                }
+            }
+
+            Toast.makeText(
+                requireContext,
+                "You Clicked " + menuItem.title,
+                Toast.LENGTH_SHORT
+            ).show()
+            true
+        }
+
+
+        // Showing the popup menu
+        popupMenu.show()
     }
 
 

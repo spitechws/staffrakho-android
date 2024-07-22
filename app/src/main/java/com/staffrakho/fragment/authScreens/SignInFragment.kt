@@ -51,7 +51,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding =
             FragmentSignInBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
@@ -272,11 +272,8 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
             alertErrorDialog(getString(R.string.fill_email))
             binding.etMail.requestFocus()
             return false
-        } else if (!ValidationData.isEmail(binding.etMail.text.toString()) && !ValidationData.isPhoneNumber(
-                binding.etMail.text.toString()
-            )
-        ) {
-            alertErrorDialog(getString(R.string.fill_valid_email_phone))
+        } else if (!ValidationData.isPhoneNumber(binding.etMail.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_phone))
             binding.etMail.requestFocus()
             return false
         } else if (binding.etPassword.text.isEmpty()) {

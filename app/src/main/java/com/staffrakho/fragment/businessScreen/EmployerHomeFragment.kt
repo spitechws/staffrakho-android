@@ -43,7 +43,7 @@ class EmployerHomeFragment : BaseFragment() {
         val demoList = ArrayList<UserProfileDataModel>()
 
         for (i in 0..10){
-            demoList.add(UserProfileDataModel("Fazil Mark"))
+            demoList.add(UserProfileDataModel("Fazil Mark",null))
         }
 
         return demoList
