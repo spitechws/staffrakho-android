@@ -328,7 +328,9 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
     private fun screenText() {
         when (sessionManager.getUserType()) {
             AppConstant.JOB_PERSON -> {
+                binding.genderLable.visibility = View.VISIBLE
                 binding.genderBox.visibility = View.VISIBLE
+                binding.dobLable.visibility = View.VISIBLE
                 binding.dobBox.visibility = View.VISIBLE
                 binding.tvCompanyHead.visibility = View.GONE
                 binding.companyBox.visibility = View.GONE
@@ -338,7 +340,9 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             }
 
             AppConstant.BUSINESS_PERSON -> {
+                binding.genderLable.visibility = View.GONE
                 binding.genderBox.visibility = View.GONE
+                binding.dobLable.visibility = View.GONE
                 binding.dobBox.visibility = View.GONE
                 binding.tvCompanyHead.visibility = View.VISIBLE
                 binding.companyBox.visibility = View.VISIBLE
