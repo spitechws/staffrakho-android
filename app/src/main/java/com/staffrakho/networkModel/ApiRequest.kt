@@ -116,6 +116,12 @@ class ApiInterface {
         return apiRequest.getUserEmployerProfile(bearerToken)
     }
 
+    fun getUserEmployeDashBoard(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getUserEmployeDashBoard(bearerToken)
+    }
+
     fun getPopularCategory(
         bearerToken: String,
     ): Call<JsonObject?> {
@@ -262,6 +268,12 @@ class ApiInterface {
         return apiRequest.getAllJobs(bearerToken)
     }
 
+    fun getAllMyJobs(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getAllMyJobs(bearerToken)
+    }
+
 
     fun getAllFilterList(bearerToken: String): Call<JsonObject?> {
         return apiRequest.getAllFilterList(bearerToken)
@@ -300,6 +312,32 @@ class ApiInterface {
         bearerToken: String, profilePicture: MultipartBody.Part?,
     ): Call<JsonObject?> {
         return apiRequest.updateProfilePicture(bearerToken, profilePicture)
+    }
+
+
+    fun updateEmployerLogo(
+        bearerToken: String, logo: MultipartBody.Part?,
+    ): Call<JsonObject?> {
+        return apiRequest.updateEmployerLogo(bearerToken, logo)
+    }   
+    
+    
+    fun updateEmployerBanner(
+        bearerToken: String, banner: MultipartBody.Part?,
+    ): Call<JsonObject?> {
+        return apiRequest.updateEmployerBanner(bearerToken, banner)
+    }
+
+    fun updateEmployerInteriorPhoto(
+        bearerToken: String, banner: MultipartBody.Part?,
+    ): Call<JsonObject?> {
+        return apiRequest.updateEmployerInteriorPhoto(bearerToken, banner)
+    }
+
+    fun updateEmployerExteriorPhoto(
+        bearerToken: String, banner: MultipartBody.Part?,
+    ): Call<JsonObject?> {
+        return apiRequest.updateEmployerExteriorPhoto(bearerToken, banner)
     }
 
     fun updateResume(bearerToken: String, updateResume: MultipartBody.Part?): Call<JsonObject?> {
@@ -497,6 +535,11 @@ interface ApiRequest {
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
+    @GET("employer/dashboard")
+    fun getUserEmployeDashBoard(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
     @GET("popular-categories")
     fun getPopularCategory(
         @Header("Authorization") bearerToken: String,
@@ -504,6 +547,11 @@ interface ApiRequest {
 
     @GET("jobseeker/profile")
     fun getAllJobs(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @GET("employer/job")
+    fun getAllMyJobs(
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
@@ -560,6 +608,33 @@ interface ApiRequest {
     fun updateProfilePicture(
         @Header("Authorization") bearerToken: String, @Part avatar: MultipartBody.Part?,
     ): Call<JsonObject?>
+
+    @POST("employer/logo")
+    @Multipart
+    fun updateEmployerLogo(
+        @Header("Authorization") bearerToken: String, @Part logo: MultipartBody.Part?,
+    ): Call<JsonObject?>
+
+
+    @POST("employer/banner")
+    @Multipart
+    fun updateEmployerBanner(
+        @Header("Authorization") bearerToken: String, @Part banner: MultipartBody.Part?,
+    ): Call<JsonObject?>
+
+
+    @POST("employer/interior-photo")
+    @Multipart
+    fun updateEmployerInteriorPhoto(
+        @Header("Authorization") bearerToken: String, @Part img: MultipartBody.Part?,
+    ): Call<JsonObject?>
+
+    @POST("employer/exterior-photo")
+    @Multipart
+    fun updateEmployerExteriorPhoto(
+        @Header("Authorization") bearerToken: String, @Part img: MultipartBody.Part?,
+    ): Call<JsonObject?>
+
 
 
     @POST("jobseeker/resume")

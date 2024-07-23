@@ -41,7 +41,7 @@
                     android:id="@+id/tvDefalutImage"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:textSize="@dimen/_35sdp"
+                    android:textSize="@dimen/_20sdp"
                     android:fontFamily="@font/subhead_text"
                     android:gravity="center"/>
 

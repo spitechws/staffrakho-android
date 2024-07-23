@@ -1,21 +1,36 @@
 package com.staffrakho.fragment.businessScreen
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.gson.Gson
+import com.staffrakho.R
 import com.staffrakho.activity.EmployerActivity
+import com.staffrakho.adapter.JobsListAdapter
 import com.staffrakho.adapter.PostJobAdapter
+import com.staffrakho.dataModel.AppliedJobDataModel
 import com.staffrakho.dataModel.PostJobDataModel
 import com.staffrakho.databinding.FragmentPostJobBinding
+import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
+import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
+import com.staffrakho.utility.SessionManager
+import kotlinx.coroutines.launch
 
 
 class PostJobFragment : BaseFragment() {
 
     lateinit var binding: FragmentPostJobBinding
+    lateinit var sessionManager: SessionManager
+    private lateinit var employerViewModel: EmployerViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -29,30 +44,44 @@ class PostJobFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        sessionManager = SessionManager(requireContext())
+        employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
+        val callback: OnBackPressedCallback =
+            object : OnBackPressedCallback(true /* enabled by default */) {
+                override fun handleOnBackPressed() {
+                    findNavController().navigate(R.id.openHomeScreen)
+                }
+            }
 
-
-        binding.postJobRecyclerView.adapter = PostJobAdapter(getPostJobs(), requireActivity())
-        binding.postJobRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
+        getPostJobs()
     }
 
-    private fun getPostJobs(): ArrayList<PostJobDataModel> {
-        val postJobList = ArrayList<PostJobDataModel>()
 
-        for (i in 0..5) {
-            postJobList.add(
-                PostJobDataModel(
-                    "Android developer",
-                    "IT Department",
-                    "8 Sec Ago",
-                    "Active"
-                )
-            )
+    private fun getPostJobs() {
+        binding.tvProgressBar.visibility = View.VISIBLE
+        lifecycleScope.launch {
+            employerViewModel.getAllMyJobs(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            val jobList =
+                                Gson().fromJson(jsonObjectData, PostJobDataModel::class.java)
 
+                            Log.e("Applied Job",jobList.toString())
+
+                            binding.postJobRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+                            binding.postJobRecyclerView.adapter = PostJobAdapter(jobList.data, requireActivity())
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.message)
+                        }
+                    }
+                }
         }
 
-        return postJobList
     }
-
 
     override fun onResume() {
         super.onResume()
