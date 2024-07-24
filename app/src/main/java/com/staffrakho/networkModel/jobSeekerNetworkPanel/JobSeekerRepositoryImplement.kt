@@ -112,16 +112,16 @@ class JobSeekerRepositoryImplement {
     fun editProfile(
         bearerToken: String,
         dob: String,
-        gender: String,
-        stateId: String,
-        cityId: String,
+        gender: String?,
+        stateId: String?,
+        cityId: String?,
         address: String,
         zip: String,
         skills: String,
-        transportFacility: String,
-        physicallyFit: String,
+        transportFacility: String?,
+        physicallyFit: String?,
         disability: String,
-        profileType: String,
+        profileType: String?,
         bio: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
 

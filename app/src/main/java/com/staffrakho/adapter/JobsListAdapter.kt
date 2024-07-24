@@ -42,24 +42,36 @@ class JobsListAdapter(
             binding.tvSalary.text = dataItem.salary
             binding.jobType.text = dataItem.type
 
-            if (dataItem.type.lowercase() == "fulltime") {
-                binding.jobType.setBackgroundResource(R.drawable.btdark_blue_bg)
-                binding.jobType.setTextColor(requireContext.resources.getColor(R.color.white))
-            }
-            if (dataItem.type.lowercase() == "parttime") {
-                binding.jobType.setBackgroundResource(R.drawable.btdark_yellow_bg)
-                binding.jobType.setTextColor(requireContext.resources.getColor(R.color.blackTextColor))
-            }
-            if (dataItem.type.lowercase() == "hybrid") {
-                binding.jobType.setBackgroundResource(R.drawable.btdark_orange_bg)
-                binding.jobType.setTextColor(requireContext.resources.getColor(R.color.white))
+            if (dataItem.type != null){
+                if (dataItem.type.lowercase() == "fulltime") {
+                    binding.jobType.setBackgroundResource(R.drawable.btdark_blue_bg)
+                    binding.jobType.setTextColor(requireContext.resources.getColor(R.color.white))
+                }
+                if (dataItem.type.lowercase() == "parttime") {
+                    binding.jobType.setBackgroundResource(R.drawable.btdark_yellow_bg)
+                    binding.jobType.setTextColor(requireContext.resources.getColor(R.color.blackTextColor))
+                }
+                if (dataItem.type.lowercase() == "hybrid") {
+                    binding.jobType.setBackgroundResource(R.drawable.btdark_orange_bg)
+                    binding.jobType.setTextColor(requireContext.resources.getColor(R.color.white))
+                }
             }
 
-            if (dataItem.company_logo == null) {
+
+
+            if (dataItem.company_logo == null || dataItem.company_logo == "") {
                 binding.tvLogo.visibility = View.GONE
                 binding.tvDefalutImage.visibility = View.VISIBLE
 
-                binding.tvDefalutImage.text = dataItem.company_name!!.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }
+                if (dataItem.company_name != null){
+                    if (dataItem.company_name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.length >=2){
+                        binding.tvDefalutImage.text = dataItem.company_name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.substring(0, 2)
+                    }else{
+                        binding.tvDefalutImage.text = dataItem.company_name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }
+                    }
+                }else{
+                    binding.tvDefalutImage.text = ""
+                }
 
                 when (Random.nextInt(1, 11)) {
                     1 -> {

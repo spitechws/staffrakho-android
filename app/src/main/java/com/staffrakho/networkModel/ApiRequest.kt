@@ -131,16 +131,16 @@ class ApiInterface {
     fun editProfile(
         bearerToken: String,
         dob: String,
-        gender: String,
-        stateId: String,
-        cityId: String,
+        gender: String?,
+        stateId: String?,
+        cityId: String?,
         address: String,
         zip: String,
         skills: String,
-        transportFacility: String,
-        physicallyFit: String,
+        transportFacility: String?,
+        physicallyFit: String?,
         disability: String,
-        profileType: String,
+        profileType: String?,
         bio: String,
     ): Call<JsonObject?> {
         return apiRequest.editProfile(
@@ -158,6 +158,43 @@ class ApiInterface {
             profileType,
             bio
         )
+    }
+
+    fun editEmployerProfile(
+        bearerToken: String,
+        companyName: String,
+        cityId: String?,
+        zip: String,
+        businessType: String?,
+        stateId: String?,
+        floor: String?,
+        fromTime: String,
+        toTime: String,
+        boysFromTime: String,
+        boysToTime: String,
+        girlsFromTime: String,
+        girlsToTime: String,
+        contactNo: String,
+        companyLook: String?,
+    ): Call<JsonObject?> {
+        return apiRequest.editEmployerProfile(
+            bearerToken,
+            companyName,
+            cityId,
+            zip,
+            businessType,
+            stateId,
+            floor,
+            fromTime,
+            toTime,
+            boysFromTime,
+            boysToTime,
+            girlsFromTime,
+            girlsToTime,
+            contactNo,
+            companyLook,
+
+            )
     }
 
 
@@ -183,6 +220,88 @@ class ApiInterface {
         )
 
     }
+
+    fun addJobs(
+        bearerToken: String,
+        title: String,
+        categoryId: String,
+        subCategoryId: String,
+        position: String,
+        address: String,
+        type: String,
+        experience: String,
+        numberOfVacancy: String,
+        gender: String,
+        status: String,
+        lastDate: String,
+        stateId: String,
+        cityId: String,
+        profileType: String,
+        salary: String,
+    ): Call<JsonObject?> {
+        return apiRequest.addJobs(
+            bearerToken,
+            title,
+            categoryId,
+            subCategoryId,
+            position,
+            address,
+            type,
+            experience,
+            numberOfVacancy,
+            gender,
+            status,
+            lastDate,
+            stateId,
+            cityId,
+            profileType,
+            salary,
+        )
+
+    }
+
+  fun updateMyJobs(
+        bearerToken: String,
+        id: Int,
+        title: String,
+        categoryId: String,
+        subCategoryId: String,
+        position: String,
+        address: String,
+        type: String,
+        experience: String,
+        numberOfVacancy: String,
+        gender: String,
+        status: String,
+        lastDate: String,
+        stateId: String,
+        cityId: String,
+        profileType: String,
+        salary: String,
+    ): Call<JsonObject?> {
+        return apiRequest.updateMyJobs(
+            bearerToken,
+            id,
+            title,
+            categoryId,
+            subCategoryId,
+            position,
+            address,
+            type,
+            experience,
+            numberOfVacancy,
+            gender,
+            status,
+            lastDate,
+            stateId,
+            cityId,
+            profileType,
+            salary,
+        )
+
+    }
+
+
 
     fun updateWorkExperience(
         bearerToken: String,
@@ -217,7 +336,16 @@ class ApiInterface {
             bearerToken,
             id,
         )
+    }
 
+    fun deleteMyJobs(
+        bearerToken: String,
+        jobId: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.deleteMyJobs(
+            bearerToken,
+            jobId,
+        )
     }
 
     fun addFamilyMember(
@@ -319,9 +447,9 @@ class ApiInterface {
         bearerToken: String, logo: MultipartBody.Part?,
     ): Call<JsonObject?> {
         return apiRequest.updateEmployerLogo(bearerToken, logo)
-    }   
-    
-    
+    }
+
+
     fun updateEmployerBanner(
         bearerToken: String, banner: MultipartBody.Part?,
     ): Call<JsonObject?> {
@@ -358,6 +486,14 @@ class ApiInterface {
     }
 
     fun recentJobs(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.recentJobs(
+            bearerToken,
+        )
+    }
+
+    fun getApplicantsList(
         bearerToken: String,
     ): Call<JsonObject?> {
         return apiRequest.recentJobs(
@@ -446,17 +582,38 @@ interface ApiRequest {
     fun editProfile(
         @Header("Authorization") bearerToken: String,
         @Field("dob") userName: String,
-        @Field("gender") gender: String,
-        @Field("state_id") stateId: String,
-        @Field("city_id") cityId: String,
+        @Field("gender") gender: String?,
+        @Field("state_id") stateId: String?,
+        @Field("city_id") cityId: String?,
         @Field("address") address: String,
         @Field("zip") zip: String,
         @Field("skills") skills: String,
-        @Field("transport_facility") transportFacility: String,
-        @Field("physically_fit") physicallyFit: String,
+        @Field("transport_facility") transportFacility: String?,
+        @Field("physically_fit") physicallyFit: String?,
         @Field("disability") disability: String,
-        @Field("profile_type") profileType: String,
+        @Field("profile_type") profileType: String?,
         @Field("bio") bio: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @PATCH("jobseeker/personal-details")
+    @FormUrlEncoded
+    fun editEmployerProfile(
+        @Header("Authorization") bearerToken: String,
+        @Field("cname") companyName: String,
+        @Field("city_id") cityId: String?,
+        @Field("zip") zip: String,
+        @Field("business_type") businessType: String?,
+        @Field("state_id") stateId: String?,
+        @Field("floor") floor: String?,
+        @Field("from_time") fromTime: String,
+        @Field("to_time") toTime: String,
+        @Field("boys_from_time") boysFromTime: String,
+        @Field("boys_to_time") boysToTime: String,
+        @Field("girls_from_time") girlsFromTime: String,
+        @Field("girls_to_time") girlsToTime: String,
+        @Field("contact_no") contactNo: String,
+        @Field("company_look") companyLook: String?,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
@@ -471,6 +628,28 @@ interface ApiRequest {
         @Field("reason_for_change") reasonForChange: String,
         @Field("shop_name") shopName: String,
         @Field("role") role: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @POST("employer/job")
+    @FormUrlEncoded
+    fun addJobs(
+        @Header("Authorization") bearerToken: String,
+        @Field("title") title: String,
+        @Field("category_id") categoryId: String?,
+        @Field("sub_category_id") subCategoryId: String?,
+        @Field("position") position: String?,
+        @Field("address") address: String,
+        @Field("type") type: String,
+        @Field("experience") experience: String,
+        @Field("number_of_vacancy") numberOfVacancy: String,
+        @Field("gender") gender: String,
+        @Field("status") status: String?,
+        @Field("last_date") lastDate: String,
+        @Field("state_id") stateId: String?,
+        @Field("city_id") cityId: String?,
+        @Field("profile_type") profileType: String?,
+        @Field("salary") salary: String?,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
@@ -489,8 +668,38 @@ interface ApiRequest {
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
+    @PATCH("employer/job/{id}")
+    @FormUrlEncoded
+    fun updateMyJobs(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+        @Field("title") title: String,
+        @Field("category_id") categoryId: String?,
+        @Field("sub_category_id") subCategoryId: String?,
+        @Field("position") position: String?,
+        @Field("address") address: String,
+        @Field("type") type: String,
+        @Field("experience") experience: String,
+        @Field("number_of_vacancy") numberOfVacancy: String,
+        @Field("gender") gender: String,
+        @Field("status") status: String?,
+        @Field("last_date") lastDate: String,
+        @Field("state_id") stateId: String?,
+        @Field("city_id") cityId: String?,
+        @Field("profile_type") profileType: String?,
+        @Field("salary") salary: String?,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
     @DELETE("jobseeker/work-experience/{id}")
     fun deleteWorkExperience(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @DELETE("employer/job/{id}")
+    fun deleteMyJobs(
         @Header("Authorization") bearerToken: String,
         @Path("id") id: Int,
     ): Call<JsonObject?>
@@ -636,7 +845,6 @@ interface ApiRequest {
     ): Call<JsonObject?>
 
 
-
     @POST("jobseeker/resume")
     @Multipart
     fun updateResume(
@@ -656,6 +864,11 @@ interface ApiRequest {
 
     @GET("recent-jobs")
     fun recentJobs(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @GET("employer/applicants")
+    fun getApplicantsList(
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 

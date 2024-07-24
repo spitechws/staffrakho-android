@@ -31,6 +31,8 @@ import com.staffrakho.dataModel.WorkExperienceDataModel
 import com.staffrakho.databinding.BottomSheetWorkExprienceBinding
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
+import com.staffrakho.utility.AppConstant
+import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -41,7 +43,6 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
     BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetWorkExprienceBinding
-
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
 
@@ -89,6 +90,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
+
         binding.tvFromDate.setOnClickListener(this)
         binding.tvToDate.setOnClickListener(this)
         binding.btnApplyFilter.setOnClickListener(this)
@@ -101,6 +103,8 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
             binding.etRolesResponsibilities.setText(workExperienceDataModel!!.role)
             binding.tvFromDate.text = workExperienceDataModel!!.from_date
             binding.tvToDate.text = workExperienceDataModel!!.to_date
+
+            binding.btnApplyFilter.text = "Update"
         }
 
         getCategoryList()
@@ -193,7 +197,9 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
                         try {
                             alertErrorDialog(jsonObjectData["message"].asString)
                             dismiss()
-                            findNavController().navigate(R.id.openProfileScreen)
+                            val bundle = Bundle()
+                            bundle.putInt(AppConstant.SCREEN,2)
+                            findNavController().navigate(R.id.openProfileScreen,bundle)
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
                         }
@@ -223,7 +229,9 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
                         try {
                             alertErrorDialog(jsonObjectData["message"].asString)
                             dismiss()
-                            findNavController().navigate(R.id.openProfileScreen)
+                            val bundle = Bundle()
+                            bundle.putInt(AppConstant.SCREEN,2)
+                            findNavController().navigate(R.id.openProfileScreen,bundle)
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
                         }
@@ -233,31 +241,8 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
 
     }
 
-
-    private fun openDatePicker(callback: (String) -> Unit) {
-        val calendar = Calendar.getInstance()
-        val year = calendar.get(Calendar.YEAR)
-        val month = calendar.get(Calendar.MONTH)
-        val day = calendar.get(Calendar.DAY_OF_MONTH)
-
-        val datePickerDialog = DatePickerDialog(
-            requireContext(),
-            { _, selectedYear, selectedMonth, selectedDay ->
-                val selectedDate = Calendar.getInstance()
-                selectedDate.set(selectedYear, selectedMonth, selectedDay)
-                val dateFormatter = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-                val formattedDate = dateFormatter.format(selectedDate.time)
-                callback(formattedDate)
-            },
-            year,
-            month,
-            day
-        )
-
-        datePickerDialog.show()
-    }
-
     private fun getCategoryList() {
+        var start = 0
         lifecycleScope.launch {
 
             jobSeekerViewModel.getCategoryList(sessionManager.getBearerToken())
@@ -290,9 +275,14 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            selectedCategoryId = categoryList.data[position].id
-                                            getSubCategoryList(categoryList.data[position].id)
-                                        } else {
+                                            selectedCategoryId = categoryList.data[position-1].id
+                                            if (start == 0){
+                                                start = 1
+                                                getSubCategoryList(categoryList.data[position-1].id, 1)
+                                            }else{
+                                                getSubCategoryList(categoryList.data[position-1].id , 0)
+                                            }
+                                          } else {
                                             selectedCategoryId = null
                                         }
                                     }
@@ -307,7 +297,11 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
                                 val defaultIndex = categoryName.indexOf(defaultRelation)
                                 if (defaultIndex != -1) {
                                     binding.spinnerCategory.setSelection(defaultIndex)
-                                    selectedCategoryId = defaultIndex.toString()
+                                    selectedCategoryId = if (defaultIndex > 0) {
+                                        categoryList.data[defaultIndex-1].id
+                                    } else {
+                                        null
+                                    }
                                 }
                             }
 
@@ -321,12 +315,12 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
 
     }
 
-    private fun getSubCategoryList(stateId: String) {
+    private fun getSubCategoryList(categoryId: String , start : Int) {
         lifecycleScope.launch {
 
-            Log.e("State Id", stateId)
+            Log.e("State Id", categoryId)
 
-            jobSeekerViewModel.getSubCategoryList(sessionManager.getBearerToken(), stateId)
+            jobSeekerViewModel.getSubCategoryList(sessionManager.getBearerToken(), categoryId)
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
@@ -355,11 +349,10 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        if (position > 0) {
-                                            selectedSubCategoryId =
-                                                subCategoryList.data[position].id
+                                        selectedSubCategoryId = if (position > 0) {
+                                               subCategoryList.data[position-1].id
                                         } else {
-                                            selectedSubCategoryId = null
+                                            null
                                         }
                                     }
 
@@ -368,12 +361,19 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
                                     }
                                 }
 
-                            if (workExperienceDataModel != null) {
+                            if (workExperienceDataModel != null && start == 1) {
+                                Log.e("Sub Category" , workExperienceDataModel!!.sub_category)
+                                Log.e("Sub Category List",subCategoryList.toString())
                                 val defaultRelation = workExperienceDataModel!!.sub_category
                                 val defaultIndex = subCategoryName.indexOf(defaultRelation)
+                                Log.e("Position",defaultIndex.toString())
                                 if (defaultIndex != -1) {
                                     binding.spinnerSubCategory.setSelection(defaultIndex)
-                                    selectedSubCategoryId = defaultIndex.toString()
+                                    selectedSubCategoryId = if (defaultIndex > 0) {
+                                        subCategoryList.data[defaultIndex-1].id
+                                    } else {
+                                        null
+                                    }
                                 }
                             }
 
@@ -386,15 +386,38 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
 
     }
 
-    fun alertErrorDialog(msg: String?) {
-        val alertErrorDialog = Dialog(requireActivity())
+    private fun openDatePicker(callback: (String) -> Unit) {
+        val calendar = Calendar.getInstance()
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH)
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+        val datePickerDialog = DatePickerDialog(
+            requireContext(),
+            { _, selectedYear, selectedMonth, selectedDay ->
+                val selectedDate = Calendar.getInstance()
+                selectedDate.set(selectedYear, selectedMonth, selectedDay)
+                val dateFormatter = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                val formattedDate = dateFormatter.format(selectedDate.time)
+                callback(formattedDate)
+            },
+            year,
+            month,
+            day
+        )
+
+        datePickerDialog.show()
+    }
+
+    fun  alertErrorDialog(msg:String?){
+        val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message", msg.toString())
+        Log.e("Error Message",msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
@@ -402,9 +425,9 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
 
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text = msg
+        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text=msg
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -414,7 +437,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
         alertErrorDialog.show()
     }
 
-    private fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
+    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
@@ -422,14 +445,14 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
                     val jsonObjectData: JsonObject = jsonObject.response!!
                     val status = jsonObjectData["success"].asBoolean
 
-                    if (status) {
+                    if (status){
                         return jsonObjectData
-                    } else {
+                    }else{
                         alertErrorDialog(jsonObjectData["message"].asString)
                     }
 
-                } catch (e: Exception) {
-                    alertErrorDialog(e.toString())
+                }catch (e:Exception){
+                    alertErrorDialog("Exception : $e")
                 }
 
             }
@@ -438,5 +461,6 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
         }
         return null
     }
+
 
 }

@@ -5,8 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginVertical="@dimen/_10sdp"
-    android:elevation="@dimen/_400sdp"
-    app:cardCornerRadius="@dimen/_10sdp">
+    android:elevation="@dimen/_400sdp">
 
     <LinearLayout
         android:id="@+id/constraint1"

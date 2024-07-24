@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.activity.EmployerActivity
@@ -57,6 +58,7 @@ class EmployerHomeFragment : BaseFragment() {
         }
 
         binding.recentProfileRecycleView.adapter = UserProfileAdapter(getProfiles() , requireActivity())
+        binding.recentProfileRecycleView.layoutManager = LinearLayoutManager(requireContext())
 
         dashboardCounter()
     }
