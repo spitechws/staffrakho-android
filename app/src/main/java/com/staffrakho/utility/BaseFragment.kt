@@ -1,8 +1,9 @@
 package com.staffrakho.utility
 
-import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.Dialog
+import android.app.TimePickerDialog
+import android.app.TimePickerDialog.OnTimeSetListener
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -14,8 +15,7 @@ import android.os.Build
 import android.util.Log
 import android.view.WindowManager
 import android.widget.TextView
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import android.widget.TimePicker
 import androidx.fragment.app.Fragment
 import com.google.gson.JsonObject
 import com.staffrakho.R
@@ -24,6 +24,7 @@ import com.staffrakho.networkModel.BaseResponse
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+
 
 open class BaseFragment : Fragment() {
 
@@ -136,7 +137,7 @@ open class BaseFragment : Fragment() {
                     }
 
                 }catch (e:Exception){
-                    alertErrorDialog(e.toString())
+                    alertErrorDialog("Exception : $e")
                 }
 
             }
@@ -169,4 +170,4 @@ open class BaseFragment : Fragment() {
         datePickerDialog.show()
     }
 
-}
+  }

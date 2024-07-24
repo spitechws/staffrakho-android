@@ -68,10 +68,18 @@
                 android:textColor="@color/lightTextColor"
                 android:textSize="@dimen/_12sdp" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_40sdp"
+                android:fontFamily="@font/normal_text"
+                android:text="@string/fullName"
+                android:textColor="@color/lightTextColor" />
+
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_50sdp"
-                android:layout_marginTop="@dimen/_40sdp"
                 android:background="@drawable/etbox_bg">
 
                 <ImageView
@@ -105,10 +113,17 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/normal_text"
+                android:text="@string/email"
+                android:textColor="@color/lightTextColor" />
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_50sdp"
-                android:layout_marginTop="@dimen/_5sdp"
                 android:background="@drawable/etbox_bg">
 
                 <ImageView
@@ -142,10 +157,17 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/normal_text"
+                android:text="@string/phone"
+                android:textColor="@color/lightTextColor" />
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_50sdp"
-                android:layout_marginTop="@dimen/_5sdp"
                 android:background="@drawable/etbox_bg">
 
                 <ImageView
@@ -179,10 +201,66 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <TextView
+                android:id="@+id/tvCompanyHead"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/normal_text"
+                android:text="@string/companyName"
+                android:textColor="@color/lightTextColor" />
+
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/companyBox"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_50sdp"
+                android:background="@drawable/etbox_bg">
+
+                <ImageView
+                    android:id="@+id/companyIcon"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginLeft="@dimen/_15sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:src="@drawable/company_icon"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <EditText
+                    android:id="@+id/etCompnayName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:background="@color/transparent"
+                    android:hint="Company Name"
+                    android:inputType="textEmailAddress"
+                    android:singleLine="true"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_14sdp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintLeft_toRightOf="@id/companyIcon"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/genderLable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/normal_text"
+                android:text="@string/gender"
+                android:textColor="@color/lightTextColor" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/genderBox"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_50sdp"
                 android:background="@drawable/etbox_bg">
 
                 <RadioGroup
@@ -215,10 +293,19 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <TextView
+                android:id="@+id/dobLable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/normal_text"
+                android:text="@string/date_of_birth"
+                android:textColor="@color/lightTextColor" />
+
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/dobBox"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_50sdp"
-                android:layout_marginTop="@dimen/_5sdp"
                 android:background="@drawable/etbox_bg">
 
                 <ImageView
@@ -253,10 +340,17 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/normal_text"
+                android:text="@string/password"
+                android:textColor="@color/lightTextColor" />
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_50sdp"
-                android:layout_marginTop="@dimen/_5sdp"
                 android:background="@drawable/etbox_bg">
 
                 <ImageView
@@ -300,6 +394,14 @@
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/normal_text"
+                android:text="@string/confirmPassword"
+                android:textColor="@color/lightTextColor" />
+
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -350,16 +452,6 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <CheckBox
-                android:id="@+id/checkbox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_10sdp"
-                android:buttonTint="#356899"
-                android:checked="false"
-                android:textSize="@dimen/_11ssp"
-                android:text="@string/by_signing_up_you_agree_to_our_term_amp_condition" />
-
             <TextView
                 android:id="@+id/btRegisterAccount"
                 android:layout_width="match_parent"
@@ -373,6 +465,7 @@
                 android:textSize="@dimen/_15sdp" />
 
             <LinearLayout
+                android:id="@+id/tvGoogleLoginLine"
                 android:layout_width="@dimen/_250sdp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"

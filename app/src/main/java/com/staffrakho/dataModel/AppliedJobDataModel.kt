@@ -20,7 +20,7 @@ data class JobList(
     val position : String,
     val address : String,
     val featured : String,
-    val type : String,
+    val type : String?,
     val status : String,
     val last_date : String,
     val deleted_at : String,

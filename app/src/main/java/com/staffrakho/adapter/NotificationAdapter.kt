@@ -25,7 +25,7 @@ class NotificationAdapter(private var notificationList: ArrayList<NotificationDa
         fun bind(dataItem: NotificationData, requireContext : Activity) {
 
             Glide.with(requireContext)
-                .load(AppConstant.BASE_URL + dataItem.profile_picture)
+                .load(AppConstant.MEDIA_BASE_URL + dataItem.profile_picture)
                 .placeholder(R.drawable.demo_user)
                 .into(binding.tvProfilePicture)
 

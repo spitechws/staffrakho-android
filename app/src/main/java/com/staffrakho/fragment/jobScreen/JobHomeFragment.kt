@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -60,6 +61,10 @@ class JobHomeFragment : BaseFragment() {
         binding.btFilter.setOnClickListener {
             val bottomSheetFragment = BottomSheetJobFilterDialog()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
+        }
+
+        binding.profileBox.setOnClickListener(){
+            findNavController().navigate(R.id.openProfileScreen)
         }
 
 

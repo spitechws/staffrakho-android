@@ -9,7 +9,12 @@
         android:id="@+id/HomeScreen"
         android:name="com.staffrakho.fragment.businessScreen.EmployerHomeFragment"
         android:label="Home Screen"
-        tools:layout="@layout/fragment_employer_home" />
+        tools:layout="@layout/fragment_employer_home" >
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
+
+    </fragment>
 
 
     <fragment
@@ -17,6 +22,10 @@
         android:name="com.staffrakho.fragment.businessScreen.PostJobFragment"
         android:label="Post Job Screen"
         tools:layout="@layout/fragment_post_job">
+
+        <action
+            android:id="@+id/openPostJobsScreen"
+            app:destination="@id/postJobScreen" />
 
         <action
             android:id="@+id/openHomeScreen"
@@ -47,52 +56,42 @@
             app:destination="@id/HomeScreen" />
 
         <action
-            android:id="@+id/openAboutUsScreen"
-            app:destination="@id/aboutUsScreen" />
+            android:id="@+id/openCMSScreen"
+            app:destination="@id/CMSScreen" />
 
         <action
-            android:id="@+id/openTermAndConditionScreen"
-            app:destination="@id/termAndConditionScreen" />
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
 
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileScreen"
+        android:name="com.staffrakho.fragment.businessScreen.ProfileBusinessFragment"
+        android:label="Profile  Screen"
+        tools:layout="@layout/fragment_profile_business">
         <action
-            android:id="@+id/openPrivacyAndPolicyScreen"
-            app:destination="@id/privacyAndPolicyScreen" />
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
 
     </fragment>
 
 
     <fragment
-        android:id="@+id/aboutUsScreen"
-        android:name="com.staffrakho.fragment.commonScreen.AboutUsFragment"
+        android:id="@+id/CMSScreen"
+        android:name="com.staffrakho.fragment.commonScreen.CMSFragment"
         android:label="About Us Screen"
-        tools:layout="@layout/fragment_about_us">
+        tools:layout="@layout/fragment_c_m_s">
         <action
             android:id="@+id/openMenuScreen"
             app:destination="@id/menuScreen" />
 
     </fragment>
 
-    <fragment
-        android:id="@+id/termAndConditionScreen"
-        android:name="com.staffrakho.fragment.commonScreen.TermAndConditionFragment"
-        android:label="Term And Condition Screen"
-        tools:layout="@layout/fragment_term_and_condition">
-        <action
-            android:id="@+id/openMenuScreen"
-            app:destination="@id/menuScreen" />
-
-    </fragment>
-
-    <fragment
-        android:id="@+id/privacyAndPolicyScreen"
-        android:name="com.staffrakho.fragment.commonScreen.PrivacyAndPolicyFragment"
-        android:label="Privacy And Policy Screen"
-        tools:layout="@layout/fragment_privacy_and_policy">
-        <action
-            android:id="@+id/openMenuScreen"
-            app:destination="@id/menuScreen" />
-
-    </fragment>
 
 
 </navigation>

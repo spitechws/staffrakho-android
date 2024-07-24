@@ -15,6 +15,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.core.os.bundleOf
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -25,17 +26,16 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.staffrakho.R
 import com.staffrakho.dataModel.AllFilterList
+import com.staffrakho.dataModel.FamilyDataModel
 import com.staffrakho.databinding.BottomSheetFamilyMemberBinding
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
+import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.SessionManager
 import kotlinx.coroutines.launch
 
 class BottomSheetFamilyMemberDialog(
-    val id: Int?,
-    val name: String?,
-    val relationName: String?,
-    val livingWithYou: String?
+    val item: FamilyDataModel?,
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetFamilyMemberBinding
@@ -44,9 +44,8 @@ class BottomSheetFamilyMemberDialog(
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
 
     private var relationId: String? = null
-    private var livingWithYoouId: String = "Yes"
-
-
+    private var livingWithYouId: String = "Yes"
+ 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = super.onCreateDialog(savedInstanceState) as BottomSheetDialog
@@ -71,7 +70,7 @@ class BottomSheetFamilyMemberDialog(
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = BottomSheetFamilyMemberBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -88,8 +87,7 @@ class BottomSheetFamilyMemberDialog(
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
-
-
+    
 
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
@@ -97,6 +95,7 @@ class BottomSheetFamilyMemberDialog(
 
 
         val livingWithYou = ArrayList<String>()
+        livingWithYou.add("Select")
         livingWithYou.add("Yes")
         livingWithYou.add("No")
 
@@ -113,9 +112,9 @@ class BottomSheetFamilyMemberDialog(
                     parent: AdapterView<*>,
                     view: View?,
                     position: Int,
-                    id: Long
+                    id: Long,
                 ) {
-                    livingWithYoouId = livingWithYou[position]
+                    livingWithYouId = livingWithYou[position]
 
                 }
 
@@ -125,13 +124,14 @@ class BottomSheetFamilyMemberDialog(
             }
 
         getAllFilterList()
-        if (id != null) {
-            binding.etName.setText(name)
-            val defaultRelation = relationName
+        if (item != null) {
+            binding.etName.setText(item.name)
+
+            val defaultRelation = item.living_with_you
             val defaultIndex = livingWithYou.indexOf(defaultRelation)
             if (defaultIndex != -1) {
-                binding.spinnerRelation.setSelection(defaultIndex)
-                livingWithYoouId = livingWithYou[defaultIndex]
+                binding.spinnerLivingWithYou.setSelection(defaultIndex)
+                livingWithYouId = livingWithYou[defaultIndex]
             }
 
             binding.btnApplyFilter.text = "Update"
@@ -144,7 +144,7 @@ class BottomSheetFamilyMemberDialog(
         when (view!!.id) {
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
-                    if (id != null) {
+                    if (item != null) {
                         updateFamilyMember()
                     } else {
                         addFamilyMember()
@@ -183,23 +183,22 @@ class BottomSheetFamilyMemberDialog(
 
             jobSeekerViewModel.getAllFilterList(sessionManager.getBearerToken())
                 .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
+                    val jsonObjectData =  checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
                             val allFilterList =
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
-                            // Set Profile Type
-                            if (allFilterList.data.relations.isNotEmpty()) {
-                                relationId = allFilterList.data.relations[0].id
-                            }
-                            val relationsName =
-                                allFilterList.data.relations.map { it.name.toString() }
+
+                            val relationsName = mutableListOf("Select")
+                            relationsName.addAll(allFilterList.data.relations.map { it.name.toString() })
+
                             val relationsAdapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
                                 relationsName
                             )
+
                             relationsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                             binding.spinnerRelation.adapter = relationsAdapter
                             binding.spinnerRelation.onItemSelectedListener =
@@ -208,10 +207,13 @@ class BottomSheetFamilyMemberDialog(
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        relationId = allFilterList.data.relations[position].id
-
+                                        relationId = if (position > 0) {
+                                            allFilterList.data.relations[position - 1].id
+                                        } else {
+                                            null // or any other default value
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -219,14 +221,18 @@ class BottomSheetFamilyMemberDialog(
                                     }
                                 }
 
-                            if (id != null) {
-                                binding.etName.setText(name)
+                            if (item != null) {
+                                binding.etName.setText(item.name)
 
-                                val defaultRelation = relationName
+                                val defaultRelation = item.relation_name
                                 val defaultIndex = relationsName.indexOf(defaultRelation)
                                 if (defaultIndex != -1) {
                                     binding.spinnerRelation.setSelection(defaultIndex)
-                                    relationId = allFilterList.data.relations[defaultIndex].id
+                                    relationId = if (defaultIndex > 0) {
+                                        allFilterList.data.relations[defaultIndex - 1].id
+                                    } else {
+                                        null // or any other default value
+                                    }
                                 }
 
                             }
@@ -247,15 +253,17 @@ class BottomSheetFamilyMemberDialog(
                 sessionManager.getBearerToken(),
                 binding.etName.text.toString(),
                 relationId!!,
-                livingWithYoouId
+                livingWithYouId
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
+                    val jsonObjectData =  checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
-                            alertErrorDialog(jsonObjectData["message"].asString)
                             dismiss()
-                            findNavController().navigate(R.id.openProfileScreen)
+                            alertErrorDialog(jsonObjectData["message"].asString)
+                            val bundle = Bundle()
+                            bundle.putInt(AppConstant.SCREEN,2)
+                            findNavController().navigate(R.id.openProfileScreen,bundle)
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
                         }
@@ -264,24 +272,25 @@ class BottomSheetFamilyMemberDialog(
         }
 
     }
-
 
     private fun updateFamilyMember() {
         lifecycleScope.launch {
             jobSeekerViewModel.updateFamilyMember(
                 sessionManager.getBearerToken(),
-                id!!,
+                item!!.id,
                 binding.etName.text.toString(),
                 relationId!!,
-                livingWithYoouId
+                livingWithYouId
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
+                    val jsonObjectData =  checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
                             alertErrorDialog(jsonObjectData["message"].asString)
                             dismiss()
-                            findNavController().navigate(R.id.openProfileScreen)
+                            val bundle = Bundle()
+                            bundle.putInt(AppConstant.SCREEN,2)
+                            findNavController().navigate(R.id.openProfileScreen,bundle)
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
                         }
@@ -291,15 +300,15 @@ class BottomSheetFamilyMemberDialog(
 
     }
 
-    fun alertErrorDialog(msg: String?) {
-        val alertErrorDialog = Dialog(requireActivity())
+    fun  alertErrorDialog(msg:String?){
+        val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message", msg.toString())
+        Log.e("Error Message",msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
@@ -307,9 +316,9 @@ class BottomSheetFamilyMemberDialog(
 
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text = msg
+        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text=msg
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -319,7 +328,7 @@ class BottomSheetFamilyMemberDialog(
         alertErrorDialog.show()
     }
 
-    private fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
+    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
@@ -327,14 +336,14 @@ class BottomSheetFamilyMemberDialog(
                     val jsonObjectData: JsonObject = jsonObject.response!!
                     val status = jsonObjectData["success"].asBoolean
 
-                    if (status) {
+                    if (status){
                         return jsonObjectData
-                    } else {
+                    }else{
                         alertErrorDialog(jsonObjectData["message"].asString)
                     }
 
-                } catch (e: Exception) {
-                    alertErrorDialog(e.toString())
+                }catch (e:Exception){
+                    alertErrorDialog("Exception : $e")
                 }
 
             }
