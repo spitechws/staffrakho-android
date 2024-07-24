@@ -31,16 +31,26 @@ import com.staffrakho.dataModel.StateList
 import com.staffrakho.databinding.BottomSheetProfileEditBinding
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
+import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickListener {
+class BottomSheetProfileEditDialog(
+    private val dob : String,
+    val gender : String,
+    private val skill : String,
+    val transportFacility : String,
+    val physicalFit : String,
+    private val disability : String,
+    val profileType : String,
+    private val about : String,
+    ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetProfileEditBinding
-
+    
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
     var selectedTransportId: String? = null
@@ -90,15 +100,19 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
-
+      
         binding.tvDate.setOnClickListener(this)
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
 
+        binding.tvDate.text = dob
+        binding.etDisability.setText(disability)
+        binding.etSkill.setText(skill)
+        binding.etBio.setText(about)
+
         getAllFilterList()
         getStateList()
-
     }
 
 
@@ -126,6 +140,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
     }
 
+
     private fun updateProfile() {
 
         lifecycleScope.launch {
@@ -133,16 +148,16 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
             jobSeekerViewModel.editProfile(
                 sessionManager.getBearerToken(),
                 binding.tvDate.text.toString(),
-                selectedGenderId.toString(),
-                selectedStateId.toString(),
-                selectCityId.toString(),
+                selectedGenderId,
+                selectedStateId,
+                selectCityId,
                 binding.etAddress.text.toString(),
                 binding.etZip.text.toString(),
                 binding.etSkill.text.toString(),
-                selectedTransportId.toString(),
-                physicalFitId.toString(),
+                selectedTransportId,
+                physicalFitId,
                 binding.etDisability.text.toString(),
-                profileTypeId.toString(),
+                profileTypeId,
                 binding.etBio.text.toString()
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
@@ -161,30 +176,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
     }
 
-    private fun openDatePicker(callback: (String) -> Unit) {
-        val calendar = Calendar.getInstance()
-        val year = calendar.get(Calendar.YEAR)
-        val month = calendar.get(Calendar.MONTH)
-        val day = calendar.get(Calendar.DAY_OF_MONTH)
-
-        val datePickerDialog = DatePickerDialog(
-            requireContext(),
-            { _, selectedYear, selectedMonth, selectedDay ->
-                val selectedDate = Calendar.getInstance()
-                selectedDate.set(selectedYear, selectedMonth, selectedDay)
-                val dateFormatter = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-                val formattedDate = dateFormatter.format(selectedDate.time)
-                callback(formattedDate)
-            },
-            year,
-            month,
-            day
-        )
-
-        datePickerDialog.show()
-    }
-
-    private fun getAllFilterList() {
+    private fun  getAllFilterList() {
         lifecycleScope.launch {
 
             jobSeekerViewModel.getAllFilterList(sessionManager.getBearerToken())
@@ -213,11 +205,10 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        if (position > 0) {
-                                            selectedGenderId =
-                                                allFilterList.data.gender[position].id
+                                        selectedGenderId = if (position > 0) {
+                                            allFilterList.data.gender[position-1].id
                                         } else {
-                                            selectCityId = null
+                                            null
                                         }
 
                                     }
@@ -227,6 +218,17 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                     }
                                 }
 
+                            if (gender != "") {
+                                val defaultIndex = genderNames.indexOf(gender)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerGender.setSelection(defaultIndex)
+                                    selectedGenderId = if (defaultIndex > 0 && defaultIndex != 0) {
+                                        allFilterList.data.gender[defaultIndex-1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
 
                             // Set Transport
                             val transportName = mutableListOf("Select")
@@ -236,7 +238,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                 android.R.layout.simple_spinner_item,
                                 transportName
                             )
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            transportAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                             binding.spinnerTransportFacility.adapter = transportAdapter
                             binding.spinnerTransportFacility.onItemSelectedListener =
                                 object : AdapterView.OnItemSelectedListener {
@@ -246,8 +248,8 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        selectedTransportId = if (position > 0) {
-                                            allFilterList.data.transportFacility[position].id
+                                        selectedTransportId = if (position > 0 ) {
+                                            allFilterList.data.transportFacility[position-1].id
                                         } else {
                                             null
                                         }
@@ -258,6 +260,18 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                     }
                                 }
 
+                            if (transportFacility != "") {
+                                val defaultIndex = transportName.indexOf(transportFacility)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerTransportFacility.setSelection(defaultIndex)
+                                    selectedTransportId = if (defaultIndex > 0) {
+                                        allFilterList.data.transportFacility[defaultIndex-1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
+
                             // Set Physically Fit
                             val physicalFitName = mutableListOf("Select")
                             physicalFitName.addAll(allFilterList.data.physicalFit.map { it.name.toString() })
@@ -266,7 +280,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                 android.R.layout.simple_spinner_item,
                                 physicalFitName
                             )
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            physicalFitAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                             binding.spinnerPhysicallyFit.adapter = physicalFitAdapter
                             binding.spinnerPhysicallyFit.onItemSelectedListener =
                                 object : AdapterView.OnItemSelectedListener {
@@ -277,7 +291,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         id: Long,
                                     ) {
                                         physicalFitId = if (position > 0) {
-                                            allFilterList.data.physicalFit[position].id
+                                            allFilterList.data.physicalFit[position-1].id
                                         } else {
                                             null
                                         }
@@ -288,7 +302,17 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                     }
                                 }
 
-
+                            if (physicalFit != "") {
+                                val defaultIndex = physicalFitName.indexOf(profileType)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerPhysicallyFit.setSelection(defaultIndex)
+                                    physicalFitId = if (defaultIndex > 0) {
+                                        allFilterList.data.physicalFit[defaultIndex-1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
                             // Set Profile Type
                             val profileTypeName = mutableListOf("Select")
                             profileTypeName.addAll(allFilterList.data.profileType.map { it.name.toString() })
@@ -297,7 +321,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                 android.R.layout.simple_spinner_item,
                                 profileTypeName
                             )
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            profileTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                             binding.spinnerProfileType.adapter = profileTypeAdapter
                             binding.spinnerProfileType.onItemSelectedListener =
                                 object : AdapterView.OnItemSelectedListener {
@@ -307,11 +331,10 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        if (position > 0) {
-                                            profileTypeId =
-                                                allFilterList.data.profileType[position].id
+                                        profileTypeId = if (position > 0) {
+                                            allFilterList.data.profileType[position-1].id
                                         } else {
-                                            profileTypeId = null
+                                            null
                                         }
 
                                     }
@@ -321,6 +344,17 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                     }
                                 }
 
+                            if (profileType != "") {
+                                val defaultIndex = profileTypeName.indexOf(profileType)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerProfileType.setSelection(defaultIndex)
+                                    profileTypeId = if (defaultIndex > 0) {
+                                        allFilterList.data.profileType[defaultIndex-1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
 
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
@@ -362,7 +396,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            selectedStateId = stateList.data[position].id
+                                            selectedStateId = stateList.data[position-1].id
                                             getCityList(selectedStateId!!)
                                         } else {
                                             selectedStateId = null
@@ -397,7 +431,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
 
                             val cityNames = mutableListOf("Select")
-                               cityNames.addAll(cityList.data.map { it.city_name.toString() })
+                            cityNames.addAll(cityList.data.map { it.city_name.toString() })
                             val adapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -415,9 +449,9 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        if (position > 0){
-                                            selectCityId = cityList.data[position].id
-                                        }else{
+                                        if (position > 0) {
+                                            selectCityId = cityList.data[position-1].id
+                                        } else {
                                             selectCityId != null
                                         }
                                     }
@@ -435,15 +469,37 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
     }
 
-    fun alertErrorDialog(msg: String?) {
-        val alertErrorDialog = Dialog(requireActivity())
+    private fun openDatePicker(callback: (String) -> Unit) {
+        val calendar = Calendar.getInstance()
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH)
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+        val datePickerDialog = DatePickerDialog(
+            requireContext(),
+            { _, selectedYear, selectedMonth, selectedDay ->
+                val selectedDate = Calendar.getInstance()
+                selectedDate.set(selectedYear, selectedMonth, selectedDay)
+                val dateFormatter = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                val formattedDate = dateFormatter.format(selectedDate.time)
+                callback(formattedDate)
+            },
+            year,
+            month,
+            day
+        )
+
+        datePickerDialog.show()
+    }
+    fun  alertErrorDialog(msg:String?){
+        val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message", msg.toString())
+        Log.e("Error Message",msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
@@ -451,9 +507,9 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text = msg
+        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text=msg
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -462,8 +518,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
         alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         alertErrorDialog.show()
     }
-
-    private fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
+    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
@@ -471,14 +526,14 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                     val jsonObjectData: JsonObject = jsonObject.response!!
                     val status = jsonObjectData["success"].asBoolean
 
-                    if (status) {
+                    if (status){
                         return jsonObjectData
-                    } else {
+                    }else{
                         alertErrorDialog(jsonObjectData["message"].asString)
                     }
 
-                } catch (e: Exception) {
-                    alertErrorDialog(e.toString())
+                }catch (e:Exception){
+                    alertErrorDialog("Exception : $e")
                 }
 
             }

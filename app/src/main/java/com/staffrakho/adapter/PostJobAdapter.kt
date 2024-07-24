@@ -14,6 +14,7 @@ import com.staffrakho.dataModel.FamilyDataModel
 import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.dataModel.PopularCategoryList
 import com.staffrakho.dataModel.PostJobDataModel
+import com.staffrakho.dataModel.WorkExperienceDataModel
 import com.staffrakho.databinding.ItemCategoriesBinding
 import com.staffrakho.databinding.ItemPostJobBinding
 import com.staffrakho.utility.AppConstant
@@ -21,8 +22,20 @@ import com.staffrakho.utility.AppConstant
 
 class PostJobAdapter(
     private var dataList: ArrayList<MyJobs>,
-    var requireContext: Activity
+    var requireContext: Activity,
 ) : RecyclerView.Adapter<PostJobAdapter.Holder>() {
+
+    interface OnRequestAction {
+        fun editItem(item: MyJobs)
+        fun deleteItem(item: MyJobs)
+        fun viewItem(item: MyJobs)
+    }
+
+    private var listener: OnRequestAction? = null
+
+    fun setOnRequestAction(listener: OnRequestAction) {
+        this.listener = listener
+    }
 
     class Holder(val binding: ItemPostJobBinding) : RecyclerView.ViewHolder(binding.root) {
 
@@ -33,9 +46,9 @@ class PostJobAdapter(
             binding.jobType.text = dataItem.type
             binding.jobPosted.text = "Demo Posted Date"
 
-            if (dataItem.status == "0"){
+            if (dataItem.status == "0") {
                 binding.jobStatus.text = "Inactive"
-            }else{
+            } else {
                 binding.jobStatus.text = "Active"
             }
 
@@ -57,8 +70,8 @@ class PostJobAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = dataList[position]
 
-        holder.binding.btMenu.setOnClickListener{
-            openMenu(holder.binding.btMenu , dataItem)
+        holder.binding.btMenu.setOnClickListener {
+            openMenu(holder.binding.btMenu, dataItem)
         }
         holder.bind(dataItem, requireContext)
     }
@@ -67,28 +80,23 @@ class PostJobAdapter(
         val popupMenu = PopupMenu(requireContext, item)
 
 
-        popupMenu.menuInflater.inflate(R.menu.profile_menu, popupMenu.menu)
+        popupMenu.menuInflater.inflate(R.menu.job_menu, popupMenu.menu)
 
         popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
 
-            when(menuItem.itemId){
-                R.id.btView ->{
-                    Toast.makeText(requireContext, "View", Toast.LENGTH_SHORT).show()
-                }
-                R.id.btEdit ->{
-                    Toast.makeText(requireContext, "Edit", Toast.LENGTH_SHORT).show()
+            when (menuItem.itemId) {
+                R.id.btView -> {
+                    listener?.viewItem(dataItem)
                 }
 
-                R.id.btDelete ->{
-                    Toast.makeText(requireContext, "Delete", Toast.LENGTH_SHORT).show()
+                R.id.btEdit -> {
+                    listener?.editItem(dataItem)
+                }
+
+                R.id.btDelete -> {
+                    listener?.deleteItem(dataItem)
                 }
             }
-
-            Toast.makeText(
-                requireContext,
-                "You Clicked " + menuItem.title,
-                Toast.LENGTH_SHORT
-            ).show()
             true
         }
 

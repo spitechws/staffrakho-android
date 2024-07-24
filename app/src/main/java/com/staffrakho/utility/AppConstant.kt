@@ -15,6 +15,7 @@ object AppConstant {
     const val REGISTRATION_SCREEN = "registrationScreen"
     const val FORGET_PASSWORD_SCREEN = "forgetPasswordScreen"
     const val HOME_SCREEN = "homeScreen"
+    const val SCREEN = "Screen"
     const val JOB_APPLIED_SCREEN = "jobAppliedScreen"
     const val OTP = "otp"
 

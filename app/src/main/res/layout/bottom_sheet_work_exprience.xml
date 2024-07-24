@@ -282,7 +282,7 @@
                     android:paddingTop="@dimen/_7sdp"
                     android:paddingRight="@dimen/_40sdp"
                     android:paddingBottom="@dimen/_7sdp"
-                    android:text="Apply"
+                    android:text="Save"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_10ssp"

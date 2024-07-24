@@ -81,6 +81,13 @@
     <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">From Date<font color="#EE1D1D"> *</font></string>
     <string name="to_date">To Date<font color="#EE1D1D"> *</font></string>
+    <string name="company_name">Company Name<font color="#EE1D1D"> *</font></string>
+    <string name="contact_number">Contact Number<font color="#EE1D1D"> *</font></string>
+    <string name="business_type">Business Type<font color="#EE1D1D"> *</font></string>
+    <string name="floor">Floor<font color="#EE1D1D"> *</font></string>
+    <string name="company_look">Company Look<font color="#EE1D1D"> *</font></string>
+    <string name="from_time">From Time<font color="#EE1D1D"> *</font></string>
+    <string name="to_time">To Time<font color="#EE1D1D"> *</font></string>
 
 
 </resources>

@@ -88,11 +88,6 @@ class FamilyRelationAdapter(
                 }
             }
 
-            Toast.makeText(
-                requireContext,
-                "You Clicked " + menuItem.title,
-                Toast.LENGTH_SHORT
-            ).show()
             true
         }
 

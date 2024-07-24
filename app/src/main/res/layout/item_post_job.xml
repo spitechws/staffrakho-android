@@ -6,7 +6,7 @@
     android:layout_marginVertical="@dimen/_5sdp"
     app:cardCornerRadius="@dimen/_10sdp"
     app:cardElevation="@dimen/_5sdp"
-    app:contentPadding="@dimen/_5sdp">
+    app:contentPadding="@dimen/_8sdp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -39,6 +39,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="8 seconds ago"
+            android:layout_marginRight="@dimen/_10sdp"
             android:textAppearance="?attr/textAppearanceBody2"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toRightOf="parent" />
@@ -49,11 +50,11 @@
             android:layout_height="wrap_content"
             android:paddingLeft="@dimen/_10sdp"
             android:text="Inactive"
-            android:layout_marginBottom="@dimen/_5sdp"
+            android:layout_marginTop="@dimen/_5sdp"
             android:textColor="@color/screenBackground"
             android:textSize="@dimen/_8sdp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toRightOf="@id/jobType" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintLeft_toRightOf="@id/jobTitle" />
 
         <ImageView
             android:id="@+id/btMenu"

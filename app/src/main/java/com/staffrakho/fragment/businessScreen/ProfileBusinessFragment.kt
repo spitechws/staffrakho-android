@@ -26,7 +26,9 @@ import com.staffrakho.dataModel.FamilyList
 import com.staffrakho.dataModel.WorkExperienceDataModel
 import com.staffrakho.databinding.FragmentProfileBinding
 import com.staffrakho.databinding.FragmentProfileBusinessBinding
+import com.staffrakho.fragment.bottomSheetFilter.BottomSheetEmployerProfileEditDialog
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetFamilyMemberDialog
+import com.staffrakho.fragment.bottomSheetFilter.BottomSheetProfileEditDialog
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetWorkExperienceDialog
 import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
 import com.staffrakho.utility.AppConstant
@@ -108,7 +110,14 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
 
     override fun onClick(p0: View?) {
         when (p0!!.id) {
-            R.id.btDetails -> {
+
+
+            R.id.btEdit -> {
+                val bottomSheetFragment = BottomSheetEmployerProfileEditDialog()
+                bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
+            }
+
+            R.id.btDetails, -> {
                 showDetails()
             }
 

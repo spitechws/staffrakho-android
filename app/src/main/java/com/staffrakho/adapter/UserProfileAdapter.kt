@@ -31,11 +31,19 @@ class UserProfileAdapter(
 
             binding.tvUserName.text = dataItem.userName
 
-            if (dataItem.userImage == null) {
+            if (dataItem.userImage == null || dataItem.userImage == "")  {
                 binding.tvLogo.visibility = View.GONE
                 binding.tvDefalutImage.visibility = View.VISIBLE
 
-                binding.tvDefalutImage.text = dataItem.userName.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }
+                if (dataItem.userName != null){
+                    if (dataItem.userName.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.length >=2){
+                        binding.tvDefalutImage.text = dataItem.userName.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.substring(0, 2)
+                    }else{
+                        binding.tvDefalutImage.text = dataItem.userName.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }
+                    }
+                }else{
+                    binding.tvDefalutImage.text = ""
+                }
 
                 when (Random.nextInt(1, 11)) {
                     1 -> {

@@ -73,9 +73,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    val intent = Intent(requireContext(), IdentityActivity::class.java)
-                    startActivity(intent)
-                    requireActivity().finish()
+                    findNavController().navigate(R.id.openSignInScreen)
                 }
             }
 
@@ -138,9 +136,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btBack -> {
-                val intent = Intent(requireContext(), IdentityActivity::class.java)
-                startActivity(intent)
-                requireActivity().finish()
+                findNavController().navigate(R.id.openSignInScreen)
             }
 
             R.id.btRegisterAccount -> {

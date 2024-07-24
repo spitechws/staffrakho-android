@@ -9,7 +9,12 @@
         android:id="@+id/HomeScreen"
         android:name="com.staffrakho.fragment.businessScreen.EmployerHomeFragment"
         android:label="Home Screen"
-        tools:layout="@layout/fragment_employer_home" />
+        tools:layout="@layout/fragment_employer_home" >
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
+
+    </fragment>
 
 
     <fragment
@@ -19,12 +24,12 @@
         tools:layout="@layout/fragment_post_job">
 
         <action
-            android:id="@+id/openHomeScreen"
-            app:destination="@id/HomeScreen" />
+            android:id="@+id/openPostJobsScreen"
+            app:destination="@id/postJobScreen" />
 
         <action
-            android:id="@+id/openProfileScreen"
-            app:destination="@id/profileScreen" />
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
 
     </fragment>
 

@@ -104,7 +104,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding =
             FragmentProfileBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
@@ -136,7 +136,13 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         binding.btAddFamilyBackground.setOnClickListener(this)
 
         showPersonal()
-        getUserProfile(1)
+        val showScreen = try {
+            requireArguments().getInt(AppConstant.SCREEN)
+        } catch (e: Exception) {
+            1
+        }
+
+        getUserProfile(showScreen)
     }
 
     override fun onClick(v: View?) {
@@ -161,7 +167,16 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btEdit -> {
-                val bottomSheetFragment = BottomSheetProfileEditDialog()
+                val bottomSheetFragment = BottomSheetProfileEditDialog(
+                    binding.etDob.text.toString(),
+                    binding.etGender.text.toString(),
+                    binding.etSkill.text.toString(),
+                    binding.etTransport.text.toString(),
+                    binding.etPhysically.text.toString(),
+                    binding.etDisability.text.toString(),
+                    binding.etProfileType.text.toString(),
+                    binding.etBio.text.toString(),
+                )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
 
@@ -172,12 +187,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btAddFamilyBackground -> {
-                val bottomSheetFragment = BottomSheetFamilyMemberDialog(
-                    null,
-                    null,
-                    null,
-                    null,
-                )
+                val bottomSheetFragment = BottomSheetFamilyMemberDialog(null)
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
 
@@ -200,7 +210,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     }
 
     @SuppressLint("SetTextI18n")
-    private fun getUserProfile(showPage : Int) { // 1 - personal //2 - Professional
+    private fun getUserProfile(showPage: Int) { // 1 - personal //2 - Professional
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -246,19 +256,16 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
                             Glide.with(requireActivity())
                                 .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["avatar"].asString)
-                                .placeholder(R.drawable.demo_user)
-                                .into(binding.tvProfile)
+                                .placeholder(R.drawable.demo_user).into(binding.tvProfile)
 
                             val dataList = Gson().fromJson(
-                                jsonObjectData["data"].asJsonObject,
-                                FamilyList::class.java
+                                jsonObjectData["data"].asJsonObject, FamilyList::class.java
                             )
 
                             Log.e("Family Backgrounding", dataList.toString())
 
                             val workExperienceAdapter = WorkExprienceAdapter(
-                                dataList.workExperience,
-                                requireContext()
+                                dataList.workExperience, requireContext()
                             )
                             binding.workExprienceRecycleView.adapter = workExperienceAdapter
                             binding.workExprienceRecycleView.layoutManager =
@@ -268,24 +275,21 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 WorkExprienceAdapter.OnRequestAction {
 
                                 override fun editItem(item: WorkExperienceDataModel) {
-                                    val bottomSheetFragment =
-                                        BottomSheetWorkExperienceDialog(item)
+                                    val bottomSheetFragment = BottomSheetWorkExperienceDialog(item)
                                     bottomSheetFragment.show(
-                                        childFragmentManager,
-                                        bottomSheetFragment.tag
+                                        childFragmentManager, bottomSheetFragment.tag
                                     )
                                 }
 
                                 override fun deleteItem(item: WorkExperienceDataModel) {
-                                    deleteAccountAlertBox(1 , item.id)
+                                    deleteAccountAlertBox(1, item.id)
                                 }
 
                             })
 
 
                             val familyAdapter = FamilyRelationAdapter(
-                                dataList.family,
-                                requireContext()
+                                dataList.family, requireContext()
                             )
                             binding.familyBackgroundRecycleView.adapter = familyAdapter
 
@@ -296,26 +300,22 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 FamilyRelationAdapter.OnRequestAction {
                                 override fun editItem(item: FamilyDataModel) {
                                     val bottomSheetFragment = BottomSheetFamilyMemberDialog(
-                                        item.id,
-                                        item.name,
-                                        item.relation_name,
-                                        item.living_with_you
+                                        item,
                                     )
                                     bottomSheetFragment.show(
-                                        childFragmentManager,
-                                        bottomSheetFragment.tag
+                                        childFragmentManager, bottomSheetFragment.tag
                                     )
                                 }
 
                                 override fun deleteItem(item: FamilyDataModel) {
-                                    deleteAccountAlertBox(2 , item.id)
+                                    deleteAccountAlertBox(2, item.id)
                                 }
 
                             })
 
-                            if (showPage == 1){
+                            if (showPage == 1) {
                                 showPersonal()
-                            }else{
+                            } else {
                                 showProfessional()
                             }
 
@@ -331,14 +331,17 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     private fun deleteFamilyBackground(id: Int) {
         lifecycleScope.launch {
             jobSeekerViewModel.deleteFamilyMember(
-                sessionManager.getBearerToken(),
-                id
+                sessionManager.getBearerToken(), id
             ).observe(viewLifecycleOwner) { jsonObject ->
                 val jsonObjectData = checkResponse(jsonObject)
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        Toast.makeText(requireContext(), "Family Background Deleted Successfully", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            requireContext(),
+                            "Family Background Deleted Successfully",
+                            Toast.LENGTH_SHORT
+                        ).show()
                         getUserProfile(2)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
@@ -353,14 +356,17 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     private fun deleteWorkExperience(id: Int) {
         lifecycleScope.launch {
             jobSeekerViewModel.deleteWorkExperience(
-                sessionManager.getBearerToken(),
-                id
+                sessionManager.getBearerToken(), id
             ).observe(viewLifecycleOwner) { jsonObject ->
                 val jsonObjectData = checkResponse(jsonObject)
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        Toast.makeText(requireContext(), "Work Experience Deleted Successfully", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            requireContext(),
+                            "Work Experience Deleted Successfully",
+                            Toast.LENGTH_SHORT
+                        ).show()
                         getUserProfile(2)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
@@ -402,7 +408,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
     @Deprecated("Deprecated in Java")
     override fun onRequestPermissionsResult(
-        requestCode: Int, permissions: Array<String>, grantResults: IntArray
+        requestCode: Int, permissions: Array<String>, grantResults: IntArray,
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 1 && grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
@@ -414,28 +420,16 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
     // this function is used for open the camera
     private fun cameraIntent() {
-        ImagePicker.with(this)
-            .crop(150f, 150f)
-            .cameraOnly()
-            .compress(1024)
-            .maxResultSize(
-                1080,
-                1080
-            )
-            .start()
+        ImagePicker.with(this).crop(150f, 150f).cameraOnly().compress(1024).maxResultSize(
+            1080, 1080
+        ).start()
     }
 
     // this function is used for open the gallery
     private fun galleryIntent() {
-        ImagePicker.with(this)
-            .crop(150f, 150f)
-            .galleryOnly()
-            .compress(1024)
-            .maxResultSize(
-                1080,
-                1080
-            )
-            .start()
+        ImagePicker.with(this).crop(150f, 150f).galleryOnly().compress(1024).maxResultSize(
+            1080, 1080
+        ).start()
     }
 
     @Deprecated("Deprecated in Java")
@@ -471,17 +465,13 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
         lifecycleScope.launch {
             jobSeekerViewModel.updateProfilePicture(
-                sessionManager.getBearerToken(),
-                imagePart
+                sessionManager.getBearerToken(), imagePart
             ).observe(viewLifecycleOwner) { jsonObject ->
                 val jsonObjectData = checkResponse(jsonObject)
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        Glide.with(requireActivity())
-                            .load(image)
-                            .into(binding.tvProfile)
-
+                        Glide.with(requireActivity()).load(image).into(binding.tvProfile)
                         alertErrorDialog(jsonObjectData["message"].asString)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
@@ -500,13 +490,15 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
         lifecycleScope.launch {
             jobSeekerViewModel.updateResume(
-                sessionManager.getBearerToken(),
-                pdfPart
+                sessionManager.getBearerToken(), pdfPart
             ).observe(viewLifecycleOwner) { jsonObject ->
                 val jsonObjectData = checkResponse(jsonObject)
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
+                        Toast.makeText(
+                            requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT
+                        ).show()
                         getUserProfile(2)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
@@ -520,6 +512,9 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
     @SuppressLint("IntentReset")
     private fun openPdf(url: String) {
+
+        Log.e("Resume url", url)
+
         val intent = Intent(Intent.ACTION_VIEW).apply {
             data = Uri.parse(url)
             type = "application/pdf"
@@ -557,9 +552,9 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         val btNo: TextView = deleteAccountDialog.findViewById(R.id.no)
         val title: TextView = deleteAccountDialog.findViewById(R.id.title)
 
-        if (work == 1){
+        if (work == 1) {
             title.text = "Are you want to delete this work experience"
-        }else{
+        } else {
             title.text = "Are you want to delete this family background"
         }
 
@@ -572,9 +567,9 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
             if (!isNetworkAvailable()) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
-                if (work == 1){
+                if (work == 1) {
                     deleteWorkExperience(id)
-                }else{
+                } else {
                     deleteFamilyBackground(id)
                 }
             }

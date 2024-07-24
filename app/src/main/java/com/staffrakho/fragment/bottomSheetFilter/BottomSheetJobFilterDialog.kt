@@ -32,6 +32,7 @@ import com.staffrakho.databinding.BottomSheetFilterBinding
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.staffrakho.utility.AppConstant
+import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import kotlinx.coroutines.launch
 
@@ -41,7 +42,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
-
+    
 
     private var categoryId: String? = null
     private var subCategoryId: String? = null
@@ -90,7 +91,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
-
+       
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
@@ -157,10 +158,10 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        if (position > 0) {
-                                            jobType = allFilterList.data.jobType[position].id
+                                        jobType = if (position > 0) {
+                                            allFilterList.data.jobType[position-1].id
                                         } else {
-                                            jobType = null
+                                            null
                                         }
 
                                     }
@@ -213,8 +214,8 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            categoryId = categoryList.data[position].id
-                                            getSubCategoryList(categoryList.data[position].id)
+                                            categoryId = categoryList.data[position-1].id
+                                            getSubCategoryList(categoryList.data[position-1].id)
                                         } else {
                                             categoryId = null
                                         }
@@ -270,7 +271,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         id: Long,
                                     ) {
                                         subCategoryId = if (position > 0) {
-                                            subCategoryList.data[position].id
+                                            subCategoryList.data[position-1].id
                                         }else{
                                             null
                                         }
@@ -324,7 +325,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            stateId = stateList.data[position].id
+                                            stateId = stateList.data[position-1].id
                                             getCityList(stateId!!)
                                         } else {
                                             stateId = null
@@ -377,11 +378,11 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        if (position > 0) {
-                                            cityId = cityList.data[position].id
+                                        cityId = if (position > 0) {
+                                            cityList.data[position-1].id
 
                                         } else {
-                                            cityId = null
+                                            null
                                         }
                                     }
 
@@ -398,35 +399,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
-    fun alertErrorDialog(msg: String?) {
-        val alertErrorDialog = Dialog(requireActivity())
-        alertErrorDialog.setCancelable(false)
-        alertErrorDialog.setContentView(R.layout.alertbox_error)
-
-        val layoutParams = WindowManager.LayoutParams()
-        layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
-
-        Log.e("Error Message", msg.toString())
-        alertErrorDialog.window!!.setLayout(
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.WRAP_CONTENT
-        )
-
-        alertErrorDialog.window!!.attributes = layoutParams
-
-        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text = msg
-
-        btnOk.setOnClickListener {
-            alertErrorDialog.dismiss()
-        }
-
-        alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertErrorDialog.show()
-    }
-
-    private fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
+    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
@@ -434,14 +407,14 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                     val jsonObjectData: JsonObject = jsonObject.response!!
                     val status = jsonObjectData["success"].asBoolean
 
-                    if (status) {
+                    if (status){
                         return jsonObjectData
-                    } else {
+                    }else{
                         alertErrorDialog(jsonObjectData["message"].asString)
                     }
 
-                } catch (e: Exception) {
-                    alertErrorDialog(e.toString())
+                }catch (e:Exception){
+                    alertErrorDialog("Exception : $e")
                 }
 
             }
@@ -449,6 +422,33 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
             alertErrorDialog(jsonObject.message)
         }
         return null
+    }
+    fun  alertErrorDialog(msg:String?){
+        val alertErrorDialog= Dialog(requireActivity())
+        alertErrorDialog.setCancelable(false)
+        alertErrorDialog.setContentView(R.layout.alertbox_error)
+
+        val layoutParams = WindowManager.LayoutParams()
+        layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
+
+        Log.e("Error Message",msg.toString())
+        alertErrorDialog.window!!.setLayout(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.WRAP_CONTENT
+        )
+
+        alertErrorDialog.window!!.attributes = layoutParams
+
+        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text=msg
+
+        btnOk.setOnClickListener {
+            alertErrorDialog.dismiss()
+        }
+
+        alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertErrorDialog.show()
     }
 
 }
