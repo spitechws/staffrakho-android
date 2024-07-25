@@ -88,6 +88,14 @@
     <string name="company_look">Company Look<font color="#EE1D1D"> *</font></string>
     <string name="from_time">From Time<font color="#EE1D1D"> *</font></string>
     <string name="to_time">To Time<font color="#EE1D1D"> *</font></string>
+    <string name="company_store_name">Company/Store Name<font color="#EE1D1D"> *</font></string>
+    <string name="type_of_business">Type of Business<font color="#EE1D1D"> *</font></string>
+    <string name="opening_hours">Opening Hours<font color="#EE1D1D"> *</font></string>
+    <string name="contact_no">Contact No<font color="#EE1D1D"> *</font></string>
+    <string name="opening_days">Opening Days<font color="#EE1D1D"> *</font></string>
+    <string name="number_of_floor">Number of Floor<font color="#EE1D1D"> *</font></string>
+    <string name="working_hours_boys">Working Hours Boys<font color="#EE1D1D"> *</font></string>
+    <string name="working_hours_girls">Working Hours Girls<font color="#EE1D1D"> *</font></string>
 
 
 </resources>

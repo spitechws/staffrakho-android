@@ -42,7 +42,7 @@ class JobsListAdapter(
             binding.tvSalary.text = dataItem.salary
             binding.jobType.text = dataItem.type
 
-            if (dataItem.type != null){
+            if (dataItem.type != null) {
                 if (dataItem.type.lowercase() == "fulltime") {
                     binding.jobType.setBackgroundResource(R.drawable.btdark_blue_bg)
                     binding.jobType.setTextColor(requireContext.resources.getColor(R.color.white))
@@ -63,13 +63,18 @@ class JobsListAdapter(
                 binding.tvLogo.visibility = View.GONE
                 binding.tvDefalutImage.visibility = View.VISIBLE
 
-                if (dataItem.company_name != null){
-                    if (dataItem.company_name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.length >=2){
-                        binding.tvDefalutImage.text = dataItem.company_name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.substring(0, 2)
-                    }else{
-                        binding.tvDefalutImage.text = dataItem.company_name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }
+                if (dataItem.company_name != null) {
+                    if (dataItem.company_name.split(" ").filter { it.isNotEmpty() }
+                            .joinToString("") { it[0].uppercase() }.length >= 2) {
+                        binding.tvDefalutImage.text =
+                            dataItem.company_name.split(" ").filter { it.isNotEmpty() }
+                                .joinToString("") { it[0].uppercase() }.substring(0, 2)
+                    } else {
+                        binding.tvDefalutImage.text =
+                            dataItem.company_name.split(" ").filter { it.isNotEmpty() }
+                                .joinToString("") { it[0].uppercase() }
                     }
-                }else{
+                } else {
                     binding.tvDefalutImage.text = ""
                 }
 

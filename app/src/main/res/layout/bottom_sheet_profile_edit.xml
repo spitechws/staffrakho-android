@@ -285,14 +285,21 @@
             android:text="Any Disability"
             android:textColor="@color/lightTextColor" />
 
-        <EditText
-            android:id="@+id/etDisability"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:background="@drawable/editext_bg">
+
+            <Spinner
+                android:id="@+id/spinnerDisability"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/_10sdp" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -363,11 +370,9 @@
                     android:layout_marginRight="@dimen/_5sdp"
                     android:background="@drawable/btdark_blue_bg"
                     android:fontFamily="@font/subhead_text"
-                    android:paddingLeft="@dimen/_40sdp"
                     android:paddingTop="@dimen/_7sdp"
-                    android:paddingRight="@dimen/_40sdp"
                     android:paddingBottom="@dimen/_7sdp"
-                    android:text="Apply"
+                    android:text="Update"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_10ssp"

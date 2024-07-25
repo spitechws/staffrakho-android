@@ -31,13 +31,11 @@ class DashboardCounterAdapter(
             binding.tvLable.text = dataItem.label
         }
 
-
         private fun calculateTimeDifference(timeString: String): String {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val instant = Instant.parse(timeString)
                 val givenTime = instant.atZone(ZoneId.systemDefault())
                 val currentTime = ZonedDateTime.now()
-
                 val minutesDifference = ChronoUnit.MINUTES.between(givenTime, currentTime)
 
                 return when {

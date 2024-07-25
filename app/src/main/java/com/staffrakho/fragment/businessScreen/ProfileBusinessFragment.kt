@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
@@ -79,6 +80,8 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
 
+        binding.btBack.setOnClickListener(this)
+        binding.btEdit.setOnClickListener(this)
         binding.btDetails.setOnClickListener(this)
         binding.btPhotos.setOnClickListener(this)
         binding.btProfileUpload.setOnClickListener(this)
@@ -111,6 +114,9 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(p0: View?) {
         when (p0!!.id) {
 
+            R.id.btBack ->{
+                findNavController().navigate(R.id.openMenuScreen)
+            }
 
             R.id.btEdit -> {
                 val bottomSheetFragment = BottomSheetEmployerProfileEditDialog()
@@ -430,7 +436,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             .load(image)
                             .into(binding.tvProfile)
 
-                        alertErrorDialog(jsonObjectData["message"].asString)
+                        Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -461,7 +467,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             .load(image)
                             .into(binding.tvBannerImage)
 
-                        alertErrorDialog(jsonObjectData["message"].asString)
+                        Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -518,7 +524,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             }
                         }
 
-                        alertErrorDialog(jsonObjectData["message"].asString)
+                        Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -574,7 +580,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             }
                         }
 
-                        alertErrorDialog(jsonObjectData["message"].asString)
+                        Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }

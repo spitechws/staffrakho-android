@@ -48,8 +48,11 @@ class MessageFragment : BaseFragment() {
             binding.notificationRefresh.isRefreshing = false
         }
 
-        binding.notificationRecyclerView.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        binding.btBack.setOnClickListener(){
+            findNavController().navigate(R.id.openHomeScreen)
+        }
 
+        binding.notificationRecyclerView.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         binding.notificationRecyclerView.adapter = NotificationAdapter(getNotification(), requireActivity())
     }
 
