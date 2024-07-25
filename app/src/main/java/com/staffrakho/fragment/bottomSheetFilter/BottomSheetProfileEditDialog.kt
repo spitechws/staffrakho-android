@@ -42,11 +42,15 @@ class BottomSheetProfileEditDialog(
     private val dob : String,
     val gender : String,
     private val skill : String,
-    val transportFacility : String,
-    val physicalFit : String,
+    private val transportFacility : String,
+    private val physicalFit : String,
     private val disability : String,
-    val profileType : String,
+    private val profileType : String,
     private val about : String,
+    private val state : String,
+    private val city : String,
+    private val address : String,
+    private val zip : String,
     ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetProfileEditBinding
@@ -59,6 +63,7 @@ class BottomSheetProfileEditDialog(
     var physicalFitId: String? = null
     var selectedStateId: String? = null
     var selectCityId: String? = null
+    var selectedDesbilityId: String? = null
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -107,12 +112,61 @@ class BottomSheetProfileEditDialog(
         binding.btnClose.setOnClickListener(this)
 
         binding.tvDate.text = dob
-        binding.etDisability.setText(disability)
         binding.etSkill.setText(skill)
         binding.etBio.setText(about)
+        binding.etAddress.setText(address)
+        binding.etZip.setText(zip)
+
+        val disabilityList = ArrayList<String>()
+        disabilityList.add("Select")
+        disabilityList.add("Yes")
+        disabilityList.add("No")
+
+        val disabilityListAdapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            disabilityList
+        )
+        disabilityListAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerDisability.adapter = disabilityListAdapter
+        binding.spinnerDisability.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(
+                    parent: AdapterView<*>,
+                    view: View?,
+                    position: Int,
+                    id: Long,
+                ) {
+                    selectedDesbilityId = if (position > 0) {
+                        disabilityList[position]
+                    } else {
+                        null
+                    }
+
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>) {
+                    // Do nothing
+                }
+            }
+
+        if (disability != "") {
+            val defaultIndex = disabilityList.indexOf(disability)
+            if (defaultIndex != -1) {
+                binding.spinnerDisability.setSelection(defaultIndex)
+                selectedDesbilityId = if (defaultIndex > 0) {
+                    disabilityList[defaultIndex]
+                } else {
+                    null
+                }
+            }
+        }
+
+
 
         getAllFilterList()
         getStateList()
+
     }
 
 
@@ -156,7 +210,7 @@ class BottomSheetProfileEditDialog(
                 binding.etSkill.text.toString(),
                 selectedTransportId,
                 physicalFitId,
-                binding.etDisability.text.toString(),
+                selectedDesbilityId,
                 profileTypeId,
                 binding.etBio.text.toString()
             )
@@ -178,7 +232,6 @@ class BottomSheetProfileEditDialog(
 
     private fun  getAllFilterList() {
         lifecycleScope.launch {
-
             jobSeekerViewModel.getAllFilterList(sessionManager.getBearerToken())
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
@@ -303,7 +356,7 @@ class BottomSheetProfileEditDialog(
                                 }
 
                             if (physicalFit != "") {
-                                val defaultIndex = physicalFitName.indexOf(profileType)
+                                val defaultIndex = physicalFitName.indexOf(physicalFit)
                                 if (defaultIndex != -1) {
                                     binding.spinnerPhysicallyFit.setSelection(defaultIndex)
                                     physicalFitId = if (defaultIndex > 0) {
@@ -313,6 +366,7 @@ class BottomSheetProfileEditDialog(
                                     }
                                 }
                             }
+
                             // Set Profile Type
                             val profileTypeName = mutableListOf("Select")
                             profileTypeName.addAll(allFilterList.data.profileType.map { it.name.toString() })
@@ -366,6 +420,7 @@ class BottomSheetProfileEditDialog(
     }
 
     private fun getStateList() {
+        var start = 0
         lifecycleScope.launch {
 
             jobSeekerViewModel.getStateList(sessionManager.getBearerToken())
@@ -397,7 +452,12 @@ class BottomSheetProfileEditDialog(
                                     ) {
                                         if (position > 0) {
                                             selectedStateId = stateList.data[position-1].id
-                                            getCityList(selectedStateId!!)
+                                            if (start == 0){
+                                                start = 1
+                                                getCityList(stateList.data[position-1].id, 1)
+                                            }else{
+                                                getCityList(stateList.data[position-1].id , 0)
+                                            }
                                         } else {
                                             selectedStateId = null
                                         }
@@ -407,6 +467,18 @@ class BottomSheetProfileEditDialog(
                                         // Do nothing
                                     }
                                 }
+
+                            if (state != "") {
+                                val defaultIndex = stateNames.indexOf(state)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerState.setSelection(defaultIndex)
+                                    selectedStateId = if (defaultIndex > 0) {
+                                        stateList.data[defaultIndex-1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
                         }
@@ -416,7 +488,7 @@ class BottomSheetProfileEditDialog(
 
     }
 
-    private fun getCityList(stateId: String) {
+    private fun getCityList(stateId: String , start : Int) {
         lifecycleScope.launch {
 
             Log.e("State Id", stateId)
@@ -460,6 +532,23 @@ class BottomSheetProfileEditDialog(
                                         // Do nothing
                                     }
                                 }
+
+                            if (city != "" && start == 1) {
+                                Log.e("city" ,city)
+                                Log.e("Sub Category List",cityNames.toString())
+
+                                val defaultIndex = cityNames.indexOf(city)
+                                Log.e("Position",defaultIndex.toString())
+                                if (defaultIndex != -1) {
+                                    binding.spinnerCity.setSelection(defaultIndex)
+                                    selectCityId = if (defaultIndex > 0) {
+                                        cityList.data[defaultIndex-1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
+
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
                         }

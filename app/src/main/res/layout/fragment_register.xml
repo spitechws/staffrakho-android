@@ -326,7 +326,7 @@
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
-                    android:hint="yyyy-mm-ddd"
+                    android:hint="yyyy-mm-dd"
                     android:inputType="date"
                     android:singleLine="true"
                     android:textColor="@color/black"

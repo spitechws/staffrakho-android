@@ -144,7 +144,7 @@
                 android:layout_height="match_parent"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:orientation="vertical"
-                android:visibility="gone">
+                android:visibility="visible">
 
 
                 <TextView
@@ -152,7 +152,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="Company/Store Name"
+                    android:text="@string/company_store_name"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -168,7 +168,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="Address"
+                    android:text="@string/address"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -184,7 +184,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="Type of Business"
+                    android:text="@string/type_of_business"
                     android:textColor="@color/lightTextColor" />
 
 
@@ -202,7 +202,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="Opening Hours"
+                    android:text="@string/opening_hours"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -218,7 +218,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="Contact No"
+                    android:text="@string/contact_no"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -235,7 +235,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="Opening Days"
+                    android:text="@string/opening_days"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -252,7 +252,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="Number of Floor"
+                    android:text="@string/number_of_floor"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -269,7 +269,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="Working Hours Boys"
+                    android:text="@string/working_hours_boys"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -285,7 +285,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="Working Hours Girls"
+                    android:text="@string/working_hours_girls"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -302,7 +302,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="Company Look"
+                    android:text="@string/company_look"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -340,7 +340,7 @@
                 android:paddingBottom="@dimen/_50sdp"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:orientation="vertical"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"

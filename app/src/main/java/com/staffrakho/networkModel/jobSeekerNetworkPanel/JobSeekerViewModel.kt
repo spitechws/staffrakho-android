@@ -32,7 +32,7 @@ class JobSeekerViewModel : ViewModel() {
         skills: String,
         transportFacility: String?,
         physicallyFit: String?,
-        disability: String,
+        disability: String?,
         profileType: String?,
         bio: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {

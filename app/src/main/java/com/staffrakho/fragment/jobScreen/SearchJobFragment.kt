@@ -74,6 +74,9 @@ class SearchJobFragment : BaseFragment() {
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
+        binding.btBack.setOnClickListener(){
+            findNavController().navigate(R.id.openHomeScreen)
+        }
         findMoreJobs()
     }
 
