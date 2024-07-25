@@ -139,7 +139,7 @@ class ApiInterface {
         skills: String,
         transportFacility: String?,
         physicallyFit: String?,
-        disability: String,
+        disability: String?,
         profileType: String?,
         bio: String,
     ): Call<JsonObject?> {
@@ -590,7 +590,7 @@ interface ApiRequest {
         @Field("skills") skills: String,
         @Field("transport_facility") transportFacility: String?,
         @Field("physically_fit") physicallyFit: String?,
-        @Field("disability") disability: String,
+        @Field("disability") disability: String?,
         @Field("profile_type") profileType: String?,
         @Field("bio") bio: String,
     ): Call<JsonObject?>

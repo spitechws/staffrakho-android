@@ -29,6 +29,7 @@ object AppConstant {
     const val CITY_ID = "cityId"
     const val TERM_AND_CONDITION = "termAndCondition"
     const val PRIVACY_AND_POLICY = "privacyAndPolicy"
+    const val PDF_URL = "pdfUrl"
     const val ABOUT_US = "aboutUs"
     const val CONTACT_US = "contactUS"
 

@@ -43,7 +43,6 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
     private lateinit var employerViewModel: EmployerViewModel
 
 
-
     var selectBusinessTypeId: String? = null
     var companyLookId: String? = null
     var selectedFloorId: String? = null

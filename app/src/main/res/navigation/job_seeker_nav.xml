@@ -68,7 +68,7 @@
             android:id="@+id/openCMSScreen"
             app:destination="@id/CMSScreen" />
 
-         <action
+        <action
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
 
@@ -125,6 +125,9 @@
         <action
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
+        <action
+            android:id="@+id/openPDFScreen"
+            app:destination="@id/PDFScreen" />
 
     </fragment>
 
@@ -136,6 +139,18 @@
         <action
             android:id="@+id/openMenuScreen"
             app:destination="@id/menuScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/PDFScreen"
+        android:name="com.staffrakho.fragment.commonScreen.PdfViewerFragment"
+        android:label="PDF Screen"
+        tools:layout="@layout/fragment_pdf_viewer">
+
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
 
     </fragment>
 

@@ -58,6 +58,10 @@ class AppliedJobFragment : BaseFragment() {
             binding.appliedJobRefresh.isRefreshing = false
         }
 
+        binding.btBack.setOnClickListener(){
+            findNavController().navigate(R.id.openHomeScreen)
+        }
+
         getAppliedJob()
 
     }

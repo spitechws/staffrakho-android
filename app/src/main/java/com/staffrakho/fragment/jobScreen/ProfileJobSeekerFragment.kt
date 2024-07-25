@@ -3,6 +3,7 @@ package com.staffrakho.fragment.jobScreen
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.ContentResolver
+import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -11,6 +12,7 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
+import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.util.Log
 import android.view.LayoutInflater
@@ -50,6 +52,7 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
 import java.io.FileOutputStream
+import java.io.InputStream
 
 
 class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
@@ -58,6 +61,10 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     private lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
     private var resumeUrl: String = ""
+    private var state : String = ""
+    private var city : String = ""
+    private var address : String = ""
+    private var zip : String = ""
 
     private val resultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -68,7 +75,9 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 val pdfUri: Uri? = data.data!!
                 Log.e("PDF", pdfUri.toString())
                 if (pdfUri != null) {
-                    val pdfFile = getFileFromUri(pdfUri, requireContext().contentResolver)
+                    val pdfFile = getFileFromUri(requireContext() , pdfUri)
+                    Log.e("Pdf File ",pdfFile!!.name.toString())
+                    Log.e("Pdf File Path ", pdfFile.path.toString())
                     updateResume(pdfFile)
                 } else {
                     Log.e("PDF", "No PDF selected")
@@ -80,28 +89,18 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
-    @SuppressLint("Range")
-    fun getFileFromUri(uri: Uri, contentResolver: ContentResolver): File? {
-        val cursor: Cursor? = contentResolver.query(uri, null, null, null, null, null)
-        cursor?.use { it ->
-            it.moveToFirst()
-            it.getString(it.getColumnIndex(OpenableColumns.DISPLAY_NAME))
-            val file = File.createTempFile("temp", null)
-            val outputStream = FileOutputStream(file)
-            val inputStream = contentResolver.openInputStream(uri)
-            inputStream?.use { input ->
-                val buffer = ByteArray(4 * 1024)
-                var read: Int
-                while (input.read(buffer).also { read = it } != -1) {
-                    outputStream.write(buffer, 0, read)
-                }
-                outputStream.flush()
+    private fun getFileFromUri(context: Context, uri: Uri): File? {
+        val inputStream: InputStream? = context.contentResolver.openInputStream(uri)
+        inputStream?.let {
+            val tempFile = File(context.cacheDir, "tempFile.pdf")
+            FileOutputStream(tempFile).use { outputStream ->
+                inputStream.copyTo(outputStream)
             }
-            return file
+            inputStream.close()
+            return tempFile
         }
         return null
     }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
@@ -162,7 +161,10 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
             R.id.btDownload -> {
                 if (binding.btDownload.text != "Upload") {
-                    openPdf(resumeUrl)
+                    val bundle = Bundle()
+                    bundle.putString(AppConstant.PDF_URL,resumeUrl)
+                    findNavController().navigate(R.id.openPDFScreen,bundle)
+                     // openPdf(resumeUrl)
                 }
             }
 
@@ -176,6 +178,10 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     binding.etDisability.text.toString(),
                     binding.etProfileType.text.toString(),
                     binding.etBio.text.toString(),
+                    state,
+                    city,
+                    address,
+                    zip,
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
@@ -206,6 +212,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
             type = "application/pdf"
             addCategory(Intent.CATEGORY_OPENABLE)
         }
+        Intent.createChooser(intent, "Select PDF")
         resultLauncher.launch(intent)
     }
 
@@ -243,6 +250,12 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 jsonObjectData["data"].asJsonObject["profile_type"].asString
                             binding.etDisability.text =
                                 jsonObjectData["data"].asJsonObject["disability"].asString
+
+                            state = jsonObjectData["data"].asJsonObject["state_name"].asString
+                            city = jsonObjectData["data"].asJsonObject["city_name"].asString
+                            address = jsonObjectData["data"].asJsonObject["address"].asString
+                            zip = jsonObjectData["data"].asJsonObject["zip"].asString
+
 
                             resumeUrl =
                                 AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["resume"].asString
@@ -472,7 +485,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 if (jsonObjectData != null) {
                     try {
                         Glide.with(requireActivity()).load(image).into(binding.tvProfile)
-                        alertErrorDialog(jsonObjectData["message"].asString)
+                        Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -483,7 +496,8 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun updateResume(pdf: File?) {
-        val pdfRequestBody = pdf?.asRequestBody("application/octet-stream".toMediaType())
+        val pdfRequestBody = pdf?.asRequestBody("application/pdf".toMediaType())
+
         val pdfPart = pdfRequestBody?.let {
             MultipartBody.Part.createFormData("resume", pdf.name, it)
         }

@@ -23,6 +23,7 @@ import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import kotlinx.coroutines.launch
+import kotlin.random.Random
 
 
 class JobDetailsFragment : BaseFragment() {
@@ -33,7 +34,7 @@ class JobDetailsFragment : BaseFragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = FragmentJobDetailsBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -53,13 +54,9 @@ class JobDetailsFragment : BaseFragment() {
                 override fun handleOnBackPressed() {
                     if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.HOME_SCREEN) {
                         findNavController().navigate(R.id.openHomeScreen)
-                    } else if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.JOB_APPLIED_SCREEN) {
+                    }else {
                         findNavController().navigate(R.id.openAppliedJobScreen)
-                    } else {
-                        Toast.makeText(requireContext(), "Path Not Found", Toast.LENGTH_SHORT)
-                            .show()
                     }
-
                 }
             }
 
@@ -74,6 +71,13 @@ class JobDetailsFragment : BaseFragment() {
         setScreen(jobDetails)
 
 
+        binding.btBack.setOnClickListener(){
+            if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.HOME_SCREEN) {
+                findNavController().navigate(R.id.openHomeScreen)
+            }else {
+                findNavController().navigate(R.id.openAppliedJobScreen)
+            }
+        }
     }
 
     private fun setScreen(dataItem: JobList) {
@@ -82,11 +86,106 @@ class JobDetailsFragment : BaseFragment() {
         binding.tvLocation.text = dataItem.address
         binding.tvSalary.text = dataItem.salary
 
-        Glide.with(requireActivity())
-            .load(dataItem.company_logo)
-            .placeholder(R.drawable.demo_user)
-            .into(binding.tvProfile)
+        if (dataItem.company_logo == null || dataItem.company_logo == "") {
+            binding.tvLogo.visibility = View.GONE
+            binding.tvDefalutImage.visibility = View.VISIBLE
 
+            if (dataItem.company_name != null) {
+                if (dataItem.company_name.split(" ").filter { it.isNotEmpty() }
+                        .joinToString("") { it[0].uppercase() }.length >= 2) {
+                    binding.tvDefalutImage.text =
+                        dataItem.company_name.split(" ").filter { it.isNotEmpty() }
+                            .joinToString("") { it[0].uppercase() }.substring(0, 2)
+                } else {
+                    binding.tvDefalutImage.text =
+                        dataItem.company_name.split(" ").filter { it.isNotEmpty() }
+                            .joinToString("") { it[0].uppercase() }
+                }
+            } else {
+                binding.tvDefalutImage.text = ""
+            }
+
+            when (Random.nextInt(1, 11)) {
+                1 -> {
+                    binding.tvDefalutImage.setBackgroundColor(
+                        resources.getColor(
+                            R.color.bgColor1
+                        )
+                    )
+                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor1))
+                }
+
+                2 -> {
+                    binding.tvDefalutImage.setBackgroundColor(
+                        resources.getColor(
+                            R.color.bgColor2
+                        )
+                    )
+                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor2))
+                }
+
+                3 -> {
+                    binding.tvDefalutImage.setBackgroundColor(
+                        resources.getColor(
+                            R.color.bgColor3
+                        )
+                    )
+                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor3))
+                }
+
+                4 -> {
+                    binding.tvDefalutImage.setBackgroundColor(
+                        resources.getColor(
+                            R.color.bgColor4
+                        )
+                    )
+                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor4))
+                }
+
+                5 -> {
+                    binding.tvDefalutImage.setBackgroundColor(
+                        resources.getColor(
+                            R.color.bgColor5
+                        )
+                    )
+                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor5))
+                }
+
+                6 -> {
+                    binding.tvDefalutImage.setBackgroundColor(
+                        resources.getColor(
+                            R.color.bgColor6
+                        )
+                    )
+                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor6))
+                }
+
+                7 -> {
+                    binding.tvDefalutImage.setBackgroundColor(
+                        resources.getColor(
+                            R.color.bgColor7
+                        )
+                    )
+                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor7))
+                }
+
+                else -> {
+                    binding.tvDefalutImage.setBackgroundColor(
+                        resources.getColor(
+                            R.color.bgColor8
+                        )
+                    )
+                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor8))
+                }
+            }
+
+        } else {
+            binding.tvLogo.visibility = View.VISIBLE
+            binding.tvDefalutImage.visibility = View.GONE
+
+            Glide.with(requireActivity()).load(AppConstant.MEDIA_BASE_URL + dataItem.company_logo)
+                .into(binding.tvLogo)
+        }
 
         if (dataItem.already_applied == "0") {
             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
@@ -131,13 +230,13 @@ class JobDetailsFragment : BaseFragment() {
                 .observe(viewLifecycleOwner) { jsonObject ->
                     binding.tvProgressBar.visibility = View.GONE
                     val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null){
+                    if (jsonObjectData != null) {
                         try {
                             binding.btStatus.setBackgroundResource(R.color.white)
                             binding.btStatus.setTextColor(resources.getColor(R.color.blueTextColor))
                             binding.btStatus.text = "Applied"
-                            alertErrorDialog(jsonObjectData["message"].asString)
-                        }catch (e :Exception){
+                            Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
+                        } catch (e: Exception) {
                             alertErrorDialog(e.message)
                         }
                     }

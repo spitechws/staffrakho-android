@@ -63,6 +63,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         binding.btDeleteAccount.setOnClickListener(this)
         binding.btContactUs.setOnClickListener(this)
         binding.btLogOut.setOnClickListener(this)
+        binding.btBack.setOnClickListener(this)
 
     }
 
@@ -70,6 +71,10 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(view: View?) {
 
         when (view!!.id) {
+
+            R.id.btBack ->{
+                findNavController().navigate(R.id.openHomeScreen)
+            }
 
             R.id.btMyProfile -> {
                 findNavController().navigate(R.id.openProfileScreen)

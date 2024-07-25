@@ -144,7 +144,7 @@
                 android:layout_height="match_parent"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:orientation="vertical"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -656,7 +656,7 @@
                 android:layout_marginTop="@dimen/_20sdp"
                 android:layout_marginBottom="@dimen/_20sdp"
                 android:orientation="vertical"
-                android:visibility="gone">
+                android:visibility="visible">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -758,6 +758,7 @@
                     android:id="@+id/workExprienceRecycleView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
                     tools:itemCount="1"
                     tools:listitem="@layout/item_work_exprience" />
 
@@ -795,6 +796,7 @@
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/familyBackgroundRecycleView"
                     android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_5sdp"
                     android:layout_height="wrap_content"
                     tools:itemCount="5"
                     tools:listitem="@layout/item_familly_background" />
