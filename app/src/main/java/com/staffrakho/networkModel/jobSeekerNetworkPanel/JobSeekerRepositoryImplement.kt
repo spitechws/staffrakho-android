@@ -28,7 +28,7 @@ class JobSeekerRepositoryImplement {
         apiInterface.getUserProfile(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -49,7 +49,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -75,7 +75,7 @@ class JobSeekerRepositoryImplement {
         apiInterface.getPopularCategory(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -96,7 +96,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -147,7 +147,7 @@ class JobSeekerRepositoryImplement {
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -168,7 +168,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -209,7 +209,7 @@ class JobSeekerRepositoryImplement {
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -230,7 +230,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -274,7 +274,7 @@ class JobSeekerRepositoryImplement {
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -295,7 +295,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -325,7 +325,7 @@ class JobSeekerRepositoryImplement {
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -346,7 +346,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -380,7 +380,7 @@ class JobSeekerRepositoryImplement {
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -401,7 +401,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -436,7 +436,7 @@ class JobSeekerRepositoryImplement {
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -457,7 +457,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -487,7 +487,7 @@ class JobSeekerRepositoryImplement {
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -508,7 +508,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -531,7 +531,7 @@ class JobSeekerRepositoryImplement {
         apiInterface.getAllJobs(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -552,7 +552,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -574,7 +574,7 @@ class JobSeekerRepositoryImplement {
         apiInterface.getAllFilterList(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -595,7 +595,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -617,7 +617,7 @@ class JobSeekerRepositoryImplement {
         apiInterface.getStateList(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -638,7 +638,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -654,7 +654,7 @@ class JobSeekerRepositoryImplement {
 
     fun getCityList(
         bearerToken: String,
-        stateId: String
+        stateId: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -664,7 +664,7 @@ class JobSeekerRepositoryImplement {
         apiInterface.getCityList(bearerToken, stateId).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -685,7 +685,7 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -708,7 +708,7 @@ class JobSeekerRepositoryImplement {
         apiInterface.getCategoryList(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -729,7 +729,138 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
+
+
+    fun getAppliedJob(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.getAppliedJob(bearerToken).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
+
+    fun getDashboardCounter(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.getDashboardCounter(bearerToken).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
+
+
+    fun getCMS(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.getCMS(bearerToken).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -751,7 +882,7 @@ class JobSeekerRepositoryImplement {
         apiInterface.recentJobs(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -772,7 +903,93 @@ class JobSeekerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
+
+    fun deleteAccount(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.deleteAccount(bearerToken).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
+
+    fun applyTheJob(bearerToken: String, jobId: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.applyTheJob(bearerToken, jobId).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -788,7 +1005,7 @@ class JobSeekerRepositoryImplement {
 
     fun getSubCategoryList(
         bearerToken: String,
-        categoryId: String
+        categoryId: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -799,7 +1016,7 @@ class JobSeekerRepositoryImplement {
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(
                     call: Call<JsonObject?>,
-                    response: Response<JsonObject?>
+                    response: Response<JsonObject?>,
                 ) {
                     try {
 
@@ -820,7 +1037,7 @@ class JobSeekerRepositoryImplement {
 
                 override fun onFailure(
                     call: Call<JsonObject?>,
-                    t: Throwable
+                    t: Throwable,
                 ) {
                     obj.setIsErrorAlt(true)
                     obj.setMessageAlt(t.message.toString())
@@ -836,7 +1053,7 @@ class JobSeekerRepositoryImplement {
 
     fun updateProfilePicture(
         bearerToken: String,
-        profilePicture: MultipartBody.Part?
+        profilePicture: MultipartBody.Part?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -847,7 +1064,7 @@ class JobSeekerRepositoryImplement {
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(
                     call: Call<JsonObject?>,
-                    response: Response<JsonObject?>
+                    response: Response<JsonObject?>,
                 ) {
                     try {
 
@@ -868,7 +1085,7 @@ class JobSeekerRepositoryImplement {
 
                 override fun onFailure(
                     call: Call<JsonObject?>,
-                    t: Throwable
+                    t: Throwable,
                 ) {
                     obj.setIsErrorAlt(true)
                     obj.setMessageAlt(t.message.toString())
@@ -883,7 +1100,7 @@ class JobSeekerRepositoryImplement {
 
     fun updateResume(
         bearerToken: String,
-        updateResume: MultipartBody.Part?
+        updateResume: MultipartBody.Part?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -894,7 +1111,7 @@ class JobSeekerRepositoryImplement {
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(
                     call: Call<JsonObject?>,
-                    response: Response<JsonObject?>
+                    response: Response<JsonObject?>,
                 ) {
                     try {
 
@@ -915,7 +1132,7 @@ class JobSeekerRepositoryImplement {
 
                 override fun onFailure(
                     call: Call<JsonObject?>,
-                    t: Throwable
+                    t: Throwable,
                 ) {
                     obj.setIsErrorAlt(true)
                     obj.setMessageAlt(t.message.toString())
@@ -935,6 +1152,7 @@ class JobSeekerRepositoryImplement {
         jobType: String,
         stateId: String,
         cityId: String,
+        currentPage: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -947,12 +1165,13 @@ class JobSeekerRepositoryImplement {
             subCategoryId,
             jobType,
             stateId,
-            cityId
+            cityId,
+            currentPage
         )
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(
                     call: Call<JsonObject?>,
-                    response: Response<JsonObject?>
+                    response: Response<JsonObject?>,
                 ) {
                     try {
 
@@ -973,7 +1192,7 @@ class JobSeekerRepositoryImplement {
 
                 override fun onFailure(
                     call: Call<JsonObject?>,
-                    t: Throwable
+                    t: Throwable,
                 ) {
                     obj.setIsErrorAlt(true)
                     obj.setMessageAlt(t.message.toString())

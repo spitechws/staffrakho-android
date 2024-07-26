@@ -129,6 +129,11 @@
             android:id="@+id/openPDFScreen"
             app:destination="@id/PDFScreen" />
 
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+
     </fragment>
 
     <fragment

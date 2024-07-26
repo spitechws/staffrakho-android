@@ -58,12 +58,13 @@ class JobHomeFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        binding.btFilter.setOnClickListener {
+        binding.btJobs.setOnClickListener {
             val bottomSheetFragment = BottomSheetJobFilterDialog()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
         binding.profileBox.setOnClickListener(){
+            sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
             findNavController().navigate(R.id.openProfileScreen)
         }
 

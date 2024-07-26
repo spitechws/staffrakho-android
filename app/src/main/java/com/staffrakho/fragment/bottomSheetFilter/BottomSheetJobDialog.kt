@@ -145,19 +145,12 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
 
         if (jobDataModel != null) {
-            /*    binding.etShopName.setText(jobDataModel!!.shop_name)
-                binding.etReasonForLeave.setText(jobDataModel!!.reason_for_change)
-                binding.etRolesResponsibilities.setText(jobDataModel!!.role)
-                binding.tvFromDate.text = jobDataModel!!.from_date
-                binding.tvToDate.text = jobDataModel!!.to_date*/
-
             binding.etTitle.setText(jobDataModel!!.title)
             binding.etDescription.setText(jobDataModel!!.description)
             binding.etRolesResponsibilities.setText(jobDataModel!!.roles)
             binding.etAddress.setText(jobDataModel!!.address)
             binding.etNumberOfVacancy.setText(jobDataModel!!.number_of_vacancy)
             binding.tvLastDate.text = jobDataModel!!.last_date
-
             binding.btnApplyFilter.text = "Update"
         }
 
@@ -233,7 +226,9 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             employerViewModel.addJobs(
                 sessionManager.getBearerToken(),
                 binding.etTitle.text.toString(),
-                selectedCategoryId.toString(),
+                binding.etDescription.text.toString(),
+                binding.etRolesResponsibilities.text.toString(),
+                 selectedCategoryId.toString(),
                 selectedSubCategoryId.toString(),
                 binding.etRolesResponsibilities.text.toString(),
                 binding.etAddress.text.toString(),
@@ -271,6 +266,8 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                   sessionManager.getBearerToken(),
                   jobDataModel!!.id,
                   binding.etTitle.text.toString(),
+                  binding.etDescription.text.toString(),
+                  binding.etRolesResponsibilities.text.toString(),
                   selectedCategoryId.toString(),
                   selectedSubCategoryId.toString(),
                   binding.etRolesResponsibilities.text.toString(),
@@ -304,6 +301,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
 
     private fun getCategoryList() {
+        var start = 0
 
         lifecycleScope.launch {
 
@@ -338,7 +336,12 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     ) {
                                         if (position > 0) {
                                             selectedCategoryId = categoryList.data[position-1].id
-                                            getSubCategoryList(categoryList.data[position-1].id)
+                                            if (start == 0){
+                                                start = 1
+                                                getSubCategoryList(categoryList.data[position-1].id, 1)
+                                            }else{
+                                                getSubCategoryList(categoryList.data[position-1].id , 0)
+                                            }
                                         } else {
                                             selectedCategoryId = null
                                         }
@@ -349,14 +352,14 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     }
                                 }
 
-                            /*  if (jobDataModel != null) {
-                                  val defaultRelation = jobDataModel!!.category
+                              if (jobDataModel != null) {
+                                  val defaultRelation = jobDataModel!!.category_name
                                   val defaultIndex = categoryName.indexOf(defaultRelation)
                                   if (defaultIndex != -1) {
                                       binding.spinnerCategory.setSelection(defaultIndex)
                                       selectedCategoryId = defaultIndex.toString()
                                   }
-                              }*/
+                              }
 
 
                         } catch (e: Exception) {
@@ -368,7 +371,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
-    private fun getSubCategoryList(stateId: String) {
+    private fun getSubCategoryList(stateId: String, start : Int) {
         lifecycleScope.launch {
 
             Log.e("State Id", stateId)
@@ -413,15 +416,21 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         // Do nothing
                                     }
                                 }
-                            /*
-                                                        if (jobDataModel != null) {
-                                                            val defaultRelation = jobDataModel!!.sub_category
-                                                            val defaultIndex = subCategoryName.indexOf(defaultRelation)
-                                                            if (defaultIndex != -1) {
-                                                                binding.spinnerSubCategory.setSelection(defaultIndex)
-                                                                selectedSubCategoryId = defaultIndex.toString()
-                                                            }
-                                                        }*/
+                            if (jobDataModel != null && start == 1) {
+                                Log.e("Sub Category" , jobDataModel!!.sub_category_name)
+                                Log.e("Sub Category List",subCategoryList.toString())
+                                val defaultRelation = jobDataModel!!.sub_category_name
+                                val defaultIndex = subCategoryName.indexOf(defaultRelation)
+                                Log.e("Position",defaultIndex.toString())
+                                if (defaultIndex != -1) {
+                                    binding.spinnerSubCategory.setSelection(defaultIndex)
+                                    selectedSubCategoryId = if (defaultIndex > 0) {
+                                        subCategoryList.data[defaultIndex-1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
 
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
@@ -443,7 +452,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                             val allFilterList =
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
-                            // Set Genders
+                            // Set Salary Range
                             val salaryRange = mutableListOf("Select")
                             salaryRange.addAll(allFilterList.data.salaryRange.map { it.name.toString() })
                             val salaryAdapter = ArrayAdapter(
@@ -473,6 +482,21 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         // Do nothing
                                     }
                                 }
+
+
+                            if (jobDataModel != null){
+                                if (jobDataModel!!.salary_label != "") {
+                                    val defaultIndex = salaryRange.indexOf(jobDataModel!!.salary_label)
+                                    if (defaultIndex != -1) {
+                                        binding.spinnerSalary.setSelection(defaultIndex)
+                                        selectedSalaryRange = if (defaultIndex > 0) {
+                                            allFilterList.data.salaryRange[defaultIndex - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+                                }
+                            }
 
                             // Set Genders
                             val genderNames = mutableListOf("Select")
@@ -504,6 +528,20 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         // Do nothing
                                     }
                                 }
+
+                            if (jobDataModel != null){
+                                if (jobDataModel!!.gender_label != "") {
+                                    val defaultIndex = genderNames.indexOf(jobDataModel!!.gender_label)
+                                    if (defaultIndex != -1) {
+                                        binding.spinnerGender.setSelection(defaultIndex)
+                                        selectedGenderId = if (defaultIndex > 0) {
+                                            allFilterList.data.gender[defaultIndex - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+                                }
+                            }
 
 
                             // Set Profile Type
@@ -537,6 +575,20 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     }
                                 }
 
+                            if (jobDataModel != null){
+                                if (jobDataModel!!.profile_type_label != "") {
+                                    val defaultIndex = profileTypeName.indexOf(jobDataModel!!.profile_type_label)
+                                    if (defaultIndex != -1) {
+                                        binding.spinnerProfileType.setSelection(defaultIndex)
+                                        profileTypeId = if (defaultIndex > 0) {
+                                            allFilterList.data.profileType[defaultIndex - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+                                }
+                            }
+
                             // Set Experience Type
                             val experienceName = mutableListOf("Select")
                             experienceName.addAll(allFilterList.data.experiences.map { it.name.toString() })
@@ -567,6 +619,21 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         // Do nothing
                                     }
                                 }
+
+                            if (jobDataModel != null) {
+                                if (jobDataModel!!.experience_label != "") {
+                                    val defaultIndex =
+                                        experienceName.indexOf(jobDataModel!!.experience_label)
+                                    if (defaultIndex != -1) {
+                                        binding.spinnerExperience.setSelection(defaultIndex)
+                                        experienceId = if (defaultIndex > 0) {
+                                            allFilterList.data.experiences[defaultIndex - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+                                }
+                            }
 
                             // Set Job Type
                             val jobTypeName = mutableListOf("Select")
@@ -599,6 +666,19 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     }
                                 }
 
+                            if (jobDataModel != null){
+                                if (jobDataModel!!.type_label != "") {
+                                    val defaultIndex = jobTypeName.indexOf(jobDataModel!!.type_label)
+                                    if (defaultIndex != -1) {
+                                        binding.spinnerJobType.setSelection(defaultIndex)
+                                        jobTypeId = if (defaultIndex > 0) {
+                                            allFilterList.data.jobType[defaultIndex - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+                                }
+                            }
 
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
@@ -610,6 +690,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
     }
 
     private fun getStateList() {
+        var start = 0
         lifecycleScope.launch {
 
             employerViewModel.getStateList(sessionManager.getBearerToken())
@@ -640,8 +721,13 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            selectedStateId = stateList.data[position-1].id
-                                            getCityList(selectedStateId!!)
+                                            selectedStateId = stateList.data[position - 1].id
+                                            if (start == 0) {
+                                                start = 1
+                                                getCityList(stateList.data[position - 1].id, 1)
+                                            } else {
+                                                getCityList(stateList.data[position - 1].id, 0)
+                                            }
                                         } else {
                                             selectedStateId = null
                                         }
@@ -651,6 +737,21 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         // Do nothing
                                     }
                                 }
+
+                            if (jobDataModel != null){
+                                if (jobDataModel!!.state_name != "") {
+                                    val defaultIndex = stateNames.indexOf(jobDataModel!!.state_name)
+                                    if (defaultIndex != -1) {
+                                        binding.spinnerState.setSelection(defaultIndex)
+                                        selectedStateId = if (defaultIndex > 0) {
+                                            stateList.data[defaultIndex - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+                                }
+                            }
+
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
                         }
@@ -660,7 +761,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
-    private fun getCityList(stateId: String) {
+    private fun getCityList(stateId: String , start : Int) {
         lifecycleScope.launch {
 
             Log.e("State Id", stateId)
@@ -704,6 +805,23 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         // Do nothing
                                     }
                                 }
+
+                            if (jobDataModel != null){
+                                if (jobDataModel!!.city_name != "" && start == 1) {
+                                    Log.e("city", jobDataModel!!.city_name)
+                                    Log.e("Sub Category List", cityNames.toString())
+                                    val defaultIndex = cityNames.indexOf(jobDataModel!!.city_name)
+                                    Log.e("Position", defaultIndex.toString())
+                                    if (defaultIndex != -1) {
+                                        binding.spinnerCity.setSelection(defaultIndex)
+                                        selectCityId = if (defaultIndex > 0) {
+                                            cityList.data[defaultIndex - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+                                }
+                            }
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
                         }
@@ -735,6 +853,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
         datePickerDialog.show()
     }
+
     private fun  alertErrorDialog(msg:String?){
         val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
@@ -762,6 +881,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
         alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         alertErrorDialog.show()
     }
+
     fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {

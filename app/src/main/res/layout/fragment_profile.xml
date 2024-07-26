@@ -144,7 +144,7 @@
                 android:layout_height="match_parent"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:orientation="vertical"
-                android:visibility="gone">
+                android:visibility="visible">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -265,6 +265,7 @@
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
                         android:hint="Phone"
+                        android:maxLength="10"
                         android:inputType="phone"
                         android:singleLine="true"
                         android:textColor="@color/black"

@@ -32,7 +32,6 @@ import com.staffrakho.databinding.BottomSheetFilterBinding
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.staffrakho.utility.AppConstant
-import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import kotlinx.coroutines.launch
 
@@ -44,11 +43,11 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
     
 
-    private var categoryId: String? = null
-    private var subCategoryId: String? = null
-    private var jobType: String? = null
-    private var stateId: String? = null
-    private var cityId: String? = null
+    private var categoryId: String = ""
+    private var subCategoryId: String = ""
+    private var jobType: String = ""
+    private var stateId: String = ""
+    private var cityId: String = ""
 
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -161,7 +160,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         jobType = if (position > 0) {
                                             allFilterList.data.jobType[position-1].id
                                         } else {
-                                            null
+                                            ""
                                         }
 
                                     }
@@ -217,7 +216,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                             categoryId = categoryList.data[position-1].id
                                             getSubCategoryList(categoryList.data[position-1].id)
                                         } else {
-                                            categoryId = null
+                                            categoryId = ""
                                         }
                                     }
 
@@ -273,7 +272,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         subCategoryId = if (position > 0) {
                                             subCategoryList.data[position-1].id
                                         }else{
-                                            null
+                                            ""
                                         }
 
                                     }
@@ -326,9 +325,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                     ) {
                                         if (position > 0) {
                                             stateId = stateList.data[position-1].id
-                                            getCityList(stateId!!)
+                                            getCityList(stateId)
                                         } else {
-                                            stateId = null
+                                            stateId = ""
                                         }
                                     }
 
@@ -380,9 +379,8 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                     ) {
                                         cityId = if (position > 0) {
                                             cityList.data[position-1].id
-
                                         } else {
-                                            null
+                                            ""
                                         }
                                     }
 
@@ -423,6 +421,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
         }
         return null
     }
+
     fun  alertErrorDialog(msg:String?){
         val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)

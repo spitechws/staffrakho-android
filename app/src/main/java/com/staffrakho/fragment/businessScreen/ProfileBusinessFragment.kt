@@ -50,7 +50,17 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
 
     private lateinit var employerViewModel: EmployerViewModel
 
-    var btActionUpload: Int? = null
+    private var btActionUpload: Int? = null
+
+    var state: String = ""
+    var city: String = ""
+    var zip: String = ""
+    var fromTime: String = ""
+    var toTime: String = ""
+    var fromTimeBoys: String = ""
+    var toTimeBoys: String = ""
+    var fromTimeGirls: String = ""
+    var toTimeGirls: String = ""
 
 
     override fun onCreateView(
@@ -73,7 +83,13 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    findNavController().navigate(R.id.openMenuScreen)
+                    if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
+                        findNavController().navigate(R.id.openHomeScreen)
+                    } else if (sessionManager.getSourceFragment() == AppConstant.MENU_SCREEN) {
+                        findNavController().navigate(R.id.openMenuScreen)
+                    } else {
+                        alertErrorDialog("Path Not Found")
+                    }
                 }
             }
 
@@ -114,16 +130,38 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(p0: View?) {
         when (p0!!.id) {
 
-            R.id.btBack ->{
-                findNavController().navigate(R.id.openMenuScreen)
+            R.id.btBack -> {
+                if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
+                    findNavController().navigate(R.id.openHomeScreen)
+                } else if (sessionManager.getSourceFragment() == AppConstant.MENU_SCREEN) {
+                    findNavController().navigate(R.id.openMenuScreen)
+                } else {
+                    alertErrorDialog("Path Not Found")
+                }
             }
 
             R.id.btEdit -> {
-                val bottomSheetFragment = BottomSheetEmployerProfileEditDialog()
+                val bottomSheetFragment = BottomSheetEmployerProfileEditDialog(
+                    binding.etCompanyAndStoreName.text.toString(),
+                    binding.etContactNo.text.toString(),
+                    binding.etAddress.text.toString(),
+                    state,
+                    city,
+                    zip,
+                    binding.etTypeOfBusiness.text.toString(),
+                    binding.etNoOfFloor.text.toString(),
+                    binding.etCompanyLook.text.toString(),
+                    fromTime,
+                    toTime,
+                    fromTimeBoys,
+                    toTimeBoys,
+                    fromTimeGirls,
+                    toTimeGirls
+                )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
 
-            R.id.btDetails, -> {
+            R.id.btDetails -> {
                 showDetails()
             }
 
@@ -244,25 +282,41 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                         try {
 
                             binding.etCompanyAndStoreName.text =
-                                jsonObjectData["data"].asJsonObject["cname"].asString
+                                jsonObjectData["data"].asJsonObject["company_name"].asString
                             binding.etAddress.text =
                                 jsonObjectData["data"].asJsonObject["address"].asString
                             binding.etOpeningHours.text =
                                 jsonObjectData["data"].asJsonObject["from_time"].asString + " - " + jsonObjectData["data"].asJsonObject["to_time"].asString
+
+                            fromTime = jsonObjectData["data"].asJsonObject["from_time"].asString
+                            toTime = jsonObjectData["data"].asJsonObject["to_time"].asString
+
                             binding.etWorkingHoursBoys.text =
                                 jsonObjectData["data"].asJsonObject["boys_from_time"].asString + " - " + jsonObjectData["data"].asJsonObject["boys_to_time"].asString
+
+                            fromTimeBoys = jsonObjectData["data"].asJsonObject["boys_from_time"].asString
+                            toTimeBoys = jsonObjectData["data"].asJsonObject["boys_to_time"].asString
+
                             binding.etWorkingHoursGirls.text =
                                 jsonObjectData["data"].asJsonObject["girls_from_time"].asString + " - " + jsonObjectData["data"].asJsonObject["girls_to_time"].asString
+
+                            fromTimeGirls = jsonObjectData["data"].asJsonObject["girls_from_time"].asString
+                            toTimeGirls = jsonObjectData["data"].asJsonObject["girls_to_time"].asString
+
                             binding.etOpeningDays.text =
                                 jsonObjectData["data"].asJsonObject["opening_days"].asString
                             binding.etContactNo.text =
                                 jsonObjectData["data"].asJsonObject["contact_no"].asString
                             binding.etNoOfFloor.text =
-                                jsonObjectData["data"].asJsonObject["floor"].asString
+                                jsonObjectData["data"].asJsonObject["floor_label"].asString
                             binding.etCompanyLook.text =
-                                jsonObjectData["data"].asJsonObject["company_look"].asString
+                                jsonObjectData["data"].asJsonObject["company_look_label"].asString
                             binding.etTypeOfBusiness.text =
                                 jsonObjectData["data"].asJsonObject["business_type"].asString
+
+                            state = jsonObjectData["data"].asJsonObject["state_name"].asString
+                            city = jsonObjectData["data"].asJsonObject["city_name"].asString
+                            zip = jsonObjectData["data"].asJsonObject["zip"].asString
 
                             Glide.with(requireActivity())
                                 .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["logo"].asString)
@@ -436,7 +490,11 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             .load(image)
                             .into(binding.tvProfile)
 
-                        Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            requireContext(),
+                            jsonObjectData["message"].asString,
+                            Toast.LENGTH_SHORT
+                        ).show()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -467,7 +525,11 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             .load(image)
                             .into(binding.tvBannerImage)
 
-                        Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            requireContext(),
+                            jsonObjectData["message"].asString,
+                            Toast.LENGTH_SHORT
+                        ).show()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -524,7 +586,11 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             }
                         }
 
-                        Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            requireContext(),
+                            jsonObjectData["message"].asString,
+                            Toast.LENGTH_SHORT
+                        ).show()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -580,7 +646,11 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             }
                         }
 
-                        Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            requireContext(),
+                            jsonObjectData["message"].asString,
+                            Toast.LENGTH_SHORT
+                        ).show()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }

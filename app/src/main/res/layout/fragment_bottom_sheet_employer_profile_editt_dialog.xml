@@ -40,7 +40,7 @@
             android:layout_gravity="center"
             android:layout_marginTop="@dimen/_15sdp"
             android:fontFamily="@font/subhead_text"
-            android:text="Profile Edit"
+            android:text="@string/profile_edit"
             android:textColor="@color/black"
             android:textSize="@dimen/_16ssp"
             android:textStyle="bold"
@@ -101,6 +101,8 @@
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
+
+
 
         <TextView
             android:layout_width="match_parent"
@@ -266,7 +268,7 @@
         <TextView
             android:id="@+id/etFromTime"
             android:layout_width="match_parent"
-            android:hint="HH:MM"
+            android:hint="@string/hh_mm"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
@@ -288,7 +290,7 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            android:hint="HH:MM"
+            android:hint="@string/hh_mm"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
 
@@ -315,7 +317,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:hint="HH:MM"
+            android:hint="@string/hh_mm"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
@@ -335,7 +337,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:hint="HH:MM"
+            android:hint="@string/hh_mm"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
@@ -358,16 +360,16 @@
             android:text="@string/from_time"
             android:textColor="@color/lightTextColor" />
 
+
         <TextView
             android:id="@+id/etFromTimeGirls"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
-            android:hint="HH:MM"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
+            android:hint="@string/hh_mm"
             android:paddingLeft="@dimen/_10sdp" />
-
 
         <TextView
             android:layout_width="match_parent"
@@ -382,7 +384,7 @@
             android:id="@+id/etToTimeGirls"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
-            android:hint="HH:MM"
+            android:hint="@string/hh_mm"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
@@ -416,7 +418,7 @@
                     android:paddingTop="@dimen/_7sdp"
                     android:paddingRight="@dimen/_40sdp"
                     android:paddingBottom="@dimen/_7sdp"
-                    android:text="Apply"
+                    android:text="@string/apply"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_10ssp"
@@ -444,7 +446,7 @@
                     android:paddingTop="@dimen/_7sdp"
                     android:paddingRight="@dimen/_40sdp"
                     android:paddingBottom="@dimen/_7sdp"
-                    android:text="Close"
+                    android:text="@string/close"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_10ssp"

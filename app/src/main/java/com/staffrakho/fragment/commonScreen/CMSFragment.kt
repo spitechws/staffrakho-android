@@ -63,7 +63,7 @@ class CMSFragment : BaseFragment() {
 
     @SuppressLint("SetTextI18n")
     private fun setScreen() {
-        when (requireArguments().getString(AppConstant.SOURCE_FRAGMENT)) {
+        when (sessionManager.getSourceFragment()) {
 
             AppConstant.TERM_AND_CONDITION -> {
                 binding.tvPageTitle.text = "Term And Condition"
@@ -108,7 +108,7 @@ class CMSFragment : BaseFragment() {
                     try {
                         val cmsData = Gson().fromJson(jsonObjectData, CMSDataModel::class.java)
 
-                         when (requireArguments().getString(AppConstant.SOURCE_FRAGMENT)) {
+                         when (sessionManager.getSourceFragment()) {
 
                             AppConstant.TERM_AND_CONDITION -> {
                                 binding.tvHead.text = cmsData.data.terms_conditions.page_title

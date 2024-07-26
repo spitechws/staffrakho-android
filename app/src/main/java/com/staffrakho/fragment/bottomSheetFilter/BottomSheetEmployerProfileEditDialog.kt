@@ -36,7 +36,23 @@ import kotlinx.coroutines.launch
 import java.util.Calendar
 
 
-class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.OnClickListener {
+class BottomSheetEmployerProfileEditDialog(
+    private var companyName: String,
+    private var contactNumber: String,
+    private var address: String,
+    private var state: String,
+    private var city: String,
+    private var zip: String,
+    private var businessType: String,
+    private var floor: String,
+    private var companyLook: String,
+    private var fromTime: String,
+    private var toTime: String,
+    private var fromTimeBoys: String,
+    private var toTimeBoys: String,
+    private var fromTimeGirls: String,
+    private var toTimeGirls: String,
+) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentBottomSheetEmployerProfileEdittDialogBinding
     lateinit var sessionManager: SessionManager
@@ -87,7 +103,19 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
-       
+
+
+        binding.etCompanyName.setText(companyName)
+        binding.etContactNumber.setText(contactNumber)
+        binding.etAddress.setText(address)
+        binding.etZip.setText(zip)
+        binding.etFromTime.text = fromTime
+        binding.etToTime.text = toTime
+        binding.etFromTimeBoys.text = fromTimeBoys
+        binding.etToTimeBoys.text = toTimeBoys
+        binding.etFromTimeGirls.text = fromTimeGirls
+        binding.etToTimeGirls.text = toTimeGirls
+
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
@@ -131,32 +159,32 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
             }
 
             R.id.etFromTimeBoys -> {
-             openTimePicker { selectedTime ->
+                openTimePicker { selectedTime ->
                     binding.etFromTimeBoys.text = selectedTime
                 }
             }
 
             R.id.etToTimeBoys -> {
-             openTimePicker { selectedTime ->
+                openTimePicker { selectedTime ->
                     binding.etToTimeBoys.text = selectedTime
                 }
             }
 
             R.id.etFromTimeGirls -> {
-             openTimePicker { selectedTime ->
+                openTimePicker { selectedTime ->
                     binding.etFromTimeGirls.text = selectedTime
                 }
             }
 
             R.id.etToTimeGirls -> {
-             openTimePicker { selectedTime ->
+                openTimePicker { selectedTime ->
                     binding.etToTimeGirls.text = selectedTime
                 }
             }
 
         }
     }
-    
+
     @SuppressLint("DefaultLocale")
     private fun openTimePicker(callback: (String) -> Unit) {
         val calendar = Calendar.getInstance()
@@ -177,65 +205,65 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
 
     private fun checkValidation(): Boolean {
         if (binding.etCompanyName.text.isEmpty()) {
-         alertErrorDialog("Please fill the company name")
+            alertErrorDialog("Please fill the company name")
             return false
         } else if (binding.etContactNumber.text.isEmpty()) {
-         alertErrorDialog("Please fill the Contact Number")
+            alertErrorDialog("Please fill the Contact Number")
             return false
         } else if (binding.etAddress.text.isEmpty()) {
-         alertErrorDialog("Please fill the Address")
+            alertErrorDialog("Please fill the Address")
             return false
-        } else if (selectedStateId != null) {
-         alertErrorDialog("Please select the state")
+        } else  if (selectedStateId == null) {
+            alertErrorDialog("Please select the state")
             return false
-        } else if (selectCityId != null) {
-         alertErrorDialog("Please select the city")
+        } else if (selectCityId == null) {
+            alertErrorDialog("Please select the city")
             return false
         } else if (binding.etZip.text.isEmpty()) {
-         alertErrorDialog("Please fill the zip code")
+            alertErrorDialog("Please fill the zip code")
             return false
-        } else  if (selectBusinessTypeId != null) {
-         alertErrorDialog("Please select the business type")
+        } else if (selectBusinessTypeId == null) {
+            alertErrorDialog("Please select the business type")
             return false
-        } else  if (selectedFloorId != null) {
-         alertErrorDialog("Please select the floor")
+        } else if (selectedFloorId == null) {
+            alertErrorDialog("Please select the floor")
             return false
-        } else  if (companyLookId != null) {
-         alertErrorDialog("Please select the company look")
+        } else if (companyLookId == null) {
+            alertErrorDialog("Please select the company look")
             return false
         } else if (binding.etFromTime.text.isEmpty()) {
-         alertErrorDialog("Please fill the office opening time")
+            alertErrorDialog("Please fill the office opening time")
             return false
         } else if (binding.etToTime.text.isEmpty()) {
-         alertErrorDialog("Please fill the office close time")
+            alertErrorDialog("Please fill the office close time")
             return false
         } else if (binding.etFromTimeBoys.text.isEmpty()) {
-         alertErrorDialog("Please fill the office opening time for boys")
+            alertErrorDialog("Please fill the office opening time for boys")
             return false
         } else if (binding.etToTimeBoys.text.isEmpty()) {
-         alertErrorDialog("Please fill the office close time for boys")
+            alertErrorDialog("Please fill the office close time for boys")
             return false
         } else if (binding.etFromTimeGirls.text.isEmpty()) {
-         alertErrorDialog("Please fill the office opening time for girls")
+            alertErrorDialog("Please fill the office opening time for girls")
             return false
         } else if (binding.etToTimeGirls.text.isEmpty()) {
-         alertErrorDialog("Please fill the office close time girls")
+            alertErrorDialog("Please fill the office close time girls")
             return false
         } else {
             return true
         }
 
     }
-    
-    fun  alertErrorDialog(msg:String?){
-        val alertErrorDialog= Dialog(requireActivity())
+
+    fun alertErrorDialog(msg: String?) {
+        val alertErrorDialog = Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message",msg.toString())
+        Log.e("Error Message", msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
@@ -243,9 +271,9 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
 
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text=msg
+        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text = msg
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -260,6 +288,7 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
             employerViewModel.editEmployerProfile(
                 sessionManager.getBearerToken(),
                 binding.etCompanyName.text.toString(),
+                binding.etAddress.text.toString(),
                 selectCityId,
                 binding.etZip.text.toString(),
                 selectBusinessTypeId,
@@ -278,11 +307,12 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
-                         alertErrorDialog(jsonObjectData["message"].asString)
+                            alertErrorDialog(jsonObjectData["message"].asString)
                             dismiss()
+
                             findNavController().navigate(R.id.openProfileScreen)
                         } catch (e: Exception) {
-                         alertErrorDialog(e.toString())
+                            alertErrorDialog(e.toString())
                         }
                     }
                 }
@@ -290,7 +320,7 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
 
     }
 
-    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
+    fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
@@ -298,13 +328,13 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                     val jsonObjectData: JsonObject = jsonObject.response!!
                     val status = jsonObjectData["success"].asBoolean
 
-                    if (status){
+                    if (status) {
                         return jsonObjectData
-                    }else{
+                    } else {
                         alertErrorDialog(jsonObjectData["message"].asString)
                     }
 
-                }catch (e:Exception){
+                } catch (e: Exception) {
                     alertErrorDialog("Exception : $e")
                 }
 
@@ -327,12 +357,12 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
                             // Set Business Type
-                            val businessType = mutableListOf("Select")
-                            businessType.addAll(allFilterList.data.businessType.map { it.name.toString() })
+                            val businessTypeList = mutableListOf("Select")
+                            businessTypeList.addAll(allFilterList.data.businessType.map { it.name.toString() })
                             val adapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
-                                businessType
+                                businessTypeList
                             )
                             adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                             binding.spinnerBusinessType.adapter = adapter
@@ -345,7 +375,7 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                         id: Long,
                                     ) {
                                         selectBusinessTypeId = if (position > 0) {
-                                            allFilterList.data.businessType[position-1].id
+                                            allFilterList.data.businessType[position - 1].id
                                         } else {
                                             null
                                         }
@@ -356,6 +386,17 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                         // Do nothing
                                     }
                                 }
+
+
+                            val defaultIndex = businessTypeList.indexOf(businessType)
+                            if (defaultIndex != -1) {
+                                binding.spinnerBusinessType.setSelection(defaultIndex)
+                                selectBusinessTypeId = if (defaultIndex > 0) {
+                                    allFilterList.data.businessType[defaultIndex - 1].id
+                                } else {
+                                    null
+                                }
+                            }
 
 
                             // Set Floor
@@ -377,7 +418,7 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                         id: Long,
                                     ) {
                                         selectedFloorId = if (position > 0) {
-                                            allFilterList.data.floors[position-1].id
+                                            allFilterList.data.floors[position - 1].id
                                         } else {
                                             null
                                         }
@@ -387,6 +428,16 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                         // Do nothing
                                     }
                                 }
+
+                            val defaultIndex1 = floorName.indexOf(floor)
+                            if (defaultIndex1 != -1) {
+                                binding.spinnerFloor.setSelection(defaultIndex1)
+                                selectedFloorId = if (defaultIndex1 > 0) {
+                                    allFilterList.data.floors[defaultIndex1 - 1].id
+                                } else {
+                                    null
+                                }
+                            }
 
                             // Set Company Look
                             val companyLookName = mutableListOf("Select")
@@ -407,7 +458,7 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                         id: Long,
                                     ) {
                                         companyLookId = if (position > 0) {
-                                            allFilterList.data.companyLook[position-1].id
+                                            allFilterList.data.companyLook[position - 1].id
                                         } else {
                                             null
                                         }
@@ -419,8 +470,18 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                 }
 
 
+                            val defaultIndex2 = companyLookName.indexOf(companyLook)
+                            if (defaultIndex2 != -1) {
+                                binding.spinnerCompanyLook.setSelection(defaultIndex2)
+                                companyLookId = if (defaultIndex2 > 0) {
+                                    allFilterList.data.companyLook[defaultIndex2 - 1].id
+                                } else {
+                                    null
+                                }
+                            }
+
                         } catch (e: Exception) {
-                         alertErrorDialog(e.toString())
+                            alertErrorDialog(e.toString())
                         }
                     }
                 }
@@ -429,6 +490,8 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
     }
 
     private fun getStateList() {
+        var start = 0
+
         lifecycleScope.launch {
 
             employerViewModel.getStateList(sessionManager.getBearerToken())
@@ -459,8 +522,13 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            selectedStateId = stateList.data[position-1].id
-                                            getCityList(selectedStateId!!)
+                                            selectedStateId = stateList.data[position - 1].id
+                                            if (start == 0) {
+                                                start = 1
+                                                getCityList(stateList.data[position - 1].id, 1)
+                                            } else {
+                                                getCityList(stateList.data[position - 1].id, 0)
+                                            }
                                         } else {
                                             selectedStateId = null
                                         }
@@ -470,8 +538,21 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                         // Do nothing
                                     }
                                 }
+
+
+                            if (state != "") {
+                                val defaultIndex = stateNames.indexOf(state)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerState.setSelection(defaultIndex)
+                                    selectedStateId = if (defaultIndex > 0) {
+                                        stateList.data[defaultIndex - 1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
                         } catch (e: Exception) {
-                         alertErrorDialog(e.toString())
+                            alertErrorDialog(e.toString())
                         }
                     }
                 }
@@ -479,7 +560,7 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
 
     }
 
-    private fun getCityList(stateId: String) {
+    private fun getCityList(stateId: String, start: Int) {
         lifecycleScope.launch {
 
             Log.e("State Id", stateId)
@@ -513,7 +594,7 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            selectCityId = cityList.data[position-1].id
+                                            selectCityId = cityList.data[position - 1].id
                                         } else {
                                             selectCityId != null
                                         }
@@ -523,8 +604,24 @@ class BottomSheetEmployerProfileEditDialog : BottomSheetDialogFragment(), View.O
                                         // Do nothing
                                     }
                                 }
+
+                            if (city != "" && start == 1) {
+                                Log.e("city", city)
+                                Log.e("Sub Category List", cityNames.toString())
+
+                                val defaultIndex = cityNames.indexOf(city)
+                                Log.e("Position", defaultIndex.toString())
+                                if (defaultIndex != -1) {
+                                    binding.spinnerCity.setSelection(defaultIndex)
+                                    selectCityId = if (defaultIndex > 0) {
+                                        cityList.data[defaultIndex - 1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
                         } catch (e: Exception) {
-                         alertErrorDialog(e.toString())
+                            alertErrorDialog(e.toString())
                         }
                     }
                 }

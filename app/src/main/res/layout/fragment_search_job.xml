@@ -40,73 +40,30 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/filterBox"
+    <TextView
+        android:id="@+id/btFindEmployee"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_40sdp"
-        android:layout_marginHorizontal="@dimen/_20sdp"
-        android:layout_marginTop="@dimen/_20sdp"
-        android:layout_marginRight="@dimen/_10sdp"
-        app:layout_constraintTop_toBottomOf="@id/header">
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/subhead_text"
+        android:text="@string/find_perfect_job"
+        android:textAllCaps="true"
+        android:textColor="@color/screenBackground"
+        android:textSize="@dimen/_15sdp"
+        app:layout_constraintTop_toBottomOf="@id/header" />
 
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="0dp"
-            android:layout_height="@dimen/_40sdp"
-            android:layout_marginRight="@dimen/_20sdp"
-            android:background="@drawable/icon_bg"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toLeftOf="@id/btFilter"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageView
-                android:id="@+id/searchIcon"
-                android:layout_width="@dimen/_40sdp"
-                android:layout_height="@dimen/_40sdp"
-                android:padding="@dimen/_10sdp"
-                android:src="@drawable/search_icon"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <AutoCompleteTextView
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:background="@color/transparent"
-                android:hint="Search a job or position"
-                android:textColor="@color/blackTextColor"
-                app:layout_constraintLeft_toRightOf="@id/searchIcon"
-                app:layout_constraintRight_toRightOf="parent" />
-
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-        <ImageView
-            android:id="@+id/btFilter"
-            android:layout_width="@dimen/_40sdp"
-            android:layout_height="@dimen/_40sdp"
-            android:background="@drawable/icon_bg"
-            android:padding="@dimen/_10sdp"
-            android:src="@drawable/filter_icon"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/searchJobJobRecycleView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/filterBox"
-        tools:listitem="@layout/item_applied_job"
-        app:layout_constraintBottom_toBottomOf="parent"
-        tools:itemCount="3"
+        android:orientation="vertical"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        android:orientation="vertical"/>
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btFindEmployee"
+        tools:itemCount="3"
+        tools:listitem="@layout/item_applied_job" />
 
     <ProgressBar
         android:id="@+id/tvProgressBar"

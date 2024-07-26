@@ -23,6 +23,8 @@ class AppliedJobFragment : BaseFragment(){
     lateinit var binding : FragmentAppliedJobBinding
     private lateinit var sessionManager: SessionManager
 
+
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?

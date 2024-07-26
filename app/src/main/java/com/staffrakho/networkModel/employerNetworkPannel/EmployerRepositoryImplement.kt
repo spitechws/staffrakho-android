@@ -436,7 +436,7 @@ class EmployerRepositoryImplement {
         apiInterface.getCategoryList(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
-                response: Response<JsonObject?>
+                response: Response<JsonObject?>,
             ) {
                 try {
 
@@ -457,7 +457,50 @@ class EmployerRepositoryImplement {
 
             override fun onFailure(
                 call: Call<JsonObject?>,
-                t: Throwable
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
+
+    fun getRecentProfiles(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.getRecentProfiles(bearerToken).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
             ) {
                 obj.setIsErrorAlt(true)
                 obj.setMessageAlt(t.message.toString())
@@ -472,7 +515,7 @@ class EmployerRepositoryImplement {
 
     fun getSubCategoryList(
         bearerToken: String,
-        categoryId: String
+        categoryId: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -483,7 +526,7 @@ class EmployerRepositoryImplement {
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(
                     call: Call<JsonObject?>,
-                    response: Response<JsonObject?>
+                    response: Response<JsonObject?>,
                 ) {
                     try {
 
@@ -504,7 +547,7 @@ class EmployerRepositoryImplement {
 
                 override fun onFailure(
                     call: Call<JsonObject?>,
-                    t: Throwable
+                    t: Throwable,
                 ) {
                     obj.setIsErrorAlt(true)
                     obj.setMessageAlt(t.message.toString())
@@ -566,6 +609,8 @@ class EmployerRepositoryImplement {
     fun addJobs(
         bearerToken: String,
         title: String,
+        description: String,
+        roles: String,
         categoryId: String,
         subCategoryId: String,
         position: String,
@@ -589,6 +634,8 @@ class EmployerRepositoryImplement {
         apiInterface.addJobs(
             bearerToken,
             title,
+            description,
+            roles,
             categoryId,
             subCategoryId,
             position,
@@ -644,6 +691,8 @@ class EmployerRepositoryImplement {
         bearerToken: String,
         id: Int,
         title: String,
+        description: String,
+        roles: String,
         categoryId: String,
         subCategoryId: String,
         position: String,
@@ -668,6 +717,8 @@ class EmployerRepositoryImplement {
             bearerToken,
             id,
             title,
+            description,
+            roles,
             categoryId,
             subCategoryId,
             position,
@@ -766,16 +817,76 @@ class EmployerRepositoryImplement {
 
     }
 
-
-    fun getApplicantsList(
+    fun findPerfectEmployee(
         bearerToken: String,
+        categoryId: String,
+        subCategoryId: String,
+        jobType: String,
+        stateId: String,
+        cityId: String,
+        currentPage: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
         val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-        apiInterface.getApplicantsList(bearerToken).enqueue(object : Callback<JsonObject?> {
+        apiInterface.findPerfectEmployee(
+            bearerToken,
+            categoryId,
+            subCategoryId,
+            jobType,
+            stateId,
+            cityId,
+            currentPage
+        )
+            .enqueue(object : Callback<JsonObject?> {
+                override fun onResponse(
+                    call: Call<JsonObject?>,
+                    response: Response<JsonObject?>,
+                ) {
+                    try {
+
+                        if (response.body() != null) {
+                            obj.setResponseAlt(response.body()!!)
+                            obj.setIsErrorAlt(false)
+                        } else {
+                            obj.setMessageAlt("Server error")
+                            obj.setIsErrorAlt(true)
+                        }
+                        data.value = obj
+                    } catch (e: Exception) {
+                        obj.setIsErrorAlt(true)
+                        obj.setMessageAlt(e.message.toString())
+                        data.value = obj
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<JsonObject?>,
+                    t: Throwable,
+                ) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(t.message.toString())
+                    data.value = obj
+                }
+
+            })
+
+        return data
+
+    }
+
+    fun getApplicantsList(
+        bearerToken: String,
+        id: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.getApplicants(bearerToken,id).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
                 response: Response<JsonObject?>,
@@ -815,6 +926,7 @@ class EmployerRepositoryImplement {
     fun editEmployerProfile(
         bearerToken: String,
         companyName: String,
+        address: String,
         cityId: String?,
         zip: String,
         businessType: String?,
@@ -837,6 +949,7 @@ class EmployerRepositoryImplement {
         apiInterface.editEmployerProfile(
             bearerToken,
             companyName,
+            address,
             cityId,
             zip,
             businessType,

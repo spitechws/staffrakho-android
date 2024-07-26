@@ -22,9 +22,17 @@ class SessionManager(var context: Context) {
         editor.apply()
     }
 
-
     fun getBearerToken(): String {
         return "Bearer " + sharedPreferences.getString("token","").toString()
+    }
+
+    fun setSourceFragment(sourceFragment: String) {
+        editor.putString(AppConstant.SOURCE_FRAGMENT, sourceFragment)
+        editor.apply()
+    }
+
+    fun getSourceFragment(): String {
+        return sharedPreferences.getString(AppConstant.SOURCE_FRAGMENT,"").toString()
     }
 
 
