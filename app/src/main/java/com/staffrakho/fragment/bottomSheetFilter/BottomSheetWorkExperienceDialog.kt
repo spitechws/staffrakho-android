@@ -198,6 +198,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
                             alertErrorDialog(jsonObjectData["message"].asString)
                             dismiss()
                             val bundle = Bundle()
+                            bundle.putString(AppConstant.SCREEN,AppConstant.MENU_SCREEN)
                             bundle.putInt(AppConstant.SCREEN,2)
                             findNavController().navigate(R.id.openProfileScreen,bundle)
                         } catch (e: Exception) {

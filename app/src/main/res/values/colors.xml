@@ -14,6 +14,7 @@
     <color name="whiteTextColor">#FFFFFFFF</color>
     <color name="blueTextColor">#356899</color>
     <color name="greenTextColor">#4CAF50</color>
+    <color name="redTextColor">#FF1100</color>
 
     <color name="unSelectMenuColor">#CACBCE</color>
     <color name="selectMenuColor">#356899</color>

@@ -1,5 +1,6 @@
 package com.staffrakho.fragment.businessScreen
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.activity.EmployerActivity
@@ -18,7 +20,10 @@ import com.staffrakho.adapter.UserProfileAdapter
 import com.staffrakho.dataModel.DashboardCounterDataModel
 import com.staffrakho.dataModel.UserProfileDataModel
 import com.staffrakho.databinding.FragmentEmployerHomeBinding
+import com.staffrakho.fragment.bottomSheetFilter.BottomSheetEmployeeFilterDialog
+import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
 import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
+import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import kotlinx.coroutines.launch
@@ -26,15 +31,19 @@ import kotlinx.coroutines.launch
 
 class EmployerHomeFragment : BaseFragment() {
 
-    lateinit var binding : FragmentEmployerHomeBinding
+    lateinit var binding: FragmentEmployerHomeBinding
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
-        binding = FragmentEmployerHomeBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
+        binding = FragmentEmployerHomeBinding.inflate(
+            LayoutInflater.from(requireActivity()),
+            container,
+            false
+        )
         return binding.root
     }
 
@@ -52,32 +61,26 @@ class EmployerHomeFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
+        binding.btFindEmployee.setOnClickListener{
+            val bottomSheetFragment = BottomSheetEmployeeFilterDialog()
+            bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
+        }
 
-        binding.profileBox.setOnClickListener{
+        binding.profileBox.setOnClickListener {
+            sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
             findNavController().navigate(R.id.openProfileScreen)
         }
 
-        binding.recentProfileRecycleView.adapter = UserProfileAdapter(getProfiles() , requireActivity())
-        binding.recentProfileRecycleView.layoutManager = LinearLayoutManager(requireContext())
 
+        getUserProfile()
         dashboardCounter()
+        getRecentProfile()
     }
 
-    private fun getProfiles(): ArrayList<UserProfileDataModel> {
-
-        val demoList = ArrayList<UserProfileDataModel>()
-
-        for (i in 0..10){
-            demoList.add(UserProfileDataModel("Fazil Mark",null))
-        }
-
-        return demoList
-
-    }
 
     override fun onResume() {
         super.onResume()
-        val activity =   requireActivity() as EmployerActivity
+        val activity = requireActivity() as EmployerActivity
         activity.openHomeScreen()
     }
 
@@ -87,23 +90,86 @@ class EmployerHomeFragment : BaseFragment() {
         lifecycleScope.launch {
             employerViewModel.getUserEmployerDashBoard(
                 sessionManager.getBearerToken(),
-            ).observe(viewLifecycleOwner){ jsonObject ->
+            ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
 
                 val jsonObjectData = checkResponse(jsonObject)
-                if (jsonObjectData != null){
+                if (jsonObjectData != null) {
                     try {
-                        val jobList = Gson().fromJson(jsonObjectData , DashboardCounterDataModel::class.java)
-                        binding.dashboardCounterRecycleView.layoutManager = GridLayoutManager(requireContext(),2,
-                            GridLayoutManager.VERTICAL,false)
-                        binding.dashboardCounterRecycleView.adapter = DashboardCounterAdapter(jobList.data , requireActivity())
-                    }catch (e :Exception){
+                        val jobList =
+                            Gson().fromJson(jsonObjectData, DashboardCounterDataModel::class.java)
+                        binding.dashboardCounterRecycleView.layoutManager = GridLayoutManager(
+                            requireContext(), 2,
+                            GridLayoutManager.VERTICAL, false
+                        )
+                        binding.dashboardCounterRecycleView.adapter =
+                            DashboardCounterAdapter(jobList.data, requireActivity())
+                    } catch (e: Exception) {
                         alertErrorDialog(e.message.toString())
                     }
                 }
 
             }
+
+        }
+    }
+
+    private fun getRecentProfile() {
+        binding.tvProgressBar.visibility = View.VISIBLE
+
+        lifecycleScope.launch {
+            employerViewModel.getRecentProfiles(
+                sessionManager.getBearerToken(),
+            ).observe(viewLifecycleOwner) { jsonObject ->
+
+                binding.tvProgressBar.visibility = View.GONE
+
+                val jsonObjectData = checkResponse(jsonObject)
+                if (jsonObjectData != null) {
+                    try {
+                        val jobList =
+                            Gson().fromJson(jsonObjectData, UserProfileDataModel::class.java)
+                        binding.recentProfileRecycleView.adapter =
+                            UserProfileAdapter(jobList.data, requireActivity())
+                        binding.recentProfileRecycleView.layoutManager = LinearLayoutManager(requireContext())
+
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.message.toString())
+                    }
+                }
+
+            }
+
+        }
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun getUserProfile() {
+
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
+
+            employerViewModel.getUserEmployerProfile(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        binding.tvProgressBar.visibility = View.GONE
+                        try {
+
+                            binding.tvCompanyName.text =
+                                jsonObjectData["data"].asJsonObject["company_name"].asString + " \uD83D\uDC4B"
+
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["logo"].asString)
+                                .placeholder(R.drawable.company_icon)
+                                .into(binding.tvProfile)
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
 
         }
     }

@@ -96,6 +96,34 @@
     <string name="number_of_floor">Number of Floor<font color="#EE1D1D"> *</font></string>
     <string name="working_hours_boys">Working Hours Boys<font color="#EE1D1D"> *</font></string>
     <string name="working_hours_girls">Working Hours Girls<font color="#EE1D1D"> *</font></string>
+    <string name="title">Title<font color="#EE1D1D"> *</font></string>
+    <string name="description">Description<font color="#EE1D1D"> *</font></string>
+    <string name="job_type">Job Type<font color="#EE1D1D"> *</font></string>
+    <string name="experience">Experience<font color="#EE1D1D"> *</font></string>
+    <string name="number_of_vacancy">Number of Vacancy<font color="#EE1D1D"> *</font></string>
+    <string name="status">Status<font color="#EE1D1D"> *</font></string>
+    <string name="last_date">Last Date<font color="#EE1D1D"> *</font></string>
+    <string name="salary">Salary<font color="#EE1D1D"> *</font></string>
+    <string name="yyyy_mm_dd">yyyy-mm-dd</string>
+    <string name="i_need_staff_for_my_business">I Need Staff For My Business.</string>
+    <string name="i_m_looking_for_a_job">I\'m Looking For A Job.</string>
+    <string name="sign_up_as">Sign Up as</string>
+    <string name="welcome">WELCOME!</string>
+    <string name="family_member">Family Member</string>
+    <string name="filters">Filters</string>
+    <string name="job_details">Job Details</string>
+    <string name="save">Save</string>
+    <string name="close">Close</string>
+    <string name="apply">Apply</string>
+    <string name="update">Update</string>
+    <string name="profile_edit">Profile Edit</string>
+    <string name="work_exprience">Work Experience</string>
+    <string name="applied_jobs">Applied Jobs</string>
+    <string name="hh_mm">HH:MM</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="find_perfect_employee">find perfect employee</string>
+    <string name="recent_profile">Recent Profile</string>
+    <string name="find_perfect_job">Find Perfect Job</string>
 
 
 </resources>

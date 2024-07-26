@@ -262,6 +262,7 @@ class BottomSheetFamilyMemberDialog(
                             dismiss()
                             alertErrorDialog(jsonObjectData["message"].asString)
                             val bundle = Bundle()
+                            bundle.putString(AppConstant.SCREEN,AppConstant.MENU_SCREEN)
                             bundle.putInt(AppConstant.SCREEN,2)
                             findNavController().navigate(R.id.openProfileScreen,bundle)
                         } catch (e: Exception) {

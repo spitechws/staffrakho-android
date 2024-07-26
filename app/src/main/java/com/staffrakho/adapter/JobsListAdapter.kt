@@ -14,10 +14,11 @@ import com.staffrakho.R
 import com.staffrakho.dataModel.JobList
 import com.staffrakho.databinding.ItemAppliedJobBinding
 import com.staffrakho.utility.AppConstant
+import com.staffrakho.utility.SessionManager
 import kotlin.random.Random
 
 class JobsListAdapter(
-    private var attorneyList: ArrayList<JobList>,
+    private var dataList: ArrayList<JobList>,
     var requireContext: Context,
     private val sourceFragment: String,
 ) : RecyclerView.Adapter<JobsListAdapter.Holder>() {
@@ -27,37 +28,37 @@ class JobsListAdapter(
 
         @SuppressLint("SetTextI18n")
         fun bind(dataItem: JobList, requireContext: Context, sourceFragment: String) {
+            val sessionManager = SessionManager(requireContext)
 
             binding.btOpenProfile.setOnClickListener {
+                sessionManager.setSourceFragment(sourceFragment)
                 val bundle = Bundle()
                 bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(dataItem))
-                bundle.putString(AppConstant.SOURCE_FRAGMENT, sourceFragment)
-                Navigation.findNavController(binding.root)
-                    .navigate(R.id.openJobDetailsScreen, bundle)
+                Navigation.findNavController(binding.root).navigate(R.id.openJobDetailsScreen, bundle)
             }
 
             binding.tvJobTitle.text = dataItem.roles
             binding.tvCompanyName.text = dataItem.company_name
             binding.tvLoaction.text = dataItem.address
             binding.tvSalary.text = dataItem.salary
-            binding.jobType.text = dataItem.type
+            binding.jobType.text = dataItem.type_label
 
-            if (dataItem.type != null) {
-                if (dataItem.type.lowercase() == "fulltime") {
+            if (dataItem.type_label != null) {
+
+                if (dataItem.type_label.lowercase() == "full-time") {
                     binding.jobType.setBackgroundResource(R.drawable.btdark_blue_bg)
                     binding.jobType.setTextColor(requireContext.resources.getColor(R.color.white))
                 }
-                if (dataItem.type.lowercase() == "parttime") {
+
+                if (dataItem.type_label.lowercase() == "part-time") {
                     binding.jobType.setBackgroundResource(R.drawable.btdark_yellow_bg)
                     binding.jobType.setTextColor(requireContext.resources.getColor(R.color.blackTextColor))
                 }
-                if (dataItem.type.lowercase() == "hybrid") {
+                if (dataItem.type_label.lowercase() == "work from home") {
                     binding.jobType.setBackgroundResource(R.drawable.btdark_orange_bg)
                     binding.jobType.setTextColor(requireContext.resources.getColor(R.color.white))
                 }
             }
-
-
 
             if (dataItem.company_logo == null || dataItem.company_logo == "") {
                 binding.tvLogo.visibility = View.GONE
@@ -174,15 +175,21 @@ class JobsListAdapter(
     }
 
     override fun getItemCount(): Int {
-        return attorneyList.size
+        return dataList.size
     }
 
     @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: Holder, position: Int) {
-        val dataItem = attorneyList[position]
+        val dataItem = dataList[position]
 
 
         holder.bind(dataItem, requireContext, sourceFragment)
+    }
+
+    fun addItems(newItems: ArrayList<JobList>) {
+        val startPosition = dataList.size
+        dataList.addAll(newItems)
+        notifyItemRangeInserted(startPosition, newItems.size)
     }
 
 

@@ -77,31 +77,28 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btMyProfile -> {
+                sessionManager.setSourceFragment(AppConstant.MENU_SCREEN)
                 findNavController().navigate(R.id.openProfileScreen)
             }
 
             R.id.btAboutUS -> {
-                val bundle = Bundle()
-                bundle.putString(AppConstant.SOURCE_FRAGMENT , AppConstant.ABOUT_US)
-                findNavController().navigate(R.id.openCMSScreen,bundle)
+                sessionManager.setSourceFragment(AppConstant.ABOUT_US)
+                findNavController().navigate(R.id.openCMSScreen)
             }
 
             R.id.btPrivacyAndPolicy -> {
-                val bundle = Bundle()
-                bundle.putString(AppConstant.SOURCE_FRAGMENT , AppConstant.PRIVACY_AND_POLICY)
-                findNavController().navigate(R.id.openCMSScreen,bundle)
+                sessionManager.setSourceFragment(AppConstant.PRIVACY_AND_POLICY)
+                findNavController().navigate(R.id.openCMSScreen)
             }
 
             R.id.btTermAndCondition -> {
-                val bundle = Bundle()
-                bundle.putString(AppConstant.SOURCE_FRAGMENT , AppConstant.TERM_AND_CONDITION)
-                findNavController().navigate(R.id.openCMSScreen,bundle)
+                sessionManager.setSourceFragment(AppConstant.TERM_AND_CONDITION)
+                findNavController().navigate(R.id.openCMSScreen)
             }
 
             R.id.btContactUs -> {
-                val bundle = Bundle()
-                bundle.putString(AppConstant.SOURCE_FRAGMENT , AppConstant.CONTACT_US)
-                findNavController().navigate(R.id.openCMSScreen,bundle)
+                sessionManager.setSourceFragment(AppConstant.CONTACT_US)
+                findNavController().navigate(R.id.openCMSScreen)
             }
 
             R.id.btDeleteAccount ->{
