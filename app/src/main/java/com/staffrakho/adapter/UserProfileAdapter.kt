@@ -1,45 +1,40 @@
 package com.staffrakho.adapter
 
 import android.app.Activity
-import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.navigation.Navigation
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.staffrakho.R
-import com.staffrakho.dataModel.PopularCategoryList
-import com.staffrakho.dataModel.PostJobDataModel
-import com.staffrakho.dataModel.UserProfileDataModel
-import com.staffrakho.databinding.ItemCategoriesBinding
-import com.staffrakho.databinding.ItemPostJobBinding
+import com.staffrakho.dataModel.JobList
+import com.staffrakho.dataModel.UserData
 import com.staffrakho.databinding.ItemUserProfileBinding
 import com.staffrakho.utility.AppConstant
 import kotlin.random.Random
 
 
 class UserProfileAdapter(
-    private var dataList: ArrayList<UserProfileDataModel>,
+    private var dataList: ArrayList<UserData>,
     var requireContext: Activity
 ) : RecyclerView.Adapter<UserProfileAdapter.Holder>() {
 
     class Holder(val binding: ItemUserProfileBinding) : RecyclerView.ViewHolder(binding.root) {
 
 
-        fun bind(dataItem: UserProfileDataModel, requireContext: Activity) {
+        fun bind(dataItem: UserData, requireContext: Activity) {
 
-            binding.tvUserName.text = dataItem.userName
+            binding.tvUserName.text = dataItem.name
 
-            if (dataItem.userImage == null || dataItem.userImage == "")  {
+            if (dataItem.avatar == null || dataItem.avatar == "")  {
                 binding.tvLogo.visibility = View.GONE
                 binding.tvDefalutImage.visibility = View.VISIBLE
 
-                if (dataItem.userName != null){
-                    if (dataItem.userName.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.length >=2){
-                        binding.tvDefalutImage.text = dataItem.userName.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.substring(0, 2)
+                if (dataItem.name != null){
+                    if (dataItem.name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.length >=2){
+                        binding.tvDefalutImage.text = dataItem.name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.substring(0, 2)
                     }else{
-                        binding.tvDefalutImage.text = dataItem.userName.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }
+                        binding.tvDefalutImage.text = dataItem.name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }
                     }
                 }else{
                     binding.tvDefalutImage.text = ""
@@ -123,7 +118,7 @@ class UserProfileAdapter(
                 binding.tvLogo.visibility = View.VISIBLE
                 binding.tvDefalutImage.visibility = View.GONE
 
-                Glide.with(requireContext).load(AppConstant.MEDIA_BASE_URL + dataItem.userImage)
+                Glide.with(requireContext).load(AppConstant.MEDIA_BASE_URL + dataItem.avatar)
                     .into(binding.tvLogo)
             }
 
@@ -147,5 +142,12 @@ class UserProfileAdapter(
 
 
         holder.bind(dataItem, requireContext)
+    }
+
+    fun addItems(newItems: ArrayList<UserData>) {
+        val startPosition = dataList.size
+        dataList.addAll(newItems)
+        notifyItemRangeInserted(startPosition, newItems.size)
+
     }
 }

@@ -225,6 +225,7 @@ class JobSeekerViewModel : ViewModel() {
         jobType: String,
         stateId: String,
         cityId: String,
+        currentPage: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.findJobList(
             bearerToken,
@@ -232,7 +233,8 @@ class JobSeekerViewModel : ViewModel() {
             subCategoryId,
             jobType,
             stateId,
-            cityId
+            cityId,
+            currentPage
         )
     }
 

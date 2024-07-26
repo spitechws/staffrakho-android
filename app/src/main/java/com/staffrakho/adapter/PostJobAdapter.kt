@@ -1,6 +1,7 @@
 package com.staffrakho.adapter
 
 import android.app.Activity
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -18,6 +19,11 @@ import com.staffrakho.dataModel.WorkExperienceDataModel
 import com.staffrakho.databinding.ItemCategoriesBinding
 import com.staffrakho.databinding.ItemPostJobBinding
 import com.staffrakho.utility.AppConstant
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 
 
 class PostJobAdapter(
@@ -29,6 +35,7 @@ class PostJobAdapter(
         fun editItem(item: MyJobs)
         fun deleteItem(item: MyJobs)
         fun viewItem(item: MyJobs)
+        fun viewApplicantsItem(item: MyJobs)
     }
 
     private var listener: OnRequestAction? = null
@@ -43,19 +50,27 @@ class PostJobAdapter(
         fun bind(dataItem: MyJobs, requireContext: Activity) {
 
             binding.jobTitle.text = dataItem.title
-            binding.jobType.text = dataItem.type
-            binding.jobPosted.text = "Demo Posted Date"
+            binding.jobType.text = dataItem.type_label
+            binding.jobPosted.text = dataItem.created_at
+            binding.tvTotApplicants.text = dataItem.applicant_count + " Applicants"
 
             if (dataItem.status == "0") {
                 binding.jobStatus.text = "Inactive"
+                binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.redTextColor))
             } else {
                 binding.jobStatus.text = "Active"
+                binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.greenTextColor))
+
             }
 
         }
 
 
+
+
     }
+
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         val binding =
@@ -87,6 +102,10 @@ class PostJobAdapter(
             when (menuItem.itemId) {
                 R.id.btView -> {
                     listener?.viewItem(dataItem)
+                }
+
+                R.id.btViewApplicants -> {
+                    listener?.viewApplicantsItem(dataItem)
                 }
 
                 R.id.btEdit -> {

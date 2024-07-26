@@ -9,10 +9,31 @@
         android:id="@+id/HomeScreen"
         android:name="com.staffrakho.fragment.businessScreen.EmployerHomeFragment"
         android:label="Home Screen"
-        tools:layout="@layout/fragment_employer_home" >
+        tools:layout="@layout/fragment_employer_home">
         <action
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
+
+        <action
+            android:id="@+id/openSearchEmployeeScreen"
+            app:destination="@id/searchEmployeeScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/searchEmployeeScreen"
+        android:name="com.staffrakho.fragment.businessScreen.SearchEmployeeFragment"
+        android:label="Search Employee Screen"
+        tools:layout="@layout/fragment_search_employee">
+
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+        <action
+            android:id="@+id/openSearchEmployeeScreen"
+            app:destination="@id/searchEmployeeScreen" />
+
 
     </fragment>
 
@@ -30,9 +51,22 @@
         <action
             android:id="@+id/openHomeScreen"
             app:destination="@id/HomeScreen" />
-
+        <action
+            android:id="@+id/openApplicantsScreen"
+            app:destination="@id/applicantsScreen" />
     </fragment>
 
+    <fragment
+        android:id="@+id/applicantsScreen"
+        android:name="com.staffrakho.fragment.businessScreen.ApplicantsFragment"
+        android:label="Applicants Screen"
+        tools:layout="@layout/fragment_applicants">
+
+        <action
+            android:id="@+id/openPostJobsScreen"
+            app:destination="@id/postJobScreen" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/messageScreen"
@@ -77,6 +111,10 @@
         <action
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
 
     </fragment>
 
@@ -91,7 +129,6 @@
             app:destination="@id/menuScreen" />
 
     </fragment>
-
 
 
 </navigation>

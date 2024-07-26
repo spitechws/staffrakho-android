@@ -31,7 +31,6 @@ import com.staffrakho.dataModel.StateList
 import com.staffrakho.databinding.BottomSheetProfileEditBinding
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
-import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -39,22 +38,22 @@ import java.util.Calendar
 import java.util.Locale
 
 class BottomSheetProfileEditDialog(
-    private val dob : String,
-    val gender : String,
-    private val skill : String,
-    private val transportFacility : String,
-    private val physicalFit : String,
-    private val disability : String,
-    private val profileType : String,
-    private val about : String,
-    private val state : String,
-    private val city : String,
-    private val address : String,
-    private val zip : String,
-    ) : BottomSheetDialogFragment(), View.OnClickListener {
+    private val dob: String,
+    val gender: String,
+    private val skill: String,
+    private val transportFacility: String,
+    private val physicalFit: String,
+    private val disability: String,
+    private val profileType: String,
+    private val about: String,
+    private val state: String,
+    private val city: String,
+    private val address: String,
+    private val zip: String,
+) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetProfileEditBinding
-    
+
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
     var selectedTransportId: String? = null
@@ -105,7 +104,7 @@ class BottomSheetProfileEditDialog(
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
-      
+
         binding.tvDate.setOnClickListener(this)
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
@@ -174,7 +173,10 @@ class BottomSheetProfileEditDialog(
     override fun onClick(view: View?) {
         when (view!!.id) {
             R.id.btnApplyFilter -> {
-                updateProfile()
+                if (checkValidation()) {
+                    updateProfile()
+
+                }
             }
 
             R.id.btCloseFilter -> {
@@ -192,6 +194,10 @@ class BottomSheetProfileEditDialog(
             }
         }
 
+    }
+
+    private fun checkValidation(): Boolean {
+        return true
     }
 
 
@@ -230,7 +236,7 @@ class BottomSheetProfileEditDialog(
 
     }
 
-    private fun  getAllFilterList() {
+    private fun getAllFilterList() {
         lifecycleScope.launch {
             jobSeekerViewModel.getAllFilterList(sessionManager.getBearerToken())
                 .observe(viewLifecycleOwner) { jsonObject ->
@@ -259,7 +265,7 @@ class BottomSheetProfileEditDialog(
                                         id: Long,
                                     ) {
                                         selectedGenderId = if (position > 0) {
-                                            allFilterList.data.gender[position-1].id
+                                            allFilterList.data.gender[position - 1].id
                                         } else {
                                             null
                                         }
@@ -275,8 +281,8 @@ class BottomSheetProfileEditDialog(
                                 val defaultIndex = genderNames.indexOf(gender)
                                 if (defaultIndex != -1) {
                                     binding.spinnerGender.setSelection(defaultIndex)
-                                    selectedGenderId = if (defaultIndex > 0 && defaultIndex != 0) {
-                                        allFilterList.data.gender[defaultIndex-1].id
+                                    selectedGenderId = if (defaultIndex > 0) {
+                                        allFilterList.data.gender[defaultIndex - 1].id
                                     } else {
                                         null
                                     }
@@ -301,8 +307,8 @@ class BottomSheetProfileEditDialog(
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        selectedTransportId = if (position > 0 ) {
-                                            allFilterList.data.transportFacility[position-1].id
+                                        selectedTransportId = if (position > 0) {
+                                            allFilterList.data.transportFacility[position - 1].id
                                         } else {
                                             null
                                         }
@@ -318,7 +324,7 @@ class BottomSheetProfileEditDialog(
                                 if (defaultIndex != -1) {
                                     binding.spinnerTransportFacility.setSelection(defaultIndex)
                                     selectedTransportId = if (defaultIndex > 0) {
-                                        allFilterList.data.transportFacility[defaultIndex-1].id
+                                        allFilterList.data.transportFacility[defaultIndex - 1].id
                                     } else {
                                         null
                                     }
@@ -344,7 +350,7 @@ class BottomSheetProfileEditDialog(
                                         id: Long,
                                     ) {
                                         physicalFitId = if (position > 0) {
-                                            allFilterList.data.physicalFit[position-1].id
+                                            allFilterList.data.physicalFit[position - 1].id
                                         } else {
                                             null
                                         }
@@ -360,7 +366,7 @@ class BottomSheetProfileEditDialog(
                                 if (defaultIndex != -1) {
                                     binding.spinnerPhysicallyFit.setSelection(defaultIndex)
                                     physicalFitId = if (defaultIndex > 0) {
-                                        allFilterList.data.physicalFit[defaultIndex-1].id
+                                        allFilterList.data.physicalFit[defaultIndex - 1].id
                                     } else {
                                         null
                                     }
@@ -386,7 +392,7 @@ class BottomSheetProfileEditDialog(
                                         id: Long,
                                     ) {
                                         profileTypeId = if (position > 0) {
-                                            allFilterList.data.profileType[position-1].id
+                                            allFilterList.data.profileType[position - 1].id
                                         } else {
                                             null
                                         }
@@ -403,7 +409,7 @@ class BottomSheetProfileEditDialog(
                                 if (defaultIndex != -1) {
                                     binding.spinnerProfileType.setSelection(defaultIndex)
                                     profileTypeId = if (defaultIndex > 0) {
-                                        allFilterList.data.profileType[defaultIndex-1].id
+                                        allFilterList.data.profileType[defaultIndex - 1].id
                                     } else {
                                         null
                                     }
@@ -451,12 +457,12 @@ class BottomSheetProfileEditDialog(
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            selectedStateId = stateList.data[position-1].id
-                                            if (start == 0){
+                                            selectedStateId = stateList.data[position - 1].id
+                                            if (start == 0) {
                                                 start = 1
-                                                getCityList(stateList.data[position-1].id, 1)
-                                            }else{
-                                                getCityList(stateList.data[position-1].id , 0)
+                                                getCityList(stateList.data[position - 1].id, 1)
+                                            } else {
+                                                getCityList(stateList.data[position - 1].id, 0)
                                             }
                                         } else {
                                             selectedStateId = null
@@ -473,7 +479,7 @@ class BottomSheetProfileEditDialog(
                                 if (defaultIndex != -1) {
                                     binding.spinnerState.setSelection(defaultIndex)
                                     selectedStateId = if (defaultIndex > 0) {
-                                        stateList.data[defaultIndex-1].id
+                                        stateList.data[defaultIndex - 1].id
                                     } else {
                                         null
                                     }
@@ -488,7 +494,7 @@ class BottomSheetProfileEditDialog(
 
     }
 
-    private fun getCityList(stateId: String , start : Int) {
+    private fun getCityList(stateId: String, start: Int) {
         lifecycleScope.launch {
 
             Log.e("State Id", stateId)
@@ -522,7 +528,7 @@ class BottomSheetProfileEditDialog(
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            selectCityId = cityList.data[position-1].id
+                                            selectCityId = cityList.data[position - 1].id
                                         } else {
                                             selectCityId != null
                                         }
@@ -534,15 +540,15 @@ class BottomSheetProfileEditDialog(
                                 }
 
                             if (city != "" && start == 1) {
-                                Log.e("city" ,city)
-                                Log.e("Sub Category List",cityNames.toString())
+                                Log.e("city", city)
+                                Log.e("Sub Category List", cityNames.toString())
 
                                 val defaultIndex = cityNames.indexOf(city)
-                                Log.e("Position",defaultIndex.toString())
+                                Log.e("Position", defaultIndex.toString())
                                 if (defaultIndex != -1) {
                                     binding.spinnerCity.setSelection(defaultIndex)
                                     selectCityId = if (defaultIndex > 0) {
-                                        cityList.data[defaultIndex-1].id
+                                        cityList.data[defaultIndex - 1].id
                                     } else {
                                         null
                                     }
@@ -580,15 +586,16 @@ class BottomSheetProfileEditDialog(
 
         datePickerDialog.show()
     }
-    fun  alertErrorDialog(msg:String?){
-        val alertErrorDialog= Dialog(requireActivity())
+
+    fun alertErrorDialog(msg: String?) {
+        val alertErrorDialog = Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message",msg.toString())
+        Log.e("Error Message", msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
@@ -596,9 +603,9 @@ class BottomSheetProfileEditDialog(
 
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text=msg
+        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text = msg
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -607,7 +614,8 @@ class BottomSheetProfileEditDialog(
         alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         alertErrorDialog.show()
     }
-    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
+
+    fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
@@ -615,13 +623,13 @@ class BottomSheetProfileEditDialog(
                     val jsonObjectData: JsonObject = jsonObject.response!!
                     val status = jsonObjectData["success"].asBoolean
 
-                    if (status){
+                    if (status) {
                         return jsonObjectData
-                    }else{
+                    } else {
                         alertErrorDialog(jsonObjectData["message"].asString)
                     }
 
-                }catch (e:Exception){
+                } catch (e: Exception) {
                     alertErrorDialog("Exception : $e")
                 }
 

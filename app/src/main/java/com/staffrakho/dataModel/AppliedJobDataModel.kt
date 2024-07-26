@@ -4,8 +4,17 @@ data class AppliedJobDataModel (
 
     val success : Boolean,
     val message : String,
+    val pagination : PageSetup?,
     val data : ArrayList<JobList>
 
+)
+
+data class PageSetup(
+    val current_page : Int,
+    val page_size : Int,
+    val total : Int,
+    val total_pages : Int,
+    val offset : Int,
 )
 
 data class JobList(
@@ -22,6 +31,7 @@ data class JobList(
     val featured : String,
     val type : String?,
     val status : String,
+    val type_label : String?,
     val last_date : String,
     val deleted_at : String,
     val created_at : String,

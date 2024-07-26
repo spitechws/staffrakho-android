@@ -118,7 +118,13 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    findNavController().navigate(R.id.openMenuScreen)
+                    if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.HOME_SCREEN){
+                        findNavController().navigate(R.id.openHomeScreen)
+                    }else  if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.MENU_SCREEN){
+                        findNavController().navigate(R.id.openMenuScreen)
+                    }else{
+                        alertErrorDialog("Path Not Found")
+                    }
                 }
             }
 
@@ -148,7 +154,13 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         when (v!!.id) {
 
             R.id.btBack -> {
-                findNavController().navigate(R.id.openMenuScreen)
+                if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN){
+                    findNavController().navigate(R.id.openHomeScreen)
+                }else  if (sessionManager.getSourceFragment() == AppConstant.MENU_SCREEN){
+                    findNavController().navigate(R.id.openMenuScreen)
+                }else{
+                    alertErrorDialog("Path Not Found")
+                }
             }
 
             R.id.btPersonal -> {

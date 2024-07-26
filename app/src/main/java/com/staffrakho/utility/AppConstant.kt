@@ -15,6 +15,7 @@ object AppConstant {
     const val REGISTRATION_SCREEN = "registrationScreen"
     const val FORGET_PASSWORD_SCREEN = "forgetPasswordScreen"
     const val HOME_SCREEN = "homeScreen"
+    const val MENU_SCREEN = "menuScreen"
     const val SCREEN = "Screen"
     const val JOB_APPLIED_SCREEN = "jobAppliedScreen"
     const val OTP = "otp"
@@ -22,6 +23,7 @@ object AppConstant {
 
     // Validation On Search
 
+    const val JOB_ID = "jobID"
     const val CATEGORY_ID = "categoryId"
     const val SUB_CATEGORY_ID = "subCategoryId"
     const val JOB_TYPE = "jobType"
