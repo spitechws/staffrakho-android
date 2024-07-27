@@ -151,7 +151,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             binding.etAddress.setText(jobDataModel!!.address)
             binding.etNumberOfVacancy.setText(jobDataModel!!.number_of_vacancy)
             binding.tvLastDate.text = jobDataModel!!.last_date
-            binding.btnApplyFilter.text = "Update"
+            binding.btnApplyFilter.text = getString(R.string.update)
         }
 
         getCategoryList()
@@ -197,22 +197,22 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
     private fun checkValidation(): Boolean {
 
         if (binding.etTitle.text.toString().isEmpty()) {
-            alertErrorDialog("Fill the Title")
+            alertErrorDialog(getString(R.string.fill_the_title))
             return false
         } else if (binding.etDescription.text.toString().isEmpty()) {
-            alertErrorDialog("Fill the Description")
+            alertErrorDialog(getString(R.string.fill_the_description))
             return false
         } else if (binding.etRolesResponsibilities.text.toString().isEmpty()) {
-            alertErrorDialog("Fill the Roles & Responsibility")
+            alertErrorDialog(getString(R.string.fill_the_roles_responsibility))
             return false
         } else if (selectedCategoryId == null) {
-            alertErrorDialog("Select the Category")
+            alertErrorDialog(getString(R.string.select_the_category))
             return false
         } else if (selectedSubCategoryId == null) {
-            alertErrorDialog("Select the Sub Category")
+            alertErrorDialog(getString(R.string.select_the_sub_category))
             return false
         }else if (binding.etAddress.text.toString().isEmpty()) {
-            alertErrorDialog("Fill the Address")
+            alertErrorDialog(getString(R.string.fill_the_address))
             return false
         } else {
             return true

@@ -1,23 +1,30 @@
 package com.staffrakho.adapter
 
 import android.app.Activity
+import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.Navigation
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.dataModel.JobList
 import com.staffrakho.dataModel.UserData
 import com.staffrakho.databinding.ItemUserProfileBinding
 import com.staffrakho.utility.AppConstant
+import com.staffrakho.utility.SessionManager
 import kotlin.random.Random
 
 
 class UserProfileAdapter(
     private var dataList: ArrayList<UserData>,
-    var requireContext: Activity
+    var requireContext: Activity,
+    var sourceFragment: String,
 ) : RecyclerView.Adapter<UserProfileAdapter.Holder>() {
+
+    val sessionManager = SessionManager(requireContext)
 
     class Holder(val binding: ItemUserProfileBinding) : RecyclerView.ViewHolder(binding.root) {
 
@@ -26,17 +33,22 @@ class UserProfileAdapter(
 
             binding.tvUserName.text = dataItem.name
 
-            if (dataItem.avatar == null || dataItem.avatar == "")  {
+            if (dataItem.avatar == null || dataItem.avatar == "") {
                 binding.tvLogo.visibility = View.GONE
                 binding.tvDefalutImage.visibility = View.VISIBLE
 
-                if (dataItem.name != null){
-                    if (dataItem.name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.length >=2){
-                        binding.tvDefalutImage.text = dataItem.name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }.substring(0, 2)
-                    }else{
-                        binding.tvDefalutImage.text = dataItem.name.split(" ").filter { it.isNotEmpty() }.joinToString("") { it[0].uppercase() }
+                if (dataItem.name != null) {
+                    if (dataItem.name.split(" ").filter { it.isNotEmpty() }
+                            .joinToString("") { it[0].uppercase() }.length >= 2) {
+                        binding.tvDefalutImage.text =
+                            dataItem.name.split(" ").filter { it.isNotEmpty() }
+                                .joinToString("") { it[0].uppercase() }.substring(0, 2)
+                    } else {
+                        binding.tvDefalutImage.text =
+                            dataItem.name.split(" ").filter { it.isNotEmpty() }
+                                .joinToString("") { it[0].uppercase() }
                     }
-                }else{
+                } else {
                     binding.tvDefalutImage.text = ""
                 }
 
@@ -140,6 +152,13 @@ class UserProfileAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = dataList[position]
 
+
+        holder.itemView.setOnClickListener() {
+            sessionManager.setSourceFragment(sourceFragment)
+            val bundle = Bundle()
+            bundle.putString(AppConstant.USER_DETAIL, Gson().toJson(dataItem))
+            Navigation.findNavController(holder.itemView).navigate(R.id.openUserProfileViewScreen, bundle)
+        }
 
         holder.bind(dataItem, requireContext)
     }

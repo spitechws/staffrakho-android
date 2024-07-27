@@ -36,7 +36,7 @@
         android:layout_marginBottom="@dimen/_20sdp"
         android:background="@drawable/btdark_blue_bg"
         android:gravity="center"
-        android:text="Ok"
+        android:text="@string/ok"
         android:textColor="#FFFFFF"
         android:textSize="@dimen/_15sdp" />
 

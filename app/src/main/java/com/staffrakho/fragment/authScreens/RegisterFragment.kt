@@ -375,7 +375,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         }
 
 
-        val loginPageStartIndex = spannedString.toString().indexOf("Log in")
+        val loginPageStartIndex = spannedString.toString().indexOf(getString(R.string.login))
         val loginPageEndIndex = loginPageStartIndex + "Log in".length
 
 

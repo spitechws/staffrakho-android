@@ -5,6 +5,7 @@ import android.app.Dialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -35,7 +36,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding =
             FragmentMenuBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
@@ -64,6 +65,9 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         binding.btContactUs.setOnClickListener(this)
         binding.btLogOut.setOnClickListener(this)
         binding.btBack.setOnClickListener(this)
+        binding.btLanguageChange.setOnClickListener(this)
+
+        binding.tvLanguage.text = sessionManager.getLanguage()
 
     }
 
@@ -72,7 +76,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
         when (view!!.id) {
 
-            R.id.btBack ->{
+            R.id.btBack -> {
                 findNavController().navigate(R.id.openHomeScreen)
             }
 
@@ -101,12 +105,26 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
                 findNavController().navigate(R.id.openCMSScreen)
             }
 
-            R.id.btDeleteAccount ->{
+            R.id.btDeleteAccount -> {
                 deleteAccountAlertBox()
             }
 
-            R.id.btLogOut ->{
+            R.id.btLogOut -> {
                 logOutAlertBox()
+            }
+
+            R.id.btLanguageChange -> {
+                if (sessionManager.getLanguage() == getString(R.string.english)) {
+                    setLocale("hi")
+                    binding.tvLanguage.text = getString(R.string.hindi)
+                    sessionManager.setLanguage(getString(R.string.hindi))
+                    findNavController().navigate(R.id.openMenuScreen)
+                } else {
+                    setLocale("eng")
+                    binding.tvLanguage.text = getString(R.string.english)
+                    sessionManager.setLanguage(getString(R.string.english))
+                    findNavController().navigate(R.id.openMenuScreen)
+                }
             }
 
         }
@@ -123,7 +141,6 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
             activity.openMenuScreen()
         }
     }
-
 
 
     private fun deleteAccountAlertBox() {
@@ -166,9 +183,9 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
         yes.setOnClickListener {
             logOutAlertDialog.dismiss()
-            if (!isNetworkAvailable()){
+            if (!isNetworkAvailable()) {
                 alertErrorDialog(getString(R.string.no_internet))
-            }else{
+            } else {
                 logOutAccount()
             }
         }

@@ -34,7 +34,7 @@
             android:layout_marginTop="@dimen/_30sdp"
             android:layout_marginEnd="@dimen/_30sdp"
             android:fontFamily="@font/normal_text"
-            android:text="Are you sure you want to delete your account?"
+            android:text="@string/are_you_sure_you_want_to_delete_your_account"
             android:textAlignment="center"
             android:textSize="@dimen/_13ssp" />
 
@@ -53,7 +53,7 @@
                 android:background="@drawable/btdark_blue_bg"
                 android:fontFamily="@font/normal_text"
                 android:gravity="center"
-                android:text="Yes"
+                android:text="@string/yes"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_13ssp"
                 android:textStyle="bold" />
@@ -66,7 +66,7 @@
                 android:background="@drawable/btdark_red_bg"
                 android:fontFamily="@font/normal_text"
                 android:gravity="center"
-                android:text="No"
+                android:text="@string/no"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_13ssp" />
 

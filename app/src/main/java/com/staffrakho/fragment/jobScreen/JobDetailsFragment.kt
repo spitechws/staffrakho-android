@@ -2,7 +2,6 @@ package com.staffrakho.fragment.jobScreen
 
 import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,7 +14,6 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.staffrakho.R
-import com.staffrakho.dataModel.AppliedJobDataModel
 import com.staffrakho.dataModel.JobList
 import com.staffrakho.databinding.FragmentJobDetailsBinding
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
@@ -73,7 +71,7 @@ class JobDetailsFragment : BaseFragment() {
         setScreen(jobDetails)
 
 
-        binding.btBack.setOnClickListener(){
+        binding.btBack.setOnClickListener{
             if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
                 findNavController().navigate(R.id.openHomeScreen)
             }else if (sessionManager.getSourceFragment() == AppConstant.JOB_APPLIED_SCREEN){
@@ -106,7 +104,7 @@ class JobDetailsFragment : BaseFragment() {
                             .joinToString("") { it[0].uppercase() }
                 }
             } else {
-                binding.tvDefalutImage.text = ""
+                binding.tvDefalutImage.text = null
             }
 
             when (Random.nextInt(1, 11)) {
@@ -194,21 +192,21 @@ class JobDetailsFragment : BaseFragment() {
         if (dataItem.already_applied == "0") {
             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
             binding.btStatus.setTextColor(resources.getColor(R.color.white))
-            binding.btStatus.text = "Apply"
+            binding.btStatus.text = getString(R.string.Apply)
         }
 
 
         binding.btStatus.setOnClickListener {
-            if (dataItem.already_applied == "0" && binding.btStatus.text == "Apply") {
+            if (dataItem.already_applied == "0" && binding.btStatus.text == getString(R.string.Apply)) {
                 applyOnThisJob(dataItem.id)
             }
         }
 
 
         if (dataItem.already_applied == "1") {
-            binding.btStatus.setBackgroundResource(R.color.white)
-            binding.btStatus.setTextColor(resources.getColor(R.color.blueTextColor))
-            binding.btStatus.text = "Applied"
+            binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
+            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+            binding.btStatus.text = getString(R.string.Applied)
         }
 
 
@@ -236,9 +234,9 @@ class JobDetailsFragment : BaseFragment() {
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
-                            binding.btStatus.setBackgroundResource(R.color.white)
-                            binding.btStatus.setTextColor(resources.getColor(R.color.blueTextColor))
-                            binding.btStatus.text = "Applied"
+                            binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
+                            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+                            binding.btStatus.text = getString(R.string.Applied)
                             Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
                         } catch (e: Exception) {
                             alertErrorDialog(e.message)

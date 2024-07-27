@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/subhead_text"
             android:gravity="center"
-            android:text="Search Jobs"
+            android:text="@string/search_emplyee"
             android:textColor="@color/blackTextColor"
             android:textSize="@dimen/_15sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -63,6 +63,38 @@
         tools:itemCount="3"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         android:orientation="vertical"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/noRecordDataBox"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/btFindEmployee"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <ImageView
+            android:id="@+id/noDataicon"
+            android:layout_width="@dimen/_130sdp"
+            android:layout_height="@dimen/_150sdp"
+            android:src="@drawable/no_data_icon"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No Record Found"
+            app:layout_constraintTop_toBottomOf="@id/noDataicon"
+            android:gravity="center"
+            android:textSize="@dimen/_20sdp"
+            android:textColor="@color/black"
+            android:fontFamily="@font/subhead_text"/>
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ProgressBar
         android:id="@+id/tvProgressBar"

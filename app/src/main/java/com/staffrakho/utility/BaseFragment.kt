@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import android.app.Dialog
 import android.app.TimePickerDialog
 import android.app.TimePickerDialog.OnTimeSetListener
+import android.content.res.Configuration
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -168,6 +169,14 @@ open class BaseFragment : Fragment() {
         )
 
         datePickerDialog.show()
+    }
+
+    fun setLocale(languageCode: String) {
+        val locale = Locale(languageCode)
+        Locale.setDefault(locale)
+        val config = Configuration()
+        config.setLocale(locale)
+        requireActivity().resources.updateConfiguration(config, requireActivity().resources.displayMetrics)
     }
 
   }

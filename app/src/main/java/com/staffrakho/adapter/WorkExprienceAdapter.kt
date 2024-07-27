@@ -3,6 +3,7 @@ package com.staffrakho.adapter
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.PopupMenu
@@ -16,6 +17,7 @@ import com.staffrakho.databinding.ItemWorkExprienceBinding
 class WorkExprienceAdapter(
     private var dataList: ArrayList<WorkExperienceDataModel>,
     var requireContext: Context,
+    var display: Int,
 ) : RecyclerView.Adapter<WorkExprienceAdapter.Holder>() {
 
 
@@ -64,6 +66,12 @@ class WorkExprienceAdapter(
     @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = dataList[position]
+
+        if (display == 0){
+            holder.binding.btMenu.visibility = View.GONE
+        }else{
+            holder.binding.btMenu.visibility = View.VISIBLE
+        }
 
         holder.binding.btMenu.setOnClickListener(){
             openMenu(holder.binding.btMenu , dataItem)

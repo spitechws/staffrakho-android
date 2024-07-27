@@ -7,15 +7,24 @@ import androidx.navigation.findNavController
 import com.staffrakho.R
 import com.staffrakho.databinding.ActivityEmpolyeerActivotyBinding
 import com.staffrakho.utility.BaseActivity
+import com.staffrakho.utility.SessionManager
 
 class EmployerActivity : BaseActivity(), View.OnClickListener {
 
     lateinit var binding: ActivityEmpolyeerActivotyBinding
+    lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityEmpolyeerActivotyBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        sessionManager = SessionManager(this)
+
+        if(sessionManager.getLanguage() == getString(R.string.english)){
+            setLocale("eng")
+        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
+            setLocale("hi")
+        }
 
         binding.btHomeBottomMenu.setOnClickListener(this)
         binding.btMyJobsBottomMenu.setOnClickListener(this)

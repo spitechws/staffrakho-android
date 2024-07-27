@@ -1,5 +1,6 @@
 package com.staffrakho.adapter
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Build
 import android.os.Bundle
@@ -47,18 +48,20 @@ class PostJobAdapter(
     class Holder(val binding: ItemPostJobBinding) : RecyclerView.ViewHolder(binding.root) {
 
 
+
+        @SuppressLint("SetTextI18n")
         fun bind(dataItem: MyJobs, requireContext: Activity) {
 
             binding.jobTitle.text = dataItem.title
             binding.jobType.text = dataItem.type_label
             binding.jobPosted.text = dataItem.created_at
-            binding.tvTotApplicants.text = dataItem.applicant_count + " Applicants"
+            binding.tvTotApplicants.text = dataItem.applicant_count + requireContext.getString(R.string.Applicants)
 
             if (dataItem.status == "0") {
-                binding.jobStatus.text = "Inactive"
+                binding.jobStatus.text = requireContext.getString(R.string.inactive)
                 binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.redTextColor))
             } else {
-                binding.jobStatus.text = "Active"
+                binding.jobStatus.text = requireContext.getString(R.string.active)
                 binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.greenTextColor))
 
             }

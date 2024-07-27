@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/subhead_text"
             android:gravity="center"
-            android:text="My Profile"
+            android:text="@string/my_profile"
             android:textColor="@color/blackTextColor"
             android:textSize="@dimen/_15sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -116,7 +116,7 @@
                     android:layout_weight="1"
                     android:fontFamily="@font/normal_text"
                     android:gravity="center"
-                    android:text="Personal"
+                    android:text="@string/personal"
                     android:textColor="@color/screenBackground"
                     android:textSize="@dimen/_12sdp" />
 
@@ -132,7 +132,7 @@
                     android:layout_weight="1"
                     android:fontFamily="@font/normal_text"
                     android:gravity="center"
-                    android:text="Professional"
+                    android:text="@string/professional"
                     android:textColor="@color/screenBackground"
                     android:textSize="@dimen/_12sdp" />
 
@@ -150,7 +150,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"
-                    android:text="Full Name"
+                    android:text="@string/full_name"
                     android:textColor="@color/lightTextColor" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -176,7 +176,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="Full Name"
+                        android:hint="@string/full_name1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -193,7 +193,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                      android:fontFamily="@font/normal_text"
-                    android:text="Email"
+                    android:text="@string/e_mail"
                     android:textColor="@color/lightTextColor" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -220,7 +220,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="E-mail"
+                        android:hint="@string/my_profile"
                         android:inputType="textEmailAddress"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -264,7 +264,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="Phone"
+                        android:hint="@string/phone1"
                         android:maxLength="10"
                         android:inputType="phone"
                         android:singleLine="true"
@@ -282,7 +282,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"
-                    android:text="Gender"
+                    android:text="@string/gender1"
                     android:textColor="@color/lightTextColor" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -310,7 +310,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="Gender"
+                        android:hint="@string/gender1"
                         android:inputType="phone"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -326,7 +326,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"
-                    android:text="Date of Birth"
+                    android:text="@string/date_of_birth1"
                     android:textColor="@color/lightTextColor" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -354,7 +354,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="yyyy-mm-ddd"
+                        android:hint="@string/yyyy_mm_dd"
                         android:inputType="date"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -371,7 +371,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"
-                    android:text="About"
+                    android:text="@string/about1"
                     android:textColor="@color/lightTextColor" />
 
 
@@ -399,7 +399,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="About"
+                        android:hint="@string/about1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -416,7 +416,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"
-                    android:text="Skill"
+                    android:text="@string/skill1"
                     android:textColor="@color/lightTextColor" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -443,7 +443,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="Skills"
+                        android:hint="@string/skill1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -460,7 +460,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"
-                    android:text="Transport"
+                    android:text="@string/transport_facility1"
                     android:textColor="@color/lightTextColor" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -487,7 +487,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="Transport Facility"
+                        android:hint="@string/transport_facility1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -504,7 +504,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"
-                    android:text="Physical Fit"
+                    android:text="@string/physically_fit1"
                     android:textColor="@color/lightTextColor" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -531,7 +531,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="Physically Fit"
+                        android:hint="@string/physically_fit1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -548,7 +548,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"
-                    android:text="Profile Type"
+                    android:text="@string/profile_type1"
                     android:textColor="@color/lightTextColor" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -563,7 +563,7 @@
                         android:layout_height="@dimen/_20sdp"
                         android:layout_marginLeft="@dimen/_15sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
-                        android:src="@drawable/profile_icon"
+                        android:src="@drawable/profile_type"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -575,7 +575,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="Profile Type"
+                        android:hint="@string/profile_type1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -592,7 +592,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"
-                    android:text="Any Disability"
+                    android:text="@string/any_disability1"
                     android:textColor="@color/lightTextColor" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -607,7 +607,7 @@
                         android:layout_height="@dimen/_20sdp"
                         android:layout_marginLeft="@dimen/_15sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
-                        android:src="@drawable/profile_icon"
+                        android:src="@drawable/diable_icon"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -619,7 +619,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="Any Disability"
+                        android:hint="@string/any_disability1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -643,7 +643,7 @@
                     android:background="@drawable/btdark_blue_bg"
                     android:fontFamily="@font/normal_text"
                     android:gravity="center"
-                    android:text="Edit"
+                    android:text="@string/edit"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_13ssp"
                     android:textStyle="bold" />
@@ -668,7 +668,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/normal_text"
-                        android:text="Resume Update"
+                        android:text="@string/resume_update"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_13sdp" />
 
@@ -681,7 +681,7 @@
                         android:gravity="right"
                         android:paddingVertical="@dimen/_2sdp"
                         android:paddingLeft="@dimen/_15sdp"
-                        android:text="Upload"
+                        android:text="@string/upload"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_10ssp"
                         android:textStyle="bold" />
@@ -703,7 +703,7 @@
                         android:fontFamily="@font/normal_text"
                         android:gravity="center"
                         android:paddingVertical="@dimen/_2sdp"
-                        android:text="Choose File"
+                        android:text="@string/choose_file"
                         android:textColor="@color/white"
                         android:textSize="@dimen/_10ssp"
                         android:textStyle="bold" />
@@ -714,7 +714,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
                         android:fontFamily="@font/normal_text"
-                        android:hint="No File Choosen"
+                        android:hint="@string/no_file_choosen"
                         android:paddingVertical="@dimen/_2sdp"
                         android:paddingLeft="@dimen/_15sdp"
                         android:textColor="@color/black"
@@ -733,7 +733,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/normal_text"
-                        android:text="Work Exprience"
+                        android:text="@string/work_exprience"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_13sdp" />
 
@@ -747,7 +747,7 @@
                         android:gravity="right"
                         android:paddingVertical="@dimen/_2sdp"
                         android:paddingLeft="@dimen/_15sdp"
-                        android:text="Add"
+                        android:text="@string/add"
                         android:textColor="@color/screenBackground"
                         android:textSize="@dimen/_9ssp"
                         android:textStyle="bold" />
@@ -774,7 +774,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/normal_text"
-                        android:text="Family Background"
+                        android:text="@string/family_background"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_13sdp" />
 
@@ -787,7 +787,7 @@
                         android:gravity="right"
                         android:paddingVertical="@dimen/_2sdp"
                         android:paddingLeft="@dimen/_15sdp"
-                        android:text="Add"
+                        android:text="@string/add"
                         android:textColor="@color/screenBackground"
                         android:textSize="@dimen/_9ssp"
                         android:textStyle="bold" />
@@ -799,7 +799,7 @@
                     android:layout_width="match_parent"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:layout_height="wrap_content"
-                    tools:itemCount="5"
+                    tools:itemCount="1"
                     tools:listitem="@layout/item_familly_background" />
 
 

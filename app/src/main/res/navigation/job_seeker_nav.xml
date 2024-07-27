@@ -65,6 +65,10 @@
             app:destination="@id/HomeScreen" />
 
         <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+        <action
             android:id="@+id/openCMSScreen"
             app:destination="@id/CMSScreen" />
 

@@ -61,7 +61,7 @@ class EmployerHomeFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        binding.btFindEmployee.setOnClickListener{
+        binding.btFindEmployee.setOnClickListener {
             val bottomSheetFragment = BottomSheetEmployeeFilterDialog()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
@@ -131,8 +131,13 @@ class EmployerHomeFragment : BaseFragment() {
                         val jobList =
                             Gson().fromJson(jsonObjectData, UserProfileDataModel::class.java)
                         binding.recentProfileRecycleView.adapter =
-                            UserProfileAdapter(jobList.data, requireActivity())
-                        binding.recentProfileRecycleView.layoutManager = LinearLayoutManager(requireContext())
+                            UserProfileAdapter(
+                                jobList.data,
+                                requireActivity(),
+                                AppConstant.HOME_SCREEN
+                            )
+                        binding.recentProfileRecycleView.layoutManager =
+                            LinearLayoutManager(requireContext())
 
                     } catch (e: Exception) {
                         alertErrorDialog(e.message.toString())

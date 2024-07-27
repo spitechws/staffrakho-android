@@ -205,49 +205,49 @@ class BottomSheetEmployerProfileEditDialog(
 
     private fun checkValidation(): Boolean {
         if (binding.etCompanyName.text.isEmpty()) {
-            alertErrorDialog("Please fill the company name")
+            alertErrorDialog(getString(R.string.please_fill_the_company_name))
             return false
         } else if (binding.etContactNumber.text.isEmpty()) {
-            alertErrorDialog("Please fill the Contact Number")
+            alertErrorDialog(getString(R.string.please_fill_the_contact_number))
             return false
         } else if (binding.etAddress.text.isEmpty()) {
-            alertErrorDialog("Please fill the Address")
+            alertErrorDialog(getString(R.string.please_fill_the_address))
             return false
         } else  if (selectedStateId == null) {
-            alertErrorDialog("Please select the state")
+            alertErrorDialog(getString(R.string.please_select_the_state))
             return false
         } else if (selectCityId == null) {
-            alertErrorDialog("Please select the city")
+            alertErrorDialog(getString(R.string.please_select_the_city))
             return false
         } else if (binding.etZip.text.isEmpty()) {
-            alertErrorDialog("Please fill the zip code")
+            alertErrorDialog(getString(R.string.please_fill_the_zip_code))
             return false
         } else if (selectBusinessTypeId == null) {
-            alertErrorDialog("Please select the business type")
+            alertErrorDialog(getString(R.string.please_select_the_business_type))
             return false
         } else if (selectedFloorId == null) {
-            alertErrorDialog("Please select the floor")
+            alertErrorDialog(getString(R.string.please_select_the_floor))
             return false
         } else if (companyLookId == null) {
-            alertErrorDialog("Please select the company look")
+            alertErrorDialog(getString(R.string.please_select_the_company_look))
             return false
         } else if (binding.etFromTime.text.isEmpty()) {
-            alertErrorDialog("Please fill the office opening time")
+            alertErrorDialog(getString(R.string.please_fill_the_office_opening_time))
             return false
         } else if (binding.etToTime.text.isEmpty()) {
-            alertErrorDialog("Please fill the office close time")
+            alertErrorDialog(getString(R.string.please_fill_the_office_close_time))
             return false
         } else if (binding.etFromTimeBoys.text.isEmpty()) {
-            alertErrorDialog("Please fill the office opening time for boys")
+            alertErrorDialog(getString(R.string.please_fill_the_office_opening_time_for_boys))
             return false
         } else if (binding.etToTimeBoys.text.isEmpty()) {
-            alertErrorDialog("Please fill the office close time for boys")
+            alertErrorDialog(getString(R.string.please_fill_the_office_close_time_for_boys))
             return false
         } else if (binding.etFromTimeGirls.text.isEmpty()) {
-            alertErrorDialog("Please fill the office opening time for girls")
+            alertErrorDialog(getString(R.string.please_fill_the_office_opening_time_for_girls))
             return false
         } else if (binding.etToTimeGirls.text.isEmpty()) {
-            alertErrorDialog("Please fill the office close time girls")
+            alertErrorDialog(getString(R.string.please_fill_the_office_close_time_girls))
             return false
         } else {
             return true

@@ -82,6 +82,13 @@ class AppliedJobFragment : BaseFragment() {
 
                             Log.e("Applied Job",jobList.toString())
 
+                            if (jobList.data.isEmpty()){
+                                binding.noRecordDataBox.visibility = View.VISIBLE
+                            }else{
+                                binding.noRecordDataBox.visibility = View.GONE
+
+                            }
+
                             binding.appliedJobRecyclerView.layoutManager =
                                 LinearLayoutManager(requireContext())
                             binding.appliedJobRecyclerView.adapter = JobsListAdapter(
@@ -90,8 +97,11 @@ class AppliedJobFragment : BaseFragment() {
                                 AppConstant.HOME_SCREEN
                             )
                         } catch (e: Exception) {
+                            binding.noRecordDataBox.visibility = View.VISIBLE
                             alertErrorDialog(e.message)
                         }
+                    }else{
+                        binding.noRecordDataBox.visibility = View.VISIBLE
                     }
                 }
         }

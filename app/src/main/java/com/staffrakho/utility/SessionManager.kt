@@ -35,5 +35,27 @@ class SessionManager(var context: Context) {
         return sharedPreferences.getString(AppConstant.SOURCE_FRAGMENT,"").toString()
     }
 
+    fun setJobId( id : Int) {
+        editor.putInt(AppConstant.JOB_ID, id)
+        editor.apply()
+    }
+
+    fun getJobId(): Int {
+        return sharedPreferences.getInt(AppConstant.JOB_ID,0)
+    }
+
+
+    private var languageSharedPreferences: SharedPreferences =context.getSharedPreferences("staffAppLanguageStorage", Context.MODE_PRIVATE)
+    private var languageEditor: SharedPreferences.Editor = languageSharedPreferences.edit()
+
+    fun setLanguage(language: String) {
+        languageEditor.putString(AppConstant.LANGUAGE, language)
+        languageEditor.apply()
+    }
+
+    fun getLanguage(): String {
+        return languageSharedPreferences.getString(AppConstant.LANGUAGE,"English").toString()
+    }
+
 
 }
