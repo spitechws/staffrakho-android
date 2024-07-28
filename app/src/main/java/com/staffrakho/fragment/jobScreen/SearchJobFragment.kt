@@ -158,7 +158,16 @@ class SearchJobFragment : BaseFragment() {
                     try {
 
                         val list = Gson().fromJson(jsonObjectData, AppliedJobDataModel::class.java)
+
+                        if (list.data.isEmpty()){
+                            binding.noRecordDataBox.visibility = View.VISIBLE
+                        }else{
+                            binding.noRecordDataBox.visibility = View.GONE
+
+                        }
+
                         jobAdapter.addItems(list.data)
+
 
                         if (list.pagination != null){
                             totPage = list.pagination.total_pages
@@ -167,6 +176,8 @@ class SearchJobFragment : BaseFragment() {
                     } catch (e: Exception) {
                         alertErrorDialog(e.message.toString())
                     }
+                }else{
+                    binding.noRecordDataBox.visibility = View.VISIBLE
                 }
 
             }

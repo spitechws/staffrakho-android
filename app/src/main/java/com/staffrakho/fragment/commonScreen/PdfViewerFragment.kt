@@ -8,8 +8,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import com.github.barteksc.pdfviewer.PDFView
+import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.databinding.FragmentPdfViewerBinding
 import com.staffrakho.utility.AppConstant
@@ -44,9 +46,15 @@ class PdfViewerFragment : BaseFragment() {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    val bundle = Bundle()
-                    bundle.putInt(AppConstant.SCREEN, 2)
-                    findNavController().navigate(R.id.openProfileScreen, bundle)
+                    if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.USER_PROFILE_SCREEN) {
+                        val bundle = Bundle()
+                        bundle.putInt(AppConstant.SCREEN, 2)
+                        findNavController().navigate(R.id.openProfileScreen, bundle)
+                    }else if(requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.USER_PROFILE_VIEW_SCREEN){
+                        val bundle = Bundle()
+                        bundle.putString(AppConstant.USER_DETAIL, requireArguments().getString(AppConstant.USER_DETAIL))
+                        findNavController().navigate(R.id.openUserProfileViewScreen, bundle)
+                    }
                 }
             }
 

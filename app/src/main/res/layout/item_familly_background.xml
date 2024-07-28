@@ -44,7 +44,7 @@
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:paddingHorizontal="@dimen/_5sdp"
-                android:text="Name"
+                android:text="@string/name1"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_9sdp" />
 
@@ -54,7 +54,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
                 android:paddingHorizontal="@dimen/_5sdp"
-                android:text="Grocery Stores"
+                
                 android:gravity="center_vertical"
                 android:textSize="@dimen/_9sdp" />
 
@@ -69,12 +69,12 @@
 
             <TextView
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
+                android:gravity="center_vertical"
                 android:paddingHorizontal="@dimen/_5sdp"
+                android:text="@string/relation1"
                 android:textColor="@color/black"
-                android:text="Relation"
                 android:textSize="@dimen/_9sdp" />
 
             <TextView
@@ -84,7 +84,7 @@
                 android:gravity="center_vertical"
                 android:layout_weight="2"
                 android:paddingHorizontal="@dimen/_5sdp"
-                android:text="Grocery Stores"
+                
                 android:textSize="@dimen/_9sdp" />
 
         </LinearLayout>
@@ -102,7 +102,7 @@
                 android:gravity="center_vertical"
                 android:layout_weight="1"
                 android:paddingHorizontal="@dimen/_5sdp"
-                android:text="Living With You"
+                android:text="@string/living_with_you1"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_9sdp" />
 
@@ -113,7 +113,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
                 android:paddingHorizontal="@dimen/_5sdp"
-                android:text="Grocery Stores"
+                
                 android:textSize="@dimen/_9sdp" />
 
         </LinearLayout>

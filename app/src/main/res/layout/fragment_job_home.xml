@@ -36,7 +36,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/subhead_text"
-                        android:text="Welcome Back!"
+                        android:text="@string/welcome_back"
                         android:textColor="@color/lightTextColor"
                         android:textSize="@dimen/_13sdp" />
 
@@ -104,7 +104,7 @@
                 android:layout_marginTop="@dimen/_40sdp"
                 android:fontFamily="@font/subhead_text"
                 android:gravity="center"
-                android:text="Popular Categories"
+                android:text="@string/popular_categories"
                 android:textColor="@color/blackTextColor"
                 android:textSize="@dimen/_15sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -129,7 +129,7 @@
                 android:layout_marginTop="@dimen/_25sdp"
                 android:fontFamily="@font/subhead_text"
                 android:gravity="center"
-                android:text="Recent Jobs"
+                android:text="@string/recent_jobs"
                 android:textColor="@color/blackTextColor"
                 android:textSize="@dimen/_15sdp"
                 app:layout_constraintBottom_toBottomOf="parent"

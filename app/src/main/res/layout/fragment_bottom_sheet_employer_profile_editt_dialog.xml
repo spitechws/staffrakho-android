@@ -253,7 +253,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Opening Hours"
+            android:text="@string/opening_hours1"
             android:textColor="@color/screenBackground" />
 
         <TextView
@@ -300,7 +300,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Working Hours Boys"
+            android:text="@string/working_hours_boys1"
             android:textColor="@color/screenBackground" />
 
         <TextView
@@ -348,7 +348,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Working Hours Girls"
+            android:text="@string/working_hours_girls1"
             android:textColor="@color/screenBackground" />
 
         <TextView

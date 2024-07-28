@@ -55,7 +55,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingLeft="@dimen/_10sdp"
-            android:text="Inactive"
             android:layout_marginRight="@dimen/_5sdp"
             android:textColor="@color/screenBackground"
             android:textSize="@dimen/_8sdp"

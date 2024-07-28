@@ -123,7 +123,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     }else  if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.MENU_SCREEN){
                         findNavController().navigate(R.id.openMenuScreen)
                     }else{
-                        alertErrorDialog("Path Not Found")
+                        alertErrorDialog(getString(R.string.path_not_found))
                     }
                 }
             }
@@ -159,7 +159,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 }else  if (sessionManager.getSourceFragment() == AppConstant.MENU_SCREEN){
                     findNavController().navigate(R.id.openMenuScreen)
                 }else{
-                    alertErrorDialog("Path Not Found")
+                    alertErrorDialog(getString(R.string.path_not_found))
                 }
             }
 
@@ -172,9 +172,10 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btDownload -> {
-                if (binding.btDownload.text != "Upload") {
+                if (binding.btDownload.text != getString(R.string.upload)) {
                     val bundle = Bundle()
                     bundle.putString(AppConstant.PDF_URL,resumeUrl)
+                    bundle.putString(AppConstant.SOURCE_FRAGMENT,AppConstant.USER_PROFILE_SCREEN)
                     findNavController().navigate(R.id.openPDFScreen,bundle)
                      // openPdf(resumeUrl)
                 }
@@ -272,12 +273,10 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             resumeUrl =
                                 AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["resume"].asString
 
-                            binding.btDownload.text = "View"
+                            binding.btDownload.text = getString(R.string.View)
                             binding.btDownload.setTextColor(resources.getColor(R.color.blueTextColor))
                             binding.tvFileName.text =
                                 resumeUrl.substring(resumeUrl.lastIndexOf('/') + 1)
-
-
 
                             Glide.with(requireActivity())
                                 .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["avatar"].asString)
@@ -290,7 +289,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             Log.e("Family Backgrounding", dataList.toString())
 
                             val workExperienceAdapter = WorkExprienceAdapter(
-                                dataList.workExperience, requireContext()
+                                dataList.workExperience, requireContext(),1
                             )
                             binding.workExprienceRecycleView.adapter = workExperienceAdapter
                             binding.workExprienceRecycleView.layoutManager =
@@ -314,7 +313,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
 
                             val familyAdapter = FamilyRelationAdapter(
-                                dataList.family, requireContext()
+                                dataList.family, requireContext(),1
                             )
                             binding.familyBackgroundRecycleView.adapter = familyAdapter
 
@@ -536,22 +535,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-    @SuppressLint("IntentReset")
-    private fun openPdf(url: String) {
-
-        Log.e("Resume url", url)
-
-        val intent = Intent(Intent.ACTION_VIEW).apply {
-            data = Uri.parse(url)
-            type = "application/pdf"
-            flags = Intent.FLAG_ACTIVITY_NO_HISTORY
-        }
-        if (intent.resolveActivity(requireActivity().packageManager) != null) {
-            startActivity(intent)
-        } else {
-            alertErrorDialog("No PDF viewer installed")
-        }
-    }
 
     private fun showPersonal() {
         binding.btPersonal.setTextColor(resources.getColor(R.color.blueTextColor))
