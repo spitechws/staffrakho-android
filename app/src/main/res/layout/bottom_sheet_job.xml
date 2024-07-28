@@ -82,10 +82,10 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            android:paddingVertical="@dimen/_3sdp"
-            android:minHeight="@dimen/_80sdp"
             android:gravity="top|left"
-             android:paddingLeft="@dimen/_10sdp" />
+            android:minHeight="@dimen/_80sdp"
+            android:paddingVertical="@dimen/_3sdp"
+            android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -156,7 +156,6 @@
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 
         <TextView
@@ -245,8 +244,8 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            android:inputType="number"
             android:gravity="center_vertical"
+            android:inputType="number"
             android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
@@ -348,6 +347,7 @@
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

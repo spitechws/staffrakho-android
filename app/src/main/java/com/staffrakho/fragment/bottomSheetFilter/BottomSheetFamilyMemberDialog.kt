@@ -134,7 +134,8 @@ class BottomSheetFamilyMemberDialog(
                 livingWithYouId = livingWithYou[defaultIndex]
             }
 
-            binding.btnApplyFilter.text = "Update"
+            binding.btnApplyFilter.text = getString(R.string.update)
+
         }
     }
 
@@ -166,10 +167,10 @@ class BottomSheetFamilyMemberDialog(
 
     private fun checkValidation(): Boolean {
         if (binding.etName.text.toString().isEmpty()) {
-            alertErrorDialog("Fill the family member name")
+            alertErrorDialog(getString(R.string.fill_the_family_member_name))
             return false
         } else if (relationId == null) {
-            alertErrorDialog("Select the Relation")
+            alertErrorDialog(getString(R.string.select_the_relation))
             return false
         } else {
             return true

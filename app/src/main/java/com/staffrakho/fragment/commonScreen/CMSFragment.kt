@@ -66,27 +66,27 @@ class CMSFragment : BaseFragment() {
         when (sessionManager.getSourceFragment()) {
 
             AppConstant.TERM_AND_CONDITION -> {
-                binding.tvPageTitle.text = "Term And Condition"
+                binding.tvPageTitle.text = getString(R.string.term_and_condition)
                 binding.tvImage.visibility = View.VISIBLE
             }
 
             AppConstant.PRIVACY_AND_POLICY -> {
-                binding.tvPageTitle.text = "Privacy And Policy"
+                binding.tvPageTitle.text = getString(R.string.privacy_and_policy)
                 binding.tvImage.visibility = View.VISIBLE
             }
 
             AppConstant.ABOUT_US -> {
-                binding.tvPageTitle.text = "About"
+                binding.tvPageTitle.text = getString(R.string.about_us)
                 binding.tvImage.visibility = View.VISIBLE
             }
 
             AppConstant.CONTACT_US -> {
-                binding.tvPageTitle.text = "Contact Us"
+                binding.tvPageTitle.text = getString(R.string.contact_us)
                 binding.tvImage.visibility = View.GONE
             }
 
             else -> {
-                alertErrorDialog("Route Not Found")
+                alertErrorDialog(getString(R.string.route_not_found))
             }
 
         }
@@ -143,7 +143,7 @@ class CMSFragment : BaseFragment() {
                             }
 
                             else -> {
-                                alertErrorDialog("Route Not Found")
+                                alertErrorDialog(getString(R.string.route_not_found))
                             }
 
                         }

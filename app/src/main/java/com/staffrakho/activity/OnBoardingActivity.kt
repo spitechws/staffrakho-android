@@ -12,6 +12,8 @@ import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseActivity
 import com.staffrakho.utility.SessionManager
 
+
+
 class OnBoardingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOnBoardingBinding
@@ -23,7 +25,6 @@ class OnBoardingActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityOnBoardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
         sessionManager = SessionManager(this)
 
         val callback: OnBackPressedCallback =
@@ -36,7 +37,11 @@ class OnBoardingActivity : BaseActivity() {
 
         onBackPressedDispatcher.addCallback(this, callback)
 
-
+        if(sessionManager.getLanguage() == getString(R.string.english)){
+            setLocale("eng")
+        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
+            setLocale("hi")
+        }
         adapter = OnBoardingAdapter(getOnBoardingData())
         binding.viewpager.adapter = adapter
         binding.viewpager.orientation = ViewPager2.ORIENTATION_HORIZONTAL
@@ -65,22 +70,22 @@ class OnBoardingActivity : BaseActivity() {
             data.add(
                 OnBoardingModel(
                     R.drawable.onboard_job1,
-                    "Search your job",
-                    "Figure out your top five priorities whether it is company culture, salary."
+                    getString(R.string.title1),
+                    getString(R.string.description1)
                 )
             )
             data.add(
                 OnBoardingModel(
                     R.drawable.onboard_job2,
-                    "Browse jobs list",
-                    "Our job list include several  industries, so you can find the best job for you."
+                    getString(R.string.title2),
+                    getString(R.string.description2)
                 )
             )
             data.add(
                 OnBoardingModel(
                     R.drawable.onboard_job3,
-                    "Search your dream job fast and ease",
-                    "Figure out your top five priorities -- whether it is company culture, salary or a specific job position. "
+                    getString(R.string.title3),
+                    getString(R.string.description3)
                 )
             )
             return data
@@ -88,22 +93,22 @@ class OnBoardingActivity : BaseActivity() {
             data.add(
                 OnBoardingModel(
                     R.drawable.onboard_business1,
-                    "Smart Candidate Matching",
-                    "Advanced algorithms match candidates with suitable job openings, enhancing recruitment speed and accuracy for employers."
+                    getString(R.string.title4),
+                    getString(R.string.description4)
                 )
             )
             data.add(
                 OnBoardingModel(
                     R.drawable.onboard_business2,
-                    "Employee Engagement Surveys",
-                    "Conduct surveys to gather insights on employee engagement and satisfaction."
+                    getString(R.string.title5),
+                    getString(R.string.description5)
                 )
             )
             data.add(
                 OnBoardingModel(
                     R.drawable.onboard_business3,
-                    "Onboarding Workflow Management",
-                    "Streamlined onboarding processes for new hires, ensuring a smooth transition."
+                    getString(R.string.title6),
+                    getString(R.string.description6)
                 )
             )
             return data

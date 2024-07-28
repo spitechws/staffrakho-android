@@ -36,7 +36,6 @@
         android:layout_marginLeft="@dimen/_8sdp"
         android:layout_marginBottom="@dimen/_15sdp"
         android:fontFamily="@font/normal_text"
-        android:text="Lorem ipsum dolor sit afdfdmet, conse ctetuer."
         android:textColor="@color/black"
         android:textSize="@dimen/_10ssp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -50,8 +49,7 @@
         android:layout_marginLeft="@dimen/_8sdp"
         android:layout_marginBottom="@dimen/_15sdp"
         android:fontFamily="@font/normal_text"
-        android:text="3 days ago 07:40 PM"
-        android:textSize="@dimen/_8ssp"
+         android:textSize="@dimen/_8ssp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@+id/profilePic"
         app:layout_constraintTop_toBottomOf="@+id/tvMessage" />

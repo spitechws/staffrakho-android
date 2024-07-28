@@ -75,8 +75,6 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
     }
 
 
-
-
     override fun onClick(p0: View?) {
         when (p0!!.id) {
             R.id.btAddJob -> {
@@ -101,6 +99,13 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                             val jobList =
                                 Gson().fromJson(jsonObjectData, PostJobDataModel::class.java)
 
+                            if (jobList.data.isEmpty()){
+                                binding.noRecordDataBox.visibility = View.VISIBLE
+                            }else{
+                                binding.noRecordDataBox.visibility = View.GONE
+
+                            }
+
                             Log.e("Applied Job", jobList.toString())
 
                             val adapter = PostJobAdapter(jobList.data, requireActivity())
@@ -118,20 +123,24 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                                 }
 
                                 override fun viewItem(item: MyJobs) {
-                                    Toast.makeText(requireContext(), "Job View", Toast.LENGTH_SHORT).show()
+                                    val bundle = Bundle()
+                                    bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
+                                    findNavController().navigate(R.id.openPostJobViewScreen,bundle)
                                 }
 
                                 override fun viewApplicantsItem(item: MyJobs) {
-                                    val bundle = Bundle()
-                                    bundle.putInt(AppConstant.JOB_ID , item.id)
-                                    findNavController().navigate(R.id.openApplicantsScreen,bundle)
+                                    sessionManager.setJobId(item.id)
+                                    findNavController().navigate(R.id.openApplicantsScreen)
                                 }
 
                             })
 
                         } catch (e: Exception) {
+                            binding.noRecordDataBox.visibility = View.VISIBLE
                             alertErrorDialog(e.message)
                         }
+                    }else{
+                        binding.noRecordDataBox.visibility = View.VISIBLE
                     }
                 }
         }
@@ -148,7 +157,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         val btNo: TextView = deleteAccountDialog.findViewById(R.id.no)
         val title: TextView = deleteAccountDialog.findViewById(R.id.title)
 
-        title.text = "Are you want to delete this job"
+        title.text = getString(R.string.are_you_want_to_delete_this_job)
 
         btNo.setOnClickListener {
             deleteAccountDialog.dismiss()
@@ -174,7 +183,6 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
     }
 
 
-
     private fun editJobs(item: MyJobs) {
         val bottomSheetFragment = BottomSheetJobDialog(item)
         bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
@@ -192,7 +200,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                     try {
                         Toast.makeText(
                             requireContext(),
-                            "Job Deleted Successfully",
+                            getString(R.string.job_deleted_successfully),
                             Toast.LENGTH_SHORT
                         ).show()
                         getPostJobs()
@@ -210,10 +218,6 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         val activity = requireActivity() as EmployerActivity
         activity.openMyJobScreen()
     }
-
-
-
-
 
 
 }

@@ -69,7 +69,7 @@ class ApplicantsFragment : BaseFragment() {
         lifecycleScope.launch {
             employerViewModel.getApplicantsList(
                 sessionManager.getBearerToken(),
-                requireArguments().getInt(AppConstant.JOB_ID)
+                sessionManager.getJobId()
             ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
@@ -79,13 +79,24 @@ class ApplicantsFragment : BaseFragment() {
                     try {
                         val jobList =
                             Gson().fromJson(jsonObjectData, UserProfileDataModel::class.java)
+
+                        if (jobList.data.isEmpty()){
+                            binding.noRecordDataBox.visibility = View.VISIBLE
+                        }else{
+                            binding.noRecordDataBox.visibility = View.GONE
+
+                        }
+
                         binding.applicantsRecycleView.adapter =
-                            UserProfileAdapter(jobList.data, requireActivity())
+                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.APPLICANTS_SCREEN)
                         binding.applicantsRecycleView.layoutManager = LinearLayoutManager(requireContext())
 
                     } catch (e: Exception) {
+                        binding.noRecordDataBox.visibility = View.VISIBLE
                         alertErrorDialog(e.message.toString())
                     }
+                }else{
+                    binding.noRecordDataBox.visibility = View.VISIBLE
                 }
 
             }

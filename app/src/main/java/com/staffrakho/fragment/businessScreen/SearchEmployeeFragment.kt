@@ -44,7 +44,6 @@ class SearchEmployeeFragment : BaseFragment() {
     var totPage = 1
 
 
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
@@ -111,7 +110,8 @@ class SearchEmployeeFragment : BaseFragment() {
             findNavController().navigate(R.id.openHomeScreen)
         }
 
-        jobAdapter = UserProfileAdapter(jobList, requireActivity())
+        jobAdapter =
+            UserProfileAdapter(jobList, requireActivity(), AppConstant.SEARCH_EMPLOYEE_SCREEN)
         binding.searchEmployeeRecycleView.adapter = jobAdapter
         val layoutManager = LinearLayoutManager(requireContext())
         binding.searchEmployeeRecycleView.layoutManager = layoutManager
@@ -123,7 +123,7 @@ class SearchEmployeeFragment : BaseFragment() {
 
             if (!isLoading) {
                 if ((visibleItemCount + pastVisibleItems) >= totalItemCount) {
-                    if (totPage  > currentPage){
+                    if (totPage > currentPage) {
                         isLoading = true
                         currentPage++
                         findMoreJobs()
@@ -160,15 +160,24 @@ class SearchEmployeeFragment : BaseFragment() {
                         val list = Gson().fromJson(jsonObjectData, UserProfileDataModel::class.java)
                         jobAdapter.addItems(list.data)
 
-                        if (list.pagination != null){
+                        if (list.data.isEmpty()){
+                            binding.noRecordDataBox.visibility = View.VISIBLE
+                        }else{
+                            binding.noRecordDataBox.visibility = View.GONE
+
+                        }
+
+                        if (list.pagination != null) {
                             totPage = list.pagination.total_pages
                         }
 
                     } catch (e: Exception) {
+                        binding.noRecordDataBox.visibility = View.VISIBLE
                         alertErrorDialog(e.message.toString())
                     }
+                }else{
+                    binding.noRecordDataBox.visibility = View.VISIBLE
                 }
-
             }
 
         }

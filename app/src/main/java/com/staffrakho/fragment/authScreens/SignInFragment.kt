@@ -254,11 +254,8 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
         }
 
 
-        val registerPageStartIndex = spannedString.toString().indexOf("Register")
-        val registerPageEndIndex = registerPageStartIndex + "Register`".length - 1
-
-        Log.e("Start", registerPageStartIndex.toString())
-        Log.e("End", registerPageEndIndex.toString())
+        val registerPageStartIndex = spannedString.toString().indexOf(getString(R.string.register))
+        val registerPageEndIndex = registerPageStartIndex + getString(R.string.register).length - 1
 
         spannedString.setSpan(
             registerPageStart,

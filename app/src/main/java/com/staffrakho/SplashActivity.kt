@@ -26,6 +26,12 @@ class SplashActivity : BaseActivity() {
         setContentView(binding.root)
         sessionManager = SessionManager(this)
 
+        if(sessionManager.getLanguage() == getString(R.string.english)){
+            setLocale("eng")
+        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
+            setLocale("hi")
+        }
+
         Handler(Looper.myLooper()!!).postDelayed({
             if (sessionManager.getBearerToken() == "Bearer " || sessionManager.getUserType() == "")
             {

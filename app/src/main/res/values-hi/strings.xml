@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">स्टाफ रखो</string>
+    <string name="hello_blank_fragment">हैलो ब्लैंक फ्रेगमेंट</string>
+    <string name="register_account">कोई खाता नहीं है? पंजीकरण करें</string>
+    <string name="login_account">क्या आपके पास खाता है? लॉग इन करें</string>
+    <string name="by_signing_up_you_agree_to_our_term_amp_condition">साइन अप करके आप हमारी शर्तों और नियमों से सहमत होते हैं</string>
+    <string name="successfully">आपका खाता सफलतापूर्वक बनाया गया है।</string>
+    <string name="password_change">आपका पासवर्ड सफलतापूर्वक बदल दिया गया है।</string>
+    <string name="jobRegisterText">चलो पंजीकरण करें। नौकरियों के लिए आवेदन करें!</string>
+    <string name="jobLogInText">चलो लॉग इन करें। नौकरियों के लिए आवेदन करें!</string>
+    <string name="businessRegisterText">चलो पंजीकरण करें। कर्मचारी ढूंढें!</string>
+    <string name="businessLogInText">चलो लॉग इन करें। कर्मचारी ढूंढें!</string>
+    <string name="server_error">सर्वर त्रुटि!</string>
+    <string name="no_internet">कृपया अपना इंटरनेट कनेक्शन जांचें</string>
+    <string name="fill_name">नाम का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_email">ईमेल का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_valid_email">कृपया मान्य ईमेल दर्ज करें</string>
+    <string name="fill_valid_email_phone">कृपया मान्य ईमेल/फोन दर्ज करें</string>
+    <string name="fill_phone">फोन नंबर का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_location">स्थान का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_area_practice">कृपया अभ्यास का क्षेत्र चुनें</string>
+    <string name="fill_registration_number">पंजीकरण नंबर का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_about">के बारे में का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_valid_phone">कृपया मान्य फोन नंबर दर्ज करें</string>
+    <string name="select_gender">कृपया लिंग चुनें</string>
+    <string name="select_dob">कृपया जन्मतिथि चुनें</string>
+    <string name="fill_password">पासवर्ड का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="password_validation_text">कम से कम 1 संख्या, 1 अक्षर और 1 विशेष वर्ण दर्ज करें।</string>
+    <string name="confirm_password_validation_text">पासवर्ड और पुष्टि पासवर्ड मेल नहीं खाते</string>
+    <string name="fill_message">संदेश का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="accept_term_condition">कृपया शर्तों और नियमों को स्वीकार करें</string>
+    <string name="fill_otp">ओटीपी का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_complete_otp">सही ओटीपी दर्ज करें</string>
+    <string name="fill_new_password">नया पासवर्ड का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_confirm_new_password">नया पासवर्ड पुष्टि का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="password_not_match">पासवर्ड मेल नहीं खा रहा है</string>
+    <string name="otp_Send">ओटीपी सफलतापूर्वक भेजा गया</string>
+    <string name="user_type_not_found">उपयोगकर्ता प्रकार नहीं मिला</string>
+    <string name="valid_card_number">कृपया मान्य कार्ड नंबर दर्ज करें</string>
+    <string name="valid_card_type">कृपया मान्य कार्ड विवरण दर्ज करें</string>
+    <string name="valid_expireDate">कृपया मान्य समाप्ति तिथि दर्ज करें</string>
+    <string name="valid_cvv">कृपया मान्य सीवीवी कोड दर्ज करें</string>
+    <string name="userType_not_found">हमने आपका उपयोगकर्ता प्रकार नहीं पाया। कृपया पुनः प्रयास करें!</string>
+    <string name="email">ईमेल<font color="#EE1D1D"> *</font></string>
+    <string name="fullName">पूरा नाम<font color="#EE1D1D"> *</font></string>
+    <string name="phone">फोन<font color="#EE1D1D"> *</font></string>
+    <string name="companyName">कंपनी का नाम<font color="#EE1D1D"> *</font></string>
+    <string name="password">पासवर्ड<font color="#EE1D1D"> *</font></string>
+    <string name="confirmPassword">पासवर्ड की पुष्टि करें<font color="#EE1D1D"> *</font></string>
+    <string name="date_of_birth">जन्म की तारीख<font color="#EE1D1D"> *</font></string>
+    <string name="gender">लिंग<font color="#EE1D1D"> *</font></string>
+    <string name="state">राज्य<font color="#EE1D1D"> *</font></string>
+    <string name="city">शहर<font color="#EE1D1D"> *</font></string>
+    <string name="address">पता<font color="#EE1D1D"> *</font></string>
+    <string name="zip">ज़िप<font color="#EE1D1D"> *</font></string>
+    <string name="skill">कौशल<font color="#EE1D1D"> *</font></string>
+    <string name="transport_facility">परिवहन सुविधा<font color="#EE1D1D"> *</font></string>
+    <string name="physically_fit">शारीरिक रूप से स्वस्थ<font color="#EE1D1D"> *</font></string>
+    <string name="any_disability">कोई विकलांगता<font color="#EE1D1D"> *</font></string>
+    <string name="profile_type">प्रोफ़ाइल प्रकार<font color="#EE1D1D"> *</font></string>
+    <string name="about">के बारे में<font color="#EE1D1D"> *</font></string>
+    <string name="name">नाम<font color="#EE1D1D"> *</font></string>
+    <string name="relation">संबंध<font color="#EE1D1D"> *</font></string>
+    <string name="living_with_you">आपके साथ रह रहे हैं<font color="#EE1D1D"> *</font></string>
+    <string name="category">श्रेणी<font color="#EE1D1D"> *</font></string>
+    <string name="sub_category">उप श्रेणी<font color="#EE1D1D"> *</font></string>
+    <string name="shop_name">दुकान का नाम<font color="#EE1D1D"> *</font></string>
+    <string name="reason_for_leave">छुट्टी का कारण<font color="#EE1D1D"> *</font></string>
+    <string name="roles_amp_responsibilities"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]><font color="#EE1D1D"> *</font></string>
+    <string name="from_date">तारीख से<font color="#EE1D1D"> *</font></string>
+    <string name="to_date">तारीख तक<font color="#EE1D1D"> *</font></string>
+    <string name="company_name">कंपनी का नाम<font color="#EE1D1D"> *</font></string>
+    <string name="contact_number">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
+    <string name="business_type">व्यापार प्रकार<font color="#EE1D1D"> *</font></string>
+    <string name="floor">मंजिल<font color="#EE1D1D"> *</font></string>
+    <string name="company_look">कंपनी का रूप<font color="#EE1D1D"> *</font></string>
+    <string name="from_time">समय से<font color="#EE1D1D"> *</font></string>
+    <string name="to_time">समय तक<font color="#EE1D1D"> *</font></string>
+    <string name="company_store_name">कंपनी/दुकान का नाम<font color="#EE1D1D"> *</font></string>
+    <string name="type_of_business">व्यवसाय का प्रकार<font color="#EE1D1D"> *</font></string>
+    <string name="opening_hours">खुलने का समय<font color="#EE1D1D"> *</font></string>
+    <string name="contact_no">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
+    <string name="opening_days">खुलने के दिन<font color="#EE1D1D"> *</font></string>
+    <string name="number_of_floor">मंजिलों की संख्या<font color="#EE1D1D"> *</font></string>
+    <string name="working_hours_boys">लड़कों के काम के घंटे<font color="#EE1D1D"> *</font></string>
+    <string name="working_hours_girls">लड़कियों के काम के घंटे<font color="#EE1D1D"> *</font></string>
+    <string name="title">शीर्षक<font color="#EE1D1D"> *</font></string>
+    <string name="description">विवरण<font color="#EE1D1D"> *</font></string>
+    <string name="job_type">नौकरी का प्रकार<font color="#EE1D1D"> *</font></string>
+    <string name="experience">अनुभव<font color="#EE1D1D"> *</font></string>
+    <string name="number_of_vacancy">रिक्तियों की संख्या<font color="#EE1D1D"> *</font></string>
+    <string name="status">स्थिति<font color="#EE1D1D"> *</font></string>
+    <string name="last_date">अंतिम तिथि<font color="#EE1D1D"> *</font></string>
+    <string name="salary">वेतन<font color="#EE1D1D"> *</font></string>
+    <string name="yyyy_mm_dd">वर्ष-माह-तिथि</string>
+    <string name="i_need_staff_for_my_business">मुझे अपने व्यवसाय के लिए स्टाफ चाहिए।</string>
+    <string name="i_m_looking_for_a_job">मैं नौकरी ढूंढ रहा हूँ।</string>
+    <string name="sign_up_as">के रूप में साइन अप करें</string>
+    <string name="welcome">स्वागत है!</string>
+    <string name="family_member">परिवार का सदस्य</string>
+    <string name="filters">फिल्टर</string>
+    <string name="job_details">नौकरी के विवरण</string>
+    <string name="save">सहेजें</string>
+    <string name="close">बंद करें</string>
+    <string name="apply">आवेदन करें</string>
+    <string name="update">अपडेट करें</string>
+    <string name="profile_edit">प्रोफ़ाइल संपादित करें</string>
+    <string name="work_exprience">कार्य अनुभव</string>
+    <string name="applied_jobs">आवेदन की गई नौकरियां</string>
+    <string name="hh_mm">घंटे:मिनट</string>
+    <string name="welcome_back">स्वागत है!</string>
+    <string name="find_perfect_employee">संपूर्ण कर्मचारी ढूंढें</string>
+    <string name="recent_profile">हाल ही की प्रोफ़ाइल</string>
+    <string name="find_perfect_job">संपूर्ण नौकरी ढूंढें</string>
+    <string name="english" >English</string>
+    <string name="hindi">हिन्‍दी</string>
+    <string name="my_profile">मेरी प्रोफ़ाइल</string>
+    <string name="menu">मेन्यू</string>
+    <string name="about_us">हमारे बारे में</string>
+    <string name="contact_us">हमसे संपर्क करें</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="terms_amp_conditions"><![CDATA[शर्तें और नियम]]></string>
+    <string name="language">भाषा</string>
+    <string name="delete_account">खाता हटाएं</string>
+    <string name="logout">लॉग आउट</string>
+    <string name="title1">अपनी नौकरी खोजें</string>
+    <string name="description1">यह पता करें कि आपकी शीर्ष पांच प्राथमिकताएँ क्या हैं, चाहे वह कंपनी की संस्कृति हो, वेतन हो।</string>
+    <string name="title2">नौकरी सूची ब्राउज़ करें</string>
+    <string name="description2">हमारी नौकरी सूची में कई उद्योग शामिल हैं, इसलिए आप अपने लिए सबसे अच्छी नौकरी पा सकते हैं।</string>
+    <string name="title3">अपनी सपनों की नौकरी तेजी और आसानी से खोजें</string>
+    <string name="description3">अपनी शीर्ष पांच प्राथमिकताओं का पता लगाएं - चाहे वह कंपनी की संस्कृति हो, वेतन हो या एक विशिष्ट नौकरी की स्थिति हो।</string>
+    <string name="title4">स्मार्ट उम्मीदवार मिलान</string>
+    <string name="description4">उन्नत एल्गोरिदम उम्मीदवारों को उपयुक्त नौकरी के अवसरों के साथ मिलाते हैं, जिससे नियोक्ताओं के लिए भर्ती की गति और सटीकता बढ़ती है।</string>
+    <string name="title5">कर्मचारी संलग्नता सर्वेक्षण</string>
+    <string name="description5">कर्मचारी संलग्नता और संतुष्टि पर अंतर्दृष्टि प्राप्त करने के लिए सर्वेक्षण करें।</string>
+    <string name="title6">ऑनबोर्डिंग वर्कफ़्लो प्रबंधन</string>
+    <string name="description6">नए कर्मचारियों के लिए सुव्यवस्थित ऑनबोर्डिंग प्रक्रियाएं, जिससे एक सहज संक्रमण सुनिश्चित होता है।</string>
+    <string name="skip">छोड़ें</string>
+    <string name="next">अगला</string>
+    <string name="register">पंजीकरण करें</string>
+    <string name="login">लॉग इन करें</string>
+    <string name="phone1">फ़ोन</string>
+    <string name="password1">पासवर्ड</string>
+    <string name="log_in">लॉग इन करें</string>
+    <string name="forgot_password">पासवर्ड भूल गए?</string>
+    <string name="or_continue_with">या जारी रखें</string>
+    <string name="forgot_password1">पासवर्ड भूल गए</string>
+    <string name="enter_your_phone_number_we_will_send_you_verification_code">अपना फ़ोन नंबर दर्ज करें, हम आपको सत्यापन कोड भेजेंगे</string>
+    <string name="send_code">कोड भेजें</string>
+    <string name="verify">सत्यापित करें</string>
+    <string name="enter_your_verification_code_from_your_phone_that_we_ve_sent">अपने फ़ोन से वह सत्यापन कोड दर्ज करें जो हमने भेजा है</string>
+    <string name="verify_code">सत्यापन कोड</string>
+    <string name="registration">पंजीकरण 👍</string>
+    <string name="let_s_register_apply_to_jobs">चलो पंजीकरण करें। नौकरियों के लिए आवेदन करें!</string>
+    <string name="full_name">पूरा नाम</string>
+    <string name="e_mail">ई-मेल</string>
+    <string name="company_name1">कंपनी का नाम</string>
+    <string name="male">पुरुष</string>
+    <string name="female">महिला</string>
+    <string name="confirm_password">पासवर्ड की पुष्टि करें</string>
+    <string name="reset_password">पासवर्ड रीसेट करें</string>
+    <string name="enter_your_new_password_and_confirm_the_new_password_to_reset_password">पासवर्ड रीसेट करने के लिए अपना नया पासवर्ड दर्ज करें और पासवर्ड की पुष्टि करें</string>
+    <string name="view_details">विवरण देखें</string>
+    <string name="job_description">नौकरी विवरण</string>
+    <string name="total_experience">कुल अनुभव</string>
+    <string name="job_category">नौकरी श्रेणी</string>
+    <string name="total_vacancy">कुल रिक्ति</string>
+    <string name="position">पद</string>
+    <string name="type">प्रकार</string>
+    <string name="gender1">लिंग</string>
+    <string name="state1">राज्य</string>
+    <string name="city1">शहर</string>
+    <string name="Applied">लागू किया गया</string>
+    <string name="Apply">लागू करें</string>
+    <string name="popular_categories">लोकप्रिय श्रेणियाँ</string>
+    <string name="recent_jobs">हाल की नौकरियाँ</string>
+    <string name="full_name1">पूरा नाम</string>
+    <string name="about1">के बारे में</string>
+    <string name="date_of_birth1">जन्म तिथि</string>
+    <string name="skill1">कौशल</string>
+    <string name="transport_facility1">परिवहन सुविधा</string>
+    <string name="physically_fit1">शारीरिक रूप से फिट</string>
+    <string name="profile_type1">प्रोफाइल प्रकार</string>
+    <string name="any_disability1">कोई विकलांगता</string>
+    <string name="edit">संपादित करें</string>
+    <string name="resume_update">रिज्यूम अपडेट</string>
+    <string name="upload">अपलोड करें</string>
+    <string name="choose_file">फाइल चुनें</string>
+    <string name="no_file_choosen">कोई फाइल नहीं चुनी गई</string>
+    <string name="add">जोड़ें</string>
+    <string name="category1">श्रेणी</string>
+    <string name="sub_category1">उप श्रेणी</string>
+    <string name="shop_name1">दुकान का नाम</string>
+    <string name="reason_for_leave1">छुट्टी का कारण</string>
+    <string name="roles_amp_responsibilities1"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]></string>
+    <string name="duration">अवधि</string>
+    <string name="family_background">पारिवारिक पृष्ठभूमि</string>
+    <string name="name1">नाम</string>
+    <string name="relation1">रिश्ता</string>
+    <string name="living_with_you1">आपके साथ रहना</string>
+    <string name="professional">व्यावसायिक</string>
+    <string name="personal">व्यक्तिगत</string>
+    <string name="search_jobs">नौकरियाँ खोजें</string>
+    <string name="term_and_condition">नियम और शर्तें</string>
+    <string name="privacy_and_policy">गोपनीयता और नीति</string>
+    <string name="route_not_found">मार्ग नहीं मिला</string>
+    <string name="are_you_sure_you_want_to_delete_your_account">क्या आप वाकई अपना खाता हटाना चाहते हैं?</string>
+    <string name="are_you_sure_you_want_to_logout">क्या आप वाकई लॉगआउट करना चाहते हैं?</string>
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+    <string name="message">संदेश</string>
+    <string name="applicants_list">आवेदकों की सूची</string>
+    <string name="view_profile">प्रोफ़ाइल देखें</string>
+    <string name="jobs_management">नौकरी प्रबंधन</string>
+    <string name="my_jobs">मेरी नौकरियां</string>
+    <string name="post_job">+ नौकरी पोस्ट करें</string>
+    <string name="are_you_want_to_delete_this_job">क्या आप इस नौकरी को हटाना चाहते हैं?</string>
+    <string name="job_deleted_successfully">नौकरी सफलतापूर्वक हटाई गई</string>
+    <string name="details">विवरण</string>
+    <string name="photos">फोटो</string>
+    <string name="banner">बैनर</string>
+    <string name="interior_photo">आंतरिक फोटो</string>
+    <string name="exterior_photo">बाहरी फोटो</string>
+    <string name="search_emplyee">कर्मचारी खोजें</string>
+    <string name="view_resume">रिज्यूमे देखें</string>
+    <string name="job_type1">नौकरी का प्रकार</string>
+    <string name="opening_hours1">खुलने का समय</string>
+    <string name="working_hours_boys1">लड़कों के लिए कार्य समय</string>
+    <string name="working_hours_girls1">लड़कियों के लिए कार्य समय</string>
+    <string name="please_fill_the_company_name">कृपया कंपनी का नाम भरें</string>
+    <string name="please_fill_the_contact_number">कृपया संपर्क नंबर भरें</string>
+    <string name="please_fill_the_address">कृपया पता भरें</string>
+    <string name="please_select_the_state">कृपया राज्य चुनें</string>
+    <string name="please_select_the_city">कृपया शहर चुनें</string>
+    <string name="please_fill_the_zip_code">कृपया ज़िप कोड भरें</string>
+    <string name="please_select_the_business_type">कृपया व्यवसाय प्रकार चुनें</string>
+    <string name="please_select_the_floor">कृपया मंजिल चुनें</string>
+    <string name="please_select_the_company_look">कृपया कंपनी की उपस्थिति चुनें</string>
+    <string name="please_fill_the_office_opening_time">कृपया कार्यालय खुलने का समय भरें</string>
+    <string name="please_fill_the_office_close_time">कृपया कार्यालय बंद होने का समय भरें</string>
+    <string name="please_fill_the_office_opening_time_for_boys">कृपया लड़कों के लिए कार्यालय खुलने का समय भरें</string>
+    <string name="please_fill_the_office_close_time_for_boys">कृपया लड़कों के लिए कार्यालय बंद होने का समय भरें</string>
+    <string name="please_fill_the_office_opening_time_for_girls">कृपया लड़कियों के लिए कार्यालय खुलने का समय भरें</string>
+    <string name="please_fill_the_office_close_time_girls">कृपया लड़कियों के लिए कार्यालय बंद होने का समय भरें</string>
+    <string name="fill_the_family_member_name">परिवार के सदस्य का नाम भरें</string>
+    <string name="select_the_relation">संबंध चुनें</string>
+    <string name="fill_the_title">शीर्षक भरें</string>
+    <string name="fill_the_description">विवरण भरें</string>
+    <string name="fill_the_roles_responsibility"><![CDATA[भूमिका और जिम्मेदारी भरें]]></string>
+    <string name="select_the_category">श्रेणी चुनें</string>
+    <string name="select_the_sub_category">उपश्रेणी चुनें</string>
+    <string name="fill_the_address">पता भरें</string>
+    <string name="fill_the_date_of_birth">जन्म तिथि भरें</string>
+    <string name="fill_the_skills">कौशल भरें</string>
+    <string name="please_select_transport_facility">कृपया परिवहन सुविधा चुनें</string>
+    <string name="select_the_physically_fit">शारीरिक रूप से फिट चुनें</string>
+    <string name="select_the_disability">विकलांगता चुनें</string>
+    <string name="select_the_profile_type">प्रोफ़ाइल प्रकार चुनें</string>
+    <string name="fill_the_bio">जीवनी भरें</string>
+    <string name="Applicants">आवेदक</string>
+    <string name="inactive">निष्क्रिय</string>
+    <string name="active">सक्रिय</string>
+    <string name="ok">ठीक</string>
+    <string name="success">सफलता!</string>
+    <string name="password_changed">पासवर्ड बदला गया!</string>
+    <string name="path_not_found">पथ नहीं मिला</string>
+    <string name="View">देखें</string>
+
+
+</resources>

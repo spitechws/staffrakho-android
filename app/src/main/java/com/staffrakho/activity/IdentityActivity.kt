@@ -3,6 +3,7 @@ package com.staffrakho.activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
+import com.staffrakho.R
 import com.staffrakho.databinding.ActivityIdentityBinding
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseActivity
@@ -26,6 +27,13 @@ class IdentityActivity : BaseActivity() {
         }
 
         onBackPressedDispatcher.addCallback(this, callback)
+
+        if(sessionManager.getLanguage() == getString(R.string.english)){
+            setLocale("eng")
+        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
+            setLocale("hi")
+        }
+
 
         binding.btJobSeeker.setOnClickListener{
             sessionManager.setUserType(AppConstant.JOB_PERSON)

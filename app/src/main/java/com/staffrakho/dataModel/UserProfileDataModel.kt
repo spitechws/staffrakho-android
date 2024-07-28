@@ -16,7 +16,7 @@ data class UserData(
     val disability: String,
     val dob: String,
     val email: String,
-    val family: ArrayList<Family>,
+    val family: ArrayList<FamilyDataModel>?,
     val gender: String,
     val id: Int,
     val mobile: String,
@@ -27,27 +27,8 @@ data class UserData(
     val skills: String,
     val state_name: String,
     val transport_facility: String,
-    val workExperience: ArrayList<WorkExperience>,
+    val workExperience: ArrayList<WorkExperienceDataModel>?,
     val zip: String
 )
-data class Family(
-    val id: Int,
-    val living_with_you: String,
-    val name: String,
-    val relation: String,
-    val relation_name: String
-)
 
 
-data class WorkExperience(
-    val category: String,
-    val category_id: Int,
-    val from_date: String,
-    val id: Int,
-    val reason_for_change: String,
-    val role: String,
-    val shop_name: String,
-    val sub_category: String,
-    val sub_category_id: Int,
-    val to_date: String
-)

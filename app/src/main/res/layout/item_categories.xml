@@ -17,7 +17,6 @@
         android:fontFamily="@font/normal_text"
         android:gravity="center"
         android:maxLines="2"
-        android:text="Food and Hospital"
         android:textColor="#424242"
         android:textSize="@dimen/_12ssp"
         android:textStyle="bold" />
@@ -30,8 +29,7 @@
         android:fontFamily="@font/head_text"
         android:gravity="center"
         android:singleLine="true"
-        android:text="20"
-        android:textColor="#424242"
+       android:textColor="#424242"
         android:textSize="@dimen/_25ssp"
         android:textStyle="bold" />
 

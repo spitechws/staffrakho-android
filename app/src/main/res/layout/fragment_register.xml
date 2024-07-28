@@ -55,7 +55,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/subhead_text"
-                android:text="Registration 👍"
+                android:text="@string/registration"
                 android:textColor="@color/blackTextColor"
                 android:textSize="@dimen/_22sdp" />
 
@@ -64,7 +64,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/normal_text"
-                android:text="Let’s Register. Apply to jobs!"
+                android:text="@string/let_s_register_apply_to_jobs"
                 android:textColor="@color/lightTextColor"
                 android:textSize="@dimen/_12sdp" />
 
@@ -100,7 +100,7 @@
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
-                    android:hint="Full Name"
+                    android:hint="@string/full_name"
                     android:inputType="textEmailAddress"
                     android:singleLine="true"
                     android:textColor="@color/black"
@@ -144,7 +144,7 @@
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
-                    android:hint="E-mail"
+                    android:hint="@string/e_mail"
                     android:inputType="textEmailAddress"
                     android:singleLine="true"
                     android:textColor="@color/black"
@@ -188,7 +188,7 @@
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
-                    android:hint="Phone"
+                    android:hint="@string/phone1"
                     android:inputType="phone"
                     android:singleLine="true"
                     android:textColor="@color/black"
@@ -234,7 +234,7 @@
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
-                    android:hint="Company Name"
+                    android:hint="@string/company_name1"
                     android:inputType="textEmailAddress"
                     android:singleLine="true"
                     android:textColor="@color/black"
@@ -277,7 +277,7 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:paddingLeft="@dimen/_10sdp"
-                        android:text="Male"/>
+                        android:text="@string/male"/>
 
 
                     <RadioButton
@@ -286,7 +286,7 @@
                         android:paddingLeft="@dimen/_10sdp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:text="Female"/>
+                        android:text="@string/female"/>
 
                 </RadioGroup>
 
@@ -326,7 +326,7 @@
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
-                    android:hint="yyyy-mm-dd"
+                    android:hint="@string/yyyy_mm_dd"
                     android:inputType="date"
                     android:singleLine="true"
                     android:textColor="@color/black"
@@ -371,7 +371,7 @@
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
-                    android:hint="Password"
+                    android:hint="@string/password1"
                     android:inputType="textPassword"
                     android:singleLine="true"
                     android:textColor="@color/black"
@@ -427,7 +427,7 @@
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
-                    android:hint="Confirm Password"
+                    android:hint="@string/confirm_password"
                     android:inputType="textPassword"
                     android:singleLine="true"
                     android:textColor="@color/black"
@@ -460,7 +460,7 @@
                 android:background="@drawable/btdark_blue_bg"
                 android:fontFamily="@font/normal_text"
                 android:gravity="center"
-                android:text="Register"
+                android:text="@string/register"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_15sdp" />
 
@@ -484,7 +484,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_10sdp"
-                    android:text="Or continue with"
+                    android:text="@string/or_continue_with"
                     android:gravity="center"
                     android:layout_weight="2"
                     android:textColor="@color/lightTextColor"

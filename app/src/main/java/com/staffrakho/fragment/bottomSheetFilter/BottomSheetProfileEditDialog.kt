@@ -197,7 +197,48 @@ class BottomSheetProfileEditDialog(
     }
 
     private fun checkValidation(): Boolean {
-        return true
+        if (binding.tvDate.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_date_of_birth))
+            return false
+        } else if (selectedGenderId == null) {
+            alertErrorDialog(getString(R.string.select_gender))
+            return false
+        } else if (selectedStateId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_state))
+            return false
+        } else if (selectCityId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_city))
+            return false
+        } else if (binding.etAddress.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_address))
+            return false
+        } else if (binding.etZip.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.please_fill_the_zip_code))
+            return false
+        } else if (binding.etSkill.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_skills))
+            return false
+        } else if (selectedTransportId == null) {
+            alertErrorDialog(getString(R.string.please_select_transport_facility))
+            return false
+        } else if (physicalFitId == null) {
+            alertErrorDialog(getString(R.string.select_the_physically_fit))
+            return false
+        } else   if (selectedDesbilityId == null) {
+            alertErrorDialog(getString(R.string.select_the_disability))
+            return false
+        } else  if (profileTypeId  == null) {
+            alertErrorDialog(getString(R.string.select_the_profile_type))
+            return false
+        } else  if (binding.etBio.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_bio))
+            return false
+        } else {
+            return true
+        }
+
+
+
     }
 
 
