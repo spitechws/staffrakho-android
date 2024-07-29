@@ -55,7 +55,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/name"
+            android:text="Name "
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -74,7 +74,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/relation"
+            android:text="Relation"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -100,7 +100,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/living_with_you"
+            android:text="Living With You "
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
