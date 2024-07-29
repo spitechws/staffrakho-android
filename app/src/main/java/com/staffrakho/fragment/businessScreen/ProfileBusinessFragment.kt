@@ -5,7 +5,6 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,22 +14,11 @@ import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.github.dhaval2404.imagepicker.ImagePicker
-import com.google.gson.Gson
 import com.staffrakho.R
-import com.staffrakho.adapter.FamilyRelationAdapter
-import com.staffrakho.adapter.WorkExprienceAdapter
-import com.staffrakho.dataModel.FamilyDataModel
-import com.staffrakho.dataModel.FamilyList
-import com.staffrakho.dataModel.WorkExperienceDataModel
-import com.staffrakho.databinding.FragmentProfileBinding
 import com.staffrakho.databinding.FragmentProfileBusinessBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetEmployerProfileEditDialog
-import com.staffrakho.fragment.bottomSheetFilter.BottomSheetFamilyMemberDialog
-import com.staffrakho.fragment.bottomSheetFilter.BottomSheetProfileEditDialog
-import com.staffrakho.fragment.bottomSheetFilter.BottomSheetWorkExperienceDialog
 import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
@@ -47,20 +35,17 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentProfileBusinessBinding
     lateinit var sessionManager: SessionManager
-
     private lateinit var employerViewModel: EmployerViewModel
-
     private var btActionUpload: Int? = null
-
     var state: String = ""
     var city: String = ""
     var zip: String = ""
-    var fromTime: String = ""
-    var toTime: String = ""
-    var fromTimeBoys: String = ""
-    var toTimeBoys: String = ""
-    var fromTimeGirls: String = ""
-    var toTimeGirls: String = ""
+    private  var fromTime: String = ""
+    private var toTime: String = ""
+    private var fromTimeBoys: String = ""
+    private var toTimeBoys: String = ""
+    private var fromTimeGirls: String = ""
+    private var toTimeGirls: String = ""
 
 
     override fun onCreateView(
@@ -109,10 +94,11 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
         binding.btEp2.setOnClickListener(this)
         binding.btEp3.setOnClickListener(this)
 
-        getUserProfile(1)
+        getUserProfile()
         showDetails()
     }
 
+    // This Function is used for display details screen
     private fun showDetails() {
         binding.btDetails.setTextColor(resources.getColor(R.color.blueTextColor))
         binding.btPhotos.setTextColor(resources.getColor(R.color.lightTextColor))
@@ -120,6 +106,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
         binding.tvPhotosBox.visibility = View.GONE
     }
 
+    // This Function is used for display photos screen
     private fun showPhotos() {
         binding.btDetails.setTextColor(resources.getColor(R.color.lightTextColor))
         binding.btPhotos.setTextColor(resources.getColor(R.color.blueTextColor))
@@ -268,8 +255,9 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
             .start()
     }
 
+    // This Function is used for get User Profile
     @SuppressLint("SetTextI18n")
-    private fun getUserProfile(showPage: Int) { // 1 - personal //2 - Professional
+    private fun getUserProfile() { // 1 - personal //2 - Professional
 
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
@@ -354,11 +342,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                                 .into(binding.tvEp3)
 
 
-                            if (showPage == 1) {
-                                showDetails()
-                            } else {
-                                showPhotos()
-                            }
+                            showDetails()
 
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())

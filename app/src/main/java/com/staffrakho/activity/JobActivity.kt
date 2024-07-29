@@ -36,9 +36,7 @@ class JobActivity : BaseActivity() ,View.OnClickListener{
     }
 
     override fun onClick(view: View?) {
-
         when (view!!.id) {
-
             R.id.btHomeBottomMenu -> {
                 findNavController(R.id.fragmentJobContainerView).navigate(R.id.HomeScreen)
                 openHomeScreen()
@@ -58,12 +56,11 @@ class JobActivity : BaseActivity() ,View.OnClickListener{
                 findNavController(R.id.fragmentJobContainerView).navigate(R.id.menuScreen)
                 openMenuScreen()
             }
-
         }
 
     }
 
-    
+    // This Function is used for open Home Screen
     fun openHomeScreen() {
         //Home Icon
         binding.homeIcon.setColorFilter(getColor(R.color.selectMenuColor), PorterDuff.Mode.SRC_IN)
@@ -86,12 +83,10 @@ class JobActivity : BaseActivity() ,View.OnClickListener{
         //Menu Icon
         binding.menuIcon.setColorFilter(getColor(R.color.unSelectMenuColor), PorterDuff.Mode.SRC_IN)
         binding.menuDots.visibility = View.GONE
-
-
     }
 
+    // This Function is used for open Applied Job Screen
     fun openAppliedJobScreen() {
-
         //Home Icon
         binding.homeIcon.setColorFilter(getColor(R.color.unSelectMenuColor), PorterDuff.Mode.SRC_IN)
         binding.homeDot.visibility = View.GONE
@@ -110,11 +105,10 @@ class JobActivity : BaseActivity() ,View.OnClickListener{
         //Menu Icon
         binding.menuIcon.setColorFilter(getColor(R.color.unSelectMenuColor), PorterDuff.Mode.SRC_IN)
         binding.menuDots.visibility = View.GONE
-
     }
 
+    // This Function is used for open Message Screen
     fun openMessageScreen() {
-
         //Home Icon
         binding.homeIcon.setColorFilter(getColor(R.color.unSelectMenuColor), PorterDuff.Mode.SRC_IN)
         binding.homeDot.visibility = View.GONE
@@ -136,11 +130,10 @@ class JobActivity : BaseActivity() ,View.OnClickListener{
         //Menu Icon
         binding.menuIcon.setColorFilter(getColor(R.color.unSelectMenuColor), PorterDuff.Mode.SRC_IN)
         binding.menuDots.visibility = View.GONE
-
     }
 
+    // This Function is used for open Menu Screen
     fun openMenuScreen() {
-
         //Home Icon
         binding.homeIcon.setColorFilter(getColor(R.color.unSelectMenuColor), PorterDuff.Mode.SRC_IN)
         binding.homeDot.visibility = View.GONE
@@ -162,7 +155,6 @@ class JobActivity : BaseActivity() ,View.OnClickListener{
         //Menu Icon
         binding.menuIcon.setColorFilter(getColor(R.color.selectMenuColor), PorterDuff.Mode.SRC_IN)
         binding.menuDots.visibility = View.VISIBLE
-
     }
 
 }

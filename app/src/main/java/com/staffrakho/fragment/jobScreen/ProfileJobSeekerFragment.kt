@@ -2,18 +2,14 @@ package com.staffrakho.fragment.jobScreen
 
 import android.annotation.SuppressLint
 import android.app.Dialog
-import android.content.ContentResolver
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.database.Cursor
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
-import android.provider.MediaStore
-import android.provider.OpenableColumns
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -33,7 +29,7 @@ import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.adapter.FamilyRelationAdapter
-import com.staffrakho.adapter.WorkExprienceAdapter
+import com.staffrakho.adapter.WorkExperienceAdapter
 import com.staffrakho.dataModel.FamilyDataModel
 import com.staffrakho.dataModel.FamilyList
 import com.staffrakho.dataModel.WorkExperienceDataModel
@@ -89,6 +85,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
+    // This Function is used for convert URI in FILE
     private fun getFileFromUri(context: Context, uri: Uri): File? {
         val inputStream: InputStream? = context.contentResolver.openInputStream(uri)
         inputStream?.let {
@@ -101,6 +98,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         }
         return null
     }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
@@ -220,6 +218,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
+    // This Function is used for select PDF
     private fun selectPDF() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             type = "application/pdf"
@@ -229,6 +228,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         resultLauncher.launch(intent)
     }
 
+    // This Function is used for get user profile from database
     @SuppressLint("SetTextI18n")
     private fun getUserProfile(showPage: Int) { // 1 - personal //2 - Professional
         lifecycleScope.launch {
@@ -288,7 +288,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
                             Log.e("Family Backgrounding", dataList.toString())
 
-                            val workExperienceAdapter = WorkExprienceAdapter(
+                            val workExperienceAdapter = WorkExperienceAdapter(
                                 dataList.workExperience, requireContext(),1
                             )
                             binding.workExprienceRecycleView.adapter = workExperienceAdapter
@@ -296,7 +296,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 LinearLayoutManager(requireContext())
 
                             workExperienceAdapter.setOnRequestAction(object :
-                                WorkExprienceAdapter.OnRequestAction {
+                                WorkExperienceAdapter.OnRequestAction {
 
                                 override fun editItem(item: WorkExperienceDataModel) {
                                     val bottomSheetFragment = BottomSheetWorkExperienceDialog(item)
@@ -306,7 +306,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 }
 
                                 override fun deleteItem(item: WorkExperienceDataModel) {
-                                    deleteAccountAlertBox(1, item.id)
+                                    deleteItemAlertBox(1, item.id)
                                 }
 
                             })
@@ -332,7 +332,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 }
 
                                 override fun deleteItem(item: FamilyDataModel) {
-                                    deleteAccountAlertBox(2, item.id)
+                                    deleteItemAlertBox(2, item.id)
                                 }
 
                             })
@@ -352,6 +352,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
+    // This Function is used for delete family background from database
     private fun deleteFamilyBackground(id: Int) {
         lifecycleScope.launch {
             jobSeekerViewModel.deleteFamilyMember(
@@ -377,6 +378,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    // This Function is used for delete work experience from database
     private fun deleteWorkExperience(id: Int) {
         lifecycleScope.launch {
             jobSeekerViewModel.deleteWorkExperience(
@@ -506,6 +508,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
+    // This Function is used for update Resume
     private fun updateResume(pdf: File?) {
         val pdfRequestBody = pdf?.asRequestBody("application/pdf".toMediaType())
 
@@ -536,6 +539,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     }
 
 
+    // This Function is used for show personal profile
     private fun showPersonal() {
         binding.btPersonal.setTextColor(resources.getColor(R.color.blueTextColor))
         binding.btProfessional.setTextColor(resources.getColor(R.color.lightTextColor))
@@ -543,6 +547,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         binding.tvProfessionalDeatils.visibility = View.GONE
     }
 
+    // This Function is used for show professional profile
     private fun showProfessional() {
         binding.btPersonal.setTextColor(resources.getColor(R.color.lightTextColor))
         binding.btProfessional.setTextColor(resources.getColor(R.color.blueTextColor))
@@ -551,8 +556,9 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     }
 
 
+    // This Function is used for show delete Item alert box
     @SuppressLint("SetTextI18n")
-    private fun deleteAccountAlertBox(work: Int, id: Int) {
+    private fun deleteItemAlertBox(work: Int, id: Int) {
         val deleteAccountDialog = Dialog(requireContext())
         deleteAccountDialog.setContentView(R.layout.delete_item_alert_dialog)
         deleteAccountDialog.setCancelable(true)

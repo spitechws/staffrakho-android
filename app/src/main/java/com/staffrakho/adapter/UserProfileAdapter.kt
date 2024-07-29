@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.staffrakho.R
-import com.staffrakho.dataModel.JobList
 import com.staffrakho.dataModel.UserData
 import com.staffrakho.databinding.ItemUserProfileBinding
 import com.staffrakho.utility.AppConstant
@@ -21,18 +20,14 @@ import kotlin.random.Random
 class UserProfileAdapter(
     private var dataList: ArrayList<UserData>,
     var requireContext: Activity,
-    var sourceFragment: String,
+    private var sourceFragment: String,
 ) : RecyclerView.Adapter<UserProfileAdapter.Holder>() {
 
     val sessionManager = SessionManager(requireContext)
 
     class Holder(val binding: ItemUserProfileBinding) : RecyclerView.ViewHolder(binding.root) {
-
-
         fun bind(dataItem: UserData, requireContext: Activity) {
-
             binding.tvUserName.text = dataItem.name
-
             if (dataItem.avatar == null || dataItem.avatar == "") {
                 binding.tvLogo.visibility = View.GONE
                 binding.tvDefalutImage.visibility = View.VISIBLE
@@ -49,7 +44,7 @@ class UserProfileAdapter(
                                 .joinToString("") { it[0].uppercase() }
                     }
                 } else {
-                    binding.tvDefalutImage.text = ""
+                    binding.tvDefalutImage.text = null
                 }
 
                 when (Random.nextInt(1, 11)) {
@@ -133,10 +128,7 @@ class UserProfileAdapter(
                 Glide.with(requireContext).load(AppConstant.MEDIA_BASE_URL + dataItem.avatar)
                     .into(binding.tvLogo)
             }
-
         }
-
-
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
@@ -151,18 +143,16 @@ class UserProfileAdapter(
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = dataList[position]
-
-
-        holder.itemView.setOnClickListener() {
+        holder.itemView.setOnClickListener {
             sessionManager.setSourceFragment(sourceFragment)
             val bundle = Bundle()
             bundle.putString(AppConstant.USER_DETAIL, Gson().toJson(dataItem))
             Navigation.findNavController(holder.itemView).navigate(R.id.openUserProfileViewScreen, bundle)
         }
-
         holder.bind(dataItem, requireContext)
     }
 
+    // This Function is used for Add New Items
     fun addItems(newItems: ArrayList<UserData>) {
         val startPosition = dataList.size
         dataList.addAll(newItems)

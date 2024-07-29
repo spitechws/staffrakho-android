@@ -18,16 +18,10 @@ class CategoryAdapter(
 ) : RecyclerView.Adapter<CategoryAdapter.Holder>() {
 
     class Holder(val binding: ItemCategoriesBinding) : RecyclerView.ViewHolder(binding.root) {
-
-
-        fun bind(dataItem: PopularCategoryList, requireContext: Activity) {
-
+        fun bind(dataItem: PopularCategoryList) {
             binding.tvCategoryName.text = dataItem.name
             binding.tvTotJob.text = dataItem.jobs_count
-
         }
-
-
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
@@ -42,8 +36,7 @@ class CategoryAdapter(
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = notificationList[position]
-
-        holder.itemView.setOnClickListener(){
+        holder.itemView.setOnClickListener{
             val bundle = Bundle()
             bundle.putString(AppConstant.CATEGORY_ID, dataItem.id.toString())
             bundle.putString(AppConstant.CITY_ID,"")
@@ -52,7 +45,6 @@ class CategoryAdapter(
             bundle.putString(AppConstant.SUB_CATEGORY_ID,"")
             Navigation.findNavController(holder.itemView).navigate(R.id.openSearchJobScreen, bundle)
         }
-
-        holder.bind(dataItem, requireContext)
+        holder.bind(dataItem)
     }
 }

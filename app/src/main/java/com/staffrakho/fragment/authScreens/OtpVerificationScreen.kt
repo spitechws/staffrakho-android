@@ -12,7 +12,6 @@ import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
-import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.ozcanalasalvar.otp_view.view.OtpView
 import com.staffrakho.R
@@ -28,11 +27,9 @@ class OtpVerificationScreen : BaseFragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentOtpVerificationScreenBinding
     private lateinit var sessionManager: SessionManager
-
     var otpValue: String = ""
     private var receiveOtp: String = ""
     private var email: String = ""
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -86,7 +83,6 @@ class OtpVerificationScreen : BaseFragment(), View.OnClickListener {
     override fun onClick(view: View?) {
 
         when (view!!.id) {
-
             R.id.btBack -> {
                 if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.REGISTRATION_SCREEN) {
                     findNavController().navigate(R.id.openRegistrationScreen)
@@ -134,6 +130,7 @@ class OtpVerificationScreen : BaseFragment(), View.OnClickListener {
         }
     }
 
+    // This Function is used for open Register SuccessFull Dialog
     private fun userRegisterSuccessFullAlertBox() {
         val postDialog = Dialog(requireContext())
         postDialog.setContentView(R.layout.alert_dialog_successful_sign_up)
@@ -150,6 +147,7 @@ class OtpVerificationScreen : BaseFragment(), View.OnClickListener {
         postDialog.show()
     }
 
+    // This Function is used for open Home Panel
     private fun openHomeScreen() {
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON){
             val intent = Intent(requireContext() , JobActivity::class.java)

@@ -64,7 +64,7 @@ class JobHomeFragment : BaseFragment() {
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
-        binding.profileBox.setOnClickListener(){
+        binding.profileBox.setOnClickListener{
             sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
             findNavController().navigate(R.id.openProfileScreen)
         }
@@ -72,10 +72,11 @@ class JobHomeFragment : BaseFragment() {
 
         getPopularCategory()
         getUserProfile()
-        findMoreJobs()
+        getRecentJobs()
         dashboardCounter()
     }
 
+    // This Function is used for get popular category from database
     private fun getPopularCategory() {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
@@ -104,6 +105,7 @@ class JobHomeFragment : BaseFragment() {
         activity.openHomeScreen()
     }
 
+    // This Function is used for get get user profile from database
     @SuppressLint("SetTextI18n")
     private fun getUserProfile() {
         lifecycleScope.launch {
@@ -131,7 +133,8 @@ class JobHomeFragment : BaseFragment() {
         }
     }
 
-    private fun findMoreJobs() {
+    // This Function is used for get Recent jobs from database
+    private fun getRecentJobs() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
@@ -157,6 +160,7 @@ class JobHomeFragment : BaseFragment() {
         }
     }
 
+    // This Function is used for get dashboard counter from database
     private fun dashboardCounter() {
         binding.tvProgressBar.visibility = View.VISIBLE
 

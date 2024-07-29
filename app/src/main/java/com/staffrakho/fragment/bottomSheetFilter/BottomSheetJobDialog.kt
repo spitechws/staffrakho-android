@@ -45,8 +45,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     lateinit var binding: BottomSheetJobBinding
     lateinit var sessionManager: SessionManager
-   private lateinit var employerViewModel: EmployerViewModel
-
+    private lateinit var employerViewModel: EmployerViewModel
     private var selectedCategoryId: String? = null
     private var profileTypeId: String? = null
     private var jobTypeId: String? = null
@@ -100,7 +99,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
-    
+
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
@@ -194,8 +193,8 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
     }
 
 
+    // This Function is used for  check all validation in all field
     private fun checkValidation(): Boolean {
-
         if (binding.etTitle.text.toString().isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_title))
             return false
@@ -211,7 +210,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
         } else if (selectedSubCategoryId == null) {
             alertErrorDialog(getString(R.string.select_the_sub_category))
             return false
-        }else if (binding.etAddress.text.toString().isEmpty()) {
+        } else if (binding.etAddress.text.toString().isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_address))
             return false
         } else {
@@ -220,6 +219,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
+    // This Function is used for add job data
     private fun addJobs() {
         lifecycleScope.launch {
 
@@ -228,7 +228,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                 binding.etTitle.text.toString(),
                 binding.etDescription.text.toString(),
                 binding.etRolesResponsibilities.text.toString(),
-                 selectedCategoryId.toString(),
+                selectedCategoryId.toString(),
                 selectedSubCategoryId.toString(),
                 binding.etRolesResponsibilities.text.toString(),
                 binding.etAddress.text.toString(),
@@ -259,47 +259,48 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
+    // This Function is used for Update job data
     private fun updateJobs() {
-          lifecycleScope.launch {
-  
-              employerViewModel.updateMyJobs(
-                  sessionManager.getBearerToken(),
-                  jobDataModel!!.id,
-                  binding.etTitle.text.toString(),
-                  binding.etDescription.text.toString(),
-                  binding.etRolesResponsibilities.text.toString(),
-                  selectedCategoryId.toString(),
-                  selectedSubCategoryId.toString(),
-                  binding.etRolesResponsibilities.text.toString(),
-                  binding.etAddress.text.toString(),
-                  jobTypeId.toString(),
-                  experienceId.toString(),
-                  binding.etNumberOfVacancy.text.toString(),
-                  selectedGenderId.toString(),
-                  statusId.toString(),
-                  binding.tvLastDate.text.toString(),
-                  selectedStateId.toString(),
-                  selectCityId.toString(),
-                  profileTypeId.toString(),
-                  selectedSalaryRange.toString(),
-              )
-                  .observe(viewLifecycleOwner) { jsonObject ->
-                      val jsonObjectData = checkResponse(jsonObject)
-                      if (jsonObjectData != null) {
-                          try {
-                              alertErrorDialog(jsonObjectData["message"].asString)
-                              dismiss()
-                              findNavController().navigate(R.id.openPostJobsScreen)
-                          } catch (e: Exception) {
-                              alertErrorDialog(e.toString())
-                          }
-                      }
-                  }
-          }
+        lifecycleScope.launch {
+
+            employerViewModel.updateMyJobs(
+                sessionManager.getBearerToken(),
+                jobDataModel!!.id,
+                binding.etTitle.text.toString(),
+                binding.etDescription.text.toString(),
+                binding.etRolesResponsibilities.text.toString(),
+                selectedCategoryId.toString(),
+                selectedSubCategoryId.toString(),
+                binding.etRolesResponsibilities.text.toString(),
+                binding.etAddress.text.toString(),
+                jobTypeId.toString(),
+                experienceId.toString(),
+                binding.etNumberOfVacancy.text.toString(),
+                selectedGenderId.toString(),
+                statusId.toString(),
+                binding.tvLastDate.text.toString(),
+                selectedStateId.toString(),
+                selectCityId.toString(),
+                profileTypeId.toString(),
+                selectedSalaryRange.toString(),
+            )
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            alertErrorDialog(jsonObjectData["message"].asString)
+                            dismiss()
+                            findNavController().navigate(R.id.openPostJobsScreen)
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+        }
 
     }
 
-
+    // This Function is used for get category list form database
     private fun getCategoryList() {
         var start = 0
 
@@ -335,12 +336,18 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            selectedCategoryId = categoryList.data[position-1].id
-                                            if (start == 0){
+                                            selectedCategoryId = categoryList.data[position - 1].id
+                                            if (start == 0) {
                                                 start = 1
-                                                getSubCategoryList(categoryList.data[position-1].id, 1)
-                                            }else{
-                                                getSubCategoryList(categoryList.data[position-1].id , 0)
+                                                getSubCategoryList(
+                                                    categoryList.data[position - 1].id,
+                                                    1
+                                                )
+                                            } else {
+                                                getSubCategoryList(
+                                                    categoryList.data[position - 1].id,
+                                                    0
+                                                )
                                             }
                                         } else {
                                             selectedCategoryId = null
@@ -352,14 +359,14 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     }
                                 }
 
-                              if (jobDataModel != null) {
-                                  val defaultRelation = jobDataModel!!.category_name
-                                  val defaultIndex = categoryName.indexOf(defaultRelation)
-                                  if (defaultIndex != -1) {
-                                      binding.spinnerCategory.setSelection(defaultIndex)
-                                      selectedCategoryId = defaultIndex.toString()
-                                  }
-                              }
+                            if (jobDataModel != null) {
+                                val defaultRelation = jobDataModel!!.category_name
+                                val defaultIndex = categoryName.indexOf(defaultRelation)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerCategory.setSelection(defaultIndex)
+                                    selectedCategoryId = defaultIndex.toString()
+                                }
+                            }
 
 
                         } catch (e: Exception) {
@@ -371,7 +378,8 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
-    private fun getSubCategoryList(stateId: String, start : Int) {
+    // This Function is used for get sub category list form database
+    private fun getSubCategoryList(stateId: String, start: Int) {
         lifecycleScope.launch {
 
             Log.e("State Id", stateId)
@@ -406,7 +414,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         id: Long,
                                     ) {
                                         selectedSubCategoryId = if (position > 0) {
-                                            subCategoryList.data[position-1].id
+                                            subCategoryList.data[position - 1].id
                                         } else {
                                             null
                                         }
@@ -417,15 +425,15 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     }
                                 }
                             if (jobDataModel != null && start == 1) {
-                                Log.e("Sub Category" , jobDataModel!!.sub_category_name)
-                                Log.e("Sub Category List",subCategoryList.toString())
+                                Log.e("Sub Category", jobDataModel!!.sub_category_name)
+                                Log.e("Sub Category List", subCategoryList.toString())
                                 val defaultRelation = jobDataModel!!.sub_category_name
                                 val defaultIndex = subCategoryName.indexOf(defaultRelation)
-                                Log.e("Position",defaultIndex.toString())
+                                Log.e("Position", defaultIndex.toString())
                                 if (defaultIndex != -1) {
                                     binding.spinnerSubCategory.setSelection(defaultIndex)
                                     selectedSubCategoryId = if (defaultIndex > 0) {
-                                        subCategoryList.data[defaultIndex-1].id
+                                        subCategoryList.data[defaultIndex - 1].id
                                     } else {
                                         null
                                     }
@@ -441,6 +449,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
+    // This Function is used for get all filter list form database
     private fun getAllFilterList() {
         lifecycleScope.launch {
 
@@ -471,7 +480,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         id: Long,
                                     ) {
                                         selectedSalaryRange = if (position > 0) {
-                                            allFilterList.data.salaryRange[position-1].id
+                                            allFilterList.data.salaryRange[position - 1].id
                                         } else {
                                             null
                                         }
@@ -484,9 +493,10 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                 }
 
 
-                            if (jobDataModel != null){
+                            if (jobDataModel != null) {
                                 if (jobDataModel!!.salary_label != "") {
-                                    val defaultIndex = salaryRange.indexOf(jobDataModel!!.salary_label)
+                                    val defaultIndex =
+                                        salaryRange.indexOf(jobDataModel!!.salary_label)
                                     if (defaultIndex != -1) {
                                         binding.spinnerSalary.setSelection(defaultIndex)
                                         selectedSalaryRange = if (defaultIndex > 0) {
@@ -517,7 +527,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         id: Long,
                                     ) {
                                         selectedGenderId = if (position > 0) {
-                                            allFilterList.data.gender[position-1].id
+                                            allFilterList.data.gender[position - 1].id
                                         } else {
                                             null
                                         }
@@ -529,9 +539,10 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     }
                                 }
 
-                            if (jobDataModel != null){
+                            if (jobDataModel != null) {
                                 if (jobDataModel!!.gender_label != "") {
-                                    val defaultIndex = genderNames.indexOf(jobDataModel!!.gender_label)
+                                    val defaultIndex =
+                                        genderNames.indexOf(jobDataModel!!.gender_label)
                                     if (defaultIndex != -1) {
                                         binding.spinnerGender.setSelection(defaultIndex)
                                         selectedGenderId = if (defaultIndex > 0) {
@@ -563,7 +574,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         id: Long,
                                     ) {
                                         profileTypeId = if (position > 0) {
-                                            allFilterList.data.profileType[position-1].id
+                                            allFilterList.data.profileType[position - 1].id
                                         } else {
                                             null
                                         }
@@ -575,9 +586,10 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     }
                                 }
 
-                            if (jobDataModel != null){
+                            if (jobDataModel != null) {
                                 if (jobDataModel!!.profile_type_label != "") {
-                                    val defaultIndex = profileTypeName.indexOf(jobDataModel!!.profile_type_label)
+                                    val defaultIndex =
+                                        profileTypeName.indexOf(jobDataModel!!.profile_type_label)
                                     if (defaultIndex != -1) {
                                         binding.spinnerProfileType.setSelection(defaultIndex)
                                         profileTypeId = if (defaultIndex > 0) {
@@ -608,7 +620,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         id: Long,
                                     ) {
                                         experienceId = if (position > 0) {
-                                            allFilterList.data.experiences[position-1].id
+                                            allFilterList.data.experiences[position - 1].id
                                         } else {
                                             null
                                         }
@@ -654,7 +666,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         id: Long,
                                     ) {
                                         jobTypeId = if (position > 0) {
-                                            allFilterList.data.jobType[position-1].id
+                                            allFilterList.data.jobType[position - 1].id
                                         } else {
                                             null
                                         }
@@ -666,9 +678,10 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     }
                                 }
 
-                            if (jobDataModel != null){
+                            if (jobDataModel != null) {
                                 if (jobDataModel!!.type_label != "") {
-                                    val defaultIndex = jobTypeName.indexOf(jobDataModel!!.type_label)
+                                    val defaultIndex =
+                                        jobTypeName.indexOf(jobDataModel!!.type_label)
                                     if (defaultIndex != -1) {
                                         binding.spinnerJobType.setSelection(defaultIndex)
                                         jobTypeId = if (defaultIndex > 0) {
@@ -689,6 +702,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
+    // This Function is used for get state list form database
     private fun getStateList() {
         var start = 0
         lifecycleScope.launch {
@@ -738,7 +752,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     }
                                 }
 
-                            if (jobDataModel != null){
+                            if (jobDataModel != null) {
                                 if (jobDataModel!!.state_name != "") {
                                     val defaultIndex = stateNames.indexOf(jobDataModel!!.state_name)
                                     if (defaultIndex != -1) {
@@ -761,7 +775,8 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
-    private fun getCityList(stateId: String , start : Int) {
+    // This Function is used for get city list form database
+    private fun getCityList(stateId: String, start: Int) {
         lifecycleScope.launch {
 
             Log.e("State Id", stateId)
@@ -795,7 +810,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            selectCityId = cityList.data[position-1].id
+                                            selectCityId = cityList.data[position - 1].id
                                         } else {
                                             selectCityId != null
                                         }
@@ -806,7 +821,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                                     }
                                 }
 
-                            if (jobDataModel != null){
+                            if (jobDataModel != null) {
                                 if (jobDataModel!!.city_name != "" && start == 1) {
                                     Log.e("city", jobDataModel!!.city_name)
                                     Log.e("Sub Category List", cityNames.toString())
@@ -831,6 +846,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
+    // This Function is used for open date picker dialog
     private fun openDatePicker(callback: (String) -> Unit) {
         val calendar = Calendar.getInstance()
         val year = calendar.get(Calendar.YEAR)
@@ -854,15 +870,16 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
         datePickerDialog.show()
     }
 
-    private fun  alertErrorDialog(msg:String?){
-        val alertErrorDialog= Dialog(requireActivity())
+    // This Function is used for open alert error dialog box
+    private fun alertErrorDialog(msg: String?) {
+        val alertErrorDialog = Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message",msg.toString())
+        Log.e("Error Message", msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
@@ -870,9 +887,9 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text=msg
+        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text = msg
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -882,7 +899,8 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
         alertErrorDialog.show()
     }
 
-    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
+    // This Function is used for check response of api
+    fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
@@ -890,13 +908,13 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                     val jsonObjectData: JsonObject = jsonObject.response!!
                     val status = jsonObjectData["success"].asBoolean
 
-                    if (status){
+                    if (status) {
                         return jsonObjectData
-                    }else{
+                    } else {
                         alertErrorDialog(jsonObjectData["message"].asString)
                     }
 
-                }catch (e:Exception){
+                } catch (e: Exception) {
                     alertErrorDialog("Exception : $e")
                 }
 

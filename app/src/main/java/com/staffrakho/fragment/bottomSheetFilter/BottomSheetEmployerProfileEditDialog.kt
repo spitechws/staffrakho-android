@@ -57,8 +57,6 @@ class BottomSheetEmployerProfileEditDialog(
     lateinit var binding: FragmentBottomSheetEmployerProfileEdittDialogBinding
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
-
-
     var selectBusinessTypeId: String? = null
     var companyLookId: String? = null
     var selectedFloorId: String? = null
@@ -185,6 +183,7 @@ class BottomSheetEmployerProfileEditDialog(
         }
     }
 
+    // This Function is used for open time picker dialog
     @SuppressLint("DefaultLocale")
     private fun openTimePicker(callback: (String) -> Unit) {
         val calendar = Calendar.getInstance()
@@ -203,6 +202,7 @@ class BottomSheetEmployerProfileEditDialog(
         timePickerDialog.show()
     }
 
+    // This Function is used for check all filed validation
     private fun checkValidation(): Boolean {
         if (binding.etCompanyName.text.isEmpty()) {
             alertErrorDialog(getString(R.string.please_fill_the_company_name))
@@ -255,6 +255,7 @@ class BottomSheetEmployerProfileEditDialog(
 
     }
 
+    // This Function is used for show error alert box
     fun alertErrorDialog(msg: String?) {
         val alertErrorDialog = Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
@@ -283,6 +284,7 @@ class BottomSheetEmployerProfileEditDialog(
         alertErrorDialog.show()
     }
 
+    // This Function is used for update user profile
     private fun updateProfile() {
         lifecycleScope.launch {
             employerViewModel.editEmployerProfile(
@@ -320,8 +322,8 @@ class BottomSheetEmployerProfileEditDialog(
 
     }
 
+    // This Function is used for check api response
     fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
-
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
                 try {
@@ -345,6 +347,7 @@ class BottomSheetEmployerProfileEditDialog(
         return null
     }
 
+    // This Function is used for get All Filter List from database
     private fun getAllFilterList() {
         lifecycleScope.launch {
 
@@ -489,6 +492,7 @@ class BottomSheetEmployerProfileEditDialog(
 
     }
 
+    // This Function is used for get state List from database
     private fun getStateList() {
         var start = 0
 
@@ -560,6 +564,7 @@ class BottomSheetEmployerProfileEditDialog(
 
     }
 
+    // This Function is used for get city List from database
     private fun getCityList(stateId: String, start: Int) {
         lifecycleScope.launch {
 

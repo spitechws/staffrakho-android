@@ -8,10 +8,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
-import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import com.github.barteksc.pdfviewer.PDFView
-import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.databinding.FragmentPdfViewerBinding
 import com.staffrakho.utility.AppConstant
@@ -74,7 +72,7 @@ class PdfViewerFragment : BaseFragment() {
     class RetrievePDFFromURL(pdfView: PDFView) :
         AsyncTask<String, Void, InputStream>() {
         @SuppressLint("StaticFieldLeak")
-        val mypdfView: PDFView = pdfView
+        val myPdfView: PDFView = pdfView
 
         @Deprecated("Deprecated in Java")
         override fun doInBackground(vararg params: String?): InputStream? {
@@ -96,7 +94,7 @@ class PdfViewerFragment : BaseFragment() {
 
         @Deprecated("Deprecated in Java", ReplaceWith("mypdfView.fromStream(result).load()"))
         override fun onPostExecute(result: InputStream?) {
-            mypdfView.fromStream(result).load()
+            myPdfView.fromStream(result).load()
 
         }
     }

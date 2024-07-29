@@ -5,8 +5,6 @@ import android.app.Dialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -30,19 +28,15 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentMenuBinding
     private lateinit var sessionManager: SessionManager
-
     lateinit var jobSeekerViewModel: JobSeekerViewModel
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        binding =
-            FragmentMenuBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
+        binding = FragmentMenuBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
         return binding.root
     }
-
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -142,7 +136,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
-
+    // This Function is used for open delete alert box
     private fun deleteAccountAlertBox() {
         val deleteAccountDialog = Dialog(requireContext())
         deleteAccountDialog.setContentView(R.layout.delete_alert_dialog)
@@ -169,6 +163,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         deleteAccountDialog.show()
     }
 
+    // This Function is used for open log out alert box
     private fun logOutAlertBox() {
         val logOutAlertDialog = Dialog(requireContext())
         logOutAlertDialog.setContentView(R.layout.log_out_alert_dialog)
@@ -194,7 +189,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         logOutAlertDialog.show()
     }
 
-
+    // This Function is used for delete user screen
     private fun deleteUser() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -215,6 +210,5 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         }
 
     }
-
 
 }

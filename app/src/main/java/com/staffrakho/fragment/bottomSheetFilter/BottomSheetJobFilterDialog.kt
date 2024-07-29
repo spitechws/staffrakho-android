@@ -41,8 +41,6 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
-    
-
     private var categoryId: String = ""
     private var subCategoryId: String = ""
     private var jobType: String = ""
@@ -127,6 +125,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
+    // This Function is used for get all filter list form database
     private fun getAllFilterList() {
         lifecycleScope.launch {
 
@@ -180,6 +179,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
+    // This Function is used for get category list form database
     private fun getCategoryList() {
         lifecycleScope.launch {
 
@@ -235,6 +235,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
+    // This Function is used for get sub category list form database
     private fun getSubCategoryList(stateId: String) {
         lifecycleScope.launch {
 
@@ -292,6 +293,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
+    // This Function is used for get state list form database
     private fun getStateList() {
         lifecycleScope.launch {
 
@@ -344,6 +346,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
+    // This Function is used for get city list form database
     private fun getCityList(stateId: String) {
         lifecycleScope.launch {
 
@@ -397,6 +400,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
+    // This Function is used for check response of api
     fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
@@ -422,6 +426,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
         return null
     }
 
+    // This Function is used for open alert error dialog
     fun  alertErrorDialog(msg:String?){
         val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)

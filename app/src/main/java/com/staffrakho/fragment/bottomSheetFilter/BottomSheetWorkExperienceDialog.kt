@@ -32,7 +32,6 @@ import com.staffrakho.databinding.BottomSheetWorkExprienceBinding
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.staffrakho.utility.AppConstant
-import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -45,7 +44,6 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
     lateinit var binding: BottomSheetWorkExprienceBinding
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
-
     private var selectedCategoryId: String? = null
     private var selectedSubCategoryId: String? = null
 
@@ -104,12 +102,11 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
             binding.tvFromDate.text = workExperienceDataModel!!.from_date
             binding.tvToDate.text = workExperienceDataModel!!.to_date
 
-            binding.btnApplyFilter.text = "Update"
+            binding.btnApplyFilter.text = getString(R.string.update)
         }
 
         getCategoryList()
     }
-
 
     @SuppressLint("UseRequireInsteadOfGet")
     override fun onClick(view: View?) {
@@ -150,7 +147,6 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
     }
 
     private fun checkValidation(): Boolean {
-
         if (selectedCategoryId == null) {
             alertErrorDialog("Select the Category")
             return false
@@ -178,9 +174,9 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
 
     }
 
+    // This Function is used for add work experience
     private fun addWorkExperience() {
         lifecycleScope.launch {
-
             jobSeekerViewModel.addWorkExperience(
                 sessionManager.getBearerToken(),
                 selectedCategoryId!!,
@@ -210,6 +206,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
 
     }
 
+    // This Function is used for update work experience
     private fun updateWorkExperience() {
         lifecycleScope.launch {
 
@@ -242,6 +239,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
 
     }
 
+    // This Function is used for get category list from database
     private fun getCategoryList() {
         var start = 0
         lifecycleScope.launch {
@@ -316,6 +314,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
 
     }
 
+    // This Function is used for get sub category list from database
     private fun getSubCategoryList(categoryId: String , start : Int) {
         lifecycleScope.launch {
 
@@ -387,6 +386,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
 
     }
 
+    // This Function is used for open date picker
     private fun openDatePicker(callback: (String) -> Unit) {
         val calendar = Calendar.getInstance()
         val year = calendar.get(Calendar.YEAR)
@@ -410,6 +410,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
         datePickerDialog.show()
     }
 
+    // This Function is used for open alert error dialog box
     fun  alertErrorDialog(msg:String?){
         val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
@@ -438,6 +439,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
         alertErrorDialog.show()
     }
 
+    // This Function is used for check response of api
     fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
