@@ -16,8 +16,10 @@ import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.activity.JobActivity
 import com.staffrakho.adapter.CategoryAdapter
+import com.staffrakho.adapter.DashboardCounterAdapter
 import com.staffrakho.adapter.JobsListAdapter
 import com.staffrakho.dataModel.AppliedJobDataModel
+import com.staffrakho.dataModel.DashboardCounterDataModel
 import com.staffrakho.dataModel.PopularCategoryDataModel
 import com.staffrakho.databinding.FragmentJobHomeBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
@@ -32,7 +34,6 @@ class JobHomeFragment : BaseFragment() {
 
     lateinit var binding: FragmentJobHomeBinding
     private lateinit var sessionManager: SessionManager
-
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
 
     override fun onCreateView(
@@ -63,7 +64,7 @@ class JobHomeFragment : BaseFragment() {
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
-        binding.profileBox.setOnClickListener(){
+        binding.profileBox.setOnClickListener{
             sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
             findNavController().navigate(R.id.openProfileScreen)
         }
@@ -71,9 +72,11 @@ class JobHomeFragment : BaseFragment() {
 
         getPopularCategory()
         getUserProfile()
-        findMoreJobs()
+        getRecentJobs()
+        dashboardCounter()
     }
 
+    // This Function is used for get popular category from database
     private fun getPopularCategory() {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
@@ -102,6 +105,7 @@ class JobHomeFragment : BaseFragment() {
         activity.openHomeScreen()
     }
 
+    // This Function is used for get get user profile from database
     @SuppressLint("SetTextI18n")
     private fun getUserProfile() {
         lifecycleScope.launch {
@@ -129,7 +133,8 @@ class JobHomeFragment : BaseFragment() {
         }
     }
 
-    private fun findMoreJobs() {
+    // This Function is used for get Recent jobs from database
+    private fun getRecentJobs() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
@@ -155,7 +160,32 @@ class JobHomeFragment : BaseFragment() {
         }
     }
 
+    // This Function is used for get dashboard counter from database
+    private fun dashboardCounter() {
+        binding.tvProgressBar.visibility = View.VISIBLE
 
+        lifecycleScope.launch {
+            jobSeekerViewModel.getDashboardCounter(
+                sessionManager.getBearerToken(),
+             ).observe(viewLifecycleOwner){ jsonObject ->
+
+                binding.tvProgressBar.visibility = View.GONE
+
+                val jsonObjectData = checkResponse(jsonObject)
+                if (jsonObjectData != null){
+                    try {
+                        val jobList = Gson().fromJson(jsonObjectData , DashboardCounterDataModel::class.java)
+                        binding.dashboardCounterRecycleView.layoutManager = GridLayoutManager(requireContext(),2,GridLayoutManager.VERTICAL,false)
+                        binding.dashboardCounterRecycleView.adapter = DashboardCounterAdapter(jobList.data , requireActivity())
+                    }catch (e :Exception){
+                        alertErrorDialog(e.message.toString())
+                    }
+                }
+
+            }
+
+        }
+    }
 
 }
 

@@ -44,10 +44,9 @@ class IdentityActivity : BaseActivity() {
             sessionManager.setUserType(AppConstant.BUSINESS_PERSON)
             openAuthPanel()
         }
-
-
     }
 
+    // This Function is used for open Authentication Panel
     private fun openAuthPanel() {
         val intent = Intent(this, OnBoardingActivity::class.java)
         startActivity(intent)

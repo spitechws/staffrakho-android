@@ -38,10 +38,8 @@ import kotlinx.coroutines.launch
 class BottomSheetEmployeeFilterDialog : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetEmployeeFilterDialogBinding
-
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
-
     private var categoryId: String = ""
     private var subCategoryId: String = ""
     private var jobType: String = ""
@@ -101,7 +99,6 @@ class BottomSheetEmployeeFilterDialog : BottomSheetDialogFragment(), View.OnClic
 
     @SuppressLint("UseRequireInsteadOfGet")
     override fun onClick(view: View?) {
-
         when (view!!.id) {
             R.id.btnApplyFilter -> {
                 dismiss()
@@ -125,9 +122,9 @@ class BottomSheetEmployeeFilterDialog : BottomSheetDialogFragment(), View.OnClic
 
     }
 
+    // This Function is used for get All Filter List from database
     private fun getAllFilterList() {
         lifecycleScope.launch {
-
             employerViewModel.getAllFilterList(sessionManager.getBearerToken())
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
@@ -178,6 +175,7 @@ class BottomSheetEmployeeFilterDialog : BottomSheetDialogFragment(), View.OnClic
 
     }
 
+    // This Function is used for get category List from database
     private fun getCategoryList() {
         lifecycleScope.launch {
 
@@ -233,6 +231,7 @@ class BottomSheetEmployeeFilterDialog : BottomSheetDialogFragment(), View.OnClic
 
     }
 
+    // This Function is used for get sub category List from database
     private fun getSubCategoryList(stateId: String) {
         lifecycleScope.launch {
 
@@ -290,6 +289,7 @@ class BottomSheetEmployeeFilterDialog : BottomSheetDialogFragment(), View.OnClic
 
     }
 
+    // This Function is used for get state List from database
     private fun getStateList() {
         lifecycleScope.launch {
 
@@ -342,6 +342,7 @@ class BottomSheetEmployeeFilterDialog : BottomSheetDialogFragment(), View.OnClic
 
     }
 
+    // This Function is used for get city List from database
     private fun getCityList(stateId: String) {
         lifecycleScope.launch {
 
@@ -395,6 +396,7 @@ class BottomSheetEmployeeFilterDialog : BottomSheetDialogFragment(), View.OnClic
 
     }
 
+    // This Function is used for check api response
     fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
@@ -420,6 +422,7 @@ class BottomSheetEmployeeFilterDialog : BottomSheetDialogFragment(), View.OnClic
         return null
     }
 
+    // This Function is used for show error alert box
     fun  alertErrorDialog(msg:String?){
         val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)

@@ -151,10 +151,6 @@ class JobSeekerViewModel : ViewModel() {
         )
     }
 
-    fun getAllJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepositoryImplement.getAllJobs(bearerToken)
-    }
-
     fun getAllFilterList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.getAllFilterList(bearerToken)
     }

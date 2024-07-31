@@ -12,7 +12,6 @@ import android.text.method.LinkMovementMethod
 import android.text.method.PasswordTransformationMethod
 import android.text.style.ClickableSpan
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -39,7 +38,6 @@ import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 import com.staffrakho.utility.ValidationData
 import kotlinx.coroutines.launch
-import okhttp3.internal.concurrent.Task
 
 class SignInFragment : BaseFragment(), View.OnClickListener {
 
@@ -172,6 +170,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    // This function is used for User Login
     private fun login() {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
@@ -199,6 +198,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
+    // This function is used for open Home Panel
     private fun openHomeScreen() {
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
             val intent = Intent(requireContext(), JobActivity::class.java)
@@ -213,12 +213,13 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
+    // This function is used for set Screen
     private fun screenText() {
         when (sessionManager.getUserType()) {
             AppConstant.JOB_PERSON -> {
                 binding.tvPageDescription.text = getString(R.string.jobLogInText)
-                binding.tvGoogleLoginLine.visibility = View.VISIBLE
-                binding.btGmailLogin.visibility = View.VISIBLE
+                binding.tvGoogleLoginLine.visibility = View.GONE
+                binding.btGmailLogin.visibility = View.GONE
             }
 
             AppConstant.BUSINESS_PERSON -> {
@@ -268,6 +269,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
         binding.btOpenRegisterScreen.movementMethod = LinkMovementMethod.getInstance()
     }
 
+    // This function is use for check validation in all screen field
     private fun checkValidation(): Boolean {
         if (binding.etMail.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_email))
@@ -302,6 +304,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    // This function is used for social login
     private fun socialLogIn(name: String, email: String, token: String) {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE

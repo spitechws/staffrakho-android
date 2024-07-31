@@ -2,29 +2,14 @@ package com.staffrakho.adapter
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.os.Build
-import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.PopupMenu
-import android.widget.Toast
-import androidx.navigation.Navigation
 import androidx.recyclerview.widget.RecyclerView
 import com.staffrakho.R
-import com.staffrakho.dataModel.FamilyDataModel
 import com.staffrakho.dataModel.MyJobs
-import com.staffrakho.dataModel.PopularCategoryList
-import com.staffrakho.dataModel.PostJobDataModel
-import com.staffrakho.dataModel.WorkExperienceDataModel
-import com.staffrakho.databinding.ItemCategoriesBinding
 import com.staffrakho.databinding.ItemPostJobBinding
-import com.staffrakho.utility.AppConstant
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
 
 
 class PostJobAdapter(
@@ -46,12 +31,8 @@ class PostJobAdapter(
     }
 
     class Holder(val binding: ItemPostJobBinding) : RecyclerView.ViewHolder(binding.root) {
-
-
-
         @SuppressLint("SetTextI18n")
         fun bind(dataItem: MyJobs, requireContext: Activity) {
-
             binding.jobTitle.text = dataItem.title
             binding.jobType.text = dataItem.type_label
             binding.jobPosted.text = dataItem.created_at
@@ -63,14 +44,8 @@ class PostJobAdapter(
             } else {
                 binding.jobStatus.text = requireContext.getString(R.string.active)
                 binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.greenTextColor))
-
             }
-
         }
-
-
-
-
     }
 
 
@@ -94,14 +69,11 @@ class PostJobAdapter(
         holder.bind(dataItem, requireContext)
     }
 
+    // This Function is used for open Popup Menu
     private fun openMenu(item: ImageView, dataItem: MyJobs) {
         val popupMenu = PopupMenu(requireContext, item)
-
-
         popupMenu.menuInflater.inflate(R.menu.job_menu, popupMenu.menu)
-
         popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
-
             when (menuItem.itemId) {
                 R.id.btView -> {
                     listener?.viewItem(dataItem)

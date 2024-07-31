@@ -1,7 +1,6 @@
 package com.staffrakho.fragment.jobScreen
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,7 +9,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.adapter.JobsListAdapter
@@ -30,19 +28,16 @@ class SearchJobFragment : BaseFragment() {
     lateinit var binding: FragmentSearchJobBinding
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
-
     private var categoryId: String = ""
     private var subCategoryId: String = ""
     private var jobType: String = ""
     private var stateId: String = ""
     private var cityId: String = ""
-
-
-    var jobList = ArrayList<JobList>()
-    lateinit var jobAdapter: JobsListAdapter
+    private var jobList = ArrayList<JobList>()
+    private lateinit var jobAdapter: JobsListAdapter
     private var isLoading = false
     private var currentPage = 1
-    var totPage = 1
+    private var totPage = 1
 
 
     override fun onCreateView(
@@ -102,12 +97,12 @@ class SearchJobFragment : BaseFragment() {
         }
 
 
-        binding.btFindEmployee.setOnClickListener() {
+        binding.btFindEmployee.setOnClickListener {
             val bottomSheetFragment = BottomSheetJobFilterDialog()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
-        binding.btBack.setOnClickListener() {
+        binding.btBack.setOnClickListener {
             findNavController().navigate(R.id.openHomeScreen)
         }
 
@@ -116,7 +111,7 @@ class SearchJobFragment : BaseFragment() {
         val layoutManager = LinearLayoutManager(requireContext())
         binding.searchJobJobRecycleView.layoutManager = layoutManager
 
-        binding.searchJobJobRecycleView.setOnScrollChangeListener { p0, p1, p2, p3, p4 ->
+        binding.searchJobJobRecycleView.setOnScrollChangeListener { _, _, _, _, _ ->
             val visibleItemCount = layoutManager.childCount
             val totalItemCount = layoutManager.itemCount
             val pastVisibleItems = layoutManager.findFirstVisibleItemPosition()
@@ -136,6 +131,7 @@ class SearchJobFragment : BaseFragment() {
         findMoreJobs()
     }
 
+    // This Function is used for get Searchable Jobs
     private fun findMoreJobs() {
         lifecycleScope.launch {
 

@@ -17,7 +17,6 @@ import com.staffrakho.utility.SessionManager
 class OnBoardingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOnBoardingBinding
-
     private lateinit var sessionManager: SessionManager
     private lateinit var adapter: OnBoardingAdapter
 
@@ -63,9 +62,9 @@ class OnBoardingActivity : BaseActivity() {
 
     }
 
+    // This Function is used for get Onboarding Screen Data
     private fun getOnBoardingData(): ArrayList<OnBoardingModel> {
         val data: ArrayList<OnBoardingModel> = ArrayList()
-
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
             data.add(
                 OnBoardingModel(

@@ -21,7 +21,6 @@ import com.staffrakho.dataModel.DashboardCounterDataModel
 import com.staffrakho.dataModel.UserProfileDataModel
 import com.staffrakho.databinding.FragmentEmployerHomeBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetEmployeeFilterDialog
-import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
 import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
@@ -77,13 +76,13 @@ class EmployerHomeFragment : BaseFragment() {
         getRecentProfile()
     }
 
-
     override fun onResume() {
         super.onResume()
         val activity = requireActivity() as EmployerActivity
         activity.openHomeScreen()
     }
 
+    // This Function is used for get dashboard counter from database
     private fun dashboardCounter() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -115,6 +114,7 @@ class EmployerHomeFragment : BaseFragment() {
         }
     }
 
+    // This Function is used for get recent profile from database
     private fun getRecentProfile() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -149,6 +149,7 @@ class EmployerHomeFragment : BaseFragment() {
         }
     }
 
+    // This Function is used for get user profile from database
     @SuppressLint("SetTextI18n")
     private fun getUserProfile() {
 

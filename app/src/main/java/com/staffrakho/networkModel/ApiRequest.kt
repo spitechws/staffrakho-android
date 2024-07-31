@@ -121,10 +121,10 @@ class ApiInterface {
         return apiRequest.getRecentProfiles(bearerToken)
     }
 
-    fun getUserEmployeDashBoard(
+    fun getUserEmployeeDashBoard(
         bearerToken: String,
     ): Call<JsonObject?> {
-        return apiRequest.getUserEmployeDashBoard(bearerToken)
+        return apiRequest.getUserEmployeeDashBoard(bearerToken)
     }
 
     fun getPopularCategory(
@@ -415,12 +415,6 @@ class ApiInterface {
         )
     }
 
-
-    fun getAllJobs(
-        bearerToken: String,
-    ): Call<JsonObject?> {
-        return apiRequest.getAllJobs(bearerToken)
-    }
 
     fun getAllMyJobs(
         bearerToken: String,
@@ -797,17 +791,12 @@ interface ApiRequest {
     ): Call<JsonObject?>
 
     @GET("employer/dashboard")
-    fun getUserEmployeDashBoard(
+    fun getUserEmployeeDashBoard(
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
     @GET("popular-categories")
     fun getPopularCategory(
-        @Header("Authorization") bearerToken: String,
-    ): Call<JsonObject?>
-
-    @GET("jobseeker/profile")
-    fun getAllJobs(
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
@@ -931,10 +920,6 @@ interface ApiRequest {
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
-    @GET("employer/applicants")
-    fun getApplicantsList(
-        @Header("Authorization") bearerToken: String,
-    ): Call<JsonObject?>
 
 
     @DELETE("delete-account")

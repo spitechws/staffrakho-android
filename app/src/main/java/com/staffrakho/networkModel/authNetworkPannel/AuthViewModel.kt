@@ -50,4 +50,14 @@ class AuthViewModel : ViewModel() {
         return authRepositoryImplement.resetPassword(username,userType,password,passwordConfirmation,otp)
     }
 
+    fun socialLogIn(
+        name: String,
+        email: String,
+        socialType: String,
+        socialId: String,
+        userType: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return authRepositoryImplement.socialLogIn(name, email, socialType, socialId, userType)
+    }
+
 }

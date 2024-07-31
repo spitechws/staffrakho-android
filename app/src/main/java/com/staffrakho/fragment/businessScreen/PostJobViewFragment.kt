@@ -1,19 +1,17 @@
 package com.staffrakho.fragment.businessScreen
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.staffrakho.R
-import com.staffrakho.dataModel.JobList
 import com.staffrakho.dataModel.MyJobs
-import com.staffrakho.databinding.FragmentJobDetailsBinding
 import com.staffrakho.databinding.FragmentPostJobViewBinding
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.SessionManager
@@ -54,7 +52,7 @@ class PostJobViewFragment : Fragment() {
         val jobDetails: MyJobs = Gson().fromJson(arrayListJson, type)
 
 
-        binding.btBack.setOnClickListener(){
+        binding.btBack.setOnClickListener{
             findNavController().navigate(R.id.openPostJobsScreen)
         }
 
@@ -62,6 +60,7 @@ class PostJobViewFragment : Fragment() {
 
     }
 
+    // This Function is used for set post job screen
     private fun setScreen(dataItem: MyJobs) {
         binding.tvJobTitle.text = dataItem.title
         binding.tvCompanyName.text = dataItem.company_name
@@ -84,7 +83,7 @@ class PostJobViewFragment : Fragment() {
                             .joinToString("") { it[0].uppercase() }
                 }
             } else {
-                binding.tvDefalutImage.text = ""
+                binding.tvDefalutImage.text = null
             }
 
             when (Random.nextInt(1, 11)) {

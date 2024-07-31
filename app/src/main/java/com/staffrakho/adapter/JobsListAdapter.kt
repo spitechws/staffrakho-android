@@ -25,11 +25,9 @@ class JobsListAdapter(
 
 
     class Holder(val binding: ItemAppliedJobBinding) : RecyclerView.ViewHolder(binding.root) {
-
         @SuppressLint("SetTextI18n")
         fun bind(dataItem: JobList, requireContext: Context, sourceFragment: String) {
             val sessionManager = SessionManager(requireContext)
-
             binding.btOpenProfile.setOnClickListener {
                 sessionManager.setSourceFragment(sourceFragment)
                 val bundle = Bundle()
@@ -162,16 +160,12 @@ class JobsListAdapter(
             }
 
         }
-
-
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         val binding =
             ItemAppliedJobBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-
         return Holder(binding)
-
     }
 
     override fun getItemCount(): Int {
@@ -181,8 +175,6 @@ class JobsListAdapter(
     @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = dataList[position]
-
-
         holder.bind(dataItem, requireContext, sourceFragment)
     }
 
@@ -191,6 +183,5 @@ class JobsListAdapter(
         dataList.addAll(newItems)
         notifyItemRangeInserted(startPosition, newItems.size)
     }
-
 
 }

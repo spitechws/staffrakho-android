@@ -61,6 +61,7 @@ class CMSFragment : BaseFragment() {
         getCMS()
     }
 
+    // This Function is used for set screen
     @SuppressLint("SetTextI18n")
     private fun setScreen() {
         when (sessionManager.getSourceFragment()) {
@@ -92,6 +93,7 @@ class CMSFragment : BaseFragment() {
         }
     }
 
+    // This Function is used for get CMS Data from database
     private fun getCMS() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
