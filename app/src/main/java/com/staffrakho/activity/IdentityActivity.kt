@@ -3,6 +3,7 @@ package com.staffrakho.activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
+import androidx.navigation.fragment.findNavController
 import com.staffrakho.R
 import com.staffrakho.databinding.ActivityIdentityBinding
 import com.staffrakho.utility.AppConstant
@@ -34,6 +35,22 @@ class IdentityActivity : BaseActivity() {
             setLocale("hi")
         }
 
+
+        binding.btEnglish.setOnClickListener{
+            setLocale("eng")
+            sessionManager.setLanguage(getString(R.string.english))
+            val intent = Intent(this, IdentityActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+
+        binding.btHindi.setOnClickListener{
+            setLocale("hi")
+            sessionManager.setLanguage(getString(R.string.hindi))
+            val intent = Intent(this, IdentityActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
 
         binding.btJobSeeker.setOnClickListener{
             sessionManager.setUserType(AppConstant.JOB_PERSON)

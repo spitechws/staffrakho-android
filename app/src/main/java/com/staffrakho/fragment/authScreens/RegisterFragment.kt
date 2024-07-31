@@ -206,14 +206,11 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             alertErrorDialog(getString(R.string.fill_name))
             binding.etName.requestFocus()
             return false
-        } else if (binding.etEmail.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_email))
+        } else if (binding.etEmail.text.isNotEmpty() && !ValidationData.isEmail(binding.etEmail.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_email))
             binding.etEmail.requestFocus()
             return false
-        } else if (!ValidationData.isEmail(binding.etEmail.text.toString())) {
-            alertErrorDialog(getString(R.string.fill_valid_email))
-            return false
-        } else if (binding.etPhone.text.isEmpty()) {
+        }else if (binding.etPhone.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_phone))
             binding.etEmail.requestFocus()
             return false
@@ -398,16 +395,13 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             alertErrorDialog(getString(R.string.fill_name))
             binding.etName.requestFocus()
             return false
-        } else if (binding.etEmail.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_email))
-            binding.etEmail.requestFocus()
-            return false
-        } else if (!ValidationData.isEmail(binding.etEmail.text.toString())) {
+        } else if (binding.etEmail.text.isNotEmpty() && !ValidationData.isEmail(binding.etEmail.text.toString())) {
             alertErrorDialog(getString(R.string.fill_valid_email))
+            binding.etName.requestFocus()
             return false
         } else if (binding.etPhone.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_phone))
-            binding.etEmail.requestFocus()
+            binding.etPhone.requestFocus()
             return false
         } else if (!ValidationData.isPhoneNumber(binding.etPhone.text.toString())) {
             alertErrorDialog(getString(R.string.fill_valid_phone))
