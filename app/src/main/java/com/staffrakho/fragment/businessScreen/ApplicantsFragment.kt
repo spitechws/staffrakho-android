@@ -1,7 +1,6 @@
 package com.staffrakho.fragment.businessScreen
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,7 +14,6 @@ import com.staffrakho.R
 import com.staffrakho.adapter.UserProfileAdapter
 import com.staffrakho.dataModel.UserProfileDataModel
 import com.staffrakho.databinding.FragmentApplicantsBinding
-import com.staffrakho.databinding.FragmentEmployerHomeBinding
 import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
@@ -56,13 +54,14 @@ class ApplicantsFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
 
-        binding.btBack.setOnClickListener(){
+        binding.btBack.setOnClickListener{
             findNavController().navigate(R.id.openPostJobsScreen)
         }
 
         getApplicantsList()
     }
 
+    // This Function is used for get applicants list from database
     private fun getApplicantsList() {
         binding.tvProgressBar.visibility = View.VISIBLE
 

@@ -18,7 +18,7 @@ object AppConstant {
     const val HOME_SCREEN = "homeScreen"
     const val USER_PROFILE_VIEW_SCREEN = "userProfileViewScreen"
     const val USER_PROFILE_SCREEN = "userProfileScreen"
-    const val APPLICANTS_SCREEN = "applicantsScren"
+    const val APPLICANTS_SCREEN = "applicantsScreen"
     const val SEARCH_EMPLOYEE_SCREEN = "searchEmployeeScreen"
     const val MENU_SCREEN = "menuScreen"
     const val SCREEN = "Screen"

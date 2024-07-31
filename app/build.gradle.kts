@@ -94,6 +94,6 @@ dependencies {
     implementation(libs.play.services.auth)
     implementation (libs.firebase.messaging.ktx)
     implementation (libs.android.pdf.viewer)
-    implementation (libs.okhttp)
+
 
 }

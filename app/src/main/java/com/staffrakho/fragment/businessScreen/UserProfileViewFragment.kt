@@ -12,7 +12,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.staffrakho.R
 import com.staffrakho.adapter.FamilyRelationAdapter
-import com.staffrakho.adapter.WorkExprienceAdapter
+import com.staffrakho.adapter.WorkExperienceAdapter
 import com.staffrakho.dataModel.UserData
 import com.staffrakho.databinding.FragmentUserProfileViewBinding
 import com.staffrakho.utility.AppConstant
@@ -75,6 +75,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.btViewResume.setOnClickListener(this)
     }
 
+    // This Function is used for set screen
     private fun setProfile(userData: UserData) {
         binding.etName.text = userData.name
         binding.etEmail.text = userData.email
@@ -92,7 +93,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
 
         if (userData.workExperience != null) {
             binding.workExprienceRecycleView.adapter =
-                WorkExprienceAdapter(userData.workExperience, requireContext(), 0)
+                WorkExperienceAdapter(userData.workExperience, requireContext(), 0)
             binding.workExprienceRecycleView.layoutManager = LinearLayoutManager(requireContext())
         }
 
@@ -153,6 +154,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
+    // This Function is used for display personal screen
     private fun showPersonal() {
         binding.btPersonal.setTextColor(resources.getColor(R.color.blueTextColor))
         binding.btProfessional.setTextColor(resources.getColor(R.color.lightTextColor))
@@ -160,6 +162,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.tvProfessionalDeatils.visibility = View.GONE
     }
 
+    // This Function is used for display Professional screen
     private fun showProfessional() {
         binding.btPersonal.setTextColor(resources.getColor(R.color.lightTextColor))
         binding.btProfessional.setTextColor(resources.getColor(R.color.blueTextColor))

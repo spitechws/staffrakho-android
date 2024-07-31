@@ -16,7 +16,6 @@ import com.staffrakho.dataModel.UserData
 import com.staffrakho.dataModel.UserProfileDataModel
 import com.staffrakho.databinding.FragmentSearchEmployeeBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetEmployeeFilterDialog
-import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
 import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
@@ -29,19 +28,16 @@ class SearchEmployeeFragment : BaseFragment() {
     lateinit var binding: FragmentSearchEmployeeBinding
     private lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
-
     private var categoryId: String = ""
     private var subCategoryId: String = ""
     private var jobType: String = ""
     private var stateId: String = ""
     private var cityId: String = ""
-
-
-    var jobList = ArrayList<UserData>()
-    lateinit var jobAdapter: UserProfileAdapter
+    private var jobList = ArrayList<UserData>()
+    private lateinit var jobAdapter: UserProfileAdapter
     private var isLoading = false
     private var currentPage = 1
-    var totPage = 1
+    private var totPage = 1
 
 
     override fun onCreateView(
@@ -101,12 +97,12 @@ class SearchEmployeeFragment : BaseFragment() {
         }
 
 
-        binding.btFindEmployee.setOnClickListener() {
+        binding.btFindEmployee.setOnClickListener {
             val bottomSheetFragment = BottomSheetEmployeeFilterDialog()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
-        binding.btBack.setOnClickListener() {
+        binding.btBack.setOnClickListener {
             findNavController().navigate(R.id.openHomeScreen)
         }
 
@@ -116,7 +112,7 @@ class SearchEmployeeFragment : BaseFragment() {
         val layoutManager = LinearLayoutManager(requireContext())
         binding.searchEmployeeRecycleView.layoutManager = layoutManager
 
-        binding.searchEmployeeRecycleView.setOnScrollChangeListener { p0, p1, p2, p3, p4 ->
+        binding.searchEmployeeRecycleView.setOnScrollChangeListener { _, _, _, _, _ ->
             val visibleItemCount = layoutManager.childCount
             val totalItemCount = layoutManager.itemCount
             val pastVisibleItems = layoutManager.findFirstVisibleItemPosition()
@@ -136,6 +132,7 @@ class SearchEmployeeFragment : BaseFragment() {
         findMoreJobs()
     }
 
+    // This Function is used for get more and filter jobs
     private fun findMoreJobs() {
         lifecycleScope.launch {
 

@@ -118,7 +118,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:fontFamily="@font/normal_text"
-                android:text="@string/email"
+                android:text="@string/e_mail"
                 android:textColor="@color/lightTextColor" />
 
             <androidx.constraintlayout.widget.ConstraintLayout

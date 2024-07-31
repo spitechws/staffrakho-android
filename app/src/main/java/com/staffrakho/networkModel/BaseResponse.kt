@@ -14,10 +14,6 @@ class BaseResponse<T> {
     @Expose
     var message: String = ""
 
-    @SerializedName("code")
-    @Expose
-    var code: Int? = null
-
     @SerializedName("success")
     @Expose
     var success: Boolean? = null

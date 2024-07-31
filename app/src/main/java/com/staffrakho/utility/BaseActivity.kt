@@ -1,6 +1,5 @@
 package com.staffrakho.utility
 
-import android.app.Activity
 import android.app.Dialog
 import android.content.Context
 import android.content.Intent
@@ -104,7 +103,7 @@ open class BaseActivity : AppCompatActivity() {
         alertErrorDialog.show()
     }
 
-    fun logOutAccount(){
+    private fun logOutAccount(){
         val sharedPreferences: SharedPreferences = getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
         val editor: SharedPreferences.Editor = sharedPreferences.edit()
 

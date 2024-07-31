@@ -46,7 +46,7 @@
     <string name="email">ईमेल<font color="#EE1D1D"> *</font></string>
     <string name="fullName">पूरा नाम<font color="#EE1D1D"> *</font></string>
     <string name="phone">फोन<font color="#EE1D1D"> *</font></string>
-    <string name="companyName">कंपनी का नाम<font color="#EE1D1D"> *</font></string>
+    <string name="companyName">कंपनी/फर्म/व्यक्तिगत नाम<font color="#EE1D1D"> *</font></string>
     <string name="password">पासवर्ड<font color="#EE1D1D"> *</font></string>
     <string name="confirmPassword">पासवर्ड की पुष्टि करें<font color="#EE1D1D"> *</font></string>
     <string name="date_of_birth">जन्म की तारीख<font color="#EE1D1D"> *</font></string>
@@ -156,7 +156,7 @@
     <string name="let_s_register_apply_to_jobs">चलो पंजीकरण करें। नौकरियों के लिए आवेदन करें!</string>
     <string name="full_name">पूरा नाम</string>
     <string name="e_mail">ई-मेल</string>
-    <string name="company_name1">कंपनी का नाम</string>
+    <string name="company_name1">कंपनी/फर्म/व्यक्तिगत नाम</string>
     <string name="male">पुरुष</string>
     <string name="female">महिला</string>
     <string name="confirm_password">पासवर्ड की पुष्टि करें</string>
@@ -267,6 +267,7 @@
     <string name="password_changed">पासवर्ड बदला गया!</string>
     <string name="path_not_found">पथ नहीं मिला</string>
     <string name="View">देखें</string>
+    <string name="app_desc"><![CDATA[सभी नियोक्ताओं और नौकरी चाहने वालों के लिए एक पूरी तरह से मुफ्त मंच, जहां वे एक-दूसरे को खोज और पा सकते हैं]]></string>
 
 
 </resources>

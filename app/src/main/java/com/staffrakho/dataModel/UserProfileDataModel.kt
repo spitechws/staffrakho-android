@@ -1,10 +1,10 @@
 package com.staffrakho.dataModel
 
 data class UserProfileDataModel(
-    val data : ArrayList<UserData>,
+    val data: ArrayList<UserData>,
     val message: String,
     val pagination: PageSetup?,
-    val success: Boolean
+    val success: Boolean,
 )
 
 data class UserData(
@@ -28,7 +28,7 @@ data class UserData(
     val state_name: String,
     val transport_facility: String,
     val workExperience: ArrayList<WorkExperienceDataModel>?,
-    val zip: String
+    val zip: String,
 )
 
 

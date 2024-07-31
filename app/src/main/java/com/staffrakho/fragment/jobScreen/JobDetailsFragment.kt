@@ -82,6 +82,7 @@ class JobDetailsFragment : BaseFragment() {
         }
     }
 
+    // This Function is used for set screen
     private fun setScreen(dataItem: JobList) {
         binding.tvJobTitle.text = dataItem.roles
         binding.tvCompanyName.text = dataItem.company_name
@@ -222,12 +223,10 @@ class JobDetailsFragment : BaseFragment() {
 
     }
 
+    // This Function is used for apply the jobs
     private fun applyOnThisJob(id: Int) {
-
         binding.tvProgressBar.visibility = View.VISIBLE
-
         lifecycleScope.launch {
-
             jobSeekerViewModel.applyTheJob(sessionManager.getBearerToken(), id.toString())
                 .observe(viewLifecycleOwner) { jsonObject ->
                     binding.tvProgressBar.visibility = View.GONE

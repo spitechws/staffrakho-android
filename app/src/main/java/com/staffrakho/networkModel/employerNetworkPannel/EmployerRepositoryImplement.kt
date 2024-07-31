@@ -68,7 +68,7 @@ class EmployerRepositoryImplement {
         val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-        apiInterface.getUserEmployeDashBoard(bearerToken).enqueue(object : Callback<JsonObject?> {
+        apiInterface.getUserEmployeeDashBoard(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
                 response: Response<JsonObject?>,

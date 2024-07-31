@@ -29,8 +29,6 @@ class AppliedJobFragment : BaseFragment() {
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
 
-
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -60,7 +58,7 @@ class AppliedJobFragment : BaseFragment() {
             binding.appliedJobRefresh.isRefreshing = false
         }
 
-        binding.btBack.setOnClickListener(){
+        binding.btBack.setOnClickListener{
             findNavController().navigate(R.id.openHomeScreen)
         }
 
@@ -68,6 +66,7 @@ class AppliedJobFragment : BaseFragment() {
 
     }
 
+    // This Function is used for get all Applied jobs from database
     private fun getAppliedJob() {
         binding.tvProgressBar.visibility = View.VISIBLE
         lifecycleScope.launch {
@@ -108,10 +107,10 @@ class AppliedJobFragment : BaseFragment() {
 
     }
 
-
     override fun onResume() {
         super.onResume()
         val activity = requireActivity() as JobActivity
         activity.openAppliedJobScreen()
     }
+
 }

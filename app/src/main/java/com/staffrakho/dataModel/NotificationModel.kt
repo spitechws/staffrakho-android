@@ -1,13 +1,13 @@
 package com.staffrakho.dataModel
 
-data class NotificationModel (
+data class NotificationModel(
     var message: String,
     var status: Boolean,
-    var data: ArrayList<NotificationData>
+    var data: ArrayList<NotificationData>,
 )
 
 data class NotificationData(
-    val message : String,
-    val profile_picture : String,
-    val created_at : String,
+    val message: String,
+    val profile_picture: String,
+    val created_at: String,
 )

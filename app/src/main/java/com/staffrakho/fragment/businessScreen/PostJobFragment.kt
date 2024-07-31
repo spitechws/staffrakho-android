@@ -20,11 +20,9 @@ import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.activity.EmployerActivity
 import com.staffrakho.adapter.PostJobAdapter
-import com.staffrakho.adapter.UserProfileAdapter
 import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.dataModel.PostJobDataModel
 import com.staffrakho.databinding.FragmentPostJobBinding
-import com.staffrakho.fragment.bottomSheetFilter.BottomSheetEmployerProfileEditDialog
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobDialog
 import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
 import com.staffrakho.utility.AppConstant
@@ -74,18 +72,16 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         getPostJobs()
     }
 
-
     override fun onClick(p0: View?) {
         when (p0!!.id) {
             R.id.btAddJob -> {
                 val bottomSheetFragment = BottomSheetJobDialog(null)
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
-
         }
-
     }
 
+    // This Function is used for add new jobs
     private fun getPostJobs() {
         binding.tvProgressBar.visibility = View.VISIBLE
         lifecycleScope.launch {
@@ -147,6 +143,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    // This Function is used for open delete account alert dialog
     @SuppressLint("SetTextI18n")
     private fun deleteAccountAlertBox(item: MyJobs) {
         val deleteAccountDialog = Dialog(requireContext())
@@ -182,12 +179,13 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         deleteAccountDialog.show()
     }
 
-
+    // This Function is used for edit job
     private fun editJobs(item: MyJobs) {
         val bottomSheetFragment = BottomSheetJobDialog(item)
         bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
     }
 
+    // This Function is used for delete job
     private fun deleteJobs(item: MyJobs) {
         lifecycleScope.launch {
             employerViewModel.deleteMyJobs(

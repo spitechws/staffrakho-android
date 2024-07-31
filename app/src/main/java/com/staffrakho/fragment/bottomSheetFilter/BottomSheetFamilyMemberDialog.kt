@@ -15,7 +15,6 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.core.os.bundleOf
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -39,10 +38,8 @@ class BottomSheetFamilyMemberDialog(
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetFamilyMemberBinding
-
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
-
     private var relationId: String? = null
     private var livingWithYouId: String = "Yes"
  
@@ -139,7 +136,6 @@ class BottomSheetFamilyMemberDialog(
         }
     }
 
-
     @SuppressLint("UseRequireInsteadOfGet")
     override fun onClick(view: View?) {
         when (view!!.id) {
@@ -165,6 +161,7 @@ class BottomSheetFamilyMemberDialog(
 
     }
 
+    // This Function is used for check validation
     private fun checkValidation(): Boolean {
         if (binding.etName.text.toString().isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_family_member_name))
@@ -178,7 +175,7 @@ class BottomSheetFamilyMemberDialog(
 
     }
 
-
+    // This Function is used for  get filter list from database
     private fun getAllFilterList() {
         lifecycleScope.launch {
 
@@ -248,6 +245,7 @@ class BottomSheetFamilyMemberDialog(
 
     }
 
+    // This Function is used for  add family member data
     private fun addFamilyMember() {
         lifecycleScope.launch {
             jobSeekerViewModel.addFamilyMember(
@@ -275,6 +273,7 @@ class BottomSheetFamilyMemberDialog(
 
     }
 
+    // This Function is used for  update family member data
     private fun updateFamilyMember() {
         lifecycleScope.launch {
             jobSeekerViewModel.updateFamilyMember(
@@ -302,6 +301,7 @@ class BottomSheetFamilyMemberDialog(
 
     }
 
+    // This Function is used for show error alert box
     fun  alertErrorDialog(msg:String?){
         val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
@@ -330,6 +330,7 @@ class BottomSheetFamilyMemberDialog(
         alertErrorDialog.show()
     }
 
+    // This Function is used for check api response
     fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {

@@ -53,7 +53,6 @@ class BottomSheetProfileEditDialog(
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetProfileEditBinding
-
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
     var selectedTransportId: String? = null
@@ -62,7 +61,7 @@ class BottomSheetProfileEditDialog(
     var physicalFitId: String? = null
     var selectedStateId: String? = null
     var selectCityId: String? = null
-    var selectedDesbilityId: String? = null
+    var selectedDebilityId: String? = null
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -136,7 +135,7 @@ class BottomSheetProfileEditDialog(
                     position: Int,
                     id: Long,
                 ) {
-                    selectedDesbilityId = if (position > 0) {
+                    selectedDebilityId = if (position > 0) {
                         disabilityList[position]
                     } else {
                         null
@@ -153,7 +152,7 @@ class BottomSheetProfileEditDialog(
             val defaultIndex = disabilityList.indexOf(disability)
             if (defaultIndex != -1) {
                 binding.spinnerDisability.setSelection(defaultIndex)
-                selectedDesbilityId = if (defaultIndex > 0) {
+                selectedDebilityId = if (defaultIndex > 0) {
                     disabilityList[defaultIndex]
                 } else {
                     null
@@ -167,7 +166,6 @@ class BottomSheetProfileEditDialog(
         getStateList()
 
     }
-
 
     @SuppressLint("UseRequireInsteadOfGet")
     override fun onClick(view: View?) {
@@ -196,6 +194,7 @@ class BottomSheetProfileEditDialog(
 
     }
 
+    // This Function is used for check validation in all field
     private fun checkValidation(): Boolean {
         if (binding.tvDate.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_date_of_birth))
@@ -224,7 +223,7 @@ class BottomSheetProfileEditDialog(
         } else if (physicalFitId == null) {
             alertErrorDialog(getString(R.string.select_the_physically_fit))
             return false
-        } else   if (selectedDesbilityId == null) {
+        } else   if (selectedDebilityId == null) {
             alertErrorDialog(getString(R.string.select_the_disability))
             return false
         } else  if (profileTypeId  == null) {
@@ -241,7 +240,7 @@ class BottomSheetProfileEditDialog(
 
     }
 
-
+    // This Function is used for update user profile
     private fun updateProfile() {
 
         lifecycleScope.launch {
@@ -257,7 +256,7 @@ class BottomSheetProfileEditDialog(
                 binding.etSkill.text.toString(),
                 selectedTransportId,
                 physicalFitId,
-                selectedDesbilityId,
+                selectedDebilityId,
                 profileTypeId,
                 binding.etBio.text.toString()
             )
@@ -277,6 +276,7 @@ class BottomSheetProfileEditDialog(
 
     }
 
+    // This Function is used for get all filter list from database
     private fun getAllFilterList() {
         lifecycleScope.launch {
             jobSeekerViewModel.getAllFilterList(sessionManager.getBearerToken())
@@ -466,6 +466,7 @@ class BottomSheetProfileEditDialog(
 
     }
 
+    // This Function is used for get state list from database
     private fun getStateList() {
         var start = 0
         lifecycleScope.launch {
@@ -535,6 +536,7 @@ class BottomSheetProfileEditDialog(
 
     }
 
+    // This Function is used for get city list from database
     private fun getCityList(stateId: String, start: Int) {
         lifecycleScope.launch {
 
@@ -605,6 +607,7 @@ class BottomSheetProfileEditDialog(
 
     }
 
+    // This Function is used for open date picker dialog
     private fun openDatePicker(callback: (String) -> Unit) {
         val calendar = Calendar.getInstance()
         val year = calendar.get(Calendar.YEAR)
@@ -628,6 +631,7 @@ class BottomSheetProfileEditDialog(
         datePickerDialog.show()
     }
 
+    // This Function is used for open alert error dialog
     fun alertErrorDialog(msg: String?) {
         val alertErrorDialog = Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
@@ -656,8 +660,8 @@ class BottomSheetProfileEditDialog(
         alertErrorDialog.show()
     }
 
+    // This Function is used for check response of api
     fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
-
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
                 try {

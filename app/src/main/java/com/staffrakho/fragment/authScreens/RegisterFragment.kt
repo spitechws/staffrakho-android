@@ -47,7 +47,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentRegisterBinding
     private lateinit var sessionManager: SessionManager
-
     private lateinit var authViewModel: AuthViewModel
     private var confirmEye = false
     private var eye = false
@@ -201,19 +200,17 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
+    // This function is use for check validation in all screen field of Employer
     private fun checkValidationForEmployer(): Boolean {
         if (binding.etName.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_name))
             binding.etName.requestFocus()
             return false
-        } else if (binding.etEmail.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_email))
+        } else if (binding.etEmail.text.isNotEmpty() && !ValidationData.isEmail(binding.etEmail.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_email))
             binding.etEmail.requestFocus()
             return false
-        } else if (!ValidationData.isEmail(binding.etEmail.text.toString())) {
-            alertErrorDialog(getString(R.string.fill_valid_email))
-            return false
-        } else if (binding.etPhone.text.isEmpty()) {
+        }else if (binding.etPhone.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_phone))
             binding.etEmail.requestFocus()
             return false
@@ -242,9 +239,8 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    // This function is used for get otp for register and open verification screeen
     private fun signUpAccount() {
-
-
         val gender = if (binding.btMale.isChecked) {
             "male"
         } else {
@@ -290,6 +286,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    // This function is used for register successFull Alert Box
     private fun userRegisterSuccessFullAlertBox() {
         val postDialog = Dialog(requireContext())
         postDialog.setContentView(R.layout.alert_dialog_successful_sign_up)
@@ -306,6 +303,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         postDialog.show()
     }
 
+    // This function is used for open Home Panel
     private fun openHomeScreen() {
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
             val intent = Intent(requireContext(), JobActivity::class.java)
@@ -320,7 +318,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
-
+    // This function is used for Set Screen
     private fun screenText() {
         when (sessionManager.getUserType()) {
             AppConstant.JOB_PERSON -> {
@@ -330,8 +328,8 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 binding.dobBox.visibility = View.VISIBLE
                 binding.tvCompanyHead.visibility = View.GONE
                 binding.companyBox.visibility = View.GONE
-                binding.tvGoogleLoginLine.visibility = View.VISIBLE
-                binding.btGmailLogin.visibility = View.VISIBLE
+                binding.tvGoogleLoginLine.visibility = View.GONE
+                binding.btGmailLogin.visibility = View.GONE
                 binding.tvPageDescription.text = getString(R.string.jobRegisterText)
             }
 
@@ -391,21 +389,19 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         binding.btOpenLoginScreen.movementMethod = LinkMovementMethod.getInstance()
     }
 
+    // This function is use for check validation in all screen field for jobSkeer
     private fun checkValidation(): Boolean {
         if (binding.etName.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_name))
             binding.etName.requestFocus()
             return false
-        } else if (binding.etEmail.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_email))
-            binding.etEmail.requestFocus()
-            return false
-        } else if (!ValidationData.isEmail(binding.etEmail.text.toString())) {
+        } else if (binding.etEmail.text.isNotEmpty() && !ValidationData.isEmail(binding.etEmail.text.toString())) {
             alertErrorDialog(getString(R.string.fill_valid_email))
+            binding.etName.requestFocus()
             return false
         } else if (binding.etPhone.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_phone))
-            binding.etEmail.requestFocus()
+            binding.etPhone.requestFocus()
             return false
         } else if (!ValidationData.isPhoneNumber(binding.etPhone.text.toString())) {
             alertErrorDialog(getString(R.string.fill_valid_phone))
@@ -447,6 +443,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    // This function is used for social login
     private fun socialLogIn(name: String, email: String, token: String) {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE

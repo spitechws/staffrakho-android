@@ -13,7 +13,7 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.dataModel.CMSDataModel
-import com.staffrakho.databinding.FragmentCMSBinding
+import com.staffrakho.databinding.FragmentCmsBinding
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 class CMSFragment : BaseFragment() {
 
 
-    lateinit var binding: FragmentCMSBinding
+    lateinit var binding: FragmentCmsBinding
     lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
 
@@ -33,7 +33,7 @@ class CMSFragment : BaseFragment() {
         savedInstanceState: Bundle?
     ): View {
         binding =
-            FragmentCMSBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
+            FragmentCmsBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
         return binding.root
     }
 
@@ -61,6 +61,7 @@ class CMSFragment : BaseFragment() {
         getCMS()
     }
 
+    // This Function is used for set screen
     @SuppressLint("SetTextI18n")
     private fun setScreen() {
         when (sessionManager.getSourceFragment()) {
@@ -92,6 +93,7 @@ class CMSFragment : BaseFragment() {
         }
     }
 
+    // This Function is used for get CMS Data from database
     private fun getCMS() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
