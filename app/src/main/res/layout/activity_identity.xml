@@ -9,29 +9,99 @@
     android:orientation="vertical"
     tools:context=".activity.IdentityActivity">
 
-    <ImageView
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_20sdp"
         android:layout_marginTop="@dimen/_50sdp"
+        android:fontFamily="@font/subhead_text"
+        android:gravity="center"
+        android:singleLine="true"
+        android:text="Staff Rakho"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_30sdp" />
+
+    <ImageView
+        android:layout_width="@dimen/_180sdp"
+        android:layout_height="@dimen/_140sdp"
         android:layout_marginHorizontal="@dimen/_30sdp"
         android:src="@drawable/logo" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_30sdp"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_30sdp"
+        android:text="@string/app_desc"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_12sdp" />
+
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="@dimen/_160sdp"
+        android:layout_height="@dimen/_30sdp"
+        app:cardCornerRadius="@dimen/_50sdp"
+        android:layout_marginVertical="@dimen/_20sdp"
+        app:cardBackgroundColor="@color/greenTextColor">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingTop="@dimen/_4sdp"
+            android:weightSum="2"
+            android:paddingBottom="@dimen/_3sdp">
+
+            <TextView
+                android:id="@+id/btEnglish"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:fontFamily="@font/subhead_text"
+                android:text="English"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12sdp" />
+
+            <View
+                android:layout_width="@dimen/_1sdp"
+                android:layout_height="match_parent"
+                android:layout_marginVertical="@dimen/_3sdp"
+                android:background="@color/black" />
+
+            <TextView
+                android:id="@+id/btHindi"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:fontFamily="@font/subhead_text"
+                android:gravity="center"
+                android:layout_weight="1"
+                android:text="हिन्दी"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12sdp" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
         android:fontFamily="@font/subhead_text"
         android:text="@string/welcome"
         android:textAlignment="center"
         android:textColor="@color/white"
-        android:textSize="@dimen/_40sdp"
+        android:textSize="@dimen/_30sdp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_10sdp"
         android:fontFamily="@font/subhead_text"
         android:text="@string/sign_up_as"
         android:textAlignment="center"
@@ -45,7 +115,7 @@
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
         android:layout_marginHorizontal="@dimen/_20sdp"
-        android:layout_marginTop="@dimen/_50sdp"
+        android:layout_marginTop="@dimen/_20sdp"
         android:background="@drawable/white_button_identity"
         android:fontFamily="@font/subhead_text"
         android:gravity="center"

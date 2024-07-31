@@ -265,5 +265,6 @@
     <string name="password_changed">Password Changed!</string>
     <string name="path_not_found">Path Not Found</string>
     <string name="View">View</string>
+    <string name="app_desc"><![CDATA[A fully free platform for all the Employers & Jobseeker to Search & Find each other]]></string>
 
 </resources>

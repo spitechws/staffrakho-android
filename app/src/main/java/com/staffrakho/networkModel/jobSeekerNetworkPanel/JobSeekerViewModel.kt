@@ -130,7 +130,7 @@ class JobSeekerViewModel : ViewModel() {
         id: Int,
         name: String,
         relation: String,
-        livingWithYou: String
+        livingWithYou: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.updateFamilyMember(
             bearerToken,
@@ -162,7 +162,7 @@ class JobSeekerViewModel : ViewModel() {
 
     fun getCityList(
         bearerToken: String,
-        stateId: String
+        stateId: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.getCityList(bearerToken, stateId)
     }
@@ -179,20 +179,20 @@ class JobSeekerViewModel : ViewModel() {
 
     fun getSubCategoryList(
         bearerToken: String,
-        categoryId: String
+        categoryId: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.getSubCategoryList(bearerToken, categoryId)
     }
 
     fun updateProfilePicture(
         bearerToken: String,
-        profilePicture: MultipartBody.Part?
+        profilePicture: MultipartBody.Part?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.updateProfilePicture(bearerToken, profilePicture)
     }
 
     fun updateResume(
-        bearerToken: String, pdfPart: MultipartBody.Part?
+        bearerToken: String, pdfPart: MultipartBody.Part?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.updateResume(bearerToken, pdfPart)
     }
@@ -216,6 +216,31 @@ class JobSeekerViewModel : ViewModel() {
             currentPage
         )
     }
+
+    fun deleteAccount(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.deleteAccount(
+            bearerToken,
+        )
+    }
+
+    fun getCMS(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getCMS(
+            bearerToken,
+        )
+    }
+
+    fun getAppliedJob(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getAppliedJob(bearerToken)
+    }
+
+    fun getDashboardCounter(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getDashboardCounter(bearerToken)
+    }
+
+    fun applyTheJob(bearerToken: String, jobId: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.applyTheJob(bearerToken, jobId)
+    }
+
 
 
 }

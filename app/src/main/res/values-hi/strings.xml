@@ -267,6 +267,7 @@
     <string name="password_changed">पासवर्ड बदला गया!</string>
     <string name="path_not_found">पथ नहीं मिला</string>
     <string name="View">देखें</string>
+    <string name="app_desc"><![CDATA[सभी नियोक्ताओं और नौकरी चाहने वालों के लिए एक पूरी तरह से मुफ्त मंच, जहां वे एक-दूसरे को खोज और पा सकते हैं]]></string>
 
 
 </resources>

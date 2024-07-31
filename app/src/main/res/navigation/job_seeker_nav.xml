@@ -143,8 +143,8 @@
     <fragment
         android:id="@+id/CMSScreen"
         android:name="com.staffrakho.fragment.commonScreen.CMSFragment"
-        android:label="About Us Screen"
-        tools:layout="@layout/fragment_c_m_s">
+        android:label="CMS Screen"
+        tools:layout="@layout/fragment_cms">
         <action
             android:id="@+id/openMenuScreen"
             app:destination="@id/menuScreen" />
