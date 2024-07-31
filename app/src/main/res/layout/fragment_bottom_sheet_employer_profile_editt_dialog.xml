@@ -82,6 +82,8 @@
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
+            android:inputType="phone"
+            android:maxLength="10"
             android:paddingLeft="@dimen/_10sdp" />
 
         <TextView

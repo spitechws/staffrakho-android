@@ -42,6 +42,7 @@
         android:layout_height="@dimen/_30sdp"
         app:cardCornerRadius="@dimen/_50sdp"
         android:layout_marginVertical="@dimen/_20sdp"
+        app:cardElevation="0dp"
         app:cardBackgroundColor="@color/greenTextColor">
 
         <LinearLayout
@@ -51,6 +52,7 @@
             android:orientation="horizontal"
             android:paddingTop="@dimen/_4sdp"
             android:weightSum="2"
+            android:background="@color/greenTextColor"
             android:paddingBottom="@dimen/_3sdp">
 
             <TextView
