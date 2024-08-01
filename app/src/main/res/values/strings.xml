@@ -218,9 +218,9 @@
     <string name="job_deleted_successfully">Job Deleted Successfully</string>
     <string name="details">Details</string>
     <string name="photos">Photos</string>
-    <string name="banner">Banner</string>
-    <string name="interior_photo">Interior Photo</string>
-    <string name="exterior_photo">Exterior Photo</string>
+    <string name="banner">Logo of your firm /company</string>
+    <string name="interior_photo">Upload your office / Store\'s interior photo</string>
+    <string name="exterior_photo">Upload your office / Store’s exterior photo</string>
     <string name="search_emplyee">Search Employee</string>
     <string name="view_resume">View Resume</string>
     <string name="job_type1">Job Type</string>
@@ -266,5 +266,7 @@
     <string name="path_not_found">Path Not Found</string>
     <string name="View">View</string>
     <string name="app_desc"><![CDATA[A fully free platform for all the Employers & Jobseeker to Search & Find each other]]></string>
+    <string name="upload_your_store_office_front_view_photo">Upload your store /office front view photo</string>
+    <string name="please_fill_the_office_opening_days">Please fill the office opening days</string>
 
 </resources>

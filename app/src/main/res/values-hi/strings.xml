@@ -220,9 +220,9 @@
     <string name="job_deleted_successfully">नौकरी सफलतापूर्वक हटाई गई</string>
     <string name="details">विवरण</string>
     <string name="photos">फोटो</string>
-    <string name="banner">बैनर</string>
-    <string name="interior_photo">आंतरिक फोटो</string>
-    <string name="exterior_photo">बाहरी फोटो</string>
+    <string name="banner">आपकी फर्म/कंपनी का लोगो</string>
+    <string name="interior_photo">अपने कार्यालय/स्टोर की आंतरिक फ़ोटो अपलोड करें</string>
+    <string name="exterior_photo">अपने कार्यालय/स्टोर की बाहरी फ़ोटो अपलोड करें</string>
     <string name="search_emplyee">कर्मचारी खोजें</string>
     <string name="view_resume">रिज्यूमे देखें</string>
     <string name="job_type1">नौकरी का प्रकार</string>
@@ -268,6 +268,7 @@
     <string name="path_not_found">पथ नहीं मिला</string>
     <string name="View">देखें</string>
     <string name="app_desc"><![CDATA[सभी नियोक्ताओं और नौकरी चाहने वालों के लिए एक पूरी तरह से मुफ्त मंच, जहां वे एक-दूसरे को खोज और पा सकते हैं]]></string>
-
+    <string name="upload_your_store_office_front_view_photo">अपने स्टोर/ऑफिस के सामने का दृश्य फोटो अपलोड करें</string>
+    <string name="please_fill_the_office_opening_days">कृपया कार्यालय के खुलने के दिन भरें</string>
 
 </resources>

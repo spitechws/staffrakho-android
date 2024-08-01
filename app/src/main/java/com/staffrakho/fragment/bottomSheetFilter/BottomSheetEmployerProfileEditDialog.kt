@@ -52,6 +52,7 @@ class BottomSheetEmployerProfileEditDialog(
     private var toTimeBoys: String,
     private var fromTimeGirls: String,
     private var toTimeGirls: String,
+    private var openingDays: String,
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentBottomSheetEmployerProfileEdittDialogBinding
@@ -59,7 +60,6 @@ class BottomSheetEmployerProfileEditDialog(
     private lateinit var employerViewModel: EmployerViewModel
     var selectBusinessTypeId: String? = null
     var companyLookId: String? = null
-    var selectedFloorId: String? = null
     var selectedStateId: String? = null
     var selectCityId: String? = null
 
@@ -104,15 +104,20 @@ class BottomSheetEmployerProfileEditDialog(
 
 
         binding.etCompanyName.setText(companyName)
-        binding.etContactNumber.setText(contactNumber)
+        binding.etContactNumber.text = contactNumber
         binding.etAddress.setText(address)
         binding.etZip.setText(zip)
+        binding.etFloor.setText(floor)
         binding.etFromTime.text = fromTime
         binding.etToTime.text = toTime
         binding.etFromTimeBoys.text = fromTimeBoys
         binding.etToTimeBoys.text = toTimeBoys
         binding.etFromTimeGirls.text = fromTimeGirls
         binding.etToTimeGirls.text = toTimeGirls
+
+        if (openingDays.isNotEmpty() && openingDays != "null") {
+            setOpeningDays()
+        }
 
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
@@ -126,6 +131,49 @@ class BottomSheetEmployerProfileEditDialog(
 
         getAllFilterList()
         getStateList()
+    }
+
+    private fun setOpeningDays() {
+        val arr = openingDays.split(",")
+
+        Log.e("Opening Days", arr.toString())
+
+        for (day in arr) {
+
+            when (day) {
+                "SUN" -> {
+                    binding.btDaySun.isChecked = true
+                }
+
+                "MON" -> {
+                    binding.btDayMon.isChecked = true
+                }
+
+                "TUE" -> {
+                    binding.btDayTue.isChecked = true
+                }
+
+                "WED" -> {
+                    binding.btDayWed.isChecked = true
+                }
+
+                "THU" -> {
+                    binding.btDayThu.isChecked = true
+                }
+
+                "FRI" -> {
+                    binding.btDayFri.isChecked = true
+                }
+
+                "SAT" -> {
+                    binding.btDaySat.isChecked = true
+                }
+
+
+            }
+
+        }
+
     }
 
     override fun onClick(p0: View?) {
@@ -183,7 +231,6 @@ class BottomSheetEmployerProfileEditDialog(
         }
     }
 
-    // This Function is used for open time picker dialog
     @SuppressLint("DefaultLocale")
     private fun openTimePicker(callback: (String) -> Unit) {
         val calendar = Calendar.getInstance()
@@ -193,14 +240,17 @@ class BottomSheetEmployerProfileEditDialog(
         val timePickerDialog = TimePickerDialog(
             requireContext(),
             { _: TimePicker?, selectedHour: Int, selectedMinute: Int ->
+                val amPm = if (selectedHour < 12) "AM" else "PM"
+                val hourIn12Format = if (selectedHour % 12 == 0) 12 else selectedHour % 12
                 val formattedTime =
-                    String.format("%02d:%02d", selectedHour, selectedMinute)
+                    String.format("%02d:%02d %s", hourIn12Format, selectedMinute, amPm)
                 callback(formattedTime)
-            }, hour, minute, true
+            }, hour, minute, false // Set is24HourView to false
         )
 
         timePickerDialog.show()
     }
+
 
     // This Function is used for check all filed validation
     private fun checkValidation(): Boolean {
@@ -213,7 +263,7 @@ class BottomSheetEmployerProfileEditDialog(
         } else if (binding.etAddress.text.isEmpty()) {
             alertErrorDialog(getString(R.string.please_fill_the_address))
             return false
-        } else  if (selectedStateId == null) {
+        } else if (selectedStateId == null) {
             alertErrorDialog(getString(R.string.please_select_the_state))
             return false
         } else if (selectCityId == null) {
@@ -225,11 +275,14 @@ class BottomSheetEmployerProfileEditDialog(
         } else if (selectBusinessTypeId == null) {
             alertErrorDialog(getString(R.string.please_select_the_business_type))
             return false
-        } else if (selectedFloorId == null) {
+        } else if (binding.etFloor.text.isEmpty()) {
             alertErrorDialog(getString(R.string.please_select_the_floor))
             return false
         } else if (companyLookId == null) {
             alertErrorDialog(getString(R.string.please_select_the_company_look))
+            return false
+        } else if (!binding.btDaySun.isChecked && !binding.btDayMon.isChecked && !binding.btDayTue.isChecked && !binding.btDayWed.isChecked && !binding.btDayThu.isChecked && !binding.btDayFri.isChecked && !binding.btDaySat.isChecked) {
+            alertErrorDialog(getString(R.string.please_fill_the_office_opening_days))
             return false
         } else if (binding.etFromTime.text.isEmpty()) {
             alertErrorDialog(getString(R.string.please_fill_the_office_opening_time))
@@ -286,6 +339,7 @@ class BottomSheetEmployerProfileEditDialog(
 
     // This Function is used for update user profile
     private fun updateProfile() {
+
         lifecycleScope.launch {
             employerViewModel.editEmployerProfile(
                 sessionManager.getBearerToken(),
@@ -295,7 +349,7 @@ class BottomSheetEmployerProfileEditDialog(
                 binding.etZip.text.toString(),
                 selectBusinessTypeId,
                 selectedStateId,
-                selectedFloorId,
+                binding.etFloor.text.toString().toInt(),
                 binding.etFromTime.text.toString(),
                 binding.etToTime.text.toString(),
                 binding.etFromTimeBoys.text.toString(),
@@ -303,7 +357,8 @@ class BottomSheetEmployerProfileEditDialog(
                 binding.etFromTimeGirls.text.toString(),
                 binding.etToTimeGirls.text.toString(),
                 binding.etContactNumber.text.toString(),
-                companyLookId
+                companyLookId,
+                getOpeningDays()
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
@@ -321,6 +376,35 @@ class BottomSheetEmployerProfileEditDialog(
         }
 
     }
+
+    private fun getOpeningDays(): List<String> {
+        val daysArray = mutableListOf<String>()
+
+        if (binding.btDaySun.isChecked) {
+            daysArray.add("SUN")
+        }
+        if (binding.btDayMon.isChecked) {
+            daysArray.add("MON")
+        }
+        if (binding.btDayTue.isChecked) {
+            daysArray.add("TUE")
+        }
+        if (binding.btDayWed.isChecked) {
+            daysArray.add("WED")
+        }
+        if (binding.btDayThu.isChecked) {
+            daysArray.add("THU")
+        }
+        if (binding.btDayFri.isChecked) {
+            daysArray.add("FRI")
+        }
+        if (binding.btDaySat.isChecked) {
+            daysArray.add("SAT")
+        }
+
+        return daysArray
+    }
+
 
     // This Function is used for check api response
     fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
@@ -401,46 +485,6 @@ class BottomSheetEmployerProfileEditDialog(
                                 }
                             }
 
-
-                            // Set Floor
-                            val floorName = mutableListOf("Select")
-                            floorName.addAll(allFilterList.data.floors.map { it.name.toString() })
-                            val transportAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                floorName
-                            )
-                            transportAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerFloor.adapter = transportAdapter
-                            binding.spinnerFloor.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        selectedFloorId = if (position > 0) {
-                                            allFilterList.data.floors[position - 1].id
-                                        } else {
-                                            null
-                                        }
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-                            val defaultIndex1 = floorName.indexOf(floor)
-                            if (defaultIndex1 != -1) {
-                                binding.spinnerFloor.setSelection(defaultIndex1)
-                                selectedFloorId = if (defaultIndex1 > 0) {
-                                    allFilterList.data.floors[defaultIndex1 - 1].id
-                                } else {
-                                    null
-                                }
-                            }
 
                             // Set Company Look
                             val companyLookName = mutableListOf("Select")

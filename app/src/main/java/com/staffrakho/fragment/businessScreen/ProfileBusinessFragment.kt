@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.github.dhaval2404.imagepicker.ImagePicker
+import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.databinding.FragmentProfileBusinessBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetEmployerProfileEditDialog
@@ -40,12 +41,13 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
     var state: String = ""
     var city: String = ""
     var zip: String = ""
-    private  var fromTime: String = ""
+    private var fromTime: String = ""
     private var toTime: String = ""
     private var fromTimeBoys: String = ""
     private var toTimeBoys: String = ""
     private var fromTimeGirls: String = ""
     private var toTimeGirls: String = ""
+    var daysArray = mutableListOf<String>()
 
 
     override fun onCreateView(
@@ -143,7 +145,8 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                     fromTimeBoys,
                     toTimeBoys,
                     fromTimeGirls,
-                    toTimeGirls
+                    toTimeGirls,
+                    binding.etOpeningDays.text.toString()
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
@@ -273,6 +276,13 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                                 jsonObjectData["data"].asJsonObject["company_name"].asString
                             binding.etAddress.text =
                                 jsonObjectData["data"].asJsonObject["address"].asString
+
+                            binding.etState.text =
+                                jsonObjectData["data"].asJsonObject["state_name"].asString
+                            binding.etCity.text =
+                                jsonObjectData["data"].asJsonObject["city_name"].asString
+                            binding.etZip.text = jsonObjectData["data"].asJsonObject["zip"].asString
+
                             binding.etOpeningHours.text =
                                 jsonObjectData["data"].asJsonObject["from_time"].asString + " - " + jsonObjectData["data"].asJsonObject["to_time"].asString
 
@@ -282,21 +292,27 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             binding.etWorkingHoursBoys.text =
                                 jsonObjectData["data"].asJsonObject["boys_from_time"].asString + " - " + jsonObjectData["data"].asJsonObject["boys_to_time"].asString
 
-                            fromTimeBoys = jsonObjectData["data"].asJsonObject["boys_from_time"].asString
-                            toTimeBoys = jsonObjectData["data"].asJsonObject["boys_to_time"].asString
+                            fromTimeBoys =
+                                jsonObjectData["data"].asJsonObject["boys_from_time"].asString
+                            toTimeBoys =
+                                jsonObjectData["data"].asJsonObject["boys_to_time"].asString
 
                             binding.etWorkingHoursGirls.text =
                                 jsonObjectData["data"].asJsonObject["girls_from_time"].asString + " - " + jsonObjectData["data"].asJsonObject["girls_to_time"].asString
 
-                            fromTimeGirls = jsonObjectData["data"].asJsonObject["girls_from_time"].asString
-                            toTimeGirls = jsonObjectData["data"].asJsonObject["girls_to_time"].asString
+                            fromTimeGirls =
+                                jsonObjectData["data"].asJsonObject["girls_from_time"].asString
+                            toTimeGirls =
+                                jsonObjectData["data"].asJsonObject["girls_to_time"].asString
 
                             binding.etOpeningDays.text =
                                 jsonObjectData["data"].asJsonObject["opening_days"].asString
+
+
                             binding.etContactNo.text =
                                 jsonObjectData["data"].asJsonObject["contact_no"].asString
                             binding.etNoOfFloor.text =
-                                jsonObjectData["data"].asJsonObject["floor_label"].asString
+                                jsonObjectData["data"].asJsonObject["floor"].asString
                             binding.etCompanyLook.text =
                                 jsonObjectData["data"].asJsonObject["company_look_label"].asString
                             binding.etTypeOfBusiness.text =
@@ -307,39 +323,6 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             zip = jsonObjectData["data"].asJsonObject["zip"].asString
 
                             Glide.with(requireActivity())
-                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["logo"].asString)
-                                .placeholder(R.drawable.company_icon)
-                                .into(binding.tvProfile)
-
-                            Glide.with(requireActivity())
-                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["banner"].asString)
-                                .placeholder(R.drawable.company_icon)
-                                .into(binding.tvBannerImage)
-
-                            Glide.with(requireActivity())
-                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["photo1"].asString)
-                                .placeholder(R.drawable.no_image)
-                                .into(binding.tvIp1)
-                            Glide.with(requireActivity())
-                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["photo2"].asString)
-                                .placeholder(R.drawable.no_image)
-                                .into(binding.tvIp2)
-                            Glide.with(requireActivity())
-                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["photo3"].asString)
-                                .placeholder(R.drawable.no_image)
-                                .into(binding.tvIp3)
-                            Glide.with(requireActivity())
-                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["photo4"].asString)
-                                .placeholder(R.drawable.no_image)
-                                .into(binding.tvEp1)
-                            Glide.with(requireActivity())
-                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["photo5"].asString)
-                                .placeholder(R.drawable.no_image)
-                                .into(binding.tvEp2)
-                            Glide.with(requireActivity())
-                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["photo6"].asString)
-                                .placeholder(R.drawable.no_image)
-                                .into(binding.tvEp3)
 
 
                             showDetails()
