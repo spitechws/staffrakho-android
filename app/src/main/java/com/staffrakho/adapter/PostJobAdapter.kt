@@ -36,7 +36,7 @@ class PostJobAdapter(
             binding.jobTitle.text = dataItem.title
             binding.jobType.text = dataItem.type_label
             binding.jobPosted.text = dataItem.created_at
-            binding.tvTotApplicants.text = dataItem.applicant_count + requireContext.getString(R.string.Applicants)
+            binding.tvTotApplicants.text = dataItem.applicant_count +" "+ requireContext.getString(R.string.Applicants)
 
             if (dataItem.status == "0") {
                 binding.jobStatus.text = requireContext.getString(R.string.inactive)

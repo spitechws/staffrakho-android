@@ -58,7 +58,12 @@ class ApplicantsFragment : BaseFragment() {
             findNavController().navigate(R.id.openPostJobsScreen)
         }
 
-        getApplicantsList()
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getApplicantsList()
+        }
+
     }
 
     // This Function is used for get applicants list from database

@@ -210,7 +210,7 @@ class EmployerViewModel : ViewModel() {
         zip: String,
         businessType: String?,
         stateId: String?,
-        floor: String?,
+        floor: Int?,
         fromTime: String,
         toTime: String,
         boysFromTime: String,
@@ -219,6 +219,7 @@ class EmployerViewModel : ViewModel() {
         girlsToTime: String,
         contactNo: String,
         companyLook: String?,
+        openingDays: List<String>,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.editEmployerProfile(
             bearerToken,
@@ -237,6 +238,7 @@ class EmployerViewModel : ViewModel() {
             girlsToTime,
             contactNo,
             companyLook,
+            openingDays
         )
     }
 

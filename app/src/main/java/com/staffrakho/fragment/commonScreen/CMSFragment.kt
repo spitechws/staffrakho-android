@@ -58,7 +58,13 @@ class CMSFragment : BaseFragment() {
 
 
         setScreen()
-        getCMS()
+
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getCMS()
+        }
+
     }
 
     // This Function is used for set screen

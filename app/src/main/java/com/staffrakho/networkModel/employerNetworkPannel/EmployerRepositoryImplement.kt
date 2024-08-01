@@ -931,7 +931,7 @@ class EmployerRepositoryImplement {
         zip: String,
         businessType: String?,
         stateId: String?,
-        floor: String?,
+        floor: Int?,
         fromTime: String,
         toTime: String,
         boysFromTime: String,
@@ -940,6 +940,7 @@ class EmployerRepositoryImplement {
         girlsToTime: String,
         contactNo: String,
         companyLook: String?,
+        openingDays: List<String>,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -963,6 +964,7 @@ class EmployerRepositoryImplement {
             girlsToTime,
             contactNo,
             companyLook,
+            openingDays
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,

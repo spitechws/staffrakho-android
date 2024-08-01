@@ -54,7 +54,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/company_name"
+            android:text="@string/company_name1"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -75,13 +75,15 @@
             android:text="@string/contact_number"
             android:textColor="@color/lightTextColor" />
 
-        <EditText
+        <TextView
             android:id="@+id/etContactNumber"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
+            android:inputType="phone"
+            android:maxLength="10"
             android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
@@ -101,7 +103,6 @@
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
-
 
 
         <TextView
@@ -208,20 +209,16 @@
             android:text="@string/floor"
             android:textColor="@color/lightTextColor" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <EditText
+            android:id="@+id/etFloor"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg">
-
-            <Spinner
-                android:id="@+id/spinnerFloor"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:paddingLeft="@dimen/_10sdp" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            android:background="@drawable/editext_bg"
+            android:gravity="center_vertical"
+            android:inputType="number"
+            android:maxLength="6"
+            android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -253,6 +250,98 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/opening_days"
+            android:textColor="@color/lightTextColor" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:weightSum="4">
+
+            <CheckBox
+                android:id="@+id/btDaySun"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="SUN"
+                android:textColor="@color/blackTextColor"
+                android:textSize="@dimen/_12sdp" />
+
+            <CheckBox
+                android:id="@+id/btDayMon"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="MON"
+                android:textColor="@color/blackTextColor"
+                android:textSize="@dimen/_12sdp" />
+
+            <CheckBox
+                android:id="@+id/btDayTue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="TUE"
+                android:textColor="@color/blackTextColor"
+                android:textSize="@dimen/_12sdp" />
+
+            <CheckBox
+                android:id="@+id/btDayWed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="WED"
+                android:textColor="@color/blackTextColor"
+                android:textSize="@dimen/_12sdp" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:weightSum="4">
+
+            <CheckBox
+                android:id="@+id/btDayThu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="THU"
+                android:textColor="@color/blackTextColor"
+                android:textSize="@dimen/_12sdp" />
+
+            <CheckBox
+                android:id="@+id/btDayFri"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="FRI"
+                android:textColor="@color/blackTextColor"
+                android:textSize="@dimen/_12sdp" />
+
+            <CheckBox
+                android:id="@+id/btDaySat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="SAT"
+                android:textColor="@color/blackTextColor"
+                android:textSize="@dimen/_12sdp" />
+
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/normal_text"
+            android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/opening_hours1"
             android:textColor="@color/screenBackground" />
 
@@ -268,11 +357,11 @@
         <TextView
             android:id="@+id/etFromTime"
             android:layout_width="match_parent"
-            android:hint="@string/hh_mm"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
+            android:hint="@string/hh_mm"
             android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
@@ -290,8 +379,8 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            android:hint="@string/hh_mm"
             android:gravity="center_vertical"
+            android:hint="@string/hh_mm"
             android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
@@ -317,9 +406,9 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:hint="@string/hh_mm"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
+            android:hint="@string/hh_mm"
             android:paddingLeft="@dimen/_10sdp" />
 
 
@@ -337,9 +426,9 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:hint="@string/hh_mm"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
+            android:hint="@string/hh_mm"
             android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
@@ -384,10 +473,10 @@
             android:id="@+id/etToTimeGirls"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
-            android:hint="@string/hh_mm"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
+            android:hint="@string/hh_mm"
             android:paddingLeft="@dimen/_10sdp" />
 
         <LinearLayout

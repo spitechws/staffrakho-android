@@ -32,7 +32,17 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:paddingHorizontal="@dimen/_30sdp"
-        android:text="@string/app_desc"
+        android:text="A fully free platform for all the Employers &amp; Jobseeker to Search &amp; Find each other"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_12sdp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_30sdp"
+        android:text="( सभी नियोक्ताओं और नौकरी चाहने वालों के लिए एक पूरी तरह से मुफ्त मंच, जहां वे एक-दूसरे को खोज और पा सकते हैं )"
         android:textColor="@color/white"
         android:textSize="@dimen/_12sdp" />
 
@@ -40,27 +50,29 @@
     <androidx.cardview.widget.CardView
         android:layout_width="@dimen/_160sdp"
         android:layout_height="@dimen/_30sdp"
-        app:cardCornerRadius="@dimen/_50sdp"
         android:layout_marginVertical="@dimen/_20sdp"
-        app:cardBackgroundColor="@color/greenTextColor">
+        app:cardBackgroundColor="@color/greenTextColor"
+        app:cardCornerRadius="@dimen/_50sdp"
+        app:cardElevation="0dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:background="@color/greenTextColor"
             android:gravity="center"
             android:orientation="horizontal"
             android:paddingTop="@dimen/_4sdp"
-            android:weightSum="2"
-            android:paddingBottom="@dimen/_3sdp">
+            android:paddingBottom="@dimen/_3sdp"
+            android:weightSum="2">
 
             <TextView
                 android:id="@+id/btEnglish"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:fontFamily="@font/subhead_text"
-                android:text="English"
                 android:layout_weight="1"
+                android:fontFamily="@font/subhead_text"
                 android:gravity="center"
+                android:text="English"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_12sdp" />
 
@@ -74,9 +86,9 @@
                 android:id="@+id/btHindi"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:layout_weight="1"
                 android:fontFamily="@font/subhead_text"
                 android:gravity="center"
-                android:layout_weight="1"
                 android:text="हिन्दी"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_12sdp" />
@@ -98,44 +110,19 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:fontFamily="@font/subhead_text"
-        android:text="@string/sign_up_as"
-        android:textAlignment="center"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_23sdp" />
-
 
     <TextView
-        android:id="@+id/btBusinessMan"
-        android:layout_width="match_parent"
+        android:id="@+id/btNext"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
         android:layout_marginHorizontal="@dimen/_20sdp"
         android:layout_marginTop="@dimen/_20sdp"
         android:background="@drawable/white_button_identity"
         android:fontFamily="@font/subhead_text"
         android:gravity="center"
-        android:padding="@dimen/_5sdp"
-        android:text="@string/i_need_staff_for_my_business"
-        android:textColor="@color/black"
-        android:textSize="@dimen/_14ssp" />
-
-    <TextView
-        android:id="@+id/btJobSeeker"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:layout_marginHorizontal="@dimen/_20sdp"
-        android:layout_marginTop="@dimen/_20sdp"
-        android:background="@drawable/white_button_identity"
-        android:fontFamily="@font/subhead_text"
-        android:gravity="center"
-        android:padding="@dimen/_5sdp"
-        android:text="@string/i_m_looking_for_a_job"
+        android:paddingHorizontal="@dimen/_80sdp"
+        android:paddingVertical="@dimen/_5sdp"
+        android:text="@string/next"
         android:textColor="@color/black"
         android:textSize="@dimen/_14ssp" />
 

@@ -35,6 +35,9 @@ class IdentityActivity : BaseActivity() {
             setLocale("hi")
         }
 
+        binding.btNext.setOnClickListener{
+            openOnBoardingPanel()
+        }
 
         binding.btEnglish.setOnClickListener{
             setLocale("eng")
@@ -52,19 +55,10 @@ class IdentityActivity : BaseActivity() {
             finish()
         }
 
-        binding.btJobSeeker.setOnClickListener{
-            sessionManager.setUserType(AppConstant.JOB_PERSON)
-            openAuthPanel()
-        }
-
-        binding.btBusinessMan.setOnClickListener{
-            sessionManager.setUserType(AppConstant.BUSINESS_PERSON)
-            openAuthPanel()
-        }
     }
 
     // This Function is used for open Authentication Panel
-    private fun openAuthPanel() {
+    private fun openOnBoardingPanel() {
         val intent = Intent(this, OnBoardingActivity::class.java)
         startActivity(intent)
     }
