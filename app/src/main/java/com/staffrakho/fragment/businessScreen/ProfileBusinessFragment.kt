@@ -38,9 +38,6 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
     private var btActionUpload: Int? = null
-    var state: String = ""
-    var city: String = ""
-    var zip: String = ""
     private var fromTime: String = ""
     private var toTime: String = ""
     private var fromTimeBoys: String = ""
@@ -134,9 +131,9 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                     binding.etCompanyAndStoreName.text.toString(),
                     binding.etContactNo.text.toString(),
                     binding.etAddress.text.toString(),
-                    state,
-                    city,
-                    zip,
+                    binding.etState.text.toString(),
+                    binding.etCity.text.toString(),
+                    binding.etZip.text.toString(),
                     binding.etTypeOfBusiness.text.toString(),
                     binding.etNoOfFloor.text.toString(),
                     binding.etCompanyLook.text.toString(),
@@ -318,11 +315,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             binding.etTypeOfBusiness.text =
                                 jsonObjectData["data"].asJsonObject["business_type"].asString
 
-                            state = jsonObjectData["data"].asJsonObject["state_name"].asString
-                            city = jsonObjectData["data"].asJsonObject["city_name"].asString
-                            zip = jsonObjectData["data"].asJsonObject["zip"].asString
-
-                            Glide.with(requireActivity())
+                             Glide.with(requireActivity())
 
 
                             showDetails()
@@ -343,6 +336,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
 
         if (requestCode == ImagePicker.REQUEST_CODE) {
             data?.let {
+
                 onSelectFromGalleryResultant(it)
             }
         }
@@ -355,79 +349,120 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
         try {
             when (btActionUpload) {
                 1 -> { // Logo Upload
-                    updateEmployerLogo(File(MediaUtility.getPath(requireContext(), data.data!!)))
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateEmployerLogo(File(MediaUtility.getPath(requireContext(), data.data!!)))
+                    }
+
                 }
 
                 2 -> { // Upload Banner
-                    updateEmployerBanner(File(MediaUtility.getPath(requireContext(), data.data!!)))
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateEmployerBanner(File(MediaUtility.getPath(requireContext(), data.data!!)))
+                    }
+
                 }
 
                 3 -> { // Upload Interior Photo 1
-                    updateEmployerInteriorPhoto(
-                        File(
-                            MediaUtility.getPath(
-                                requireContext(),
-                                data.data!!
-                            )
-                        ), 1
-                    )
+
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateEmployerInteriorPhoto(
+                            File(
+                                MediaUtility.getPath(
+                                    requireContext(),
+                                    data.data!!
+                                )
+                            ), 1
+                        )
+                    }
+
                 }
 
                 4 -> {// Upload Interior Photo 2
-                    updateEmployerInteriorPhoto(
-                        File(
-                            MediaUtility.getPath(
-                                requireContext(),
-                                data.data!!
-                            )
-                        ), 2
-                    )
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateEmployerInteriorPhoto(
+                            File(
+                                MediaUtility.getPath(
+                                    requireContext(),
+                                    data.data!!
+                                )
+                            ), 2
+                        )
+
+                    }
 
                 }
 
                 5 -> {// Upload Interior Photo 3
-                    updateEmployerInteriorPhoto(
-                        File(
-                            MediaUtility.getPath(
-                                requireContext(),
-                                data.data!!
-                            )
-                        ), 3
-                    )
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateEmployerInteriorPhoto(
+                            File(
+                                MediaUtility.getPath(
+                                    requireContext(),
+                                    data.data!!
+                                )
+                            ), 3
+                        )
+                    }
+
                 }
 
                 6 -> { // Upload Exterior Photo 1
-                    updateEmployerExteriorPhoto(
-                        File(
-                            MediaUtility.getPath(
-                                requireContext(),
-                                data.data!!
-                            )
-                        ), 1
-                    )
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateEmployerExteriorPhoto(
+                            File(
+                                MediaUtility.getPath(
+                                    requireContext(),
+                                    data.data!!
+                                )
+                            ), 1
+                        )
+                    }
+
 
                 }
 
                 7 -> {// Upload Exterior Photo 2
-                    updateEmployerExteriorPhoto(
-                        File(
-                            MediaUtility.getPath(
-                                requireContext(),
-                                data.data!!
-                            )
-                        ), 2
-                    )
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateEmployerExteriorPhoto(
+                            File(
+                                MediaUtility.getPath(
+                                    requireContext(),
+                                    data.data!!
+                                )
+                            ), 2
+                        )
+                    }
+
                 }
 
                 8 -> {// Upload Exterior Photo 3
-                    updateEmployerExteriorPhoto(
-                        File(
-                            MediaUtility.getPath(
-                                requireContext(),
-                                data.data!!
-                            )
-                        ), 3
-                    )
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateEmployerExteriorPhoto(
+                            File(
+                                MediaUtility.getPath(
+                                    requireContext(),
+                                    data.data!!
+                                )
+                            ), 3
+                        )
+                    }
+
                 }
 
             }

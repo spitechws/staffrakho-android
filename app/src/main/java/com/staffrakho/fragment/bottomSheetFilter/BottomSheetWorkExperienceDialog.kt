@@ -4,8 +4,12 @@ package com.staffrakho.fragment.bottomSheetFilter
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
 import android.app.Dialog
+import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -16,6 +20,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.FrameLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -105,7 +110,12 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
             binding.btnApplyFilter.text = getString(R.string.update)
         }
 
-        getCategoryList()
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getCategoryList()
+        }
+
     }
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -113,10 +123,14 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
         when (view!!.id) {
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
-                    if (workExperienceDataModel != null) {
-                        updateWorkExperience()
-                    } else {
-                        addWorkExperience()
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        if (workExperienceDataModel != null) {
+                            updateWorkExperience()
+                        } else {
+                            addWorkExperience()
+                        }
                     }
 
                 }
@@ -191,7 +205,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
-                            alertErrorDialog(jsonObjectData["message"].asString)
+                            Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
                             dismiss()
                             val bundle = Bundle()
                             bundle.putString(AppConstant.SCREEN,AppConstant.MENU_SCREEN)
@@ -225,7 +239,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
-                            alertErrorDialog(jsonObjectData["message"].asString)
+                            Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
                             dismiss()
                             val bundle = Bundle()
                             bundle.putInt(AppConstant.SCREEN,2)
@@ -463,6 +477,34 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
             alertErrorDialog(jsonObject.message)
         }
         return null
+    }
+    fun isNetworkAvailable(): Boolean {
+        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val capabilities =
+                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
+            if (capabilities != null) {
+                when {
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
+                        return true
+                    }
+
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
+                        return true
+                    }
+
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
+                        return true
+                    }
+                }
+            }
+        } else {
+            val activeNetworkInfo = connectivityManager.activeNetworkInfo
+            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
+                return true
+            }
+        }
+        return false
     }
 
 

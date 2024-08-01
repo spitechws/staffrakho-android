@@ -52,9 +52,9 @@ class JobDetailsFragment : BaseFragment() {
                 override fun handleOnBackPressed() {
                     if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
                         findNavController().navigate(R.id.openHomeScreen)
-                    }else if (sessionManager.getSourceFragment() == AppConstant.JOB_APPLIED_SCREEN){
+                    } else if (sessionManager.getSourceFragment() == AppConstant.JOB_APPLIED_SCREEN) {
                         findNavController().navigate(R.id.openAppliedJobScreen)
-                    }else{
+                    } else {
                         alertErrorDialog("Path Not Found")
                     }
                 }
@@ -71,12 +71,12 @@ class JobDetailsFragment : BaseFragment() {
         setScreen(jobDetails)
 
 
-        binding.btBack.setOnClickListener{
+        binding.btBack.setOnClickListener {
             if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
                 findNavController().navigate(R.id.openHomeScreen)
-            }else if (sessionManager.getSourceFragment() == AppConstant.JOB_APPLIED_SCREEN){
+            } else if (sessionManager.getSourceFragment() == AppConstant.JOB_APPLIED_SCREEN) {
                 findNavController().navigate(R.id.openAppliedJobScreen)
-            }else{
+            } else {
                 alertErrorDialog("Path Not Found")
             }
         }
@@ -87,7 +87,7 @@ class JobDetailsFragment : BaseFragment() {
         binding.tvJobTitle.text = dataItem.roles
         binding.tvCompanyName.text = dataItem.company_name
         binding.tvLocation.text = dataItem.address
-        binding.tvSalary.text = dataItem.salary
+        binding.tvSalary.text = dataItem.salary_label
 
         if (dataItem.company_logo == null || dataItem.company_logo == "") {
             binding.tvLogo.visibility = View.GONE
@@ -199,7 +199,14 @@ class JobDetailsFragment : BaseFragment() {
 
         binding.btStatus.setOnClickListener {
             if (dataItem.already_applied == "0" && binding.btStatus.text == getString(R.string.Apply)) {
-                applyOnThisJob(dataItem.id)
+                if (!isNetworkAvailable()) {
+                    alertErrorDialog(getString(R.string.no_internet))
+                }else{
+                    applyOnThisJob(dataItem.id)
+                }
+
+            }else{
+                Toast.makeText(requireContext(), "Already Applied Job", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -211,12 +218,18 @@ class JobDetailsFragment : BaseFragment() {
         }
 
 
+        binding.tvLastDate.text = dataItem.last_date
+        binding.tvBusinessType.text = dataItem.business_type_label
+        binding.tvCompanyLook.text = dataItem.company_look_label
+        binding.tvProfileType.text = dataItem.profile_type_label
+        binding.tvSubCategory.text = dataItem.sub_category_name
+        binding.tvRoles.text = dataItem.roles
         binding.tvJobDescription.text = dataItem.description
-        binding.tvJobExprience.text = dataItem.experience
+        binding.tvJobExprience.text = dataItem.experience_label
         binding.tvCategory.text = dataItem.category_name
         binding.tvTotalVacancy.text = dataItem.number_of_vacancy
         binding.tvPosition.text = dataItem.position
-        binding.tvType.text = dataItem.type
+        binding.tvType.text = dataItem.type_label
         binding.tvGender.text = dataItem.gender
         binding.tvState.text = dataItem.state_name
         binding.tvCity.text = dataItem.city_name
@@ -236,7 +249,11 @@ class JobDetailsFragment : BaseFragment() {
                             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
                             binding.btStatus.setTextColor(resources.getColor(R.color.white))
                             binding.btStatus.text = getString(R.string.Applied)
-                            Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
+                            Toast.makeText(
+                                requireContext(),
+                                jsonObjectData["message"].asString,
+                                Toast.LENGTH_SHORT
+                            ).show()
                         } catch (e: Exception) {
                             alertErrorDialog(e.message)
                         }

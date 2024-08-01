@@ -65,10 +65,11 @@ class ForgetPasswordFragment : BaseFragment(), View.OnClickListener {
             R.id.btSendCode -> {
                 if (binding.etEmail.text.toString().isEmpty()) {
                     alertErrorDialog(getString(R.string.fill_email))
-                } else if (!ValidationData.isPhoneNumber(binding.etEmail.text.toString())
-                ) {
+                } else if (!ValidationData.isPhoneNumber(binding.etEmail.text.toString())) {
                     alertErrorDialog(getString(R.string.fill_valid_phone))
-                } else {
+                } else if (!isNetworkAvailable()) {
+                    alertErrorDialog(getString(R.string.no_internet))
+                }else{
                     forgetPassword()
                 }
 

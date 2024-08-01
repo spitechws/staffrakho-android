@@ -55,14 +55,24 @@ class AppliedJobFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         binding.appliedJobRefresh.setOnRefreshListener {
-            binding.appliedJobRefresh.isRefreshing = false
+            if (!isNetworkAvailable()) {
+                binding.appliedJobRefresh.isRefreshing = false
+                alertErrorDialog(getString(R.string.no_internet))
+            }else{
+                getAppliedJob()
+            }
         }
 
         binding.btBack.setOnClickListener{
             findNavController().navigate(R.id.openHomeScreen)
         }
 
-        getAppliedJob()
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getAppliedJob()
+        }
+
 
     }
 
@@ -72,6 +82,7 @@ class AppliedJobFragment : BaseFragment() {
         lifecycleScope.launch {
             jobSeekerViewModel.getAppliedJob(sessionManager.getBearerToken())
                 .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.appliedJobRefresh.isRefreshing = false
                     binding.tvProgressBar.visibility = View.GONE
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {

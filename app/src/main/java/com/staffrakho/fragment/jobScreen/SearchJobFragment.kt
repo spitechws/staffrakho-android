@@ -116,19 +116,29 @@ class SearchJobFragment : BaseFragment() {
             val totalItemCount = layoutManager.itemCount
             val pastVisibleItems = layoutManager.findFirstVisibleItemPosition()
 
-            if (!isLoading) {
-                if ((visibleItemCount + pastVisibleItems) >= totalItemCount) {
-                    if (totPage  > currentPage){
-                        isLoading = true
-                        currentPage++
-                        findMoreJobs()
+            if (!isNetworkAvailable()) {
+                alertErrorDialog(getString(R.string.no_internet))
+            }else{
+                if (!isLoading) {
+                    if ((visibleItemCount + pastVisibleItems) >= totalItemCount) {
+                        if (totPage  > currentPage){
+                            isLoading = true
+                            currentPage++
+                            findMoreJobs()
+                        }
                     }
                 }
             }
+
         }
 
 
-        findMoreJobs()
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            findMoreJobs()
+        }
+
     }
 
     // This Function is used for get Searchable Jobs

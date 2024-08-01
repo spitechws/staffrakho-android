@@ -130,19 +130,23 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btGmailLogin -> {
-                binding.tvProgressBar.visibility = View.VISIBLE
-                val mGoogleSignInClient = GoogleSignIn.getClient(
-                    requireActivity(),
-                    GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                        .requestEmail()
-                        .build()
-                )
+                if (!isNetworkAvailable()) {
+                    alertErrorDialog(getString(R.string.no_internet))
+                }else{
+                    binding.tvProgressBar.visibility = View.VISIBLE
+                    val mGoogleSignInClient = GoogleSignIn.getClient(
+                        requireActivity(),
+                        GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                            .requestEmail()
+                            .build()
+                    )
 
-                mGoogleSignInClient.signOut().addOnCompleteListener(requireActivity()) {
-                    val signInIntent: Intent = mGoogleSignInClient.signInIntent
-                    activityResultLauncher.launch(signInIntent)
+                    mGoogleSignInClient.signOut().addOnCompleteListener(requireActivity()) {
+                        val signInIntent: Intent = mGoogleSignInClient.signInIntent
+                        activityResultLauncher.launch(signInIntent)
+                    }
+
                 }
-
             }
 
             R.id.btLogin -> {

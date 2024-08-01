@@ -38,7 +38,7 @@ class JobsListAdapter(
             binding.tvJobTitle.text = dataItem.roles
             binding.tvCompanyName.text = dataItem.company_name
             binding.tvLoaction.text = dataItem.address
-            binding.tvSalary.text = dataItem.salary
+            binding.tvSalary.text = dataItem.salary_label
             binding.jobType.text = dataItem.type_label
 
             if (dataItem.type_label != null) {

@@ -3,8 +3,12 @@ package com.staffrakho.fragment.bottomSheetFilter
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.app.TimePickerDialog
+import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -16,6 +20,7 @@ import android.widget.ArrayAdapter
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.TimePicker
+import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -129,8 +134,13 @@ class BottomSheetEmployerProfileEditDialog(
         binding.etFromTimeGirls.setOnClickListener(this)
         binding.etToTimeGirls.setOnClickListener(this)
 
-        getAllFilterList()
-        getStateList()
+
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getAllFilterList()
+            getStateList()
+        }
     }
 
     private fun setOpeningDays() {
@@ -180,7 +190,12 @@ class BottomSheetEmployerProfileEditDialog(
         when (p0!!.id) {
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
-                    updateProfile()
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateProfile()
+                    }
+
                 }
             }
 
@@ -364,9 +379,8 @@ class BottomSheetEmployerProfileEditDialog(
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
-                            alertErrorDialog(jsonObjectData["message"].asString)
+                            Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
                             dismiss()
-
                             findNavController().navigate(R.id.openProfileScreen)
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
@@ -676,6 +690,34 @@ class BottomSheetEmployerProfileEditDialog(
                 }
         }
 
+    }
+    fun isNetworkAvailable(): Boolean {
+        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val capabilities =
+                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
+            if (capabilities != null) {
+                when {
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
+                        return true
+                    }
+
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
+                        return true
+                    }
+
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
+                        return true
+                    }
+                }
+            }
+        } else {
+            val activeNetworkInfo = connectivityManager.activeNetworkInfo
+            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
+                return true
+            }
+        }
+        return false
     }
 
 }

@@ -78,7 +78,9 @@ class ResetPasswordScreen : BaseFragment()  , View.OnClickListener {
                     alertErrorDialog(getString(R.string.password_validation_text))
                 } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
                     alertErrorDialog(getString(R.string.confirm_password_validation_text))
-                } else {
+                } else  if (!isNetworkAvailable()) {
+                    alertErrorDialog(getString(R.string.no_internet))
+                }else{
                     resetPassword()
                 }
 
