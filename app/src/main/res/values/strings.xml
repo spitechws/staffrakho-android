@@ -260,7 +260,7 @@
     <string name="Applicants"> Applicants</string>
     <string name="inactive">InActive</string>
     <string name="active">Active</string>
-    <string name="ok">Ok</string>
+    <string name="ok">OK</string>
     <string name="success">Success!</string>
     <string name="password_changed">Password Changed!</string>
     <string name="path_not_found">Path Not Found</string>
