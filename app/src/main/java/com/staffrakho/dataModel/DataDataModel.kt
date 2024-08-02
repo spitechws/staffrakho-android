@@ -16,7 +16,6 @@ data class AllFilterDataModel(
     val workingDays: ArrayList<Model1>,
     val jobType: ArrayList<Model1>,
     val businessType: ArrayList<Model1>,
-    val floors: ArrayList<Model1>,
     val category: ArrayList<Model2>,
 )
 
@@ -29,8 +28,8 @@ data class Model2(
     val id: String,
     val country_id: String,
     val state_name: String,
-    val created_at: String,
-    val updated_at: String,
+    val created_at: String?,
+    val updated_at: String?,
 )
 
 
@@ -42,8 +41,8 @@ data class StateDataModel(
     val id: String,
     val country_id: String,
     val state_name: String?,
-    val created_at: String,
-    val updated_at: String,
+    val created_at: String?,
+    val updated_at: String?,
 )
 
 
@@ -56,8 +55,8 @@ data class CityDataModel(
     val country_id: String,
     val state_id: String,
     val city_name: String?,
-    val created_at: String,
-    val updated_at: String,
+    val created_at: String?,
+    val updated_at: String?,
 )
 
 data class CategoryList(

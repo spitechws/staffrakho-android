@@ -70,10 +70,15 @@ class JobHomeFragment : BaseFragment() {
         }
 
 
-        getPopularCategory()
-        getUserProfile()
-        getRecentJobs()
-        dashboardCounter()
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getPopularCategory()
+            getUserProfile()
+            getRecentJobs()
+            dashboardCounter()
+        }
+
     }
 
     // This Function is used for get popular category from database

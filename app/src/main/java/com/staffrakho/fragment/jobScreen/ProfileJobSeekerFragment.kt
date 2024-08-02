@@ -57,10 +57,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     private lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
     private var resumeUrl: String = ""
-    private var state : String = ""
-    private var city : String = ""
-    private var address : String = ""
-    private var zip : String = ""
 
     private val resultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -74,7 +70,12 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     val pdfFile = getFileFromUri(requireContext() , pdfUri)
                     Log.e("Pdf File ",pdfFile!!.name.toString())
                     Log.e("Pdf File Path ", pdfFile.path.toString())
-                    updateResume(pdfFile)
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateResume(pdfFile)
+                    }
+
                 } else {
                     Log.e("PDF", "No PDF selected")
                 }
@@ -181,7 +182,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
             R.id.btEdit -> {
                 val bottomSheetFragment = BottomSheetProfileEditDialog(
-                    binding.etDob.text.toString(),
+                    binding.tvDate.text.toString(),
                     binding.etGender.text.toString(),
                     binding.etSkill.text.toString(),
                     binding.etTransport.text.toString(),
@@ -189,10 +190,10 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     binding.etDisability.text.toString(),
                     binding.etProfileType.text.toString(),
                     binding.etBio.text.toString(),
-                    state,
-                    city,
-                    address,
-                    zip,
+                    binding.etState.text.toString(),
+                    binding.etCity.text.toString(),
+                    binding.etAddress.text.toString(),
+                    binding.etZip.text.toString(),
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
@@ -251,7 +252,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             } else {
                                 binding.etGender.text = "Female"
                             }
-                            binding.etDob.text = jsonObjectData["data"].asJsonObject["dob"].asString
+                            binding.tvDate.text = jsonObjectData["data"].asJsonObject["dob"].asString
                             binding.etBio.text = jsonObjectData["data"].asJsonObject["bio"].asString
                             binding.etSkill.text =
                                 jsonObjectData["data"].asJsonObject["skills"].asString
@@ -264,11 +265,10 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             binding.etDisability.text =
                                 jsonObjectData["data"].asJsonObject["disability"].asString
 
-                            state = jsonObjectData["data"].asJsonObject["state_name"].asString
-                            city = jsonObjectData["data"].asJsonObject["city_name"].asString
-                            address = jsonObjectData["data"].asJsonObject["address"].asString
-                            zip = jsonObjectData["data"].asJsonObject["zip"].asString
-
+                            binding.etAddress.text = jsonObjectData["data"].asJsonObject["address"].asString
+                            binding.etState.text = jsonObjectData["data"].asJsonObject["state_name"].asString
+                            binding.etCity.text = jsonObjectData["data"].asJsonObject["city_name"].asString
+                            binding.etZip.text = jsonObjectData["data"].asJsonObject["zip"].asString
 
                             resumeUrl =
                                 AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["resume"].asString
@@ -475,7 +475,12 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     // this function is used for to get image from gallery
     private fun onSelectFromGalleryResultant(data: Intent) {
         try {
-            updateProfilePicture(File(MediaUtility.getPath(requireContext(), data.data!!)))
+            if (!isNetworkAvailable()) {
+                alertErrorDialog(getString(R.string.no_internet))
+            }else{
+                updateProfilePicture(File(MediaUtility.getPath(requireContext(), data.data!!)))
+            }
+
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
         }

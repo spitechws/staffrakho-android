@@ -65,11 +65,21 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
             findNavController().navigate(R.id.openHomeScreen)
         }
         binding.appliedJobRefresh.setOnRefreshListener {
-            getPostJobs()
+            if (!isNetworkAvailable()) {
+                alertErrorDialog(getString(R.string.no_internet))
+            }else{
+                getPostJobs()
+            }
+
         }
 
         binding.btAddJob.setOnClickListener(this)
-        getPostJobs()
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getPostJobs()
+        }
+
     }
 
     override fun onClick(p0: View?) {
@@ -115,7 +125,12 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                                 }
 
                                 override fun deleteItem(item: MyJobs) {
-                                    deleteAccountAlertBox(item)
+                                    if (!isNetworkAvailable()) {
+                                        alertErrorDialog(getString(R.string.no_internet))
+                                    }else{
+                                        deleteAccountAlertBox(item)
+                                    }
+
                                 }
 
                                 override fun viewItem(item: MyJobs) {
@@ -201,7 +216,11 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                             getString(R.string.job_deleted_successfully),
                             Toast.LENGTH_SHORT
                         ).show()
-                        getPostJobs()
+                        if (!isNetworkAvailable()) {
+                            alertErrorDialog(getString(R.string.no_internet))
+                        }else{
+                            getPostJobs()
+                        }
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }

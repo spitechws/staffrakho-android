@@ -71,9 +71,13 @@ class EmployerHomeFragment : BaseFragment() {
         }
 
 
-        getUserProfile()
-        dashboardCounter()
-        getRecentProfile()
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getUserProfile()
+            dashboardCounter()
+            getRecentProfile()
+        }
     }
 
     override fun onResume() {

@@ -187,7 +187,7 @@
     <string name="upload">Upload</string>
     <string name="choose_file">Choose File</string>
     <string name="no_file_choosen">No File Chosen</string>
-    <string name="add">Add</string>
+    <string name="add">+ Add</string>
     <string name="category1">Category</string>
     <string name="sub_category1">Sub Category</string>
     <string name="shop_name1">Shop Name</string>
@@ -218,9 +218,9 @@
     <string name="job_deleted_successfully">Job Deleted Successfully</string>
     <string name="details">Details</string>
     <string name="photos">Photos</string>
-    <string name="banner">Banner</string>
-    <string name="interior_photo">Interior Photo</string>
-    <string name="exterior_photo">Exterior Photo</string>
+    <string name="banner">Logo of your firm /company</string>
+    <string name="interior_photo">Upload your office / Store\'s interior photo</string>
+    <string name="exterior_photo">Upload your office / Store’s exterior photo</string>
     <string name="search_emplyee">Search Employee</string>
     <string name="view_resume">View Resume</string>
     <string name="job_type1">Job Type</string>
@@ -258,13 +258,23 @@
     <string name="select_the_profile_type">Select The Profile type</string>
     <string name="fill_the_bio">Fill the Bio</string>
     <string name="Applicants"> Applicants</string>
-    <string name="inactive">Inactive</string>
+    <string name="inactive">InActive</string>
     <string name="active">Active</string>
-    <string name="ok">Ok</string>
+    <string name="ok">OK</string>
     <string name="success">Success!</string>
     <string name="password_changed">Password Changed!</string>
     <string name="path_not_found">Path Not Found</string>
     <string name="View">View</string>
     <string name="app_desc"><![CDATA[A fully free platform for all the Employers & Jobseeker to Search & Find each other]]></string>
+    <string name="upload_your_store_office_front_view_photo">Upload your store /office front view photo</string>
+    <string name="please_fill_the_office_opening_days">Please fill the office opening days</string>
+    <string name="job_sub_category">Job Sub Category</string>
+    <string name="roles">Roles</string>
+    <string name="company_details">Company Details</string>
+    <string name="company_look1">Company Look</string>
+    <string name="business_type1">Business Type</string>
+    <string name="last_date1">Last Date</string>
+    <string name="total_applicants">Total Applicants</string>
+    <string name="user_profile">User Profile</string>
 
 </resources>

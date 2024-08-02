@@ -67,7 +67,7 @@
                 android:id="@+id/myJobsIcon"
                 android:layout_width="@dimen/_25sdp"
                 android:layout_height="@dimen/_25sdp"
-                android:src="@drawable/saved_job" />
+                android:src="@drawable/job_icon" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/myJobsDots"
