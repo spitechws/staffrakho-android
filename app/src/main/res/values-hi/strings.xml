@@ -53,8 +53,8 @@
     <string name="gender">लिंग<font color="#EE1D1D"> *</font></string>
     <string name="state">राज्य<font color="#EE1D1D"> *</font></string>
     <string name="city">शहर<font color="#EE1D1D"> *</font></string>
-    <string name="address">पता<font color="#EE1D1D"> *</font></string>
-    <string name="zip">ज़िप<font color="#EE1D1D"> *</font></string>
+    <string name="address">पूरा पता<font color="#EE1D1D"> *</font></string>
+    <string name="zip">पिन कोड<font color="#EE1D1D"> *</font></string>
     <string name="skill">कौशल<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">परिवहन सुविधा<font color="#EE1D1D"> *</font></string>
     <string name="physically_fit">शारीरिक रूप से स्वस्थ<font color="#EE1D1D"> *</font></string>
@@ -75,17 +75,17 @@
     <string name="contact_number">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
     <string name="business_type">व्यापार प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="floor">मंजिल<font color="#EE1D1D"> *</font></string>
-    <string name="company_look">कंपनी का रूप<font color="#EE1D1D"> *</font></string>
+    <string name="company_look">ऑफिस/स्टोर लुक<font color="#EE1D1D"> *</font></string>
     <string name="from_time">समय से<font color="#EE1D1D"> *</font></string>
     <string name="to_time">समय तक<font color="#EE1D1D"> *</font></string>
-    <string name="company_store_name">कंपनी/दुकान का नाम<font color="#EE1D1D"> *</font></string>
+    <string name="company_store_name">कंपनी/फर्म/व्यक्तिगत नाम<font color="#EE1D1D"> *</font></string>
     <string name="type_of_business">व्यवसाय का प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="opening_hours">खुलने का समय<font color="#EE1D1D"> *</font></string>
     <string name="contact_no">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
     <string name="opening_days">खुलने के दिन<font color="#EE1D1D"> *</font></string>
-    <string name="number_of_floor">मंजिलों की संख्या<font color="#EE1D1D"> *</font></string>
-    <string name="working_hours_boys">लड़कों के काम के घंटे<font color="#EE1D1D"> *</font></string>
-    <string name="working_hours_girls">लड़कियों के काम के घंटे<font color="#EE1D1D"> *</font></string>
+    <string name="number_of_floor">आपके कार्यालय/स्टोर की मंजिलों की कुल संख्या<font color="#EE1D1D"> *</font></string>
+    <string name="working_hours_boys">लड़कों के काम के घंट</string>
+    <string name="working_hours_girls">लड़कियों के काम के घंटे</string>
     <string name="title">शीर्षक<font color="#EE1D1D"> *</font></string>
     <string name="description">विवरण<font color="#EE1D1D"> *</font></string>
     <string name="job_type">नौकरी का प्रकार<font color="#EE1D1D"> *</font></string>
