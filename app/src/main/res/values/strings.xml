@@ -51,8 +51,8 @@
     <string name="gender">Gender<font color="#EE1D1D"> *</font></string>
     <string name="state">State<font color="#EE1D1D"> *</font></string>
     <string name="city">City<font color="#EE1D1D"> *</font></string>
-    <string name="address">Address<font color="#EE1D1D"> *</font></string>
-    <string name="zip">Zip<font color="#EE1D1D"> *</font></string>
+    <string name="address">Full Address<font color="#EE1D1D"> *</font></string>
+    <string name="zip">Pin Code<font color="#EE1D1D"> *</font></string>
     <string name="skill">Skill<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">Transport Facility<font color="#EE1D1D"> *</font></string>
     <string name="physically_fit">Physically Fit<font color="#EE1D1D"> *</font></string>
@@ -73,17 +73,17 @@
     <string name="contact_number">Contact Number<font color="#EE1D1D"> *</font></string>
     <string name="business_type">Business Type<font color="#EE1D1D"> *</font></string>
     <string name="floor">Floor<font color="#EE1D1D"> *</font></string>
-    <string name="company_look">Company Look<font color="#EE1D1D"> *</font></string>
+    <string name="company_look">Office / Store Look<font color="#EE1D1D"> *</font></string>
     <string name="from_time">From Time<font color="#EE1D1D"> *</font></string>
     <string name="to_time">To Time<font color="#EE1D1D"> *</font></string>
-    <string name="company_store_name">Company/Store Name<font color="#EE1D1D"> *</font></string>
+    <string name="company_store_name">Company / Firm /Personal Name<font color="#EE1D1D"> *</font></string>
     <string name="type_of_business">Type of Business<font color="#EE1D1D"> *</font></string>
     <string name="opening_hours">Opening Hours<font color="#EE1D1D"> *</font></string>
     <string name="contact_no">Contact No<font color="#EE1D1D"> *</font></string>
     <string name="opening_days">Opening Days<font color="#EE1D1D"> *</font></string>
-    <string name="number_of_floor">Number of Floor<font color="#EE1D1D"> *</font></string>
-    <string name="working_hours_boys">Working Hours Boys<font color="#EE1D1D"> *</font></string>
-    <string name="working_hours_girls">Working Hours Girls<font color="#EE1D1D"> *</font></string>
+    <string name="number_of_floor">Total Number of Floors of your office/ store<font color="#EE1D1D"> *</font></string>
+    <string name="working_hours_boys">Working Hours Boys</string>
+    <string name="working_hours_girls">Working Hours Girls</string>
     <string name="title">Title<font color="#EE1D1D"> *</font></string>
     <string name="description">Description<font color="#EE1D1D"> *</font></string>
     <string name="job_type">Job Type<font color="#EE1D1D"> *</font></string>
