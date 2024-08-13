@@ -236,12 +236,6 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
         if (binding.etTitle.text.toString().isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_title))
             return false
-        } else if (binding.etDescription.text.toString().isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_description))
-            return false
-        } else if (binding.etRolesResponsibilities.text.toString().isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_roles_responsibility))
-            return false
         } else if (selectedCategoryId == null) {
             alertErrorDialog(getString(R.string.select_the_category))
             return false
