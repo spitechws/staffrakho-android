@@ -92,7 +92,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/address"
+            android:text="@string/full_address"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -181,7 +181,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/business_type"
+            android:text="@string/type_of_business"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -206,7 +206,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/floor"
+            android:text="@string/number_of_floor"
             android:textColor="@color/lightTextColor" />
 
         <EditText
