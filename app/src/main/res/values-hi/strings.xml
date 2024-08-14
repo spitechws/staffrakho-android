@@ -53,7 +53,8 @@
     <string name="gender">लिंग<font color="#EE1D1D"> *</font></string>
     <string name="state">राज्य<font color="#EE1D1D"> *</font></string>
     <string name="city">शहर<font color="#EE1D1D"> *</font></string>
-    <string name="address">नौकरी के स्थान का पूरा पता<font color="#EE1D1D"> *</font></string>
+    <string name="address">नौकरी के स्थान का <font color="#EE1D1D"> *</font></string>
+    <string name="full_address">पूरा पता<font color="#EE1D1D"> *</font></string>
     <string name="zip">पिन कोड<font color="#EE1D1D"> *</font></string>
     <string name="skill">कौशल<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">परिवहन सुविधा<font color="#EE1D1D"> *</font></string>
