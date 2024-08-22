@@ -120,7 +120,7 @@ class CMSFragment : BaseFragment() {
 
                             AppConstant.TERM_AND_CONDITION -> {
                                 binding.tvHead.text = cmsData.data.terms_conditions.page_title
-                                binding.tvContent.text = cmsData.data.terms_conditions.page_content
+                                binding.tvContent.text = htmlToPlainText(cmsData.data.terms_conditions.page_content)
                                 Glide.with(requireActivity())
                                     .load(AppConstant.MEDIA_BASE_URL + cmsData.data.terms_conditions.image)
                                     .into(binding.tvImage)
@@ -128,7 +128,7 @@ class CMSFragment : BaseFragment() {
 
                             AppConstant.PRIVACY_AND_POLICY -> {
                                 binding.tvHead.text = cmsData.data.privacy_policy.page_title
-                                binding.tvContent.text = cmsData.data.privacy_policy.page_content
+                                binding.tvContent.text = htmlToPlainText(cmsData.data.privacy_policy.page_content)
                                 Glide.with(requireActivity())
                                     .load(AppConstant.MEDIA_BASE_URL + cmsData.data.privacy_policy.image)
                                     .into(binding.tvImage)
@@ -136,7 +136,7 @@ class CMSFragment : BaseFragment() {
 
                             AppConstant.ABOUT_US -> {
                                 binding.tvHead.text = cmsData.data.about_us.page_title
-                                binding.tvContent.text = cmsData.data.about_us.page_content
+                                binding.tvContent.text = htmlToPlainText(cmsData.data.about_us.page_content)
                                 Glide.with(requireActivity())
                                     .load(AppConstant.MEDIA_BASE_URL + cmsData.data.about_us.image)
                                     .into(binding.tvImage)
@@ -144,7 +144,7 @@ class CMSFragment : BaseFragment() {
 
                             AppConstant.CONTACT_US -> {
                                 binding.tvHead.text = cmsData.data.contact_us.page_title
-                                binding.tvContent.text = cmsData.data.contact_us.page_content
+                                binding.tvContent.text = htmlToPlainText(cmsData.data.contact_us.page_content)
                                 Glide.with(requireActivity())
                                     .load(AppConstant.MEDIA_BASE_URL + cmsData.data.contact_us.image)
                                     .into(binding.tvImage)

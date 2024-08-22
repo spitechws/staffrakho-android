@@ -3,7 +3,9 @@ package com.staffrakho.adapter
 import android.app.Activity
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.navigation.Navigation
 import androidx.recyclerview.widget.RecyclerView
+import com.staffrakho.R
 import com.staffrakho.dataModel.Counters
 import com.staffrakho.databinding.ItemDashboardCounterBinding
 
@@ -23,7 +25,10 @@ class DashboardCounterAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         val binding =
             ItemDashboardCounterBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+
+
         return Holder(binding)
+
     }
 
     override fun getItemCount(): Int {
@@ -33,5 +38,12 @@ class DashboardCounterAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = notificationList[position]
         holder.bind(dataItem)
+
+        holder.itemView.setOnClickListener(){
+            if (notificationList[position].label == "Applied Jobs"){
+                Navigation.findNavController(holder.itemView).navigate(R.id.openAppliedJobScreen)
+            }
+        }
+
     }
 }
