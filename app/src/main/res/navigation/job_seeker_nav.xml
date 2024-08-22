@@ -23,6 +23,11 @@
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
 
+        <action
+            android:id="@+id/openAppliedJobScreen"
+            app:destination="@id/appliedJobScreen" />
+
+
     </fragment>
 
 
