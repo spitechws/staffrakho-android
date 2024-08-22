@@ -4,8 +4,12 @@ import android.app.Activity
 import android.os.Build
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.navigation.Navigation
 import androidx.recyclerview.widget.RecyclerView
+<<<<<<< Updated upstream
 import com.bumptech.glide.Glide
+=======
+>>>>>>> Stashed changes
 import com.staffrakho.R
 import com.staffrakho.dataModel.Counters
 import com.staffrakho.dataModel.NotificationData
@@ -89,6 +93,17 @@ class DashboardCounterAdapter(
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = notificationList[position]
+<<<<<<< Updated upstream
         holder.bind(dataItem, requireContext)
+=======
+        holder.bind(dataItem)
+
+        holder.itemView.setOnClickListener(){
+            if (notificationList[position].label == "Applied Jobs"){
+                Navigation.findNavController(holder.itemView).navigate(R.id.openAppliedJobScreen)
+            }
+        }
+
+>>>>>>> Stashed changes
     }
 }
