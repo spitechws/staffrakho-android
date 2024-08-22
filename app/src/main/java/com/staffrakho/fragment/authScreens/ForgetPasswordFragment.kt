@@ -24,7 +24,7 @@ class ForgetPasswordFragment : BaseFragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentForgetPasswordBinding
     private lateinit var sessionManager: SessionManager
-    lateinit var authViewModel: AuthViewModel
+    private lateinit var authViewModel: AuthViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -53,14 +53,11 @@ class ForgetPasswordFragment : BaseFragment(), View.OnClickListener {
 
         binding.btBack.setOnClickListener(this)
         binding.btSendCode.setOnClickListener(this)
-
     }
 
     @SuppressLint("UseRequireInsteadOfGet")
     override fun onClick(view: View?) {
-
         when (view!!.id) {
-
             R.id.btBack -> {
                 findNavController().navigate(R.id.openSignInScreen)
             }
@@ -68,22 +65,20 @@ class ForgetPasswordFragment : BaseFragment(), View.OnClickListener {
             R.id.btSendCode -> {
                 if (binding.etEmail.text.toString().isEmpty()) {
                     alertErrorDialog(getString(R.string.fill_email))
-                } else if (!ValidationData.isEmail(binding.etEmail.text.toString()) && !ValidationData.isPhoneNumber(
-                        binding.etEmail.text.toString()
-                    )
-                ) {
-                    alertErrorDialog(getString(R.string.fill_valid_email_phone))
-                } else {
+                } else if (!ValidationData.isPhoneNumber(binding.etEmail.text.toString())) {
+                    alertErrorDialog(getString(R.string.fill_valid_phone))
+                } else if (!isNetworkAvailable()) {
+                    alertErrorDialog(getString(R.string.no_internet))
+                }else{
                     forgetPassword()
                 }
 
             }
-
-
         }
 
     }
 
+    // This Function is used for get Forget Password OTP and open Otp verification screen
     private fun forgetPassword() {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE

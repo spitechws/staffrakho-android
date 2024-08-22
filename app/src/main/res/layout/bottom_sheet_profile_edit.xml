@@ -40,7 +40,7 @@
             android:layout_gravity="center"
             android:layout_marginTop="@dimen/_15sdp"
             android:fontFamily="@font/subhead_text"
-            android:text="Profile Edit"
+            android:text="@string/profile_edit"
             android:textColor="@color/black"
             android:textSize="@dimen/_16ssp"
             android:textStyle="bold"
@@ -62,7 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/etbox_bg"
+            android:background="@drawable/editext_bg"
             android:paddingVertical="@dimen/_2sdp">
 
             <ImageView
@@ -79,15 +79,12 @@
             <TextView
                 android:id="@+id/tvDate"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginLeft="@dimen/_10sdp"
-                android:layout_marginBottom="@dimen/_5sdp"
-                android:background="@color/transparent"
-                android:hint="yyyy-mm-ddd"
-                android:inputType="date"
+                 android:background="@color/transparent"
+                android:hint="@string/yyyy_mm_dd"
+                android:gravity="center_vertical"
                 android:singleLine="true"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_14sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toRightOf="@id/calenderIcon"
                 app:layout_constraintRight_toRightOf="parent"
@@ -185,7 +182,8 @@
         <EditText
             android:id="@+id/etAddress"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_30sdp"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
@@ -206,9 +204,9 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
+            android:gravity="center_vertical"
             android:inputType="number"
             android:maxLength="6"
-             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
@@ -287,14 +285,21 @@
             android:text="@string/any_disability"
             android:textColor="@color/lightTextColor" />
 
-        <EditText
-            android:id="@+id/etDisability"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:background="@drawable/editext_bg">
+
+            <Spinner
+                android:id="@+id/spinnerDisability"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/_10sdp" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -336,8 +341,9 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
+            android:gravity="top|left"
             android:minHeight="@dimen/_50sdp"
+            android:paddingVertical="@dimen/_3sdp"
             android:paddingLeft="@dimen/_10sdp" />
 
 
@@ -365,11 +371,9 @@
                     android:layout_marginRight="@dimen/_5sdp"
                     android:background="@drawable/btdark_blue_bg"
                     android:fontFamily="@font/subhead_text"
-                    android:paddingLeft="@dimen/_40sdp"
                     android:paddingTop="@dimen/_7sdp"
-                    android:paddingRight="@dimen/_40sdp"
                     android:paddingBottom="@dimen/_7sdp"
-                    android:text="Apply"
+                    android:text="@string/update"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_10ssp"
@@ -391,13 +395,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="@dimen/_5sdp"
                     android:layout_marginRight="@dimen/_10sdp"
-                    android:background="@drawable/btdark_blue_bg"
+                    android:background="@drawable/btdark_red_bg"
                     android:fontFamily="@font/subhead_text"
                     android:paddingLeft="@dimen/_40sdp"
                     android:paddingTop="@dimen/_7sdp"
                     android:paddingRight="@dimen/_40sdp"
                     android:paddingBottom="@dimen/_7sdp"
-                    android:text="Close"
+                    android:text="@string/close"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_10ssp"

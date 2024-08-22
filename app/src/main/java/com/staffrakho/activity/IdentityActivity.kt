@@ -3,6 +3,8 @@ package com.staffrakho.activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
+import androidx.navigation.fragment.findNavController
+import com.staffrakho.R
 import com.staffrakho.databinding.ActivityIdentityBinding
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseActivity
@@ -27,20 +29,36 @@ class IdentityActivity : BaseActivity() {
 
         onBackPressedDispatcher.addCallback(this, callback)
 
-        binding.btJobSeeker.setOnClickListener{
-            sessionManager.setUserType(AppConstant.JOB_PERSON)
-            openAuthPanel()
+        if(sessionManager.getLanguage() == getString(R.string.english)){
+            setLocale("eng")
+        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
+            setLocale("hi")
         }
 
-        binding.btBusinessMan.setOnClickListener{
-           /* sessionManager.setUserType(AppConstant.BUSINESS_PERSON)
-            openAuthPanel()*/
+        binding.btNext.setOnClickListener{
+            openOnBoardingPanel()
         }
 
+        binding.btEnglish.setOnClickListener{
+            setLocale("eng")
+            sessionManager.setLanguage(getString(R.string.english))
+            val intent = Intent(this, IdentityActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+
+        binding.btHindi.setOnClickListener{
+            setLocale("hi")
+            sessionManager.setLanguage(getString(R.string.hindi))
+            val intent = Intent(this, IdentityActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
 
     }
 
-    private fun openAuthPanel() {
+    // This Function is used for open Authentication Panel
+    private fun openOnBoardingPanel() {
         val intent = Intent(this, OnBoardingActivity::class.java)
         startActivity(intent)
     }

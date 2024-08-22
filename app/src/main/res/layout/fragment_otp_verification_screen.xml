@@ -47,7 +47,7 @@
         android:layout_marginTop="@dimen/_35sdp"
         android:fontFamily="@font/subhead_text"
         android:gravity="center"
-        android:text="Verify Code"
+        android:text="@string/verify_code"
         android:textColor="@color/blackTextColor"
         android:textSize="@dimen/_22sdp"
         app:layout_constraintTop_toBottomOf="@id/headText" />
@@ -60,7 +60,7 @@
         android:layout_marginTop="@dimen/_30sdp"
         android:fontFamily="@font/normal_text"
         android:gravity="center"
-        android:text="Enter your verification code from your email that we’ve sent"
+        android:text="@string/enter_your_verification_code_from_your_phone_that_we_ve_sent"
         android:textColor="@color/lightTextColor"
         android:textSize="@dimen/_13sdp"
         app:layout_constraintTop_toBottomOf="@id/tvSubHead" />
@@ -92,7 +92,7 @@
         android:background="@drawable/btdark_blue_bg"
         android:fontFamily="@font/normal_text"
         android:gravity="center"
-        android:text="Verify"
+        android:text="@string/verify"
         android:textColor="@color/white"
         android:textSize="@dimen/_15sdp"
         app:layout_constraintTop_toBottomOf="@id/otpViewBox" />

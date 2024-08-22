@@ -9,7 +9,41 @@
         android:id="@+id/HomeScreen"
         android:name="com.staffrakho.fragment.businessScreen.EmployerHomeFragment"
         android:label="Home Screen"
-        tools:layout="@layout/fragment_employer_home" />
+        tools:layout="@layout/fragment_employer_home">
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
+
+        <action
+            android:id="@+id/openSearchEmployeeScreen"
+            app:destination="@id/searchEmployeeScreen" />
+
+        <action
+            android:id="@+id/openUserProfileViewScreen"
+            app:destination="@id/userProfileViewScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/searchEmployeeScreen"
+        android:name="com.staffrakho.fragment.businessScreen.SearchEmployeeFragment"
+        android:label="Search Employee Screen"
+        tools:layout="@layout/fragment_search_employee">
+
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+        <action
+            android:id="@+id/openSearchEmployeeScreen"
+            app:destination="@id/searchEmployeeScreen" />
+
+        <action
+            android:id="@+id/openUserProfileViewScreen"
+            app:destination="@id/userProfileViewScreen" />
+
+
+    </fragment>
 
 
     <fragment
@@ -19,11 +53,51 @@
         tools:layout="@layout/fragment_post_job">
 
         <action
+            android:id="@+id/openPostJobsScreen"
+            app:destination="@id/postJobScreen" />
+
+        <action
             android:id="@+id/openHomeScreen"
             app:destination="@id/HomeScreen" />
 
+        <action
+            android:id="@+id/openApplicantsScreen"
+            app:destination="@id/applicantsScreen" />
+        <action
+            android:id="@+id/openPostJobViewScreen"
+            app:destination="@id/postJobViewScreen" />
+
     </fragment>
 
+    <fragment
+        android:id="@+id/postJobViewScreen"
+        android:name="com.staffrakho.fragment.businessScreen.PostJobViewFragment"
+        android:label="Post job View Screen"
+        tools:layout="@layout/fragment_post_job_view">
+
+        <action
+            android:id="@+id/openPostJobsScreen"
+            app:destination="@id/postJobScreen" />
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/applicantsScreen"
+        android:name="com.staffrakho.fragment.businessScreen.ApplicantsFragment"
+        android:label="Applicants Screen"
+        tools:layout="@layout/fragment_applicants">
+
+        <action
+            android:id="@+id/openPostJobsScreen"
+            app:destination="@id/postJobScreen" />
+
+        <action
+            android:id="@+id/openUserProfileViewScreen"
+            app:destination="@id/userProfileViewScreen" />
+
+
+    </fragment>
 
     <fragment
         android:id="@+id/messageScreen"
@@ -47,8 +121,36 @@
             app:destination="@id/HomeScreen" />
 
         <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+
+        <action
             android:id="@+id/openCMSScreen"
             app:destination="@id/CMSScreen" />
+
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
+
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/profileScreen"
+        android:name="com.staffrakho.fragment.businessScreen.ProfileBusinessFragment"
+        android:label="Profile  Screen"
+        tools:layout="@layout/fragment_profile_business">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
 
 
     </fragment>
@@ -57,8 +159,8 @@
     <fragment
         android:id="@+id/CMSScreen"
         android:name="com.staffrakho.fragment.commonScreen.CMSFragment"
-        android:label="About Us Screen"
-        tools:layout="@layout/fragment_c_m_s">
+        android:label="CMS Screen"
+        tools:layout="@layout/fragment_cms">
         <action
             android:id="@+id/openMenuScreen"
             app:destination="@id/menuScreen" />
@@ -66,5 +168,40 @@
     </fragment>
 
 
+    <fragment
+        android:id="@+id/userProfileViewScreen"
+        android:name="com.staffrakho.fragment.businessScreen.UserProfileViewFragment"
+        android:label="User Profile Screen"
+        tools:layout="@layout/fragment_user_profile_view">
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
+
+        <action
+            android:id="@+id/openApplicantsScreen"
+            app:destination="@id/applicantsScreen" />
+
+        <action
+            android:id="@+id/openSearchEmployeeScreen"
+            app:destination="@id/searchEmployeeScreen" />
+
+        <action
+            android:id="@+id/openPDFScreen"
+            app:destination="@id/PDFScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/PDFScreen"
+        android:name="com.staffrakho.fragment.commonScreen.PdfViewerFragment"
+        android:label="PDF Screen"
+        tools:layout="@layout/fragment_pdf_viewer">
+
+        <action
+            android:id="@+id/openUserProfileViewScreen"
+            app:destination="@id/userProfileViewScreen" />
+
+
+    </fragment>
 
 </navigation>

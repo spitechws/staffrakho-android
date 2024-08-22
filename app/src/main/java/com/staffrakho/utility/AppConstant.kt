@@ -6,6 +6,7 @@ object AppConstant {
     const val MEDIA_BASE_URL = "https://staffrakho.pronerostaging.in/"
 
 
+    const val USER_DETAIL = "userDetails"
     const val JOB_DETAIL = "jobDetails"
     const val EMAIL = "email"
     const val USER_TYPE = "userType"
@@ -15,12 +16,20 @@ object AppConstant {
     const val REGISTRATION_SCREEN = "registrationScreen"
     const val FORGET_PASSWORD_SCREEN = "forgetPasswordScreen"
     const val HOME_SCREEN = "homeScreen"
+    const val USER_PROFILE_VIEW_SCREEN = "userProfileViewScreen"
+    const val USER_PROFILE_SCREEN = "userProfileScreen"
+    const val APPLICANTS_SCREEN = "applicantsScreen"
+    const val SEARCH_EMPLOYEE_SCREEN = "searchEmployeeScreen"
+    const val MENU_SCREEN = "menuScreen"
+    const val SCREEN = "Screen"
     const val JOB_APPLIED_SCREEN = "jobAppliedScreen"
     const val OTP = "otp"
 
 
     // Validation On Search
 
+    const val JOB_ID = "jobID"
+    const val LANGUAGE = "language"
     const val CATEGORY_ID = "categoryId"
     const val SUB_CATEGORY_ID = "subCategoryId"
     const val JOB_TYPE = "jobType"
@@ -28,6 +37,7 @@ object AppConstant {
     const val CITY_ID = "cityId"
     const val TERM_AND_CONDITION = "termAndCondition"
     const val PRIVACY_AND_POLICY = "privacyAndPolicy"
+    const val PDF_URL = "pdfUrl"
     const val ABOUT_US = "aboutUs"
     const val CONTACT_US = "contactUS"
 

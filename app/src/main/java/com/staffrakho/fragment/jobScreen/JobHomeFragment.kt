@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -58,18 +59,29 @@ class JobHomeFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        binding.btFilter.setOnClickListener {
+        binding.btJobs.setOnClickListener {
             val bottomSheetFragment = BottomSheetJobFilterDialog()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
+        binding.profileBox.setOnClickListener{
+            sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
+            findNavController().navigate(R.id.openProfileScreen)
+        }
 
-        getPopularCategory()
-        getUserProfile()
-        findMoreJobs()
-        dashboardCounter()
+
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getPopularCategory()
+            getUserProfile()
+            getRecentJobs()
+            dashboardCounter()
+        }
+
     }
 
+    // This Function is used for get popular category from database
     private fun getPopularCategory() {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
@@ -98,6 +110,7 @@ class JobHomeFragment : BaseFragment() {
         activity.openHomeScreen()
     }
 
+    // This Function is used for get get user profile from database
     @SuppressLint("SetTextI18n")
     private fun getUserProfile() {
         lifecycleScope.launch {
@@ -125,7 +138,8 @@ class JobHomeFragment : BaseFragment() {
         }
     }
 
-    private fun findMoreJobs() {
+    // This Function is used for get Recent jobs from database
+    private fun getRecentJobs() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
@@ -151,6 +165,7 @@ class JobHomeFragment : BaseFragment() {
         }
     }
 
+    // This Function is used for get dashboard counter from database
     private fun dashboardCounter() {
         binding.tvProgressBar.visibility = View.VISIBLE
 

@@ -55,18 +55,34 @@ class AppliedJobFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         binding.appliedJobRefresh.setOnRefreshListener {
-            binding.appliedJobRefresh.isRefreshing = false
+            if (!isNetworkAvailable()) {
+                binding.appliedJobRefresh.isRefreshing = false
+                alertErrorDialog(getString(R.string.no_internet))
+            }else{
+                getAppliedJob()
+            }
         }
 
-        getAppliedJob()
+        binding.btBack.setOnClickListener{
+            findNavController().navigate(R.id.openHomeScreen)
+        }
+
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getAppliedJob()
+        }
+
 
     }
 
+    // This Function is used for get all Applied jobs from database
     private fun getAppliedJob() {
         binding.tvProgressBar.visibility = View.VISIBLE
         lifecycleScope.launch {
             jobSeekerViewModel.getAppliedJob(sessionManager.getBearerToken())
                 .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.appliedJobRefresh.isRefreshing = false
                     binding.tvProgressBar.visibility = View.GONE
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
@@ -76,6 +92,13 @@ class AppliedJobFragment : BaseFragment() {
 
                             Log.e("Applied Job",jobList.toString())
 
+                            if (jobList.data.isEmpty()){
+                                binding.noRecordDataBox.visibility = View.VISIBLE
+                            }else{
+                                binding.noRecordDataBox.visibility = View.GONE
+
+                            }
+
                             binding.appliedJobRecyclerView.layoutManager =
                                 LinearLayoutManager(requireContext())
                             binding.appliedJobRecyclerView.adapter = JobsListAdapter(
@@ -84,18 +107,21 @@ class AppliedJobFragment : BaseFragment() {
                                 AppConstant.HOME_SCREEN
                             )
                         } catch (e: Exception) {
+                            binding.noRecordDataBox.visibility = View.VISIBLE
                             alertErrorDialog(e.message)
                         }
+                    }else{
+                        binding.noRecordDataBox.visibility = View.VISIBLE
                     }
                 }
         }
 
     }
 
-
     override fun onResume() {
         super.onResume()
         val activity = requireActivity() as JobActivity
         activity.openAppliedJobScreen()
     }
+
 }

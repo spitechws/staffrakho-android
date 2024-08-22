@@ -55,7 +55,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Welcome Back 👋"
+                android:text="@string/welcome_back"
                 android:fontFamily="@font/subhead_text"
                 android:textColor="@color/blackTextColor"
                 android:textSize="@dimen/_22sdp"/>
@@ -64,15 +64,22 @@
                 android:id="@+id/tvPageDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Let’s log in. Apply to jobs!"
+                android:text="@string/jobLogInText"
                 android:fontFamily="@font/normal_text"
                 android:textColor="@color/lightTextColor"
                 android:textSize="@dimen/_12sdp"/>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_40sdp"
+                android:fontFamily="@font/normal_text"
+                android:text="@string/phone"
+                android:textColor="@color/lightTextColor" />
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_50sdp"
-                android:layout_marginTop="@dimen/_40sdp"
                 android:background="@drawable/etbox_bg">
 
                 <ImageView
@@ -82,9 +89,10 @@
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    android:src="@drawable/mail_icon"
+                    android:src="@drawable/phone_icon"
                     android:layout_marginLeft="@dimen/_15sdp"
                     android:layout_marginBottom="@dimen/_5sdp"/>
+
 
                 <EditText
                     android:id="@+id/etMail"
@@ -92,11 +100,12 @@
                     android:layout_height="wrap_content"
                     app:layout_constraintTop_toTopOf="parent"
                     android:background="@color/transparent"
-                    android:hint="E-mail"
+                    android:hint="@string/phone1"
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:textSize="@dimen/_14sdp"
                     android:singleLine="true"
-                    android:inputType="textEmailAddress"
+                    android:maxLength="10"
+                    android:inputType="phone"
                     android:textColor="@color/black"
                     android:layout_marginBottom="@dimen/_5sdp"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -107,10 +116,17 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/normal_text"
+                android:text="@string/password"
+                android:textColor="@color/lightTextColor" />
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_50sdp"
-                android:layout_marginTop="@dimen/_5sdp"
                 android:background="@drawable/etbox_bg">
 
                 <ImageView
@@ -131,7 +147,7 @@
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
-                    android:hint="Password"
+                    android:hint="@string/password1"
                     android:inputType="textPassword"
                     android:singleLine="true"
                     android:textColor="@color/black"
@@ -160,7 +176,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_40sdp"
                 android:background="@drawable/btdark_blue_bg"
-                android:text="Log in"
+                android:text="@string/log_in"
                 android:textColor="@color/white"
                 android:gravity="center"
                 android:textSize="@dimen/_15sdp"
@@ -171,7 +187,7 @@
                 android:id="@+id/btOpenForgetPasswordScreen"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Forgot Password?"
+                android:text="@string/forgot_password"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/_30sdp"
                 android:textColor="@color/blueTextColor"
@@ -179,6 +195,7 @@
                 android:fontFamily="@font/normal_text"/>
 
             <LinearLayout
+                android:id="@+id/tvGoogleLoginLine"
                 android:layout_width="@dimen/_250sdp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
@@ -197,7 +214,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_10sdp"
-                    android:text="Or continue with"
+                    android:text="@string/or_continue_with"
                     android:gravity="center"
                     android:layout_weight="2"
                     android:textColor="@color/lightTextColor"

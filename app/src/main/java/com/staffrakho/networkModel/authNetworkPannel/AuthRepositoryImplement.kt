@@ -64,14 +64,12 @@ class AuthRepositoryImplement {
 
         return data
     }
-
-    fun register(
+    fun socialLogIn(
         name: String,
         email: String,
-        mobile: String,
-        password: String,
-        gender: String,
-        dob: String
+        socialType: String,
+        socialId: String,
+        userType: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
 
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
@@ -79,13 +77,8 @@ class AuthRepositoryImplement {
         val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-        apiInterface.register(
-            name,
-            email,
-            mobile,
-            password,
-            gender,
-            dob
+        apiInterface.socialLogIn(
+            name, email, socialType, socialId, userType
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
@@ -123,12 +116,13 @@ class AuthRepositoryImplement {
 
     }
 
-    fun socialLogIn(
+    fun register(
         name: String,
         email: String,
-        socialType: String,
-        socialId: String,
-        userType: String,
+        mobile: String,
+        password: String,
+        gender: String,
+        dob: String
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
 
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
@@ -136,8 +130,13 @@ class AuthRepositoryImplement {
         val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-        apiInterface.socialLogIn(
-            name, email, socialType, socialId, userType
+        apiInterface.register(
+            name,
+            email,
+            mobile,
+            password,
+            gender,
+            dob
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
@@ -238,7 +237,7 @@ class AuthRepositoryImplement {
 
 
         apiInterface.resetPassword(
-            username, userType, password, passwordConfirmation, otp
+            username, userType ,password,passwordConfirmation,otp
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,

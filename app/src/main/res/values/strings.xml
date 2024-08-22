@@ -1,30 +1,15 @@
 <resources>
     <string name="app_name">Staff Rakho</string>
-
-
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="register_account">Haven’t an account? Register</string>
     <string name="login_account">Have an account? Log in</string>
-    <string name="by_signing_up_you_agree_to_our_term_amp_condition">By Signing up you agree to our Terms &amp; Conditions</string>
+    <string name="by_signing_up_you_agree_to_our_term_amp_condition">By Signing up you agree to our term &amp; Condition</string>
     <string name="successfully">Your account has been created\n successfully.</string>
     <string name="password_change">Your password has been changed successfully.</string>
-
-    <!-- job Person Text -->
     <string name="jobRegisterText">Let’s Register. Apply to jobs!</string>
     <string name="jobLogInText">Let’s log in. Apply to jobs!</string>
-<<<<<<< Updated upstream
-
-
-    <!-- business Person Text -->
     <string name="businessRegisterText">Let’s Register. find the employee!</string>
     <string name="businessLogInText">Let’s log in. find the employee!</string>
-
-
-    <!-- Error Message-->
-=======
-    <string name="businessRegisterText">Let’s Register to find the employee!</string>
-    <string name="businessLogInText">Let’s log in to  find the employee!</string>
->>>>>>> Stashed changes
     <string name="server_error">Server Error!</string>
     <string name="no_internet">Check  your internet connection</string>
     <string name="fill_name">Name field can\'t be empty!</string>
@@ -33,7 +18,7 @@
     <string name="fill_valid_email_phone">Please enter valid email/phone</string>
     <string name="fill_phone">Phone Number field can\'t be empty!</string>
     <string name="fill_location">Location field can\'t be empty!</string>
-    <string name="fill_area_practice">Please Select Area of experience</string>
+    <string name="fill_area_practice">Please Select Area of practice</string>
     <string name="fill_registration_number">Registration Number field can\'t be empty!</string>
     <string name="fill_about">About field can\'t be empty!</string>
     <string name="fill_valid_phone">Please enter the valid phone number</string>
@@ -56,14 +41,20 @@
     <string name="valid_expireDate">Please enter valid expiration date</string>
     <string name="valid_cvv">Please enter valid CVV Code</string>
     <string name="userType_not_found">We are not found your user type . Please Try Again!</string>
-
-
+    <string name="email">Email<font color="#EE1D1D"> *</font></string>
+    <string name="fullName">Full Name<font color="#EE1D1D"> *</font></string>
+    <string name="phone">Phone<font color="#EE1D1D"> *</font></string>
+    <string name="companyName">Company / firm /personal name<font color="#EE1D1D"> *</font></string>
+    <string name="password">Password<font color="#EE1D1D"> *</font></string>
+    <string name="confirmPassword">Confirm Password<font color="#EE1D1D"> *</font></string>
     <string name="date_of_birth">Date of Birth<font color="#EE1D1D"> *</font></string>
     <string name="gender">Gender<font color="#EE1D1D"> *</font></string>
+    <string name="job_gender">Preferred Gender for the Job<font color="#EE1D1D"> *</font></string>
     <string name="state">State<font color="#EE1D1D"> *</font></string>
     <string name="city">City<font color="#EE1D1D"> *</font></string>
-    <string name="address">Address<font color="#EE1D1D"> *</font></string>
-    <string name="zip">Zip<font color="#EE1D1D"> *</font></string>
+    <string name="address">Full Job location  <font color="#EE1D1D"> *</font></string>
+    <string name="full_address">Full Address <font color="#EE1D1D"> *</font></string>
+    <string name="zip">Pin Code<font color="#EE1D1D"> *</font></string>
     <string name="skill">Skill<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">Transport Facility<font color="#EE1D1D"> *</font></string>
     <string name="physically_fit">Physically Fit<font color="#EE1D1D"> *</font></string>
@@ -77,13 +68,9 @@
     <string name="sub_category">Sub Category<font color="#EE1D1D"> *</font></string>
     <string name="shop_name">Shop Name<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">Reason For Leave<font color="#EE1D1D"> *</font></string>
-    <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]><font color="#EE1D1D"> *</font></string>
+    <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]></string>
     <string name="from_date">From Date<font color="#EE1D1D"> *</font></string>
     <string name="to_date">To Date<font color="#EE1D1D"> *</font></string>
-<<<<<<< Updated upstream
-
-
-=======
     <string name="company_name">Company Name<font color="#EE1D1D"> *</font></string>
     <string name="contact_number">Contact Number<font color="#EE1D1D"> *</font></string>
     <string name="business_type">Business Type<font color="#EE1D1D"> *</font></string>
@@ -102,7 +89,7 @@
     <string name="title">Name of the Job Position<font color="#EE1D1D"> *</font></string>
     <string name="description">Job Description</string>
     <string name="job_type">Job Type<font color="#EE1D1D"> *</font></string>
-    <string name="experience"> Minimum Required Experience<font color="#EE1D1D"> *</font></string>
+    <string name="experience"> Minimum Requirement Experience<font color="#EE1D1D"> *</font></string>
     <string name="number_of_vacancy">Number of Vacancy<font color="#EE1D1D"> *</font></string>
     <string name="status">Job status ( Active /Inactive)<font color="#EE1D1D"> *</font></string>
     <string name="last_date">Last date to apply</string>
@@ -256,7 +243,7 @@
     <string name="please_fill_the_office_opening_time_for_boys">Please fill the office opening time for boys</string>
     <string name="please_fill_the_office_close_time_for_boys">Please fill the office close time for boys</string>
     <string name="please_fill_the_office_opening_time_for_girls">Please fill the office opening time for girls</string>
-    <string name="please_fill_the_office_close_time_girls">Please fill the office close time for girls</string>
+    <string name="please_fill_the_office_close_time_girls">Please fill the office close time girls</string>
     <string name="fill_the_family_member_name">Fill the family member name</string>
     <string name="select_the_relation">Select the Relation</string>
     <string name="fill_the_title">Fill the Title</string>
@@ -291,5 +278,5 @@
     <string name="last_date1">Last Date</string>
     <string name="total_applicants">Total Applicants</string>
     <string name="user_profile">User Profile</string>
->>>>>>> Stashed changes
+
 </resources>

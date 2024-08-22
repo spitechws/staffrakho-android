@@ -1,7 +1,6 @@
 package com.staffrakho.fragment.commonScreen
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -27,7 +26,7 @@ class MessageFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         binding = FragmentMessageBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
         return binding.root
     }
@@ -44,12 +43,15 @@ class MessageFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        binding.notificationRefresh.setOnRefreshListener(){
+        binding.notificationRefresh.setOnRefreshListener{
             binding.notificationRefresh.isRefreshing = false
         }
 
-        binding.notificationRecyclerView.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        binding.btBack.setOnClickListener{
+            findNavController().navigate(R.id.openHomeScreen)
+        }
 
+        binding.notificationRecyclerView.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         binding.notificationRecyclerView.adapter = NotificationAdapter(getNotification(), requireActivity())
     }
 

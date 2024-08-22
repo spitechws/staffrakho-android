@@ -5,7 +5,6 @@ import android.app.Dialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -29,19 +28,15 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentMenuBinding
     private lateinit var sessionManager: SessionManager
-
     lateinit var jobSeekerViewModel: JobSeekerViewModel
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
-        binding =
-            FragmentMenuBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
+        binding = FragmentMenuBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
         return binding.root
     }
-
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -63,9 +58,11 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         binding.btDeleteAccount.setOnClickListener(this)
         binding.btContactUs.setOnClickListener(this)
         binding.btLogOut.setOnClickListener(this)
+        binding.btBack.setOnClickListener(this)
+        binding.btLanguageChange.setOnClickListener(this)
 
+        binding.tvLanguage.text = sessionManager.getLanguage()
 
-        setScreen()
     }
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -73,40 +70,55 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
         when (view!!.id) {
 
+            R.id.btBack -> {
+                findNavController().navigate(R.id.openHomeScreen)
+            }
+
             R.id.btMyProfile -> {
+                sessionManager.setSourceFragment(AppConstant.MENU_SCREEN)
                 findNavController().navigate(R.id.openProfileScreen)
             }
 
             R.id.btAboutUS -> {
-                val bundle = Bundle()
-                bundle.putString(AppConstant.SOURCE_FRAGMENT , AppConstant.ABOUT_US)
-                findNavController().navigate(R.id.openCMSScreen,bundle)
+                sessionManager.setSourceFragment(AppConstant.ABOUT_US)
+                findNavController().navigate(R.id.openCMSScreen)
             }
 
             R.id.btPrivacyAndPolicy -> {
-                val bundle = Bundle()
-                bundle.putString(AppConstant.SOURCE_FRAGMENT , AppConstant.PRIVACY_AND_POLICY)
-                findNavController().navigate(R.id.openCMSScreen,bundle)
+                sessionManager.setSourceFragment(AppConstant.PRIVACY_AND_POLICY)
+                findNavController().navigate(R.id.openCMSScreen)
             }
 
             R.id.btTermAndCondition -> {
-                val bundle = Bundle()
-                bundle.putString(AppConstant.SOURCE_FRAGMENT , AppConstant.TERM_AND_CONDITION)
-                findNavController().navigate(R.id.openCMSScreen,bundle)
+                sessionManager.setSourceFragment(AppConstant.TERM_AND_CONDITION)
+                findNavController().navigate(R.id.openCMSScreen)
             }
 
             R.id.btContactUs -> {
-                val bundle = Bundle()
-                bundle.putString(AppConstant.SOURCE_FRAGMENT , AppConstant.CONTACT_US)
-                findNavController().navigate(R.id.openCMSScreen,bundle)
+                sessionManager.setSourceFragment(AppConstant.CONTACT_US)
+                findNavController().navigate(R.id.openCMSScreen)
             }
 
-            R.id.btDeleteAccount ->{
+            R.id.btDeleteAccount -> {
                 deleteAccountAlertBox()
             }
 
-            R.id.btLogOut ->{
+            R.id.btLogOut -> {
                 logOutAlertBox()
+            }
+
+            R.id.btLanguageChange -> {
+                if (sessionManager.getLanguage() == getString(R.string.english)) {
+                    setLocale("hi")
+                    binding.tvLanguage.text = getString(R.string.hindi)
+                    sessionManager.setLanguage(getString(R.string.hindi))
+                    findNavController().navigate(R.id.openMenuScreen)
+                } else {
+                    setLocale("eng")
+                    binding.tvLanguage.text = getString(R.string.english)
+                    sessionManager.setLanguage(getString(R.string.english))
+                    findNavController().navigate(R.id.openMenuScreen)
+                }
             }
 
         }
@@ -124,17 +136,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
-
-    private fun setScreen() {
-        if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
-            binding.btBecomeAJobSeeker.visibility = View.GONE
-            binding.btBecomeAEmployer.visibility = View.GONE
-        } else {
-            binding.btBecomeAJobSeeker.visibility = View.GONE
-            binding.btBecomeAEmployer.visibility = View.GONE
-        }
-    }
-
+    // This Function is used for open delete alert box
     private fun deleteAccountAlertBox() {
         val deleteAccountDialog = Dialog(requireContext())
         deleteAccountDialog.setContentView(R.layout.delete_alert_dialog)
@@ -161,6 +163,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         deleteAccountDialog.show()
     }
 
+    // This Function is used for open log out alert box
     private fun logOutAlertBox() {
         val logOutAlertDialog = Dialog(requireContext())
         logOutAlertDialog.setContentView(R.layout.log_out_alert_dialog)
@@ -175,9 +178,9 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
         yes.setOnClickListener {
             logOutAlertDialog.dismiss()
-            if (!isNetworkAvailable()){
+            if (!isNetworkAvailable()) {
                 alertErrorDialog(getString(R.string.no_internet))
-            }else{
+            } else {
                 logOutAccount()
             }
         }
@@ -186,7 +189,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         logOutAlertDialog.show()
     }
 
-
+    // This Function is used for delete user screen
     private fun deleteUser() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -207,6 +210,5 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         }
 
     }
-
 
 }

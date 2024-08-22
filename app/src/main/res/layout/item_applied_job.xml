@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="@dimen/_10sdp"
+    android:layout_marginHorizontal="@dimen/_10sdp"
+    android:layout_marginBottom="@dimen/_10sdp"
     android:elevation="@dimen/_400sdp"
     app:cardCornerRadius="@dimen/_10sdp">
 
@@ -14,8 +16,8 @@
 
         <androidx.cardview.widget.CardView
             android:id="@+id/CVForMainImage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="@dimen/_80sdp"
             android:layout_marginLeft="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_8sdp"
             android:layout_marginBottom="@dimen/_8sdp"
@@ -25,12 +27,29 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
-                android:id="@+id/tvLogo"
-                android:layout_width="@dimen/_68sdp"
-                android:layout_height="@dimen/_80sdp"
-                android:scaleType="fitXY"
-                android:src="@drawable/demo_user" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <ImageView
+                    android:id="@+id/tvLogo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/demo_user" />
+
+                <TextView
+                    android:id="@+id/tvDefalutImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:textSize="@dimen/_35sdp"
+                    android:fontFamily="@font/subhead_text"
+                    android:gravity="center"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         </androidx.cardview.widget.CardView>
 
@@ -44,8 +63,7 @@
             android:layout_marginLeft="@dimen/_10sdp"
             android:fontFamily="@font/normal_text"
             android:singleLine="true"
-            android:text="Sr. Android Developer"
-            android:textColor="@color/black"
+             android:textColor="@color/black"
             android:textSize="@dimen/_10ssp"
             android:textStyle="bold"
             android:layout_marginTop="@dimen/_10sdp"
@@ -61,8 +79,7 @@
             android:layout_marginTop="@dimen/_3sdp"
             android:fontFamily="@font/normal_text"
             android:singleLine="true"
-            android:text="URWAY IT TECH PVT LTD"
-            android:textColor="#424242"
+             android:textColor="#424242"
             android:textSize="@dimen/_9ssp"
             android:textStyle="bold"
             app:layout_constraintLeft_toRightOf="@+id/CVForMainImage"
@@ -86,8 +103,7 @@
             android:layout_marginLeft="@dimen/_2sdp"
             android:layout_marginTop="@dimen/_3sdp"
             android:fontFamily="@font/normal_text"
-            android:text="NOIDA"
-            android:singleLine="true"
+             android:singleLine="true"
             android:textColor="#CC424242"
             android:textSize="@dimen/_9ssp"
             app:layout_constraintLeft_toRightOf="@id/imagenearlogo"
@@ -111,7 +127,6 @@
             android:layout_marginLeft="@dimen/_5sdp"
             android:layout_marginTop="@dimen/_3sdp"
             android:fontFamily="@font/normal_text"
-            android:text="5000 - 10000"
             android:textColor="#CC424242"
             android:singleLine="true"
             android:textSize="@dimen/_9ssp"
@@ -128,7 +143,7 @@
             android:layout_marginTop="@dimen/_7sdp"
             android:layout_marginBottom="@dimen/_8sdp"
             android:fontFamily="@font/normal_text"
-            android:text="View Details"
+            android:text="@string/view_details"
             android:textColor="#2196F3"
             android:textSize="@dimen/_10ssp"
             android:textStyle="bold"
@@ -138,15 +153,9 @@
 
 
         <TextView
-<<<<<<< Updated upstream:app/src/main/res/layout/applied_job_item.xml
-            android:id="@+id/jobStatus"
-            android:layout_width="@dimen/_70sdp"
-=======
             android:id="@+id/jobType"
-            android:layout_width="wrap_content"
->>>>>>> Stashed changes:app/src/main/res/layout/item_applied_job.xml
+            android:layout_width="@dimen/_70sdp"
             android:layout_height="wrap_content"
-            android:maxWidth="@dimen/_120sdp"
             android:layout_marginRight="@dimen/_14sdp"
             android:layout_marginBottom="@dimen/_6sdp"
             android:fontFamily="@font/normal_text"
@@ -154,13 +163,9 @@
             android:paddingTop="@dimen/_3sdp"
             android:paddingRight="@dimen/_7sdp"
             android:paddingBottom="@dimen/_3sdp"
-            android:text="In Progress"
-            android:background="@drawable/btdark_blue_bg"
             android:textAlignment="center"
-            android:textColor="@color/white"
             android:textSize="@dimen/_10ssp"
             android:textStyle="bold"
-            android:text="Work Form Home"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvSalary" />

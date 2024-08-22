@@ -1,7 +1,6 @@
 package com.staffrakho.fragment.jobScreen
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +13,7 @@ import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.adapter.JobsListAdapter
 import com.staffrakho.dataModel.AppliedJobDataModel
+import com.staffrakho.dataModel.JobList
 import com.staffrakho.databinding.FragmentSearchJobBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
@@ -28,17 +28,21 @@ class SearchJobFragment : BaseFragment() {
     lateinit var binding: FragmentSearchJobBinding
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
-
     private var categoryId: String = ""
     private var subCategoryId: String = ""
     private var jobType: String = ""
     private var stateId: String = ""
     private var cityId: String = ""
+    private var jobList = ArrayList<JobList>()
+    private lateinit var jobAdapter: JobsListAdapter
+    private var isLoading = false
+    private var currentPage = 1
+    private var totPage = 1
 
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = FragmentSearchJobBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -63,21 +67,81 @@ class SearchJobFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
 
-        categoryId = requireArguments().getString(AppConstant.CATEGORY_ID).toString()
-        subCategoryId = requireArguments().getString(AppConstant.SUB_CATEGORY_ID).toString()
-        jobType = requireArguments().getString(AppConstant.JOB_TYPE).toString()
-        stateId = requireArguments().getString(AppConstant.STATE_ID).toString()
-        cityId = requireArguments().getString(AppConstant.CITY_ID).toString()
+        categoryId = if (requireArguments().getString(AppConstant.CATEGORY_ID) != null) {
+            requireArguments().getString(AppConstant.CATEGORY_ID)!!
+        } else {
+            ""
+        }
 
-        binding.btFilter.setOnClickListener() {
+        subCategoryId = if (requireArguments().getString(AppConstant.SUB_CATEGORY_ID) != null) {
+            requireArguments().getString(AppConstant.SUB_CATEGORY_ID)!!
+        } else {
+            ""
+        }
+
+        jobType = if (requireArguments().getString(AppConstant.JOB_TYPE) != null) {
+            requireArguments().getString(AppConstant.JOB_TYPE)!!
+        } else {
+            ""
+        }
+
+        stateId = if (requireArguments().getString(AppConstant.STATE_ID) != null) {
+            requireArguments().getString(AppConstant.STATE_ID)!!
+        } else {
+            ""
+        }
+        cityId = if (requireArguments().getString(AppConstant.CITY_ID) != null) {
+            requireArguments().getString(AppConstant.CITY_ID)!!
+        } else {
+            ""
+        }
+
+
+        binding.btFindEmployee.setOnClickListener {
             val bottomSheetFragment = BottomSheetJobFilterDialog()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
-        findMoreJobs()
+        binding.btBack.setOnClickListener {
+            findNavController().navigate(R.id.openHomeScreen)
+        }
+
+        jobAdapter = JobsListAdapter(jobList, requireContext(), AppConstant.HOME_SCREEN)
+        binding.searchJobJobRecycleView.adapter = jobAdapter
+        val layoutManager = LinearLayoutManager(requireContext())
+        binding.searchJobJobRecycleView.layoutManager = layoutManager
+
+        binding.searchJobJobRecycleView.setOnScrollChangeListener { _, _, _, _, _ ->
+            val visibleItemCount = layoutManager.childCount
+            val totalItemCount = layoutManager.itemCount
+            val pastVisibleItems = layoutManager.findFirstVisibleItemPosition()
+
+            if (!isNetworkAvailable()) {
+                alertErrorDialog(getString(R.string.no_internet))
+            }else{
+                if (!isLoading) {
+                    if ((visibleItemCount + pastVisibleItems) >= totalItemCount) {
+                        if (totPage  > currentPage){
+                            isLoading = true
+                            currentPage++
+                            findMoreJobs()
+                        }
+                    }
+                }
+            }
+
+        }
+
+
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            findMoreJobs()
+        }
+
     }
 
-
+    // This Function is used for get Searchable Jobs
     private fun findMoreJobs() {
         lifecycleScope.launch {
 
@@ -90,25 +154,36 @@ class SearchJobFragment : BaseFragment() {
                 jobType,
                 stateId,
                 cityId,
+                currentPage.toString(),
             ).observe(viewLifecycleOwner) { jsonObject ->
                 binding.tvProgressBar.visibility = View.GONE
-
+                isLoading = false
                 val jsonObjectData = checkResponse(jsonObject)
 
                 if (jsonObjectData != null) {
                     try {
 
-                        val jobList =
-                            Gson().fromJson(jsonObjectData, AppliedJobDataModel::class.java)
+                        val list = Gson().fromJson(jsonObjectData, AppliedJobDataModel::class.java)
 
-                        binding.searchJobJobRecycleView.adapter =
-                            JobsListAdapter(jobList.data, requireContext(), AppConstant.HOME_SCREEN)
-                        binding.searchJobJobRecycleView.layoutManager =
-                            LinearLayoutManager(requireContext())
+                        if (list.data.isEmpty()){
+                            binding.noRecordDataBox.visibility = View.VISIBLE
+                        }else{
+                            binding.noRecordDataBox.visibility = View.GONE
+
+                        }
+
+                        jobAdapter.addItems(list.data)
+
+
+                        if (list.pagination != null){
+                            totPage = list.pagination.total_pages
+                        }
 
                     } catch (e: Exception) {
                         alertErrorDialog(e.message.toString())
                     }
+                }else{
+                    binding.noRecordDataBox.visibility = View.VISIBLE
                 }
 
             }

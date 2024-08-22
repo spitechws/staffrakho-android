@@ -19,17 +19,10 @@
             android:id="@+id/openSearchJobScreen"
             app:destination="@id/searchJobScreen" />
 
-<<<<<<< Updated upstream
-=======
         <action
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
 
-        <action
-            android:id="@+id/openAppliedJobScreen"
-            app:destination="@id/appliedJobScreen" />
-
->>>>>>> Stashed changes
     </fragment>
 
 
@@ -72,10 +65,14 @@
             app:destination="@id/HomeScreen" />
 
         <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+        <action
             android:id="@+id/openCMSScreen"
             app:destination="@id/CMSScreen" />
 
-         <action
+        <action
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
 
@@ -123,7 +120,7 @@
 
     <fragment
         android:id="@+id/profileScreen"
-        android:name="com.staffrakho.fragment.commonScreen.ProfileFragment"
+        android:name="com.staffrakho.fragment.jobScreen.ProfileJobSeekerFragment"
         android:label="Profile  Screen"
         tools:layout="@layout/fragment_profile">
         <action
@@ -132,7 +129,13 @@
         <action
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
+        <action
+            android:id="@+id/openPDFScreen"
+            app:destination="@id/PDFScreen" />
 
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/HomeScreen" />
 
 
     </fragment>
@@ -140,11 +143,23 @@
     <fragment
         android:id="@+id/CMSScreen"
         android:name="com.staffrakho.fragment.commonScreen.CMSFragment"
-        android:label="About Us Screen"
-        tools:layout="@layout/fragment_c_m_s">
+        android:label="CMS Screen"
+        tools:layout="@layout/fragment_cms">
         <action
             android:id="@+id/openMenuScreen"
             app:destination="@id/menuScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/PDFScreen"
+        android:name="com.staffrakho.fragment.commonScreen.PdfViewerFragment"
+        android:label="PDF Screen"
+        tools:layout="@layout/fragment_pdf_viewer">
+
+        <action
+            android:id="@+id/openProfileScreen"
+            app:destination="@id/profileScreen" />
 
     </fragment>
 

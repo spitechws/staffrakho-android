@@ -2,8 +2,12 @@ package com.staffrakho.fragment.bottomSheetFilter
 
 import android.annotation.SuppressLint
 import android.app.Dialog
+import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -41,8 +45,6 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
-
-
     private var categoryId: String = ""
     private var subCategoryId: String = ""
     private var jobType: String = ""
@@ -74,7 +76,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = BottomSheetFilterBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -90,16 +92,20 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
-
+       
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
 
-        getStateList()
-        getCategoryList()
-        getAllFilterList()
-    }
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getStateList()
+            getCategoryList()
+            getAllFilterList()
+        }
 
+    }
 
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -110,7 +116,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                 dismiss()
                 val bundle = Bundle()
                 bundle.putString(AppConstant.CATEGORY_ID, categoryId)
-                bundle.putString(AppConstant.CITY_ID,cityId)
+                bundle.putString(AppConstant.CITY_ID, cityId)
                 bundle.putString(AppConstant.STATE_ID, stateId)
                 bundle.putString(AppConstant.JOB_TYPE, jobType)
                 bundle.putString(AppConstant.SUB_CATEGORY_ID, subCategoryId)
@@ -128,6 +134,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
+    // This Function is used for get all filter list form database
     private fun getAllFilterList() {
         lifecycleScope.launch {
 
@@ -139,13 +146,10 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                             val allFilterList =
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
-                            // Set Profile Type
-                            if (allFilterList.data.jobType.isNotEmpty()) {
-                                jobType = allFilterList.data.jobType[0].id
-                            }
 
-                            val relationsName =
-                                allFilterList.data.jobType.map { it.name.toString() }
+                            val relationsName = mutableListOf("Select")
+                            relationsName.addAll(allFilterList.data.jobType.map { it.name.toString() })
+
                             val relationsAdapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -159,9 +163,13 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        jobType = allFilterList.data.jobType[position].id
+                                        jobType = if (position > 0) {
+                                            allFilterList.data.jobType[position-1].id
+                                        } else {
+                                            ""
+                                        }
 
                                     }
 
@@ -179,7 +187,8 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
         }
 
     }
-    
+
+    // This Function is used for get category list form database
     private fun getCategoryList() {
         lifecycleScope.launch {
 
@@ -192,12 +201,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                             val categoryList =
                                 Gson().fromJson(jsonObjectData, CategoryList::class.java)
 
-                            if (categoryList.data.isNotEmpty()) {
-                                categoryId = categoryList.data[0].id
 
-                            }
-
-                            val categoryName = categoryList.data.map { it.name }
+                            val categoryName = mutableListOf("Select")
+                            categoryName.addAll(categoryList.data.map { it.name })
 
                             val adapter = ArrayAdapter(
                                 requireContext(),
@@ -213,10 +219,14 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        categoryId = categoryList.data[position].id
-                                        getSubCategoryList(categoryList.data[position].id)
+                                        if (position > 0) {
+                                            categoryId = categoryList.data[position-1].id
+                                            getSubCategoryList(categoryList.data[position-1].id)
+                                        } else {
+                                            categoryId = ""
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -234,6 +244,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
+    // This Function is used for get sub category list form database
     private fun getSubCategoryList(stateId: String) {
         lifecycleScope.launch {
 
@@ -248,11 +259,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                             val subCategoryList =
                                 Gson().fromJson(jsonObjectData, SubCategoryList::class.java)
 
-                            if (subCategoryList.data.isNotEmpty()) {
-                                subCategoryId = subCategoryList.data[0].id
-                            }
 
-                            val subCategoryName = subCategoryList.data.map { it.name }
+                            val subCategoryName = mutableListOf("Select")
+                            subCategoryName.addAll(subCategoryList.data.map { it.name })
                             val adapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -268,9 +277,14 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        subCategoryId = subCategoryList.data[position].id
+                                        subCategoryId = if (position > 0) {
+                                            subCategoryList.data[position-1].id
+                                        }else{
+                                            ""
+                                        }
+
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -288,6 +302,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
+    // This Function is used for get state list form database
     private fun getStateList() {
         lifecycleScope.launch {
 
@@ -299,12 +314,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
                             val stateList = Gson().fromJson(jsonObjectData, StateList::class.java)
 
-                            if (stateList.data.isNotEmpty()) {
-                                stateId = stateList.data[0].id
 
-                            }
-
-                            val stateNames = stateList.data.map { it.state_name.toString() }
+                            val stateNames = mutableListOf("select")
+                            stateNames.addAll(stateList.data.map { it.state_name.toString() })
 
                             val adapter = ArrayAdapter(
                                 requireContext(),
@@ -320,10 +332,14 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        stateId = stateList.data[position].id
-                                        getCityList(stateId)
+                                        if (position > 0) {
+                                            stateId = stateList.data[position-1].id
+                                            getCityList(stateId)
+                                        } else {
+                                            stateId = ""
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -339,6 +355,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
+    // This Function is used for get city list form database
     private fun getCityList(stateId: String) {
         lifecycleScope.launch {
 
@@ -352,11 +369,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
                             val cityList = Gson().fromJson(jsonObjectData, CityList::class.java)
 
-                            if (cityList.data.isNotEmpty()) {
-                                cityId = cityList.data[0].id
-                            }
 
-                            val cityNames = cityList.data.map { it.city_name.toString() }
+                            val cityNames = mutableListOf("Select")
+                            cityNames.addAll(cityList.data.map { it.city_name.toString() })
                             val adapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -372,9 +387,13 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         parent: AdapterView<*>,
                                         view: View?,
                                         position: Int,
-                                        id: Long
+                                        id: Long,
                                     ) {
-                                        cityId = cityList.data[position].id
+                                        cityId = if (position > 0) {
+                                            cityList.data[position-1].id
+                                        } else {
+                                            ""
+                                        }
                                     }
 
                                     override fun onNothingSelected(parent: AdapterView<*>) {
@@ -390,15 +409,42 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
     }
 
-    fun alertErrorDialog(msg: String?) {
-        val alertErrorDialog = Dialog(requireActivity())
+    // This Function is used for check response of api
+    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
+
+        if (!jsonObject.isIsError) {
+            if (jsonObject.response != null) {
+                try {
+                    val jsonObjectData: JsonObject = jsonObject.response!!
+                    val status = jsonObjectData["success"].asBoolean
+
+                    if (status){
+                        return jsonObjectData
+                    }else{
+                        alertErrorDialog(jsonObjectData["message"].asString)
+                    }
+
+                }catch (e:Exception){
+                    alertErrorDialog("Exception : $e")
+                }
+
+            }
+        } else {
+            alertErrorDialog(jsonObject.message)
+        }
+        return null
+    }
+
+    // This Function is used for open alert error dialog
+    fun  alertErrorDialog(msg:String?){
+        val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message", msg.toString())
+        Log.e("Error Message",msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
@@ -406,9 +452,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text = msg
+        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text=msg
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -418,29 +464,33 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
         alertErrorDialog.show()
     }
 
-    private fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
-
-        if (!jsonObject.isIsError) {
-            if (jsonObject.response != null) {
-                try {
-                    val jsonObjectData: JsonObject = jsonObject.response!!
-                    val status = jsonObjectData["success"].asBoolean
-
-                    if (status) {
-                        return jsonObjectData
-                    } else {
-                        alertErrorDialog(jsonObjectData["message"].asString)
+    fun isNetworkAvailable(): Boolean {
+        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val capabilities =
+                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
+            if (capabilities != null) {
+                when {
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
+                        return true
                     }
 
-                } catch (e: Exception) {
-                    alertErrorDialog(e.toString())
-                }
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
+                        return true
+                    }
 
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
+                        return true
+                    }
+                }
             }
         } else {
-            alertErrorDialog(jsonObject.message)
+            val activeNetworkInfo = connectivityManager.activeNetworkInfo
+            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
+                return true
+            }
         }
-        return null
+        return false
     }
 
 }

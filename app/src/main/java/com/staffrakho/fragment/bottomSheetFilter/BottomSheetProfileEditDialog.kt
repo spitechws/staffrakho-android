@@ -4,8 +4,12 @@ package com.staffrakho.fragment.bottomSheetFilter
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
 import android.app.Dialog
+import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -16,6 +20,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.FrameLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -37,18 +42,31 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickListener {
+class BottomSheetProfileEditDialog(
+    private val dob: String,
+    val gender: String,
+    private val skill: String,
+    private val transportFacility: String,
+    private val physicalFit: String,
+    private val disability: String,
+    private val profileType: String,
+    private val about: String,
+    private val state: String,
+    private val city: String,
+    private val address: String,
+    private val zip: String,
+) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetProfileEditBinding
-
     lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
-    var selectedTransportId: String = "1"
-    var selectedGenderId: String = "male"
-    var profileTypeId: String = "1"
-    var physicalFitId: String = "1"
-    var selectedStateId: String = "1"
-    var selectCityId: String = "1"
+    var selectedTransportId: String? = null
+    var selectedGenderId: String? = null
+    var profileTypeId: String? = null
+    var physicalFitId: String? = null
+    var selectedStateId: String? = null
+    var selectCityId: String? = null
+    var selectedDebilityId: String? = null
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -74,7 +92,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = BottomSheetProfileEditBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -96,17 +114,79 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
 
-        getAllFilterList()
-        getStateList()
+        binding.tvDate.text = dob
+        binding.etSkill.setText(skill)
+        binding.etBio.setText(about)
+        binding.etAddress.setText(address)
+        binding.etZip.setText(zip)
+
+        val disabilityList = ArrayList<String>()
+        disabilityList.add("Select")
+        disabilityList.add("Yes")
+        disabilityList.add("No")
+
+        val disabilityListAdapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            disabilityList
+        )
+        disabilityListAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerDisability.adapter = disabilityListAdapter
+        binding.spinnerDisability.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(
+                    parent: AdapterView<*>,
+                    view: View?,
+                    position: Int,
+                    id: Long,
+                ) {
+                    selectedDebilityId = if (position > 0) {
+                        disabilityList[position]
+                    } else {
+                        null
+                    }
+
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>) {
+                    // Do nothing
+                }
+            }
+
+        if (disability != "") {
+            val defaultIndex = disabilityList.indexOf(disability)
+            if (defaultIndex != -1) {
+                binding.spinnerDisability.setSelection(defaultIndex)
+                selectedDebilityId = if (defaultIndex > 0) {
+                    disabilityList[defaultIndex]
+                } else {
+                    null
+                }
+            }
+        }
+
+
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getAllFilterList()
+            getStateList()
+        }
+
 
     }
-
 
     @SuppressLint("UseRequireInsteadOfGet")
     override fun onClick(view: View?) {
         when (view!!.id) {
             R.id.btnApplyFilter -> {
-                updateProfile()
+                if (checkValidation()) {
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    }else{
+                        updateProfile()
+                    }
+                }
             }
 
             R.id.btCloseFilter -> {
@@ -126,6 +206,53 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
     }
 
+    // This Function is used for check validation in all field
+    private fun checkValidation(): Boolean {
+        if (binding.tvDate.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_date_of_birth))
+            return false
+        } else if (selectedGenderId == null) {
+            alertErrorDialog(getString(R.string.select_gender))
+            return false
+        } else if (selectedStateId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_state))
+            return false
+        } else if (selectCityId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_city))
+            return false
+        } else if (binding.etAddress.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_address))
+            return false
+        } else if (binding.etZip.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.please_fill_the_zip_code))
+            return false
+        } else if (binding.etSkill.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_skills))
+            return false
+        } else if (selectedTransportId == null) {
+            alertErrorDialog(getString(R.string.please_select_transport_facility))
+            return false
+        } else if (physicalFitId == null) {
+            alertErrorDialog(getString(R.string.select_the_physically_fit))
+            return false
+        } else   if (selectedDebilityId == null) {
+            alertErrorDialog(getString(R.string.select_the_disability))
+            return false
+        } else  if (profileTypeId  == null) {
+            alertErrorDialog(getString(R.string.select_the_profile_type))
+            return false
+        } else  if (binding.etBio.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_bio))
+            return false
+        } else {
+            return true
+        }
+
+
+
+    }
+
+    // This Function is used for update user profile
     private fun updateProfile() {
 
         lifecycleScope.launch {
@@ -133,23 +260,23 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
             jobSeekerViewModel.editProfile(
                 sessionManager.getBearerToken(),
                 binding.tvDate.text.toString(),
-                selectedGenderId.toString(),
-                selectedStateId.toString(),
-                selectCityId.toString(),
+                selectedGenderId,
+                selectedStateId,
+                selectCityId,
                 binding.etAddress.text.toString(),
                 binding.etZip.text.toString(),
                 binding.etSkill.text.toString(),
-                selectedTransportId.toString(),
-                physicalFitId.toString(),
-                binding.etDisability.text.toString(),
-                profileTypeId.toString(),
+                selectedTransportId,
+                physicalFitId,
+                selectedDebilityId,
+                profileTypeId,
                 binding.etBio.text.toString()
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
-                            alertErrorDialog(jsonObjectData["message"].asString)
+                            Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
                             dismiss()
                             findNavController().navigate(R.id.openProfileScreen)
                         } catch (e: Exception) {
@@ -161,6 +288,338 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
 
     }
 
+    // This Function is used for get all filter list from database
+    private fun getAllFilterList() {
+        lifecycleScope.launch {
+            jobSeekerViewModel.getAllFilterList(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            val allFilterList =
+                                Gson().fromJson(jsonObjectData, AllFilterList::class.java)
+
+                            // Set Genders
+                            val genderNames = mutableListOf("Select")
+                            genderNames.addAll(allFilterList.data.gender.map { it.name.toString() })
+                            val adapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                genderNames
+                            )
+                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerGender.adapter = adapter
+                            binding.spinnerGender.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        selectedGenderId = if (position > 0) {
+                                            allFilterList.data.gender[position - 1].id
+                                        } else {
+                                            null
+                                        }
+
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+
+                            if (gender != "") {
+                                val defaultIndex = genderNames.indexOf(gender)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerGender.setSelection(defaultIndex)
+                                    selectedGenderId = if (defaultIndex > 0) {
+                                        allFilterList.data.gender[defaultIndex - 1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
+
+                            // Set Transport
+                            val transportName = mutableListOf("Select")
+                            transportName.addAll(allFilterList.data.transportFacility.map { it.name.toString() })
+                            val transportAdapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                transportName
+                            )
+                            transportAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerTransportFacility.adapter = transportAdapter
+                            binding.spinnerTransportFacility.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        selectedTransportId = if (position > 0) {
+                                            allFilterList.data.transportFacility[position - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+
+                            if (transportFacility != "") {
+                                val defaultIndex = transportName.indexOf(transportFacility)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerTransportFacility.setSelection(defaultIndex)
+                                    selectedTransportId = if (defaultIndex > 0) {
+                                        allFilterList.data.transportFacility[defaultIndex - 1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
+
+                            // Set Physically Fit
+                            val physicalFitName = mutableListOf("Select")
+                            physicalFitName.addAll(allFilterList.data.physicalFit.map { it.name.toString() })
+                            val physicalFitAdapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                physicalFitName
+                            )
+                            physicalFitAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerPhysicallyFit.adapter = physicalFitAdapter
+                            binding.spinnerPhysicallyFit.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        physicalFitId = if (position > 0) {
+                                            allFilterList.data.physicalFit[position - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+
+                            if (physicalFit != "") {
+                                val defaultIndex = physicalFitName.indexOf(physicalFit)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerPhysicallyFit.setSelection(defaultIndex)
+                                    physicalFitId = if (defaultIndex > 0) {
+                                        allFilterList.data.physicalFit[defaultIndex - 1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
+
+                            // Set Profile Type
+                            val profileTypeName = mutableListOf("Select")
+                            profileTypeName.addAll(allFilterList.data.profileType.map { it.name.toString() })
+                            val profileTypeAdapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                profileTypeName
+                            )
+                            profileTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerProfileType.adapter = profileTypeAdapter
+                            binding.spinnerProfileType.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        profileTypeId = if (position > 0) {
+                                            allFilterList.data.profileType[position - 1].id
+                                        } else {
+                                            null
+                                        }
+
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+
+                            if (profileType != "") {
+                                val defaultIndex = profileTypeName.indexOf(profileType)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerProfileType.setSelection(defaultIndex)
+                                    profileTypeId = if (defaultIndex > 0) {
+                                        allFilterList.data.profileType[defaultIndex - 1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+        }
+
+    }
+
+    // This Function is used for get state list from database
+    private fun getStateList() {
+        var start = 0
+        lifecycleScope.launch {
+
+            jobSeekerViewModel.getStateList(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+
+                            val stateList = Gson().fromJson(jsonObjectData, StateList::class.java)
+
+                            val stateNames = mutableListOf("Select")
+                            stateNames.addAll(stateList.data.map { it.state_name.toString() })
+
+                            val adapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                stateNames
+                            )
+                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerState.adapter = adapter
+
+                            binding.spinnerState.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        if (position > 0) {
+                                            selectedStateId = stateList.data[position - 1].id
+                                            if (start == 0) {
+                                                start = 1
+                                                getCityList(stateList.data[position - 1].id, 1)
+                                            } else {
+                                                getCityList(stateList.data[position - 1].id, 0)
+                                            }
+                                        } else {
+                                            selectedStateId = null
+                                        }
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+
+                            if (state != "") {
+                                val defaultIndex = stateNames.indexOf(state)
+                                if (defaultIndex != -1) {
+                                    binding.spinnerState.setSelection(defaultIndex)
+                                    selectedStateId = if (defaultIndex > 0) {
+                                        stateList.data[defaultIndex - 1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+        }
+
+    }
+
+    // This Function is used for get city list from database
+    private fun getCityList(stateId: String, start: Int) {
+        lifecycleScope.launch {
+
+            Log.e("State Id", stateId)
+
+            jobSeekerViewModel.getCityList(sessionManager.getBearerToken(), stateId)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+
+                            val cityList = Gson().fromJson(jsonObjectData, CityList::class.java)
+
+
+                            val cityNames = mutableListOf("Select")
+                            cityNames.addAll(cityList.data.map { it.city_name.toString() })
+                            val adapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                cityNames
+                            )
+
+                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerCity.adapter = adapter
+
+                            binding.spinnerCity.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        if (position > 0) {
+                                            selectCityId = cityList.data[position - 1].id
+                                        } else {
+                                            selectCityId != null
+                                        }
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+
+                            if (city != "" && start == 1) {
+                                Log.e("city", city)
+                                Log.e("Sub Category List", cityNames.toString())
+
+                                val defaultIndex = cityNames.indexOf(city)
+                                Log.e("Position", defaultIndex.toString())
+                                if (defaultIndex != -1) {
+                                    binding.spinnerCity.setSelection(defaultIndex)
+                                    selectCityId = if (defaultIndex > 0) {
+                                        cityList.data[defaultIndex - 1].id
+                                    } else {
+                                        null
+                                    }
+                                }
+                            }
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+        }
+
+    }
+
+    // This Function is used for open date picker dialog
     private fun openDatePicker(callback: (String) -> Unit) {
         val calendar = Calendar.getInstance()
         val year = calendar.get(Calendar.YEAR)
@@ -184,253 +643,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
         datePickerDialog.show()
     }
 
-    private fun getAllFilterList() {
-        lifecycleScope.launch {
-
-            jobSeekerViewModel.getAllFilterList(sessionManager.getBearerToken())
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-                            val allFilterList =
-                                Gson().fromJson(jsonObjectData, AllFilterList::class.java)
-
-                            // Set Genders
-                            if (allFilterList.data.gender.isNotEmpty()) {
-                                selectedGenderId = allFilterList.data.gender[0].id
-                            }
-                            val genderNames = allFilterList.data.gender.map { it.name.toString() }
-                            val adapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                genderNames
-                            )
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerGender.adapter = adapter
-                            binding.spinnerGender.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long
-                                    ) {
-                                        selectedGenderId = allFilterList.data.gender[position].id
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-
-                            // Set Transport
-                            if (allFilterList.data.transportFacility.isNotEmpty()) {
-                                selectedGenderId = allFilterList.data.transportFacility[0].id
-                            }
-                            val transportName =
-                                allFilterList.data.transportFacility.map { it.name.toString() }
-                            val transportAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                transportName
-                            )
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerTransportFacility.adapter = transportAdapter
-                            binding.spinnerTransportFacility.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long
-                                    ) {
-                                        selectedTransportId =
-                                            allFilterList.data.transportFacility[position].id
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-                            // Set Physically Fit
-                            if (allFilterList.data.physicalFit.isNotEmpty()) {
-                                physicalFitId = allFilterList.data.physicalFit[0].id
-                            }
-                            val physicalFitName =
-                                allFilterList.data.physicalFit.map { it.name.toString() }
-                            val physicalFitAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                physicalFitName
-                            )
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerPhysicallyFit.adapter = physicalFitAdapter
-                            binding.spinnerPhysicallyFit.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long
-                                    ) {
-                                        physicalFitId =
-                                            allFilterList.data.physicalFit[position].id
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-
-                            // Set Profile Type
-                            if (allFilterList.data.profileType.isNotEmpty()) {
-                                profileTypeId = allFilterList.data.profileType[0].id
-                            }
-                            val profileTypeName =
-                                allFilterList.data.profileType.map { it.name.toString() }
-                            val profileTypeAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                profileTypeName
-                            )
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerProfileType.adapter = profileTypeAdapter
-                            binding.spinnerProfileType.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long
-                                    ) {
-                                        profileTypeId =
-                                            allFilterList.data.profileType[position].id
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-        }
-
-    }
-
-    private fun getStateList() {
-        lifecycleScope.launch {
-
-            jobSeekerViewModel.getStateList(sessionManager.getBearerToken())
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-
-                            val stateList = Gson().fromJson(jsonObjectData, StateList::class.java)
-
-                            if (stateList.data.isNotEmpty()) {
-                                selectedStateId = stateList.data[0].id
-
-                            }
-
-                            val stateNames = stateList.data.map { it.state_name.toString() }
-
-                            val adapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                stateNames
-                            )
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerState.adapter = adapter
-
-                            binding.spinnerState.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long
-                                    ) {
-                                        selectedStateId = stateList.data[position].id
-                                        getCityList(selectedStateId)
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-        }
-
-    }
-
-    private fun getCityList(stateId: String) {
-        lifecycleScope.launch {
-
-            Log.e("State Id", stateId)
-
-            jobSeekerViewModel.getCityList(sessionManager.getBearerToken(), stateId)
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-
-                            val cityList = Gson().fromJson(jsonObjectData, CityList::class.java)
-
-                            if (cityList.data.isNotEmpty()) {
-                                selectCityId = cityList.data[0].id
-                            }
-
-                            val cityNames = cityList.data.map { it.city_name.toString() }
-                            val adapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                cityNames
-                            )
-
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerCity.adapter = adapter
-
-                            binding.spinnerCity.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long
-                                    ) {
-                                        selectCityId = cityList.data[position].id
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-        }
-
-    }
-
+    // This Function is used for open alert error dialog
     fun alertErrorDialog(msg: String?) {
         val alertErrorDialog = Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
@@ -459,8 +672,8 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
         alertErrorDialog.show()
     }
 
-    private fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
-
+    // This Function is used for check response of api
+    fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
                 try {
@@ -474,7 +687,7 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
                     }
 
                 } catch (e: Exception) {
-                    alertErrorDialog(e.toString())
+                    alertErrorDialog("Exception : $e")
                 }
 
             }
@@ -482,6 +695,34 @@ class BottomSheetProfileEditDialog : BottomSheetDialogFragment(), View.OnClickLi
             alertErrorDialog(jsonObject.message)
         }
         return null
+    }
+    fun isNetworkAvailable(): Boolean {
+        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val capabilities =
+                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
+            if (capabilities != null) {
+                when {
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
+                        return true
+                    }
+
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
+                        return true
+                    }
+
+                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
+                        return true
+                    }
+                }
+            }
+        } else {
+            val activeNetworkInfo = connectivityManager.activeNetworkInfo
+            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
+                return true
+            }
+        }
+        return false
     }
 
 }

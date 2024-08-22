@@ -93,5 +93,7 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.play.services.auth)
     implementation (libs.firebase.messaging.ktx)
+    implementation (libs.android.pdf.viewer)
+
 
 }

@@ -3,8 +3,7 @@ package com.staffrakho.dataModel
 data class PopularCategoryDataModel(
     val success: Boolean,
     val message: String,
-    val data: ArrayList<PopularCategoryList>
-
+    val data: ArrayList<PopularCategoryList>,
 )
 
 data class PopularCategoryList(

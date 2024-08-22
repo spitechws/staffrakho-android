@@ -1,12 +1,10 @@
 package com.staffrakho.utility
 
-<<<<<<< Updated upstream
-import android.app.Activity
-=======
-import android.annotation.SuppressLint
->>>>>>> Stashed changes
 import android.app.DatePickerDialog
 import android.app.Dialog
+import android.app.TimePickerDialog
+import android.app.TimePickerDialog.OnTimeSetListener
+import android.content.res.Configuration
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -15,12 +13,10 @@ import android.graphics.drawable.ColorDrawable
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
-import android.text.Html
 import android.util.Log
 import android.view.WindowManager
 import android.widget.TextView
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import android.widget.TimePicker
 import androidx.fragment.app.Fragment
 import com.google.gson.JsonObject
 import com.staffrakho.R
@@ -30,11 +26,12 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
+
 open class BaseFragment : Fragment() {
 
 
-    fun sessionEndDialog(msg: String?) {
-        val sessionEndDialog = Dialog(requireActivity())
+    fun  sessionEndDialog(msg:String?){
+        val sessionEndDialog= Dialog(requireActivity())
         sessionEndDialog.setCancelable(false)
         sessionEndDialog.setContentView(R.layout.alertbox_error)
         val layoutParams = WindowManager.LayoutParams()
@@ -46,9 +43,9 @@ open class BaseFragment : Fragment() {
         )
 
         sessionEndDialog.window!!.attributes = layoutParams
-        val tvTitle: TextView = sessionEndDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView = sessionEndDialog.findViewById(R.id.btn_ok)
-        tvTitle.text = msg
+        val tvTitle: TextView =sessionEndDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView =sessionEndDialog.findViewById(R.id.btn_ok)
+        tvTitle.text=msg
 
         btnOk.setOnClickListener {
             logOutAccount()
@@ -59,8 +56,7 @@ open class BaseFragment : Fragment() {
     }
 
     fun isNetworkAvailable(): Boolean {
-        val connectivityManager =
-            requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val capabilities =
                 connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
@@ -88,15 +84,15 @@ open class BaseFragment : Fragment() {
         return false
     }
 
-    fun alertErrorDialog(msg: String?) {
-        val alertErrorDialog = Dialog(requireActivity())
+    fun  alertErrorDialog(msg:String?){
+        val alertErrorDialog= Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message", msg.toString())
+        Log.e("Error Message",msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
@@ -104,9 +100,9 @@ open class BaseFragment : Fragment() {
 
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text = msg
+        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text=msg
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -116,19 +112,18 @@ open class BaseFragment : Fragment() {
         alertErrorDialog.show()
     }
 
-    fun logOutAccount() {
-        val sharedPreferences: SharedPreferences =
-            requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
+    fun logOutAccount(){
+        val sharedPreferences: SharedPreferences = requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
         val editor: SharedPreferences.Editor = sharedPreferences.edit()
 
         editor.clear()
         editor.apply()
-        val intent = Intent(requireActivity(), IdentityActivity::class.java)
+        val intent = Intent(requireActivity() , IdentityActivity::class.java)
         startActivity(intent)
         requireActivity().finish()
     }
 
-    fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
+    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
@@ -136,19 +131,14 @@ open class BaseFragment : Fragment() {
                     val jsonObjectData: JsonObject = jsonObject.response!!
                     val status = jsonObjectData["success"].asBoolean
 
-                    if (status) {
+                    if (status){
                         return jsonObjectData
-                    } else {
+                    }else{
                         alertErrorDialog(jsonObjectData["message"].asString)
                     }
 
-<<<<<<< Updated upstream
                 }catch (e:Exception){
-                    alertErrorDialog(e.toString())
-=======
-                } catch (e: Exception) {
                     alertErrorDialog("Exception : $e")
->>>>>>> Stashed changes
                 }
 
             }
@@ -181,26 +171,12 @@ open class BaseFragment : Fragment() {
         datePickerDialog.show()
     }
 
-<<<<<<< Updated upstream
-=======
     fun setLocale(languageCode: String) {
         val locale = Locale(languageCode)
         Locale.setDefault(locale)
         val config = Configuration()
         config.setLocale(locale)
-        requireActivity().resources.updateConfiguration(
-            config,
-            requireActivity().resources.displayMetrics
-        )
+        requireActivity().resources.updateConfiguration(config, requireActivity().resources.displayMetrics)
     }
 
-    @SuppressLint("ObsoleteSdkInt")
-    fun htmlToPlainText(html: String): String {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString()
-        } else {
-            Html.fromHtml(html).toString()
-        }
-    }
->>>>>>> Stashed changes
-}
+  }

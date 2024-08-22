@@ -13,7 +13,7 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.dataModel.CMSDataModel
-import com.staffrakho.databinding.FragmentCMSBinding
+import com.staffrakho.databinding.FragmentCmsBinding
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 class CMSFragment : BaseFragment() {
 
 
-    lateinit var binding: FragmentCMSBinding
+    lateinit var binding: FragmentCmsBinding
     lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
 
@@ -33,7 +33,7 @@ class CMSFragment : BaseFragment() {
         savedInstanceState: Bundle?
     ): View {
         binding =
-            FragmentCMSBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
+            FragmentCmsBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
         return binding.root
     }
 
@@ -58,40 +58,48 @@ class CMSFragment : BaseFragment() {
 
 
         setScreen()
-        getCMS()
+
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getCMS()
+        }
+
     }
 
+    // This Function is used for set screen
     @SuppressLint("SetTextI18n")
     private fun setScreen() {
-        when (requireArguments().getString(AppConstant.SOURCE_FRAGMENT)) {
+        when (sessionManager.getSourceFragment()) {
 
             AppConstant.TERM_AND_CONDITION -> {
-                binding.tvPageTitle.text = "Term And Condition"
+                binding.tvPageTitle.text = getString(R.string.term_and_condition)
                 binding.tvImage.visibility = View.VISIBLE
             }
 
             AppConstant.PRIVACY_AND_POLICY -> {
-                binding.tvPageTitle.text = "Privacy And Policy"
+                binding.tvPageTitle.text = getString(R.string.privacy_and_policy)
                 binding.tvImage.visibility = View.VISIBLE
             }
 
             AppConstant.ABOUT_US -> {
-                binding.tvPageTitle.text = "About"
+                binding.tvPageTitle.text = getString(R.string.about_us)
                 binding.tvImage.visibility = View.VISIBLE
             }
 
             AppConstant.CONTACT_US -> {
-                binding.tvPageTitle.text = "Contact Us"
+                binding.tvPageTitle.text = getString(R.string.contact_us)
                 binding.tvImage.visibility = View.GONE
             }
 
             else -> {
-                alertErrorDialog("Route Not Found")
+                alertErrorDialog(getString(R.string.route_not_found))
             }
 
         }
     }
 
+    // This Function is used for get CMS Data from database
     private fun getCMS() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -104,10 +112,11 @@ class CMSFragment : BaseFragment() {
 
                 val jsonObjectData = checkResponse(jsonObject)
                 if (jsonObjectData != null) {
+
                     try {
                         val cmsData = Gson().fromJson(jsonObjectData, CMSDataModel::class.java)
 
-                         when (requireArguments().getString(AppConstant.SOURCE_FRAGMENT)) {
+                         when (sessionManager.getSourceFragment()) {
 
                             AppConstant.TERM_AND_CONDITION -> {
                                 binding.tvHead.text = cmsData.data.terms_conditions.page_title
@@ -142,7 +151,7 @@ class CMSFragment : BaseFragment() {
                             }
 
                             else -> {
-                                alertErrorDialog("Route Not Found")
+                                alertErrorDialog(getString(R.string.route_not_found))
                             }
 
                         }

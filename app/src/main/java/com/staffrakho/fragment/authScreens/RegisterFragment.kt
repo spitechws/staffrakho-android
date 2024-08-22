@@ -28,9 +28,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import com.google.firebase.messaging.FirebaseMessaging
 import com.staffrakho.R
+import com.staffrakho.activity.EmployerActivity
 import com.staffrakho.activity.IdentityActivity
 import com.staffrakho.activity.JobActivity
 import com.staffrakho.databinding.FragmentRegisterBinding
@@ -45,7 +47,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentRegisterBinding
     private lateinit var sessionManager: SessionManager
-
     private lateinit var authViewModel: AuthViewModel
     private var confirmEye = false
     private var eye = false
@@ -53,7 +54,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = FragmentRegisterBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -71,9 +72,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    val intent = Intent(requireContext(), IdentityActivity::class.java)
-                    startActivity(intent)
-                    requireActivity().finish()
+                    findNavController().navigate(R.id.openSignInScreen)
                 }
             }
 
@@ -136,19 +135,38 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btBack -> {
-                val intent = Intent(requireContext(), IdentityActivity::class.java)
-                startActivity(intent)
-                requireActivity().finish()
+                findNavController().navigate(R.id.openSignInScreen)
             }
 
             R.id.btRegisterAccount -> {
-                if (checkValidation()) {
-                    signUpAccount()
+                if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
+                    if (checkValidation()) {
+                        signUpAccount()
+                    }
+                } else {
+                    if (checkValidationForEmployer()) {
+                        userRegisterSuccessFullAlertBox()
+                    }
                 }
             }
 
             R.id.btGmailLogin -> {
+                if (!isNetworkAvailable()) {
+                    alertErrorDialog(getString(R.string.no_internet))
+                }else{
+                    binding.tvProgressBar.visibility = View.VISIBLE
+                    val mGoogleSignInClient = GoogleSignIn.getClient(
+                        requireActivity(),
+                        GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                            .requestEmail()
+                            .build()
+                    )
 
+                    mGoogleSignInClient.signOut().addOnCompleteListener(requireActivity()) {
+                        val signInIntent: Intent = mGoogleSignInClient.signInIntent
+                        activityResultLauncher.launch(signInIntent)
+                    }
+                }
             }
 
             R.id.Eye -> {
@@ -183,12 +201,49 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             }
 
         }
+    }
+
+    // This function is use for check validation in all screen field of Employer
+    private fun checkValidationForEmployer(): Boolean {
+        if (binding.etName.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_name))
+            binding.etName.requestFocus()
+            return false
+        } else if (binding.etEmail.text.isNotEmpty() && !ValidationData.isEmail(binding.etEmail.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_email))
+            binding.etEmail.requestFocus()
+            return false
+        }else if (binding.etPhone.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_phone))
+            binding.etEmail.requestFocus()
+            return false
+        } else if (!ValidationData.isPhoneNumber(binding.etPhone.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_phone))
+            return false
+        } else if (binding.etCompnayName.text.toString().isEmpty()) {
+            alertErrorDialog("Please enter the company nae ")
+            return false
+        } else if (binding.etPassword.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_password))
+            binding.etPassword.requestFocus()
+            return false
+        } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
+            alertErrorDialog(getString(R.string.password_validation_text))
+            return false
+        } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
+            alertErrorDialog(getString(R.string.confirm_password_validation_text))
+            return false
+        } else if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+            return false
+        } else {
+            return true
+        }
 
     }
 
+    // This function is used for get otp for register and open verification screeen
     private fun signUpAccount() {
-
-
         val gender = if (binding.btMale.isChecked) {
             "male"
         } else {
@@ -217,7 +272,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                         val data = jsonObjectData["data"].asJsonObject
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
-                        Log.e("Token",sessionManager.getBearerToken())
+                        Log.e("Token", sessionManager.getBearerToken())
                         val intent = Intent(requireContext(), JobActivity::class.java)
                         startActivity(intent)
                         requireActivity().finish()
@@ -234,6 +289,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    // This function is used for register successFull Alert Box
     private fun userRegisterSuccessFullAlertBox() {
         val postDialog = Dialog(requireContext())
         postDialog.setContentView(R.layout.alert_dialog_successful_sign_up)
@@ -243,24 +299,52 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
         submit.setOnClickListener {
             postDialog.dismiss()
-            val intent = Intent(requireContext(), JobActivity::class.java)
-            startActivity(intent)
-            requireActivity().finish()
+            openHomeScreen()
         }
 
         postDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         postDialog.show()
     }
 
+    // This function is used for open Home Panel
+    private fun openHomeScreen() {
+        if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
+            val intent = Intent(requireContext(), JobActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
+        } else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON) {
+            val intent = Intent(requireContext(), EmployerActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
+        } else {
+            sessionEndDialog(getString(R.string.userType_not_found))
+        }
+    }
 
-
+    // This function is used for Set Screen
     private fun screenText() {
         when (sessionManager.getUserType()) {
             AppConstant.JOB_PERSON -> {
+                binding.genderLable.visibility = View.VISIBLE
+                binding.genderBox.visibility = View.VISIBLE
+                binding.dobLable.visibility = View.VISIBLE
+                binding.dobBox.visibility = View.VISIBLE
+                binding.tvCompanyHead.visibility = View.GONE
+                binding.companyBox.visibility = View.GONE
+                binding.tvGoogleLoginLine.visibility = View.GONE
+                binding.btGmailLogin.visibility = View.GONE
                 binding.tvPageDescription.text = getString(R.string.jobRegisterText)
             }
 
             AppConstant.BUSINESS_PERSON -> {
+                binding.genderLable.visibility = View.GONE
+                binding.genderBox.visibility = View.GONE
+                binding.dobLable.visibility = View.GONE
+                binding.dobBox.visibility = View.GONE
+                binding.tvCompanyHead.visibility = View.VISIBLE
+                binding.companyBox.visibility = View.VISIBLE
+                binding.tvGoogleLoginLine.visibility = View.GONE
+                binding.btGmailLogin.visibility = View.GONE
                 binding.tvPageDescription.text = getString(R.string.businessRegisterText)
             }
 
@@ -292,7 +376,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         }
 
 
-        val loginPageStartIndex = spannedString.toString().indexOf("Log in")
+        val loginPageStartIndex = spannedString.toString().indexOf(getString(R.string.login))
         val loginPageEndIndex = loginPageStartIndex + "Log in".length
 
 
@@ -308,21 +392,19 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         binding.btOpenLoginScreen.movementMethod = LinkMovementMethod.getInstance()
     }
 
+    // This function is use for check validation in all screen field for jobSkeer
     private fun checkValidation(): Boolean {
         if (binding.etName.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_name))
             binding.etName.requestFocus()
             return false
-        } else if (binding.etEmail.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_email))
-            binding.etEmail.requestFocus()
-            return false
-        } else if (!ValidationData.isEmail(binding.etEmail.text.toString())) {
+        } else if (binding.etEmail.text.isNotEmpty() && !ValidationData.isEmail(binding.etEmail.text.toString())) {
             alertErrorDialog(getString(R.string.fill_valid_email))
+            binding.etName.requestFocus()
             return false
         } else if (binding.etPhone.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_phone))
-            binding.etEmail.requestFocus()
+            binding.etPhone.requestFocus()
             return false
         } else if (!ValidationData.isPhoneNumber(binding.etPhone.text.toString())) {
             alertErrorDialog(getString(R.string.fill_valid_phone))
@@ -342,9 +424,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))
-            return false
-        } else if (!binding.checkbox.isChecked) {
-            alertErrorDialog(getString(R.string.accept_term_condition))
             return false
         } else if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
@@ -367,6 +446,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    // This function is used for social login
     private fun socialLogIn(name: String, email: String, token: String) {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE

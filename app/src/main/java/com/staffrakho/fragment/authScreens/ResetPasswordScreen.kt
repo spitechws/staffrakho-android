@@ -11,7 +11,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -29,7 +28,7 @@ class ResetPasswordScreen : BaseFragment()  , View.OnClickListener {
 
     private lateinit var binding : FragmentResetPasswordScreenBinding
     private lateinit var sessionManager: SessionManager
-    lateinit var authViewModel: AuthViewModel
+    private lateinit var authViewModel: AuthViewModel
     private var confirmEye = false
     private var eye = false
 
@@ -79,7 +78,9 @@ class ResetPasswordScreen : BaseFragment()  , View.OnClickListener {
                     alertErrorDialog(getString(R.string.password_validation_text))
                 } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
                     alertErrorDialog(getString(R.string.confirm_password_validation_text))
-                } else {
+                } else  if (!isNetworkAvailable()) {
+                    alertErrorDialog(getString(R.string.no_internet))
+                }else{
                     resetPassword()
                 }
 
