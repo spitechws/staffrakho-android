@@ -30,6 +30,15 @@ class AuthViewModel : ViewModel() {
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return authRepositoryImplement.register(name, email ,mobile , password,gender,dob)
     }
+    fun employerRegister(
+        name: String,
+        email: String,
+        mobile: String,
+        password: String,
+        cName: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return authRepositoryImplement.employerRegister(name, email ,mobile , password,cName)
+    }
 
 
     fun forgetPassword(

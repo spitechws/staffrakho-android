@@ -67,12 +67,12 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 val pdfUri: Uri? = data.data!!
                 Log.e("PDF", pdfUri.toString())
                 if (pdfUri != null) {
-                    val pdfFile = getFileFromUri(requireContext() , pdfUri)
-                    Log.e("Pdf File ",pdfFile!!.name.toString())
+                    val pdfFile = getFileFromUri(requireContext(), pdfUri)
+                    Log.e("Pdf File ", pdfFile!!.name.toString())
                     Log.e("Pdf File Path ", pdfFile.path.toString())
                     if (!isNetworkAvailable()) {
                         alertErrorDialog(getString(R.string.no_internet))
-                    }else{
+                    } else {
                         updateResume(pdfFile)
                     }
 
@@ -117,11 +117,11 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.HOME_SCREEN){
+                    if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.HOME_SCREEN) {
                         findNavController().navigate(R.id.openHomeScreen)
-                    }else  if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.MENU_SCREEN){
+                    } else if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.MENU_SCREEN) {
                         findNavController().navigate(R.id.openMenuScreen)
-                    }else{
+                    } else {
                         alertErrorDialog(getString(R.string.path_not_found))
                     }
                 }
@@ -153,11 +153,11 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         when (v!!.id) {
 
             R.id.btBack -> {
-                if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN){
+                if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
                     findNavController().navigate(R.id.openHomeScreen)
-                }else  if (sessionManager.getSourceFragment() == AppConstant.MENU_SCREEN){
+                } else if (sessionManager.getSourceFragment() == AppConstant.MENU_SCREEN) {
                     findNavController().navigate(R.id.openMenuScreen)
-                }else{
+                } else {
                     alertErrorDialog(getString(R.string.path_not_found))
                 }
             }
@@ -173,10 +173,10 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
             R.id.btDownload -> {
                 if (binding.btDownload.text != getString(R.string.upload)) {
                     val bundle = Bundle()
-                    bundle.putString(AppConstant.PDF_URL,resumeUrl)
-                    bundle.putString(AppConstant.SOURCE_FRAGMENT,AppConstant.USER_PROFILE_SCREEN)
-                    findNavController().navigate(R.id.openPDFScreen,bundle)
-                     // openPdf(resumeUrl)
+                    bundle.putString(AppConstant.PDF_URL, resumeUrl)
+                    bundle.putString(AppConstant.SOURCE_FRAGMENT, AppConstant.USER_PROFILE_SCREEN)
+                    findNavController().navigate(R.id.openPDFScreen, bundle)
+                    // openPdf(resumeUrl)
                 }
             }
 
@@ -242,36 +242,42 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                         binding.tvProgressBar.visibility = View.GONE
                         try {
                             binding.etName.text =
-                                jsonObjectData["data"].asJsonObject["name"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["name"])
                             binding.etEmail.text =
-                                jsonObjectData["data"].asJsonObject["email"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["email"])
                             binding.etPhone.text =
-                                jsonObjectData["data"].asJsonObject["mobile"].asString
-                            if (jsonObjectData["data"].asJsonObject["gender"].asString == "male") {
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"])
+                            if (checkFieldSting(jsonObjectData["data"].asJsonObject["gender"]) == "male") {
                                 binding.etGender.text = "Male"
                             } else {
                                 binding.etGender.text = "Female"
                             }
-                            binding.tvDate.text = jsonObjectData["data"].asJsonObject["dob"].asString
-                            binding.etBio.text = jsonObjectData["data"].asJsonObject["bio"].asString
+                            binding.tvDate.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["dob"])
+                            binding.etBio.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["bio"])
                             binding.etSkill.text =
-                                jsonObjectData["data"].asJsonObject["skills"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["skills"])
                             binding.etTransport.text =
-                                jsonObjectData["data"].asJsonObject["transport_facility"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["transport_facility"])
                             binding.etPhysically.text =
-                                jsonObjectData["data"].asJsonObject["physically_fit"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["physically_fit"])
                             binding.etProfileType.text =
-                                jsonObjectData["data"].asJsonObject["profile_type"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["profile_type"])
                             binding.etDisability.text =
-                                jsonObjectData["data"].asJsonObject["disability"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["disability"])
 
-                            binding.etAddress.text = jsonObjectData["data"].asJsonObject["address"].asString
-                            binding.etState.text = jsonObjectData["data"].asJsonObject["state_name"].asString
-                            binding.etCity.text = jsonObjectData["data"].asJsonObject["city_name"].asString
-                            binding.etZip.text = jsonObjectData["data"].asJsonObject["zip"].asString
+                            binding.etAddress.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["address"])
+                            binding.etState.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["state_name"])
+                            binding.etCity.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["city_name"])
+                            binding.etZip.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["zip"])
 
                             resumeUrl =
-                                AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["resume"].asString
+                                AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["resume"])
 
                             binding.btDownload.text = getString(R.string.View)
                             binding.btDownload.setTextColor(resources.getColor(R.color.blueTextColor))
@@ -279,17 +285,18 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 resumeUrl.substring(resumeUrl.lastIndexOf('/') + 1)
 
                             Glide.with(requireActivity())
-                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["avatar"].asString)
+                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["avatar"]))
                                 .placeholder(R.drawable.demo_user).into(binding.tvProfile)
 
                             val dataList = Gson().fromJson(
-                                jsonObjectData["data"].asJsonObject, FamilyList::class.java
+                                checkFieldObject(jsonObjectData["data"].asJsonObject),
+                                FamilyList::class.java
                             )
 
                             Log.e("Family Backgrounding", dataList.toString())
 
                             val workExperienceAdapter = WorkExperienceAdapter(
-                                dataList.workExperience, requireContext(),1
+                                dataList.workExperience, requireContext(), 1
                             )
                             binding.workExprienceRecycleView.adapter = workExperienceAdapter
                             binding.workExprienceRecycleView.layoutManager =
@@ -313,7 +320,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
 
                             val familyAdapter = FamilyRelationAdapter(
-                                dataList.family, requireContext(),1
+                                dataList.family, requireContext(), 1
                             )
                             binding.familyBackgroundRecycleView.adapter = familyAdapter
 
@@ -477,7 +484,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         try {
             if (!isNetworkAvailable()) {
                 alertErrorDialog(getString(R.string.no_internet))
-            }else{
+            } else {
                 updateProfilePicture(File(MediaUtility.getPath(requireContext(), data.data!!)))
             }
 
@@ -503,7 +510,11 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 if (jsonObjectData != null) {
                     try {
                         Glide.with(requireActivity()).load(image).into(binding.tvProfile)
-                        Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            requireContext(),
+                            checkFieldSting(jsonObjectData["message"]),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -530,7 +541,9 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 if (jsonObjectData != null) {
                     try {
                         Toast.makeText(
-                            requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT
+                            requireContext(),
+                            checkFieldSting(jsonObjectData["message"]),
+                            Toast.LENGTH_SHORT
                         ).show()
                         getUserProfile(2)
                     } catch (e: Exception) {

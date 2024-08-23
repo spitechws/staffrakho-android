@@ -21,6 +21,9 @@
         <action
             android:id="@+id/openUserProfileViewScreen"
             app:destination="@id/userProfileViewScreen" />
+   <action
+            android:id="@+id/openPostJobScreen"
+            app:destination="@id/postJobScreen" />
 
     </fragment>
 

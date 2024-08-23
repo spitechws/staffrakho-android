@@ -170,10 +170,12 @@
         <EditText
             android:id="@+id/etAddress"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_30sdp"
+            android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
+            android:gravity="top|left"
+            android:minHeight="@dimen/_50sdp"
+            android:paddingVertical="@dimen/_3sdp"
             android:paddingLeft="@dimen/_10sdp" />
 
 

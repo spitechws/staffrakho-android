@@ -69,7 +69,7 @@
     <string name="sub_category">उप श्रेणी<font color="#EE1D1D"> *</font></string>
     <string name="shop_name">दुकान का नाम<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">छुट्टी का कारण<font color="#EE1D1D"> *</font></string>
-    <string name="roles_amp_responsibilities"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]></string>
+    <string name="roles_amp_responsibilities"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">तारीख से<font color="#EE1D1D"> *</font></string>
     <string name="to_date">तारीख तक<font color="#EE1D1D"> *</font></string>
     <string name="company_name">कंपनी का नाम<font color="#EE1D1D"> *</font></string>
