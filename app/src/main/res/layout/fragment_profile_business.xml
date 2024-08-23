@@ -179,7 +179,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/address"
+                    android:text="@string/full_address"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView

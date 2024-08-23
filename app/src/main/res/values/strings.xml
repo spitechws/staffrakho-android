@@ -49,10 +49,12 @@
     <string name="confirmPassword">Confirm Password<font color="#EE1D1D"> *</font></string>
     <string name="date_of_birth">Date of Birth<font color="#EE1D1D"> *</font></string>
     <string name="gender">Gender<font color="#EE1D1D"> *</font></string>
+    <string name="job_gender">Preferred Gender for the Job<font color="#EE1D1D"> *</font></string>
     <string name="state">State<font color="#EE1D1D"> *</font></string>
     <string name="city">City<font color="#EE1D1D"> *</font></string>
-    <string name="address">Address<font color="#EE1D1D"> *</font></string>
-    <string name="zip">Zip<font color="#EE1D1D"> *</font></string>
+    <string name="address">Full Job location  <font color="#EE1D1D"> *</font></string>
+    <string name="full_address">Full Address <font color="#EE1D1D"> *</font></string>
+    <string name="zip">Pin Code<font color="#EE1D1D"> *</font></string>
     <string name="skill">Skill<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">Transport Facility<font color="#EE1D1D"> *</font></string>
     <string name="physically_fit">Physically Fit<font color="#EE1D1D"> *</font></string>
@@ -66,31 +68,31 @@
     <string name="sub_category">Sub Category<font color="#EE1D1D"> *</font></string>
     <string name="shop_name">Shop Name<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">Reason For Leave<font color="#EE1D1D"> *</font></string>
-    <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]><font color="#EE1D1D"> *</font></string>
+    <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]></string>
     <string name="from_date">From Date<font color="#EE1D1D"> *</font></string>
     <string name="to_date">To Date<font color="#EE1D1D"> *</font></string>
     <string name="company_name">Company Name<font color="#EE1D1D"> *</font></string>
     <string name="contact_number">Contact Number<font color="#EE1D1D"> *</font></string>
     <string name="business_type">Business Type<font color="#EE1D1D"> *</font></string>
     <string name="floor">Floor<font color="#EE1D1D"> *</font></string>
-    <string name="company_look">Company Look<font color="#EE1D1D"> *</font></string>
+    <string name="company_look">Office / Store Look<font color="#EE1D1D"> *</font></string>
     <string name="from_time">From Time<font color="#EE1D1D"> *</font></string>
     <string name="to_time">To Time<font color="#EE1D1D"> *</font></string>
-    <string name="company_store_name">Company/Store Name<font color="#EE1D1D"> *</font></string>
+    <string name="company_store_name">Company / Firm /Personal Name<font color="#EE1D1D"> *</font></string>
     <string name="type_of_business">Type of Business<font color="#EE1D1D"> *</font></string>
     <string name="opening_hours">Opening Hours<font color="#EE1D1D"> *</font></string>
     <string name="contact_no">Contact No<font color="#EE1D1D"> *</font></string>
     <string name="opening_days">Opening Days<font color="#EE1D1D"> *</font></string>
-    <string name="number_of_floor">Number of Floor<font color="#EE1D1D"> *</font></string>
-    <string name="working_hours_boys">Working Hours Boys<font color="#EE1D1D"> *</font></string>
-    <string name="working_hours_girls">Working Hours Girls<font color="#EE1D1D"> *</font></string>
-    <string name="title">Title<font color="#EE1D1D"> *</font></string>
-    <string name="description">Description<font color="#EE1D1D"> *</font></string>
+    <string name="number_of_floor">Total Number of Floors of your office/ store<font color="#EE1D1D"> *</font></string>
+    <string name="working_hours_boys">Working Hours Boys</string>
+    <string name="working_hours_girls">Working Hours Girls</string>
+    <string name="title">Name of the Job Position<font color="#EE1D1D"> *</font></string>
+    <string name="description">Job Description</string>
     <string name="job_type">Job Type<font color="#EE1D1D"> *</font></string>
-    <string name="experience">Experience<font color="#EE1D1D"> *</font></string>
+    <string name="experience"> Minimum Requirement Experience<font color="#EE1D1D"> *</font></string>
     <string name="number_of_vacancy">Number of Vacancy<font color="#EE1D1D"> *</font></string>
-    <string name="status">Status<font color="#EE1D1D"> *</font></string>
-    <string name="last_date">Last Date<font color="#EE1D1D"> *</font></string>
+    <string name="status">Job status ( Active /Inactive)<font color="#EE1D1D"> *</font></string>
+    <string name="last_date">Last date to apply</string>
     <string name="salary">Salary<font color="#EE1D1D"> *</font></string>
     <string name="yyyy_mm_dd">yyyy-mm-dd</string>
     <string name="i_need_staff_for_my_business">I Need Staff For My Business.</string>
@@ -213,7 +215,7 @@
     <string name="view_profile">View Profile</string>
     <string name="jobs_management">Jobs Management</string>
     <string name="my_jobs">My Jobs</string>
-    <string name="post_job">+ Post Job</string>
+    <string name="post_job">+ Create New Job Listing</string>
     <string name="are_you_want_to_delete_this_job">Are you want to delete this job</string>
     <string name="job_deleted_successfully">Job Deleted Successfully</string>
     <string name="details">Details</string>
