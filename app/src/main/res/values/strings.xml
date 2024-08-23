@@ -52,7 +52,7 @@
     <string name="job_gender">Preferred Gender for the Job<font color="#EE1D1D"> *</font></string>
     <string name="state">State<font color="#EE1D1D"> *</font></string>
     <string name="city">City<font color="#EE1D1D"> *</font></string>
-    <string name="address">Full Job location  <font color="#EE1D1D"> *</font></string>
+    <string name="address">Full Job Location  <font color="#EE1D1D"> *</font></string>
     <string name="full_address">Full Address <font color="#EE1D1D"> *</font></string>
     <string name="zip">Pin Code<font color="#EE1D1D"> *</font></string>
     <string name="skill">Skill<font color="#EE1D1D"> *</font></string>
@@ -68,7 +68,7 @@
     <string name="sub_category">Sub Category<font color="#EE1D1D"> *</font></string>
     <string name="shop_name">Shop Name<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">Reason For Leave<font color="#EE1D1D"> *</font></string>
-    <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]></string>
+    <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">From Date<font color="#EE1D1D"> *</font></string>
     <string name="to_date">To Date<font color="#EE1D1D"> *</font></string>
     <string name="company_name">Company Name<font color="#EE1D1D"> *</font></string>
