@@ -1,5 +1,6 @@
 package com.staffrakho.utility
 
+import android.annotation.SuppressLint
 import android.app.DatePickerDialog
 import android.app.Dialog
 import android.app.TimePickerDialog
@@ -13,6 +14,7 @@ import android.graphics.drawable.ColorDrawable
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
+import android.text.Html
 import android.util.Log
 import android.view.WindowManager
 import android.widget.TextView
@@ -177,6 +179,15 @@ open class BaseFragment : Fragment() {
         val config = Configuration()
         config.setLocale(locale)
         requireActivity().resources.updateConfiguration(config, requireActivity().resources.displayMetrics)
+    }
+
+    @SuppressLint("ObsoleteSdkInt")
+    fun htmlToPlainText(html: String): String {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString()
+        } else {
+            Html.fromHtml(html).toString()
+        }
     }
 
   }
