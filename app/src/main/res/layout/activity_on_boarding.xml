@@ -25,7 +25,7 @@
                 android:layout_marginHorizontal="@dimen/_20sdp"
                 android:fontFamily="@font/normal_text"
                 android:gravity="center"
-                android:text="Select Your Filed"
+                android:text="Select Your Field"
                 android:textColor="@color/blackTextColor"
                 android:textSize="@dimen/_20sdp"
                 app:layout_constraintBottom_toBottomOf="@id/logo"
