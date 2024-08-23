@@ -78,6 +78,11 @@ class ApiInterface {
     ): Call<JsonObject?> {
         return apiRequest.register(name, email, mobile, password, gender, dob)
     }
+    fun employerRegister(
+        name: String, email: String, mobile: String, password: String, cname: String
+    ): Call<JsonObject?> {
+        return apiRequest.employerRegister(name, email, mobile, password, cname)
+    }
 
     fun socialLogIn(
         name: String,
@@ -574,6 +579,18 @@ interface ApiRequest {
         @Field("password") password: String,
         @Field("gender") gender: String,
         @Field("dob") dob: String,
+    ): Call<JsonObject?>
+
+
+    @Headers("Accept: application/json")
+    @POST("employer-register")
+    @FormUrlEncoded
+    fun employerRegister(
+        @Field("name") name: String,
+        @Field("email") email: String,
+        @Field("mobile") mobile: String,
+        @Field("password") password: String,
+        @Field("cname") gender: String,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")

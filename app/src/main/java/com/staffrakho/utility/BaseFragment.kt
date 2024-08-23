@@ -20,6 +20,8 @@ import android.view.WindowManager
 import android.widget.TextView
 import android.widget.TimePicker
 import androidx.fragment.app.Fragment
+import com.google.gson.JsonArray
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.staffrakho.R
 import com.staffrakho.activity.IdentityActivity
@@ -173,6 +175,30 @@ open class BaseFragment : Fragment() {
         datePickerDialog.show()
     }
 
+
+    fun checkFieldSting(json: JsonElement?): String {
+        return if (json != null && !json.isJsonNull) {
+            json.asString
+        } else {
+            ""
+        }
+    }
+
+    fun checkFieldObject(json: JsonElement?): JsonObject? {
+        return if (json != null && !json.isJsonNull) {
+            json.asJsonObject
+        } else {
+            null
+        }
+    }
+
+    fun checkFieldArray(json: JsonElement?): JsonArray? {
+        return if (json != null && !json.isJsonNull) {
+            json.asJsonArray
+        } else {
+            null
+        }
+    }
     fun setLocale(languageCode: String) {
         val locale = Locale(languageCode)
         Locale.setDefault(locale)
