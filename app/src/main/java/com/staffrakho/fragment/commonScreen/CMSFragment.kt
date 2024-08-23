@@ -73,12 +73,12 @@ class CMSFragment : BaseFragment() {
         when (sessionManager.getSourceFragment()) {
 
             AppConstant.TERM_AND_CONDITION -> {
-                binding.tvPageTitle.text = getString(R.string.term_and_condition)
+                binding.tvPageTitle.text = getString(R.string.terms_amp_conditions)
                 binding.tvImage.visibility = View.VISIBLE
             }
 
             AppConstant.PRIVACY_AND_POLICY -> {
-                binding.tvPageTitle.text = getString(R.string.privacy_and_policy)
+                binding.tvPageTitle.text = getString(R.string.privacy_policy)
                 binding.tvImage.visibility = View.VISIBLE
             }
 
