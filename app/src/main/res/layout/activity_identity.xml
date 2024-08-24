@@ -17,7 +17,7 @@
         android:fontFamily="@font/subhead_text"
         android:gravity="center"
         android:singleLine="true"
-        android:text="Staff Rakho"
+        android:text="@string/staff_rakho"
         android:textColor="@color/white"
         android:textSize="@dimen/_30sdp" />
 
@@ -32,7 +32,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:paddingHorizontal="@dimen/_30sdp"
-        android:text="A fully free platform for all the Employers &amp; Jobseeker to Search &amp; Find each other"
+        android:text="@string/a_fully_free_platform_for_all_the_employers_amp_jobseeker_to_search_amp_find_each_other"
         android:textColor="@color/white"
         android:textSize="@dimen/_12sdp" />
 
@@ -42,7 +42,7 @@
         android:layout_marginTop="@dimen/_10sdp"
         android:gravity="center"
         android:paddingHorizontal="@dimen/_30sdp"
-        android:text="( सभी नियोक्ताओं और नौकरी चाहने वालों के लिए एक पूरी तरह से मुफ्त मंच, जहां वे एक-दूसरे को खोज और पा सकते हैं )"
+        android:text="@string/hindi_head"
         android:textColor="@color/white"
         android:textSize="@dimen/_12sdp" />
 

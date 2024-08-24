@@ -159,7 +159,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/city"
+            android:text="@string/city1"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout

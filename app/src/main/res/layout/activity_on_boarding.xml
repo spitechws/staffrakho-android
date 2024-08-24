@@ -25,7 +25,7 @@
                 android:layout_marginHorizontal="@dimen/_20sdp"
                 android:fontFamily="@font/normal_text"
                 android:gravity="center"
-                android:text="Select Your Field"
+                android:text="@string/select_your_field"
                 android:textColor="@color/blackTextColor"
                 android:textSize="@dimen/_20sdp"
                 app:layout_constraintBottom_toBottomOf="@id/logo"
@@ -95,7 +95,7 @@
                         android:fontFamily="@font/head_text"
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/_10sdp"
-                        android:text="I Need Staff For My Business."
+                        android:text="@string/i_need_staff_for_my_business"
                         android:textSize="@dimen/_12sdp" />
 
                     <TextView
@@ -104,7 +104,7 @@
                         android:fontFamily="@font/subhead_text"
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/_10sdp"
-                        android:text="मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है |"
+                        android:text="@string/head5"
                         android:textSize="@dimen/_12sdp" />
 
 
@@ -156,7 +156,7 @@
                         android:fontFamily="@font/head_text"
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/_10sdp"
-                        android:text="I'm Looking For A Job."
+                        android:text="@string/i_m_looking_for_a_job"
                         android:textSize="@dimen/_12sdp" />
 
                     <TextView
@@ -165,7 +165,7 @@
                         android:fontFamily="@font/subhead_text"
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/_10sdp"
-                        android:text="मैं अपने लिए नौकरी ढूंढ रहा हूँ|"
+                        android:text="@string/head6"
                         android:textSize="@dimen/_12sdp" />
 
                 </LinearLayout>

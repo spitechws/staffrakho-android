@@ -22,7 +22,7 @@
             android:layout_gravity="center_horizontal"
             android:fontFamily="@font/subhead_text"
             android:gravity="center"
-            android:text="Search your job"
+            android:text="@string/search_your_job"
             android:textAlignment="center"
             android:textColor="@color/black"
             android:textSize="@dimen/_15ssp" />
@@ -37,7 +37,7 @@
             android:layout_marginBottom="@dimen/_40sdp"
             android:fontFamily="@font/normal_text"
             android:gravity="center"
-            android:text="Figure out your top five priorities whether it is company culture, salary."
+            android:text="@string/figure_out_your_top_five_priorities_whether_it_is_company_culture_salary"
             android:textAlignment="center"
             android:textColor="@color/black"
             android:textSize="@dimen/_11ssp"

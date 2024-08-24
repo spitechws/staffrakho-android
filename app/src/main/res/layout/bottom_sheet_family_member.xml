@@ -183,13 +183,10 @@
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/constraintAreaofPractice" />
 
-
             </LinearLayout>
-
-
         </LinearLayout>
-
     </LinearLayout>
+
 </androidx.core.widget.NestedScrollView>
 
 
