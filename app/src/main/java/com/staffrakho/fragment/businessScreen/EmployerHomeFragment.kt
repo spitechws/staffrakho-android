@@ -61,8 +61,13 @@ class EmployerHomeFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         binding.btFindEmployee.setOnClickListener {
-            val bottomSheetFragment = BottomSheetEmployeeFilterDialog()
-            bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
+            val bundle = Bundle()
+            bundle.putString(AppConstant.CATEGORY_ID, "")
+            bundle.putString(AppConstant.CITY_ID, "")
+            bundle.putString(AppConstant.STATE_ID, "")
+            bundle.putString(AppConstant.JOB_TYPE, "")
+            bundle.putString(AppConstant.SUB_CATEGORY_ID, "")
+            findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
         }
 
         binding.profileBox.setOnClickListener {

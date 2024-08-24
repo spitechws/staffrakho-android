@@ -80,7 +80,8 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.etName.text = userData.name
         binding.etEmail.text = userData.email
         binding.etPhone.text = userData.mobile
-        binding.etGender.text = userData.gender
+        binding.etGender.text = userData.gender_label
+        binding.etRole.text = userData.role
         binding.etDob.text = userData.dob
         binding.etBio.text = userData.bio
         binding.etSkill.text = userData.skills
@@ -92,18 +93,41 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         resumeUrl = userData.resume
 
         if (userData.workExperience != null) {
-            binding.workExprienceRecycleView.adapter =
-                WorkExperienceAdapter(userData.workExperience, requireContext(), 0)
-            binding.workExprienceRecycleView.layoutManager = LinearLayoutManager(requireContext())
+            if (userData.workExperience.isEmpty()){
+                binding.tvNoWorkExperience.visibility = View.VISIBLE
+                binding.workExprienceRecycleView.visibility = View.GONE
+            }else{
+                binding.workExprienceRecycleView.adapter =
+                    WorkExperienceAdapter(userData.workExperience, requireContext(), 0)
+                binding.workExprienceRecycleView.layoutManager = LinearLayoutManager(requireContext())
+                binding.tvNoWorkExperience.visibility = View.GONE
+                binding.workExprienceRecycleView.visibility = View.VISIBLE
+            }
+
+        }else{
+            binding.tvNoWorkExperience.visibility = View.VISIBLE
+            binding.workExprienceRecycleView.visibility = View.GONE
         }
 
 
         if (userData.family != null) {
-            binding.familyBackgroundRecycleView.adapter =
-                FamilyRelationAdapter(userData.family, requireContext(), 0)
-            binding.familyBackgroundRecycleView.layoutManager =
-                LinearLayoutManager(requireContext())
+            if (userData.family.isEmpty()){
+                binding.tvNoFamilyRecord.visibility = View.VISIBLE
+                binding.familyBackgroundRecycleView.visibility = View.GONE
 
+            }else{
+                binding.familyBackgroundRecycleView.adapter =
+                    FamilyRelationAdapter(userData.family, requireContext(), 0)
+                binding.familyBackgroundRecycleView.layoutManager =
+                    LinearLayoutManager(requireContext())
+
+                binding.tvNoFamilyRecord.visibility = View.GONE
+                binding.familyBackgroundRecycleView.visibility = View.VISIBLE
+            }
+
+        }else{
+            binding.tvNoFamilyRecord.visibility = View.VISIBLE
+            binding.familyBackgroundRecycleView.visibility = View.GONE
         }
 
 

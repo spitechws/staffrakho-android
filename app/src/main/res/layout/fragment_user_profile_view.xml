@@ -157,13 +157,54 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/full_name1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_14sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintLeft_toRightOf="@id/profileIcon"
+                        app:layout_constraintRight_toRightOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/role1"
+                    android:textColor="@color/lightTextColor" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_50sdp"
+                    android:background="@drawable/etbox_bg">
+
+                    <ImageView
+                        android:id="@+id/role_icon"
+                        android:layout_width="@dimen/_20sdp"
+                        android:layout_height="@dimen/_20sdp"
+                        android:layout_marginLeft="@dimen/_15sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:src="@drawable/role_icon"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintLeft_toLeftOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/etRole"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:background="@color/transparent"
+                        android:inputType="textPersonName"
+                        android:singleLine="true"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintLeft_toRightOf="@id/role_icon"
                         app:layout_constraintRight_toRightOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -201,7 +242,6 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/e_mail"
                         android:inputType="textEmailAddress"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -245,7 +285,6 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/phone1"
                         android:maxLength="10"
                         android:inputType="phone"
                         android:singleLine="true"
@@ -291,7 +330,6 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/gender1"
                         android:inputType="phone"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -335,7 +373,6 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/yyyy_mm_dd"
                         android:inputType="date"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -348,50 +385,6 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/about1"
-                    android:textColor="@color/lightTextColor" />
-
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_50sdp"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    android:background="@drawable/etbox_bg">
-
-                    <ImageView
-                        android:id="@+id/bioIcon"
-                        android:layout_width="@dimen/_20sdp"
-                        android:layout_height="@dimen/_20sdp"
-                        android:layout_marginLeft="@dimen/_15sdp"
-                        android:layout_marginBottom="@dimen/_5sdp"
-                        android:src="@drawable/menu_icon"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/etBio"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="@dimen/_10sdp"
-                        android:layout_marginBottom="@dimen/_5sdp"
-                        android:background="@color/transparent"
-                        android:hint="@string/about1"
-                        android:inputType="textPersonName"
-                        android:singleLine="true"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/_14sdp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toRightOf="@id/bioIcon"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <TextView
                     android:layout_width="match_parent"
@@ -424,7 +417,6 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/skill1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -468,8 +460,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/transport_facility1"
-                        android:inputType="textPersonName"
+                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_14sdp"
@@ -512,7 +503,6 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/physically_fit1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -556,7 +546,6 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/profile_type1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
@@ -600,13 +589,56 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/any_disability1"
                         android:inputType="textPersonName"
                         android:singleLine="true"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_14sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintLeft_toRightOf="@id/DisabilityIcon"
+                        app:layout_constraintRight_toRightOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/about1"
+                    android:textColor="@color/lightTextColor" />
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/_120sdp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:background="@drawable/etbox_bg">
+
+                    <ImageView
+                        android:id="@+id/bioIcon"
+                        android:layout_width="@dimen/_20sdp"
+                        android:layout_height="@dimen/_20sdp"
+                        android:layout_marginLeft="@dimen/_15sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:src="@drawable/menu_icon"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintLeft_toLeftOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/etBio"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:background="@color/transparent"
+                        android:inputType="textPersonName"
+                        android:singleLine="true"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintLeft_toRightOf="@id/bioIcon"
                         app:layout_constraintRight_toRightOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -634,7 +666,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/normal_text"
-                        android:text="@string/resume_update"
+                        android:text="@string/resume"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_13sdp" />
 
@@ -683,6 +715,15 @@
 
                 </LinearLayout>
 
+                <TextView
+                    android:id="@+id/tvNoWorkExperience"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="No Record Found"
+                    android:gravity="center"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/normal_text"/>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/workExprienceRecycleView"
                     android:layout_width="match_parent"
@@ -708,6 +749,16 @@
 
 
                 </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvNoFamilyRecord"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="No Record Found"
+                    android:gravity="center"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/normal_text"/>
+
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/familyBackgroundRecycleView"

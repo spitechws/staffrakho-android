@@ -75,6 +75,7 @@ class PostJobAdapter(
         popupMenu.menuInflater.inflate(R.menu.job_menu, popupMenu.menu)
         popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
             when (menuItem.itemId) {
+
                 R.id.btView -> {
                     listener?.viewItem(dataItem)
                 }
@@ -90,6 +91,7 @@ class PostJobAdapter(
                 R.id.btDelete -> {
                     listener?.deleteItem(dataItem)
                 }
+
             }
             true
         }

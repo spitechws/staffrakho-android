@@ -44,11 +44,11 @@ class DashboardCounterAdapter(
                 Navigation.findNavController(holder.itemView).navigate(R.id.openAppliedJobScreen)
             }
 
-            if (notificationList[position].label == "Jobs") {
+            if (notificationList[position].key == "job_posted") {
                 Navigation.findNavController(holder.itemView).navigate(R.id.openPostJobScreen)
             }
 
-            if (notificationList[position].label == "Applications") {
+            if (notificationList[position].key == "application_received") {
                 Navigation.findNavController(holder.itemView).navigate(R.id.openPostJobScreen)
             }
 
