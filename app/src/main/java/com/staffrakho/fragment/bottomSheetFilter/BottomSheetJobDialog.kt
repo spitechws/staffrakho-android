@@ -58,9 +58,10 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
     private var selectedSubCategoryId: String? = null
     private var experienceId: String? = null
     private var statusId: String? = null
-    var selectedStateId: String? = null
-    var selectCityId: String? = null
-    var selectedSalaryRange: String? = null
+    private var selectedStateId: String? = null
+    private var selectCityId: String? = null
+    private var selectedSalaryRange: String? = null
+    private var selectedEducation : String? = null
 
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -242,10 +243,40 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
         } else if (selectedSubCategoryId == null) {
             alertErrorDialog(getString(R.string.select_the_sub_category))
             return false
+        } else if (jobTypeId  == null) {
+            alertErrorDialog(getString(R.string.select_the_job_type))
+            return false
+        } else if (experienceId  == null) {
+            alertErrorDialog("Select The Minimum required experience")
+            return false
+        } else if (selectedEducation  == null) {
+            alertErrorDialog("Select The Minimum required education")
+            return false
+        } else if (statusId  == null) {
+            alertErrorDialog("Select The Job Status")
+            return false
+        } else if (binding.etSkillRequired.text.toString().isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_required_skill))
+            return false
         } else if (binding.etAddress.text.toString().isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_address))
             return false
-        } else {
+        } else if (selectedStateId  == null) {
+            alertErrorDialog("Select The State")
+            return false
+        } else if (selectCityId  == null) {
+            alertErrorDialog("Select The City")
+            return false
+        }  else if (binding.etPinCode.text.toString().isEmpty()) {
+            alertErrorDialog(getString(R.string.please_fill_the_pin_code))
+            return false
+        } else if (profileTypeId  == null) {
+            alertErrorDialog("Select The Profile type")
+            return false
+        }else if (selectedSalaryRange  == null) {
+            alertErrorDialog("Select The Salary")
+            return false
+        }else {
             return true
         }
 
