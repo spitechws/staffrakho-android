@@ -123,7 +123,7 @@
     <string name="about_us">हमारे बारे में</string>
     <string name="contact_us">हमसे संपर्क करें</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
-    <string name="terms_amp_conditions"><![CDATA[नियम और शर्तें]]></string>
+    <string name="terms_amp_conditions">नियम और शर्तें</string>
     <string name="language">भाषा</string>
     <string name="delete_account">खाता हटाएं</string>
     <string name="logout">लॉग आउट</string>
@@ -280,5 +280,14 @@
     <string name="last_date1">अंतिम तिथि</string>
     <string name="total_applicants">कुल आवेदक</string>
     <string name="user_profile">उपयोगकर्ता प्रोफ़ाइल</string>
-
+    <string name="all_jobs_posted_list">All Jobs Posted List</string>
+    <string name="staff_rakho">Staff Rakho</string>
+    <string name="a_fully_free_platform_for_all_the_employers_amp_jobseeker_to_search_amp_find_each_other"><![CDATA[A fully free platform for all the Employers & Jobseeker to Search & Find each other]]></string>
+    <string name="hindi_head">( सभी नियोक्ताओं और नौकरी चाहने वालों के लिए एक पूरी तरह से मुफ्त मंच, जहां वे एक-दूसरे को खोज और पा सकते हैं )</string>
+    <string name="select_your_field">Select Your Field</string>
+    <string name="head5">मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है |</string>
+    <string name="head6">मैं अपने लिए नौकरी ढूंढ रहा हूँ|</string>
+    <string name="no_record_found">कोई रिकॉर्ड नहीं मिला</string>
+    <string name="figure_out_your_top_five_priorities_whether_it_is_company_culture_salary">अपनी शीर्ष पाँच प्राथमिकताओं का पता लगाएं, चाहे वह कंपनी संस्कृति हो या वेतन।</string>
+    <string name="search_your_job">अपनी नौकरी खोजें</string>
 </resources>

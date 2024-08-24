@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/subhead_text"
             android:gravity="center"
-            android:text="All Jobs Posted List"
+            android:text="@string/all_jobs_posted_list"
             android:textColor="@color/blackTextColor"
             android:textSize="@dimen/_15sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -119,7 +119,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="No Record Found"
+            android:text="@string/no_record_found"
             app:layout_constraintTop_toBottomOf="@id/noDataicon"
             android:gravity="center"
             android:textSize="@dimen/_20sdp"

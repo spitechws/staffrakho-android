@@ -55,7 +55,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Name "
+            android:text="@string/name"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -74,7 +74,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Relation"
+            android:text="@string/relation"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -100,7 +100,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Living With You "
+            android:text="@string/living_with_you"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -183,13 +183,10 @@
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/constraintAreaofPractice" />
 
-
             </LinearLayout>
-
-
         </LinearLayout>
-
     </LinearLayout>
+
 </androidx.core.widget.NestedScrollView>
 
 
