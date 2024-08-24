@@ -310,8 +310,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             toTimeGirls =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["girls_to_time"])
 
-                            binding.etOpeningDays.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["opening_days"])
+                            binding.etOpeningDays.text = checkFieldSting(jsonObjectData["data"].asJsonObject["opening_days"])
 
 
                             binding.etContactNo.text =
@@ -320,8 +319,11 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["floor"])
                             binding.etCompanyLook.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["company_look_label"])
-                            binding.etTypeOfBusiness.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["business_type"])
+
+                            if (checkFieldArray(jsonObjectData["data"].asJsonObject["business_type"]) != null){
+                                binding.etTypeOfBusiness.text =
+                                    checkFieldArray(jsonObjectData["data"].asJsonObject["business_type"])!!.joinToString(",")
+                            }
 
 
                             Glide.with(requireActivity())

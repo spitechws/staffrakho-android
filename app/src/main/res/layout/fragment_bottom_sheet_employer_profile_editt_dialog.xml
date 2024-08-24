@@ -72,7 +72,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/contact_number"
+            android:text="@string/contact_number1"
             android:textColor="@color/lightTextColor" />
 
         <TextView
@@ -98,7 +98,8 @@
         <EditText
             android:id="@+id/etAddress"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_30sdp"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/_50sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
@@ -505,7 +506,7 @@
                     android:fontFamily="@font/subhead_text"
                     android:paddingTop="@dimen/_7sdp"
                     android:paddingBottom="@dimen/_7sdp"
-                    android:text="@string/apply"
+                    android:text="@string/save"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_10ssp"

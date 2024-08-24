@@ -73,6 +73,7 @@
     <string name="to_date">To Date<font color="#EE1D1D"> *</font></string>
     <string name="company_name">Company Name<font color="#EE1D1D"> *</font></string>
     <string name="contact_number">Contact Number<font color="#EE1D1D"> *</font></string>
+    <string name="contact_number1">Contact Number</string>
     <string name="business_type">Business Type<font color="#EE1D1D"> *</font></string>
     <string name="floor">Floor<font color="#EE1D1D"> *</font></string>
     <string name="company_look">Office / Store Look<font color="#EE1D1D"> *</font></string>
@@ -89,7 +90,7 @@
     <string name="title">Name of the Job Position<font color="#EE1D1D"> *</font></string>
     <string name="description">Job Description</string>
     <string name="job_type">Job Type<font color="#EE1D1D"> *</font></string>
-    <string name="experience"> Minimum Requirement Experience<font color="#EE1D1D"> *</font></string>
+    <string name="experience"> Minimum Required Experience<font color="#EE1D1D"> *</font></string>
     <string name="number_of_vacancy">Number of Vacancy<font color="#EE1D1D"> *</font></string>
     <string name="status">Job status ( Active /Inactive)<font color="#EE1D1D"> *</font></string>
     <string name="last_date">Last date to apply</string>
@@ -155,7 +156,7 @@
     <string name="registration">Registration 👍</string>
     <string name="let_s_register_apply_to_jobs">Let’s Register. Apply to jobs!</string>
     <string name="full_name">Full Name</string>
-    <string name="e_mail">E-mail</string>
+    <string name="e_mail">Email</string>
     <string name="company_name1">Company / firm /personal name</string>
     <string name="male">Male</string>
     <string name="female">Female</string>
@@ -185,6 +186,7 @@
     <string name="profile_type1">Profile Type</string>
     <string name="any_disability1">Any Disability</string>
     <string name="edit">Edit</string>
+    <string name="resume">Resume</string>
     <string name="resume_update">Resume Update</string>
     <string name="upload">Upload</string>
     <string name="choose_file">Choose File</string>
@@ -200,8 +202,8 @@
     <string name="name1">Name</string>
     <string name="relation1">Relation</string>
     <string name="living_with_you1">Living With You</string>
-    <string name="professional">Professional</string>
-    <string name="personal">Personal</string>
+    <string name="professional">Professional Details</string>
+    <string name="personal">Personal Details</string>
     <string name="search_jobs">Search Jobs</string>
     <string name="term_and_condition">Term And Condition</string>
     <string name="privacy_and_policy">Privacy And Policy</string>
@@ -288,5 +290,7 @@
     <string name="no_record_found">No Record Found</string>
     <string name="figure_out_your_top_five_priorities_whether_it_is_company_culture_salary">Figure out your top five priorities whether it is company culture, salary.</string>
     <string name="search_your_job">Search your job</string>
+    <string name="role">User Role<font color="#EE1D1D"> *</font></string>
+    <string name="role1">User Role</string>
 
 </resources>

@@ -74,6 +74,7 @@
     <string name="to_date">तारीख तक<font color="#EE1D1D"> *</font></string>
     <string name="company_name">कंपनी का नाम<font color="#EE1D1D"> *</font></string>
     <string name="contact_number">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
+    <string name="contact_number1">संपर्क नंबर</string>
     <string name="business_type">व्यापार प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="floor">मंजिल<font color="#EE1D1D"> *</font></string>
     <string name="company_look">ऑफिस/स्टोर लुक<font color="#EE1D1D"> *</font></string>
@@ -91,7 +92,7 @@
     <string name="description">कार्य विवरण</string>
     <string name="job_type">नौकरी का प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="job_gender">नौकरी के लिए पसंदीदा लिंग<font color="#EE1D1D"> *</font></string>
-    <string name="experience">न्यूनतम आवश्यकता अनुभव<font color="#EE1D1D"> *</font></string>
+    <string name="experience">न्यूनतम आवश्यक अनुभव<font color="#EE1D1D"> *</font></string>
     <string name="number_of_vacancy">रिक्तियों की संख्या<font color="#EE1D1D"> *</font></string>
     <string name="last_date">आवेदन करने की अंतिम तिथि</string>
     <string name="status">कार्य की स्थिति (सक्रिय/निष्क्रिय)<font color="#EE1D1D"> *</font></string>
@@ -187,6 +188,7 @@
     <string name="profile_type1">प्रोफाइल प्रकार</string>
     <string name="any_disability1">कोई विकलांगता</string>
     <string name="edit">संपादित करें</string>
+    <string name="resume">रिज्यूम</string>
     <string name="resume_update">रिज्यूम अपडेट</string>
     <string name="upload">अपलोड करें</string>
     <string name="choose_file">फाइल चुनें</string>

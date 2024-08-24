@@ -55,6 +55,7 @@ class BottomSheetProfileEditDialog(
     private val city: String,
     private val address: String,
     private val zip: String,
+    private val phone: String,
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetProfileEditBinding
@@ -119,6 +120,7 @@ class BottomSheetProfileEditDialog(
         binding.etBio.setText(about)
         binding.etAddress.setText(address)
         binding.etZip.setText(zip)
+        binding.etContactNumber.text = phone
 
         val disabilityList = ArrayList<String>()
         disabilityList.add("Select")

@@ -194,6 +194,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     binding.etCity.text.toString(),
                     binding.etAddress.text.toString(),
                     binding.etZip.text.toString(),
+                    binding.etPhone.text.toString(),
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
@@ -247,11 +248,11 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["email"])
                             binding.etPhone.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"])
-                            if (checkFieldSting(jsonObjectData["data"].asJsonObject["gender"]) == "male") {
-                                binding.etGender.text = "Male"
-                            } else {
-                                binding.etGender.text = "Female"
-                            }
+                            binding.etGender.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["gender_label"])
+                           binding.etRole.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["role"])
+
                             binding.tvDate.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["dob"])
                             binding.etBio.text =
