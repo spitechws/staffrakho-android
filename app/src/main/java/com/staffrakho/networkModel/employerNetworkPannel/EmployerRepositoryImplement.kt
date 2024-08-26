@@ -383,6 +383,49 @@ class EmployerRepositoryImplement {
 
     }
 
+    fun getEducation(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.getEducation(bearerToken).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
+
     fun getStateList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -625,7 +668,19 @@ class EmployerRepositoryImplement {
         cityId: String,
         profileType: String,
         salary: String,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        pinCode: String?,
+        requiredEducation: String?,
+        requiredSkills: String?,
+        preferredCallTime: String?,
+        phone: String?,
+        email: String?,
+        whatsapp: String?,
+        directApply: Int?,
+        callApply: Int?,
+        messageApply: Int?,
+        whatsappApply: Int,
+
+        ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
         val obj: BaseResponse<JsonObject> = BaseResponse()
@@ -650,6 +705,18 @@ class EmployerRepositoryImplement {
             cityId,
             profileType,
             salary,
+            pinCode,
+            requiredEducation,
+            requiredSkills,
+            preferredCallTime,
+            phone,
+            email,
+            whatsapp,
+            directApply,
+            callApply,
+            messageApply,
+            whatsappApply
+
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
@@ -707,7 +774,19 @@ class EmployerRepositoryImplement {
         cityId: String,
         profileType: String,
         salary: String,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        pinCode: String?,
+        requiredEducation: String?,
+        requiredSkills: String?,
+        preferredCallTime: String?,
+        phone: String?,
+        email: String?,
+        whatsapp: String?,
+        directApply: Int?,
+        callApply: Int?,
+        messageApply: Int?,
+        whatsappApply: Int,
+
+        ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
         val obj: BaseResponse<JsonObject> = BaseResponse()
@@ -733,6 +812,18 @@ class EmployerRepositoryImplement {
             cityId,
             profileType,
             salary,
+            pinCode,
+            requiredEducation,
+            requiredSkills,
+            preferredCallTime,
+            phone,
+            email,
+            whatsapp,
+            directApply,
+            callApply,
+            messageApply,
+            whatsappApply
+
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,

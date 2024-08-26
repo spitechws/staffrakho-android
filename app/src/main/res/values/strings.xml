@@ -301,5 +301,14 @@
     <string name="how_job_seeker_can_apply">How Job Seeker Can Apply<font color="#EE1D1D"> *</font></string>
     <string name="whatsapp_number">WhatsApp Number</string>
     <string name="email1">Email</string>
+    <string name="select_the_minimum_required_experience">Select The Minimum required experience</string>
+    <string name="select_the_minimum_required_education">Select The Minimum required education</string>
+    <string name="select_the_job_status">Select The Job Status</string>
+    <string name="select_the_state">Select The State</string>
+    <string name="select_the_city">Select The City</string>
+    <string name="select_the_salary">Select The Salary</string>
+    <string name="pin_code1">Pin Code</string>
+    <string name="education_required">Required Education</string>
+    <string name="contact_details">Contact Details</string>
 
 </resources>

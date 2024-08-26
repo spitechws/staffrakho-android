@@ -88,6 +88,12 @@ class JobDetailsFragment : BaseFragment() {
         binding.tvCompanyName.text = dataItem.company_name
         binding.tvLocation.text = dataItem.address
         binding.tvSalary.text = dataItem.salary_label
+        binding.tvPinCode.text = dataItem.pin_code
+        binding.tvRequiredEducation.text = dataItem.required_education_label
+        binding.tvPhone.text = dataItem.phone
+        binding.tvEmail.text = dataItem.email
+        binding.tvWhatsup.text = dataItem.whatsapp
+
 
         if (dataItem.company_logo == null || dataItem.company_logo == "") {
             binding.tvLogo.visibility = View.GONE
