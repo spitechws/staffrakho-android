@@ -80,3 +80,12 @@ data class SubCategoryDataModel(
     val slug: String,
     val category_id: String,
 )
+
+data class EducationList(
+    val data: ArrayList<EducationDataModel>,
+)
+
+data class EducationDataModel(
+    val id: String,
+    val name: String,
+  )

@@ -292,4 +292,22 @@
     <string name="no_record_found">कोई रिकॉर्ड नहीं मिला</string>
     <string name="figure_out_your_top_five_priorities_whether_it_is_company_culture_salary">अपनी शीर्ष पाँच प्राथमिकताओं का पता लगाएं, चाहे वह कंपनी संस्कृति हो या वेतन।</string>
     <string name="search_your_job">अपनी नौकरी खोजें</string>
+    <string name="role">उपयोगकर्ता भूमिका<font color="#EE1D1D"> *</font></string>
+    <string name="role1">उपयोगकर्ता भूमिका</string>
+    <string name="pin_code">पिन कोड<font color="#EE1D1D"> *</font></string>
+    <string name="please_fill_the_pin_code">कृपया पिन कोड भरें</string>
+    <string name="select_the_job_type">नौकरी का प्रकार चुनें</string>
+    <string name="minimum_education_required">न्यूनतम शिक्षा आवश्यक<font color="#EE1D1D"> *</font></string>
+    <string name="skill_required">आवश्यक कौशल<font color="#EE1D1D"> *</font></string>
+    <string name="fill_the_required_skill">आवश्यक कौशल भरें</string>
+    <string name="how_job_seeker_can_apply">नौकरी आवेदक कैसे आवेदन कर सकते हैं<font color="#EE1D1D"> *</font></string>
+    <string name="whatsapp_number">व्हाट्सएप नंबर</string>
+    <string name="email1">ईमेल</string>
+    <string name="select_the_minimum_required_experience">न्यूनतम आवश्यक अनुभव चुनें</string>
+    <string name="select_the_minimum_required_education">न्यूनतम आवश्यक शिक्षा चुनें</string>
+    <string name="select_the_job_status">नौकरी की स्थिति चुनें</string>
+    <string name="select_the_state">राज्य चुनें</string>
+    <string name="select_the_city">शहर चुनें</string>
+    <string name="select_the_salary">वेतन चुनें</string>
+
 </resources>

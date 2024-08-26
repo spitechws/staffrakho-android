@@ -293,14 +293,15 @@
 
 
             <CheckBox
+                android:id="@+id/btCall"
                 android:layout_width="0dp"
-
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Call"
                 android:textColor="@color/black" />
 
             <CheckBox
+                android:id="@+id/btMessage"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -319,6 +320,7 @@
 
 
             <CheckBox
+                android:id="@+id/btWhatsApp"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -326,6 +328,7 @@
                 android:textColor="@color/black" />
 
             <CheckBox
+                android:id="@+id/btDirectApply"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -334,6 +337,8 @@
 
 
         </LinearLayout>
+
+
 
         <TextView
             android:layout_width="match_parent"
@@ -394,6 +399,54 @@
             android:maxLength="10"
             android:paddingLeft="@dimen/_10sdp" />
 
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/normal_text"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="Prefered Time For Call"
+            android:textColor="@color/screenBackground" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/normal_text"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/from_time"
+            android:textColor="@color/lightTextColor" />
+
+
+        <TextView
+            android:id="@+id/etFromTime"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:background="@drawable/editext_bg"
+            android:gravity="center_vertical"
+            android:hint="@string/hh_mm"
+            android:paddingLeft="@dimen/_10sdp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/normal_text"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/to_time"
+            android:textColor="@color/lightTextColor" />
+
+        <TextView
+            android:id="@+id/etToTime"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:background="@drawable/editext_bg"
+            android:gravity="center_vertical"
+            android:hint="@string/hh_mm"
+            android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"

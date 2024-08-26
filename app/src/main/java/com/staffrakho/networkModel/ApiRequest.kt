@@ -78,8 +78,9 @@ class ApiInterface {
     ): Call<JsonObject?> {
         return apiRequest.register(name, email, mobile, password, gender, dob)
     }
+
     fun employerRegister(
-        name: String, email: String, mobile: String, password: String, cname: String
+        name: String, email: String, mobile: String, password: String, cname: String,
     ): Call<JsonObject?> {
         return apiRequest.employerRegister(name, email, mobile, password, cname)
     }
@@ -120,6 +121,7 @@ class ApiInterface {
     ): Call<JsonObject?> {
         return apiRequest.getUserEmployerProfile(bearerToken)
     }
+
     fun getRecentProfiles(
         bearerToken: String,
     ): Call<JsonObject?> {
@@ -187,7 +189,7 @@ class ApiInterface {
         girlsToTime: String,
         contactNo: String,
         companyLook: String?,
-        openingDays: List<String>
+        openingDays: List<String>,
     ): Call<JsonObject?> {
         val openingDaysStr = openingDays.joinToString(",")
 
@@ -209,7 +211,7 @@ class ApiInterface {
             contactNo,
             companyLook,
             openingDaysStr
-            )
+        )
     }
 
 
@@ -236,6 +238,7 @@ class ApiInterface {
 
     }
 
+
     fun addJobs(
         bearerToken: String,
         title: String,
@@ -255,6 +258,17 @@ class ApiInterface {
         cityId: String,
         profileType: String,
         salary: String,
+        pinCode: String?,
+        requiredEducation: String?,
+        requiredSkills: String?,
+        preferredCallTime: String?,
+        phone: String?,
+        email: String?,
+        whatsapp: String?,
+        directApply: Int?,
+        callApply: Int?,
+        messageApply: Int?,
+        whatsappApply: Int,
     ): Call<JsonObject?> {
         return apiRequest.addJobs(
             bearerToken,
@@ -275,11 +289,22 @@ class ApiInterface {
             cityId,
             profileType,
             salary,
+            pinCode,
+            requiredEducation,
+            requiredSkills,
+            preferredCallTime,
+            phone,
+            email,
+            whatsapp,
+            directApply,
+            callApply,
+            messageApply,
+            whatsappApply
         )
 
     }
 
-  fun updateMyJobs(
+    fun updateMyJobs(
         bearerToken: String,
         id: Int,
         title: String,
@@ -323,7 +348,6 @@ class ApiInterface {
         )
 
     }
-
 
 
     fun updateWorkExperience(
@@ -435,6 +459,10 @@ class ApiInterface {
         return apiRequest.getAllFilterList(bearerToken)
     }
 
+    fun getEducation(bearerToken: String): Call<JsonObject?> {
+        return apiRequest.getEducation(bearerToken)
+    }
+
     fun getStateList(bearerToken: String): Call<JsonObject?> {
         return apiRequest.getStateList(bearerToken)
     }
@@ -510,7 +538,7 @@ class ApiInterface {
         currentPage: String,
     ): Call<JsonObject?> {
         return apiRequest.findJobList(
-            bearerToken, categoryId, subCategoryId, jobType, stateId, cityId , currentPage
+            bearerToken, categoryId, subCategoryId, jobType, stateId, cityId, currentPage
         )
     }
 
@@ -524,7 +552,7 @@ class ApiInterface {
         currentPage: String,
     ): Call<JsonObject?> {
         return apiRequest.findPerfectEmployee(
-            bearerToken, categoryId, subCategoryId, jobType, stateId, cityId , currentPage
+            bearerToken, categoryId, subCategoryId, jobType, stateId, cityId, currentPage
         )
     }
 
@@ -702,6 +730,17 @@ interface ApiRequest {
         @Field("city_id") cityId: String?,
         @Field("profile_type") profileType: String?,
         @Field("salary") salary: String?,
+        @Field("pin_code") pinCode: String?,
+        @Field("required_education") requiredEducation: String?,
+        @Field("required_skills") requiredSkills: String?,
+        @Field("preferred_call_time") preferredCallTime: String?,
+        @Field("phone") phone: String?,
+        @Field("email") email: String?,
+        @Field("whatsapp") whatsapp: String?,
+        @Field("direct_apply") directApply: Int?,
+        @Field("call_apply") callApply: Int?,
+        @Field("message_apply") messageApply: Int?,
+        @Field("whatsapp_apply") whatsappApply: Int,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
@@ -831,6 +870,11 @@ interface ApiRequest {
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
+    @GET("data/education")
+    fun getEducation(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
     @GET("data/state")
     fun getStateList(
         @Header("Authorization") bearerToken: String,
@@ -940,7 +984,6 @@ interface ApiRequest {
     fun recentJobs(
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
-
 
 
     @DELETE("delete-account")

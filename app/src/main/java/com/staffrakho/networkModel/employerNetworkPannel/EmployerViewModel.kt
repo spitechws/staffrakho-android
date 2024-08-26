@@ -28,6 +28,10 @@ class EmployerViewModel : ViewModel() {
         return employerRepositoryImplement.getAllFilterList(bearerToken)
     }
 
+    fun getEducation(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.getEducation(bearerToken)
+    }
+
     fun getStateList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.getStateList(bearerToken)
     }
@@ -98,7 +102,19 @@ class EmployerViewModel : ViewModel() {
         cityId: String,
         profileType: String,
         salary: String,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        pinCode: String?,
+        requiredEducation: String?,
+        requiredSkills: String?,
+        preferredCallTime: String?,
+        phone: String?,
+        email: String?,
+        whatsapp: String?,
+        directApply: Int?,
+        callApply: Int?,
+        messageApply: Int?,
+        whatsappApply: Int,
+
+        ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.addJobs(
             bearerToken,
             title,
@@ -118,6 +134,19 @@ class EmployerViewModel : ViewModel() {
             cityId,
             profileType,
             salary,
+            pinCode,
+            requiredEducation,
+            requiredSkills,
+            preferredCallTime,
+            phone,
+            email,
+            whatsapp,
+            directApply,
+            callApply,
+            messageApply,
+            whatsappApply
+
+
         )
     }
 

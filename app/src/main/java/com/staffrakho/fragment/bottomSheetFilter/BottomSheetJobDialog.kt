@@ -4,6 +4,7 @@ package com.staffrakho.fragment.bottomSheetFilter
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
 import android.app.Dialog
+import android.app.TimePickerDialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -18,8 +19,10 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.CheckBox
 import android.widget.FrameLayout
 import android.widget.TextView
+import android.widget.TimePicker
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -33,6 +36,7 @@ import com.staffrakho.R
 import com.staffrakho.dataModel.AllFilterList
 import com.staffrakho.dataModel.CategoryList
 import com.staffrakho.dataModel.CityList
+import com.staffrakho.dataModel.EducationList
 import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.dataModel.StateList
 import com.staffrakho.dataModel.SubCategoryList
@@ -110,6 +114,8 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
         binding.tvLastDate.setOnClickListener(this)
+        binding.etFromTime.setOnClickListener(this)
+        binding.etToTime.setOnClickListener(this)
 
 
         val status = ArrayList<String>()
@@ -189,6 +195,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             getCategoryList()
             getAllFilterList()
             getStateList()
+            getEducationList()
         }
 
     }
@@ -216,6 +223,18 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             R.id.btCloseFilter -> {
                 dismiss()
             }
+            R.id.etFromTime -> {
+                openTimePicker { selectedTime ->
+                    binding.etFromTime.text = selectedTime
+                }
+            }
+
+            R.id.etToTime -> {
+                openTimePicker { selectedTime ->
+                    binding.etToTime.text = selectedTime
+                }
+            }
+
 
             R.id.btnClose -> {
                 dismiss()
@@ -247,13 +266,13 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             alertErrorDialog(getString(R.string.select_the_job_type))
             return false
         } else if (experienceId  == null) {
-            alertErrorDialog("Select The Minimum required experience")
+            alertErrorDialog(getString(R.string.select_the_minimum_required_experience))
             return false
         } else if (selectedEducation  == null) {
-            alertErrorDialog("Select The Minimum required education")
+            alertErrorDialog(getString(R.string.select_the_minimum_required_education))
             return false
         } else if (statusId  == null) {
-            alertErrorDialog("Select The Job Status")
+            alertErrorDialog(getString(R.string.select_the_job_status))
             return false
         } else if (binding.etSkillRequired.text.toString().isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_required_skill))
@@ -262,19 +281,19 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             alertErrorDialog(getString(R.string.fill_the_address))
             return false
         } else if (selectedStateId  == null) {
-            alertErrorDialog("Select The State")
+            alertErrorDialog(getString(R.string.select_the_state))
             return false
         } else if (selectCityId  == null) {
-            alertErrorDialog("Select The City")
+            alertErrorDialog(getString(R.string.select_the_city))
             return false
         }  else if (binding.etPinCode.text.toString().isEmpty()) {
             alertErrorDialog(getString(R.string.please_fill_the_pin_code))
             return false
         } else if (profileTypeId  == null) {
-            alertErrorDialog("Select The Profile type")
+            alertErrorDialog(getString(R.string.select_the_profile_type))
             return false
         }else if (selectedSalaryRange  == null) {
-            alertErrorDialog("Select The Salary")
+            alertErrorDialog(getString(R.string.select_the_salary))
             return false
         }else {
             return true
@@ -305,6 +324,17 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                 selectCityId.toString(),
                 profileTypeId.toString(),
                 selectedSalaryRange.toString(),
+                binding.etPinCode.text.toString(),
+                selectedEducation,
+                binding.etSkillRequired.text.toString(),
+                binding.etFromTime.text.toString() + " to " + binding.etToTime.text.toString(),
+                binding.etPhone.text.toString(),
+                binding.etEmail.text.toString(),
+                binding.etWhatsAppNumber.text.toString(),
+                checkISChecked(binding.btDirectApply),
+                checkISChecked(binding.btCall),
+                checkISChecked(binding.btMessage),
+                checkISChecked(binding.btWhatsApp),
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
@@ -320,6 +350,14 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                 }
         }
 
+    }
+
+    private fun checkISChecked(button: CheckBox): Int {
+        return  if (button.isChecked){
+            1
+        }else{
+            0
+        }
     }
 
     // This Function is used for Update job data
@@ -512,6 +550,74 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
+    // This Function is used for get all filter list form database
+    private fun getEducationList() {
+        lifecycleScope.launch {
+
+            employerViewModel.getEducation(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            val allFilterList =
+                                Gson().fromJson(jsonObjectData, EducationList::class.java)
+
+                            // Set Salary Range
+                            val education = mutableListOf("Select")
+                            education.addAll(allFilterList.data.map { it.name.toString() })
+                            val educationAdapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                education
+                            )
+                            educationAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerEducation.adapter = educationAdapter
+                            binding.spinnerEducation.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        selectedEducation = if (position > 0) {
+                                            allFilterList.data[position - 1].id
+                                        } else {
+                                            null
+                                        }
+
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+
+
+                            if (jobDataModel != null) {
+                                if (jobDataModel!!.salary_label != "") {
+                                    val defaultIndex =
+                                        education.indexOf(jobDataModel!!.salary_label)
+                                    if (defaultIndex != -1) {
+                                        binding.spinnerEducation.setSelection(defaultIndex)
+                                        selectedEducation = if (defaultIndex > 0) {
+                                            allFilterList.data[defaultIndex - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+                                }
+                            }
+
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+        }
+
+    }
     // This Function is used for get all filter list form database
     private fun getAllFilterList() {
         lifecycleScope.launch {
@@ -1016,6 +1122,26 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             }
         }
         return false
+    }
+
+    @SuppressLint("DefaultLocale")
+    private fun openTimePicker(callback: (String) -> Unit) {
+        val calendar = Calendar.getInstance()
+        val hour = calendar[Calendar.HOUR_OF_DAY]
+        val minute = calendar[Calendar.MINUTE]
+
+        val timePickerDialog = TimePickerDialog(
+            requireContext(),
+            { _: TimePicker?, selectedHour: Int, selectedMinute: Int ->
+                val amPm = if (selectedHour < 12) "AM" else "PM"
+                val hourIn12Format = if (selectedHour % 12 == 0) 12 else selectedHour % 12
+                val formattedTime =
+                    String.format("%02d:%02d %s", hourIn12Format, selectedMinute, amPm)
+                callback(formattedTime)
+            }, hour, minute, false // Set is24HourView to false
+        )
+
+        timePickerDialog.show()
     }
 
 
