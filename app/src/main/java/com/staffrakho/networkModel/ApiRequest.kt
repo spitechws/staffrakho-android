@@ -324,7 +324,19 @@ class ApiInterface {
         cityId: String,
         profileType: String,
         salary: String,
-    ): Call<JsonObject?> {
+        pinCode: String?,
+        requiredEducation: String?,
+        requiredSkills: String?,
+        preferredCallTime: String?,
+        phone: String?,
+        email: String?,
+        whatsapp: String?,
+        directApply: Int?,
+        callApply: Int?,
+        messageApply: Int?,
+        whatsappApply: Int,
+
+        ): Call<JsonObject?> {
         return apiRequest.updateMyJobs(
             bearerToken,
             id,
@@ -345,6 +357,18 @@ class ApiInterface {
             cityId,
             profileType,
             salary,
+            pinCode,
+            requiredEducation,
+            requiredSkills,
+            preferredCallTime,
+            phone,
+            email,
+            whatsapp,
+            directApply,
+            callApply,
+            messageApply,
+            whatsappApply
+
         )
 
     }
@@ -781,7 +805,19 @@ interface ApiRequest {
         @Field("city_id") cityId: String?,
         @Field("profile_type") profileType: String?,
         @Field("salary") salary: String?,
-    ): Call<JsonObject?>
+        @Field("pin_code") pinCode: String?,
+        @Field("required_education") requiredEducation: String?,
+        @Field("required_skills") requiredSkills: String?,
+        @Field("preferred_call_time") preferredCallTime: String?,
+        @Field("phone") phone: String?,
+        @Field("email") email: String?,
+        @Field("whatsapp") whatsapp: String?,
+        @Field("direct_apply") directApply: Int?,
+        @Field("call_apply") callApply: Int?,
+        @Field("message_apply") messageApply: Int?,
+        @Field("whatsapp_apply") whatsappApply: Int,
+
+        ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
     @DELETE("jobseeker/work-experience/{id}")

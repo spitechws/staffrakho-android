@@ -114,8 +114,6 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
         binding.tvLastDate.setOnClickListener(this)
-        binding.etFromTime.setOnClickListener(this)
-        binding.etToTime.setOnClickListener(this)
 
 
         val status = ArrayList<String>()
@@ -187,6 +185,18 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             binding.etNumberOfVacancy.setText(jobDataModel!!.number_of_vacancy)
             binding.tvLastDate.text = jobDataModel!!.last_date
             binding.btnApplyFilter.text = getString(R.string.update)
+            binding.etPinCode.setText(jobDataModel!!.pin_code)
+            binding.etSkillRequired.setText(jobDataModel!!.required_skills)
+            binding.etPreferTime.setText(jobDataModel!!.preferred_call_time)
+            binding.etPhone.setText(jobDataModel!!.phone)
+            binding.etEmail.setText(jobDataModel!!.email)
+            binding.etWhatsAppNumber.setText(jobDataModel!!.whatsapp)
+
+            binding.btCall.isChecked = jobDataModel!!.call_apply == 1
+            binding.btWhatsApp.isChecked = jobDataModel!!.whatsapp_apply == 1
+            binding.btDirectApply.isChecked = jobDataModel!!.direct_apply == 1
+            binding.btMessage.isChecked = jobDataModel!!.message_apply == 1
+
         }
 
         if (!isNetworkAvailable()){
@@ -223,18 +233,6 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             R.id.btCloseFilter -> {
                 dismiss()
             }
-            R.id.etFromTime -> {
-                openTimePicker { selectedTime ->
-                    binding.etFromTime.text = selectedTime
-                }
-            }
-
-            R.id.etToTime -> {
-                openTimePicker { selectedTime ->
-                    binding.etToTime.text = selectedTime
-                }
-            }
-
 
             R.id.btnClose -> {
                 dismiss()
@@ -327,7 +325,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                 binding.etPinCode.text.toString(),
                 selectedEducation,
                 binding.etSkillRequired.text.toString(),
-                binding.etFromTime.text.toString() + " to " + binding.etToTime.text.toString(),
+                binding.etPreferTime.text.toString(),
                 binding.etPhone.text.toString(),
                 binding.etEmail.text.toString(),
                 binding.etWhatsAppNumber.text.toString(),
@@ -384,7 +382,18 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                 selectCityId.toString(),
                 profileTypeId.toString(),
                 selectedSalaryRange.toString(),
-            )
+                binding.etPinCode.text.toString(),
+                selectedEducation,
+                binding.etSkillRequired.text.toString(),
+                binding.etPreferTime.text.toString(),
+                binding.etPhone.text.toString(),
+                binding.etEmail.text.toString(),
+                binding.etWhatsAppNumber.text.toString(),
+                checkISChecked(binding.btDirectApply),
+                checkISChecked(binding.btCall),
+                checkISChecked(binding.btMessage),
+                checkISChecked(binding.btWhatsApp),
+                )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
@@ -595,9 +604,9 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
 
                             if (jobDataModel != null) {
-                                if (jobDataModel!!.salary_label != "") {
+                                if (jobDataModel!!.required_education_label != "") {
                                     val defaultIndex =
-                                        education.indexOf(jobDataModel!!.salary_label)
+                                        education.indexOf(jobDataModel!!.required_education_label)
                                     if (defaultIndex != -1) {
                                         binding.spinnerEducation.setSelection(defaultIndex)
                                         selectedEducation = if (defaultIndex > 0) {

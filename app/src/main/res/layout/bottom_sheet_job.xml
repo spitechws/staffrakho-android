@@ -407,46 +407,20 @@
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="Prefered Time For Call"
-            android:textColor="@color/screenBackground" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
-            android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/from_time"
             android:textColor="@color/lightTextColor" />
 
 
-        <TextView
-            android:id="@+id/etFromTime"
+
+        <EditText
+            android:id="@+id/etPreferTime"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:hint="@string/hh_mm"
             android:paddingLeft="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
-            android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/to_time"
-            android:textColor="@color/lightTextColor" />
 
-        <TextView
-            android:id="@+id/etToTime"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_30sdp"
-            android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:hint="@string/hh_mm"
-            android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"

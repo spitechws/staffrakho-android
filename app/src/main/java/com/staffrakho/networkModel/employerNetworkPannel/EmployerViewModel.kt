@@ -171,7 +171,19 @@ class EmployerViewModel : ViewModel() {
         cityId: String,
         profileType: String,
         salary: String,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        pinCode: String?,
+        requiredEducation: String?,
+        requiredSkills: String?,
+        preferredCallTime: String?,
+        phone: String?,
+        email: String?,
+        whatsapp: String?,
+        directApply: Int?,
+        callApply: Int?,
+        messageApply: Int?,
+        whatsappApply: Int,
+
+        ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.updateMyJobs(
             bearerToken,
             id,
@@ -192,6 +204,18 @@ class EmployerViewModel : ViewModel() {
             cityId,
             profileType,
             salary,
+            pinCode,
+            requiredEducation,
+            requiredSkills,
+            preferredCallTime,
+            phone,
+            email,
+            whatsapp,
+            directApply,
+            callApply,
+            messageApply,
+            whatsappApply
+
         )
     }
 
