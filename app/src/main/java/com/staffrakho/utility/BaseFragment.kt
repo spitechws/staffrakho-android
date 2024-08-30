@@ -19,6 +19,7 @@ import android.util.Log
 import android.view.WindowManager
 import android.widget.TextView
 import android.widget.TimePicker
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
@@ -35,6 +36,9 @@ open class BaseFragment : Fragment() {
 
 
     fun  sessionEndDialog(msg:String?){
+        Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+        logOutAccount()
+
         val sessionEndDialog= Dialog(requireActivity())
         sessionEndDialog.setCancelable(false)
         sessionEndDialog.setContentView(R.layout.alertbox_error)
@@ -56,7 +60,7 @@ open class BaseFragment : Fragment() {
         }
 
         sessionEndDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        sessionEndDialog.show()
+   //     sessionEndDialog.show()
     }
 
     fun isNetworkAvailable(): Boolean {
@@ -147,7 +151,7 @@ open class BaseFragment : Fragment() {
 
             }
         } else {
-            alertErrorDialog(jsonObject.message)
+            sessionEndDialog(jsonObject.message)
         }
         return null
     }

@@ -6,6 +6,8 @@ import android.app.DatePickerDialog
 import android.app.Dialog
 import android.app.TimePickerDialog
 import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.ConnectivityManager
@@ -33,6 +35,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.staffrakho.R
+import com.staffrakho.activity.IdentityActivity
 import com.staffrakho.dataModel.AllFilterList
 import com.staffrakho.dataModel.CategoryList
 import com.staffrakho.dataModel.CityList
@@ -1098,7 +1101,15 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
             }
         } else {
-            alertErrorDialog(jsonObject.message)
+            Toast.makeText(requireContext(), jsonObject.message, Toast.LENGTH_SHORT).show()
+            val sharedPreferences: SharedPreferences = requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
+            val editor: SharedPreferences.Editor = sharedPreferences.edit()
+
+            editor.clear()
+            editor.apply()
+            val intent = Intent(requireActivity() , IdentityActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
         }
         return null
     }
