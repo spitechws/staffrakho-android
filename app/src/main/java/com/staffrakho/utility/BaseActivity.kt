@@ -13,6 +13,7 @@ import android.os.Build
 import android.util.Log
 import android.view.WindowManager
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.staffrakho.R
 import com.staffrakho.activity.IdentityActivity
@@ -22,6 +23,9 @@ open class BaseActivity : AppCompatActivity() {
 
 
     fun  sessionEndDialog(msg:String?){
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+        logOutAccount()
+
         val sessionEndDialog= Dialog(this)
         sessionEndDialog.setCancelable(false)
         sessionEndDialog.setContentView(R.layout.alertbox_error)
@@ -43,7 +47,7 @@ open class BaseActivity : AppCompatActivity() {
         }
 
         sessionEndDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        sessionEndDialog.show()
+    //    sessionEndDialog.show()
     }
 
     fun isNetworkAvailable(): Boolean {
