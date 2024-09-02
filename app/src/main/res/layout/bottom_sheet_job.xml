@@ -64,6 +64,7 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
+            style="@style/editBoxTextSize"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
 
@@ -81,6 +82,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="top|left"
             android:minHeight="@dimen/_80sdp"
@@ -101,6 +103,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
@@ -248,8 +251,9 @@
         <EditText
             android:id="@+id/etNumberOfVacancy"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_30sdp"
+            android:layout_height="38dp"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:inputType="number"
@@ -271,6 +275,7 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
+            style="@style/editBoxTextSize"
             android:gravity="center_vertical"
             android:inputType="number"
             android:paddingLeft="@dimen/_10sdp" />
@@ -354,6 +359,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:inputType="phone"
@@ -376,6 +382,7 @@
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
+            style="@style/editBoxTextSize"
             android:inputType="textEmailAddress"
             android:paddingLeft="@dimen/_10sdp" />
 
@@ -395,6 +402,7 @@
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
+            style="@style/editBoxTextSize"
             android:inputType="phone"
             android:maxLength="10"
             android:paddingLeft="@dimen/_10sdp" />
@@ -415,6 +423,7 @@
             android:id="@+id/etPreferTime"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
+            style="@style/editBoxTextSize"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
@@ -536,6 +545,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="top|left"
             android:minHeight="@dimen/_50sdp"
@@ -607,6 +617,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:inputType="number"

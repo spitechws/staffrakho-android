@@ -489,7 +489,7 @@ class BottomSheetWorkExperienceDialog(private var workExperienceDataModel: WorkE
         }
         return null
     }
-    
+
     fun isNetworkAvailable(): Boolean {
         val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
