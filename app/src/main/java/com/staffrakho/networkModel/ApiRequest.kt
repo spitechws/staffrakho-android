@@ -430,6 +430,16 @@ class ApiInterface {
         )
     }
 
+    fun changeJobStateActivate(
+        bearerToken: String,
+        jobId: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.changeJobStateActivate(
+            bearerToken,
+            jobId,
+        )
+    }
+
     fun addFamilyMember(
         bearerToken: String,
         name: String,
@@ -552,6 +562,7 @@ class ApiInterface {
         return apiRequest.updateResume(bearerToken, updateResume)
     }
 
+
     fun findJobList(
         bearerToken: String,
         categoryId: String,
@@ -560,9 +571,19 @@ class ApiInterface {
         stateId: String,
         cityId: String,
         currentPage: String,
+        sortOrder: String,
+        sortField: String,
     ): Call<JsonObject?> {
         return apiRequest.findJobList(
-            bearerToken, categoryId, subCategoryId, jobType, stateId, cityId, currentPage
+            bearerToken,
+            categoryId,
+            subCategoryId,
+            jobType,
+            stateId,
+            cityId,
+            currentPage,
+            sortOrder,
+            sortField
         )
     }
 
@@ -840,6 +861,13 @@ interface ApiRequest {
         @Path("id") id: Int,
     ): Call<JsonObject?>
 
+    @Headers("Accept: application/json")
+    @PATCH("employer/job-status-update/{id}")
+    fun changeJobStateActivate(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
 
     @Headers("Accept: application/json")
     @POST("jobseeker/family")
@@ -1002,6 +1030,8 @@ interface ApiRequest {
         @Query("state_id") stateId: String,
         @Query("city_id") cityId: String,
         @Query("current_page") currentPage: String,
+        @Query("sort_order") sortOrder: String,
+        @Query("sort_field") sortField: String,
     ): Call<JsonObject?>
 
     @GET("profile/search")

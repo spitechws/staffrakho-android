@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.PopupMenu
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -14,6 +16,7 @@ import com.staffrakho.R
 import com.staffrakho.adapter.JobsListAdapter
 import com.staffrakho.dataModel.AppliedJobDataModel
 import com.staffrakho.dataModel.JobList
+import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.databinding.FragmentSearchJobBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
@@ -38,6 +41,9 @@ class SearchJobFragment : BaseFragment() {
     private var isLoading = false
     private var currentPage = 1
     private var totPage = 1
+
+    private var sortOrder : String = "desc"
+    private var sortField : String = "created_at"
 
 
     override fun onCreateView(
@@ -106,6 +112,12 @@ class SearchJobFragment : BaseFragment() {
             findNavController().navigate(R.id.openHomeScreen)
         }
 
+        binding.sortIcon.setOnClickListener() {
+            openMenu()
+        }
+
+
+
         jobAdapter = JobsListAdapter(jobList, requireContext(), AppConstant.HOME_SCREEN)
         binding.searchJobJobRecycleView.adapter = jobAdapter
         val layoutManager = LinearLayoutManager(requireContext())
@@ -141,6 +153,33 @@ class SearchJobFragment : BaseFragment() {
 
     }
 
+    // This Function is used for open Popup Menu
+    private fun openMenu() {
+        val popupMenu = PopupMenu(requireContext() , binding.sortIcon)
+        popupMenu.menuInflater.inflate(R.menu.sort_job_menu, popupMenu.menu)
+        popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
+            when (menuItem.itemId) {
+
+                R.id.btDateAcc -> {
+                    sortOrder = "asc"
+                    findMoreJobs()
+                }
+
+                R.id.btDateDesc -> {
+                    sortOrder = "desc"
+                    findMoreJobs()
+                }
+
+            }
+            true
+        }
+
+
+        // Showing the popup menu
+        popupMenu.show()
+    }
+
+
     // This Function is used for get Searchable Jobs
     private fun findMoreJobs() {
         lifecycleScope.launch {
@@ -155,6 +194,8 @@ class SearchJobFragment : BaseFragment() {
                 stateId,
                 cityId,
                 currentPage.toString(),
+                sortOrder,
+                sortField
             ).observe(viewLifecycleOwner) { jsonObject ->
                 binding.tvProgressBar.visibility = View.GONE
                 isLoading = false

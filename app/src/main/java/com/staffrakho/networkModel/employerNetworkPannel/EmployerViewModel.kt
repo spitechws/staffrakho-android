@@ -226,6 +226,13 @@ class EmployerViewModel : ViewModel() {
         return employerRepositoryImplement.deleteMyJobs(bearerToken, jobId)
     }
 
+    fun changeJobStateActivate(
+        bearerToken: String,
+        jobId: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.changeJobStateActivate(bearerToken, jobId)
+    }
+
     fun updateEmployerLogo(
         bearerToken: String,
         logo: MultipartBody.Part?,
