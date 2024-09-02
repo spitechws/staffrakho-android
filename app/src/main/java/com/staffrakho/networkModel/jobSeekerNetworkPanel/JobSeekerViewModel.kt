@@ -205,7 +205,10 @@ class JobSeekerViewModel : ViewModel() {
         stateId: String,
         cityId: String,
         currentPage: String,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        sortOrder: String,
+        sortField: String,
+
+        ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.findJobList(
             bearerToken,
             categoryId,
@@ -213,7 +216,9 @@ class JobSeekerViewModel : ViewModel() {
             jobType,
             stateId,
             cityId,
-            currentPage
+            currentPage,
+            sortOrder,
+            sortField
         )
     }
 

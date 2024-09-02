@@ -67,16 +67,17 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         binding.appliedJobRefresh.setOnRefreshListener {
             if (!isNetworkAvailable()) {
                 alertErrorDialog(getString(R.string.no_internet))
-            }else{
+            } else {
                 getPostJobs()
             }
 
         }
 
+
         binding.btAddJob.setOnClickListener(this)
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
-        }else{
+        } else {
             getPostJobs()
         }
 
@@ -88,7 +89,8 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                 val bottomSheetFragment = BottomSheetJobDialog(null)
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
-        }
+
+         }
     }
 
     // This Function is used for add new jobs
@@ -105,9 +107,9 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                             val jobList =
                                 Gson().fromJson(jsonObjectData, PostJobDataModel::class.java)
 
-                            if (jobList.data.isEmpty()){
+                            if (jobList.data.isEmpty()) {
                                 binding.noRecordDataBox.visibility = View.VISIBLE
-                            }else{
+                            } else {
                                 binding.noRecordDataBox.visibility = View.GONE
 
                             }
@@ -127,7 +129,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                                 override fun deleteItem(item: MyJobs) {
                                     if (!isNetworkAvailable()) {
                                         alertErrorDialog(getString(R.string.no_internet))
-                                    }else{
+                                    } else {
                                         deleteAccountAlertBox(item)
                                     }
 
@@ -136,7 +138,11 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                                 override fun viewItem(item: MyJobs) {
                                     val bundle = Bundle()
                                     bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
-                                    findNavController().navigate(R.id.openPostJobViewScreen,bundle)
+                                    findNavController().navigate(R.id.openPostJobViewScreen, bundle)
+                                }
+
+                                override fun changeJobState(item: MyJobs) {
+                                    changeJobStateActivate(item)
                                 }
 
                                 override fun viewApplicantsItem(item: MyJobs) {
@@ -150,7 +156,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                             binding.noRecordDataBox.visibility = View.VISIBLE
                             alertErrorDialog(e.message)
                         }
-                    }else{
+                    } else {
                         binding.noRecordDataBox.visibility = View.VISIBLE
                     }
                 }
@@ -218,7 +224,32 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                         ).show()
                         if (!isNetworkAvailable()) {
                             alertErrorDialog(getString(R.string.no_internet))
-                        }else{
+                        } else {
+                            getPostJobs()
+                        }
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.toString())
+                    }
+                }
+
+            }
+        }
+    }
+
+    // This Function is used for delete job
+    private fun changeJobStateActivate(item: MyJobs) {
+        lifecycleScope.launch {
+            employerViewModel.changeJobStateActivate(
+                sessionManager.getBearerToken(),
+                item.id
+            ).observe(viewLifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(jsonObject)
+                Log.e("Edit Profile", "True")
+                if (jsonObjectData != null) {
+                    try {
+                        if (!isNetworkAvailable()) {
+                            alertErrorDialog(getString(R.string.no_internet))
+                        } else {
                             getPostJobs()
                         }
                     } catch (e: Exception) {

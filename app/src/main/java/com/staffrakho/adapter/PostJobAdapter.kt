@@ -21,6 +21,7 @@ class PostJobAdapter(
         fun editItem(item: MyJobs)
         fun deleteItem(item: MyJobs)
         fun viewItem(item: MyJobs)
+        fun changeJobState(item: MyJobs)
         fun viewApplicantsItem(item: MyJobs)
     }
 
@@ -37,6 +38,7 @@ class PostJobAdapter(
          /*   binding.jobType.text = dataItem.type_label
         */    binding.jobPosted.text = dataItem.created_at
             binding.tvTotApplicants.text = dataItem.applicant_count +" "+ requireContext.getString(R.string.Applicants)
+
 
 /*            if (dataItem.status == "0") {
                 binding.jobStatus.text = requireContext.getString(R.string.inactive)
@@ -65,6 +67,12 @@ class PostJobAdapter(
 
         holder.binding.btMenu.setOnClickListener {
             openMenu(holder.binding.btMenu, dataItem)
+        }
+
+        holder.binding.switchActive.isChecked = dataItem.status != "0"
+
+        holder.binding.switchActive.setOnCheckedChangeListener { _, isChecked ->
+            listener?.changeJobState(dataItem)
         }
         holder.bind(dataItem, requireContext)
     }
