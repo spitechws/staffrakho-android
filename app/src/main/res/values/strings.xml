@@ -313,5 +313,7 @@
     <string name="visited_profile">Visited Profile</string>
     <string name="shortlist">Short List</string>
     <string name="already_shortlist">Already Shortlisted</string>
+    <string name="new_profile">New Profile</string>
+    <string name="shortlisted_profile">Shortlisted Profile</string>
 
 </resources>

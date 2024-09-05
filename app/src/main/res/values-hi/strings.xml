@@ -309,5 +309,13 @@
     <string name="select_the_state">राज्य चुनें</string>
     <string name="select_the_city">शहर चुनें</string>
     <string name="select_the_salary">वेतन चुनें</string>
+    <string name="pin_code1">पिन कोड</string>
+    <string name="education_required">आवश्यक शिक्षा</string>
+    <string name="contact_details">संपर्क विवरण</string>
+    <string name="visited_profile">देखी गई प्रोफ़ाइल</string>
+    <string name="shortlist">शॉर्टलिस्ट</string>
+    <string name="already_shortlist">पहले से शॉर्टलिस्ट किया हुआ</string>
+    <string name="new_profile">नई प्रोफ़ाइल</string>
+    <string name="shortlisted_profile">शॉर्टलिस्ट की गई प्रोफ़ाइल</string>
 
 </resources>

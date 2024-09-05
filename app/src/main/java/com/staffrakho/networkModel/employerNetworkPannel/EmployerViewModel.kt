@@ -251,6 +251,13 @@ class EmployerViewModel : ViewModel() {
         return employerRepositoryImplement.shortListUser(bearerToken, userID)
     }
 
+    fun visitedUser(
+        bearerToken: String,
+        userID: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.visitedUser(bearerToken, userID)
+    }
+
     fun changeJobStateActivate(
         bearerToken: String,
         jobId: Int,
