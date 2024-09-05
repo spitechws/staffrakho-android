@@ -202,6 +202,11 @@ class JobDetailsFragment : BaseFragment() {
             binding.btStatus.text = getString(R.string.Apply)
         }
 
+        if (dataItem.already_applied == "1") {
+            binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
+            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+            binding.btStatus.text = getString(R.string.Applied)
+        }
 
         binding.btStatus.setOnClickListener {
             if (dataItem.already_applied == "0" && binding.btStatus.text == getString(R.string.Apply)) {
@@ -217,11 +222,6 @@ class JobDetailsFragment : BaseFragment() {
         }
 
 
-        if (dataItem.already_applied == "1") {
-            binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-            binding.btStatus.setTextColor(resources.getColor(R.color.white))
-            binding.btStatus.text = getString(R.string.Applied)
-        }
 
 
         binding.tvLastDate.text = dataItem.last_date

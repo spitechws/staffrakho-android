@@ -20,6 +20,7 @@ data class UserData(
     val gender: String,
     val gender_label: String,
     val id: Int,
+    val is_shortlisted: Int,
     val mobile: String,
     val name: String?,
     val physically_fit: String,

@@ -55,6 +55,17 @@ class EmployerViewModel : ViewModel() {
     fun getApplicantsList(bearerToken: String , id : Int): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.getApplicantsList(bearerToken,id)
     }
+   fun getVisitedProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.getVisitedProfile(bearerToken)
+    }
+
+   fun getShortListedProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.getShortListedProfile(bearerToken)
+    }
+
+   fun getNewProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.getNewProfile(bearerToken)
+    }
 
     fun findPerfectEmployee(
         bearerToken: String,
@@ -224,6 +235,20 @@ class EmployerViewModel : ViewModel() {
         jobId: Int,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.deleteMyJobs(bearerToken, jobId)
+    }
+
+    fun deleteShortListUser(
+        bearerToken: String,
+        jobId: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.deleteShortListUser(bearerToken, jobId)
+    }
+
+    fun shortListUser(
+        bearerToken: String,
+        userID: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.shortListUser(bearerToken, userID)
     }
 
     fun changeJobStateActivate(

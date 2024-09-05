@@ -6,6 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
@@ -15,9 +17,11 @@ import com.staffrakho.adapter.FamilyRelationAdapter
 import com.staffrakho.adapter.WorkExperienceAdapter
 import com.staffrakho.dataModel.UserData
 import com.staffrakho.databinding.FragmentUserProfileViewBinding
+import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
+import kotlinx.coroutines.launch
 
 
 class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
@@ -26,6 +30,10 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
     private var resumeUrl: String? = null
 
     lateinit var sessionManager: SessionManager
+    private lateinit var employerViewModel: EmployerViewModel
+
+    private var isShortListed: Int = 0
+    private var userId: Int = 0
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -43,6 +51,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
+        employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
 
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
@@ -51,6 +60,12 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
                         findNavController().navigate(R.id.openHomeScreen)
                     } else if (sessionManager.getSourceFragment() == AppConstant.APPLICANTS_SCREEN) {
                         findNavController().navigate(R.id.openApplicantsScreen)
+                    } else if (sessionManager.getSourceFragment() == AppConstant.NEW_PROFILE_SCREEN) {
+                        findNavController().navigate(R.id.openNewProfileFragment)
+                    } else if (sessionManager.getSourceFragment() == AppConstant.VISITED_PROFILE_SCREEN) {
+                        findNavController().navigate(R.id.openVisitedProfileFragment)
+                    } else if (sessionManager.getSourceFragment() == AppConstant.SHORTLISTED_PROFILE_SCREEN) {
+                        findNavController().navigate(R.id.openShortListedProfileFragment)
                     } else if (sessionManager.getSourceFragment() == AppConstant.SEARCH_EMPLOYEE_SCREEN) {
                         findNavController().navigate(R.id.openHomeScreen)
                     } else {
@@ -66,6 +81,14 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         val type = object : TypeToken<UserData>() {}.type
         val userData: UserData = Gson().fromJson(arrayListJson, type)
 
+        isShortListed = userData.is_shortlisted
+        userId = userData.id
+
+        if (isShortListed == 1) {
+            binding.btStatus.text = getString(R.string.already_shortlist)
+        } else {
+            binding.btStatus.text = getString(R.string.shortlist)
+        }
 
         setProfile(userData)
 
@@ -73,6 +96,9 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.btPersonal.setOnClickListener(this)
         binding.btProfessional.setOnClickListener(this)
         binding.btViewResume.setOnClickListener(this)
+
+        binding.btStatus.setOnClickListener(this)
+
     }
 
     // This Function is used for set screen
@@ -93,29 +119,30 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         resumeUrl = userData.resume
 
         if (userData.workExperience != null) {
-            if (userData.workExperience.isEmpty()){
+            if (userData.workExperience.isEmpty()) {
                 binding.tvNoWorkExperience.visibility = View.VISIBLE
                 binding.workExprienceRecycleView.visibility = View.GONE
-            }else{
+            } else {
                 binding.workExprienceRecycleView.adapter =
                     WorkExperienceAdapter(userData.workExperience, requireContext(), 0)
-                binding.workExprienceRecycleView.layoutManager = LinearLayoutManager(requireContext())
+                binding.workExprienceRecycleView.layoutManager =
+                    LinearLayoutManager(requireContext())
                 binding.tvNoWorkExperience.visibility = View.GONE
                 binding.workExprienceRecycleView.visibility = View.VISIBLE
             }
 
-        }else{
+        } else {
             binding.tvNoWorkExperience.visibility = View.VISIBLE
             binding.workExprienceRecycleView.visibility = View.GONE
         }
 
 
         if (userData.family != null) {
-            if (userData.family.isEmpty()){
+            if (userData.family.isEmpty()) {
                 binding.tvNoFamilyRecord.visibility = View.VISIBLE
                 binding.familyBackgroundRecycleView.visibility = View.GONE
 
-            }else{
+            } else {
                 binding.familyBackgroundRecycleView.adapter =
                     FamilyRelationAdapter(userData.family, requireContext(), 0)
                 binding.familyBackgroundRecycleView.layoutManager =
@@ -125,7 +152,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
                 binding.familyBackgroundRecycleView.visibility = View.VISIBLE
             }
 
-        }else{
+        } else {
             binding.tvNoFamilyRecord.visibility = View.VISIBLE
             binding.familyBackgroundRecycleView.visibility = View.GONE
         }
@@ -137,11 +164,34 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v!!.id) {
 
+            R.id.btStatus -> {
+                if (isShortListed == 0 && binding.btStatus.text == getString(R.string.shortlist)) {
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    } else {
+                        shortListUser()
+                    }
+                } else if (isShortListed == 1 && binding.btStatus.text == getString(R.string.already_shortlist)) {
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    } else {
+                        deleteShortListUser()
+                    }
+                }
+            }
+
+
             R.id.btBack -> {
                 if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
                     findNavController().navigate(R.id.openHomeScreen)
                 } else if (sessionManager.getSourceFragment() == AppConstant.APPLICANTS_SCREEN) {
                     findNavController().navigate(R.id.openApplicantsScreen)
+                } else if (sessionManager.getSourceFragment() == AppConstant.NEW_PROFILE_SCREEN) {
+                    findNavController().navigate(R.id.openNewProfileFragment)
+                } else if (sessionManager.getSourceFragment() == AppConstant.VISITED_PROFILE_SCREEN) {
+                    findNavController().navigate(R.id.openVisitedProfileFragment)
+                } else if (sessionManager.getSourceFragment() == AppConstant.SHORTLISTED_PROFILE_SCREEN) {
+                    findNavController().navigate(R.id.openShortListedProfileFragment)
                 } else if (sessionManager.getSourceFragment() == AppConstant.SEARCH_EMPLOYEE_SCREEN) {
                     findNavController().navigate(R.id.openHomeScreen)
                 } else {
@@ -177,6 +227,66 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
             }
         }
     }
+
+
+    // This Function is used for apply the jobs
+    private fun shortListUser() {
+        binding.tvProgressBar.visibility = View.VISIBLE
+
+        lifecycleScope.launch {
+            employerViewModel.shortListUser(sessionManager.getBearerToken(), userId)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
+                            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+                            binding.btStatus.text = getString(R.string.already_shortlist)
+                            isShortListed = 1
+                            Toast.makeText(
+                                requireContext(),
+                                jsonObjectData["message"].asString,
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.message)
+                        }
+                    }
+                }
+        }
+
+    }
+
+    private fun deleteShortListUser() {
+        binding.tvProgressBar.visibility = View.VISIBLE
+
+        lifecycleScope.launch {
+
+            employerViewModel.deleteShortListUser(sessionManager.getBearerToken(), userId)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
+                            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+                            binding.btStatus.text = getString(R.string.shortlist)
+                            isShortListed = 0
+                            Toast.makeText(
+                                requireContext(),
+                                jsonObjectData["message"].asString,
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.message)
+                        }
+                    }
+                }
+        }
+
+    }
+
 
     // This Function is used for display personal screen
     private fun showPersonal() {

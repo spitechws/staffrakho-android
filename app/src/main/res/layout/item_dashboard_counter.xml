@@ -13,11 +13,12 @@
     <TextView
         android:id="@+id/tvLable"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/_38sdp"
         android:fontFamily="@font/subhead_text"
         android:gravity="center"
+        android:paddingHorizontal="@dimen/_5sdp"
         android:textColor="@color/blackTextColor"
-        android:textSize="@dimen/_14sdp" />
+        android:textSize="@dimen/_13sdp" />
 
     <TextView
         android:id="@+id/tvCount"
