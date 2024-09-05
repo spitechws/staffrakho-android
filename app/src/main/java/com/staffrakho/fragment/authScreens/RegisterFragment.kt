@@ -145,7 +145,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                     }
                 } else {
                     if (checkValidationForEmployer()) {
-                        userRegisterSuccessFullAlertBox()
+                        employerRegister()
                     }
                 }
             }
@@ -273,9 +273,46 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())
-                        val intent = Intent(requireContext(), JobActivity::class.java)
-                        startActivity(intent)
-                        requireActivity().finish()
+                        userRegisterSuccessFullAlertBox()
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.toString())
+                    }
+
+                }
+
+            }
+
+
+        }
+
+    }
+
+   // This function is used for get otp for register and open verification screeen
+    private fun employerRegister() {
+
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
+
+            authViewModel.employerRegister(
+                binding.etName.text.toString(),
+                binding.etEmail.text.toString(),
+                binding.etPhone.text.toString(),
+                binding.etPassword.text.toString(),
+                binding.etCompnayName.text.toString(),
+            ).observe(viewLifecycleOwner) { jsonObject ->
+
+                binding.tvProgressBar.visibility = View.GONE
+
+                val jsonObjectData = checkResponse(jsonObject)
+
+                if (jsonObjectData != null) {
+                    try {
+                        Log.e("Sign Up Response", jsonObjectData.toString())
+                        val data = jsonObjectData["data"].asJsonObject
+                        sessionManager.setBearerToken(data["token"].asString)
+                        sessionManager.setUserType(data["user_type"].asString)
+                        Log.e("Token", sessionManager.getBearerToken())
+                        userRegisterSuccessFullAlertBox()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }

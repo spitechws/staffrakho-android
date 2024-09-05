@@ -21,6 +21,7 @@ class PostJobAdapter(
         fun editItem(item: MyJobs)
         fun deleteItem(item: MyJobs)
         fun viewItem(item: MyJobs)
+        fun changeJobState(item: MyJobs)
         fun viewApplicantsItem(item: MyJobs)
     }
 
@@ -34,17 +35,18 @@ class PostJobAdapter(
         @SuppressLint("SetTextI18n")
         fun bind(dataItem: MyJobs, requireContext: Activity) {
             binding.jobTitle.text = dataItem.title
-            binding.jobType.text = dataItem.type_label
-            binding.jobPosted.text = dataItem.created_at
+         /*   binding.jobType.text = dataItem.type_label
+        */    binding.jobPosted.text = dataItem.created_at
             binding.tvTotApplicants.text = dataItem.applicant_count +" "+ requireContext.getString(R.string.Applicants)
 
-            if (dataItem.status == "0") {
+
+/*            if (dataItem.status == "0") {
                 binding.jobStatus.text = requireContext.getString(R.string.inactive)
                 binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.redTextColor))
             } else {
                 binding.jobStatus.text = requireContext.getString(R.string.active)
                 binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.greenTextColor))
-            }
+            }*/
         }
     }
 
@@ -66,6 +68,12 @@ class PostJobAdapter(
         holder.binding.btMenu.setOnClickListener {
             openMenu(holder.binding.btMenu, dataItem)
         }
+
+        holder.binding.switchActive.isChecked = dataItem.status != "0"
+
+        holder.binding.switchActive.setOnCheckedChangeListener { _, isChecked ->
+            listener?.changeJobState(dataItem)
+        }
         holder.bind(dataItem, requireContext)
     }
 
@@ -75,6 +83,7 @@ class PostJobAdapter(
         popupMenu.menuInflater.inflate(R.menu.job_menu, popupMenu.menu)
         popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
             when (menuItem.itemId) {
+
                 R.id.btView -> {
                     listener?.viewItem(dataItem)
                 }
@@ -90,6 +99,7 @@ class PostJobAdapter(
                 R.id.btDelete -> {
                     listener?.deleteItem(dataItem)
                 }
+
             }
             true
         }

@@ -62,6 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
@@ -72,7 +73,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/contact_number"
+            android:text="@string/contact_number1"
             android:textColor="@color/lightTextColor" />
 
         <TextView
@@ -81,6 +82,7 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
+            style="@style/editBoxTextSize"
             android:gravity="center_vertical"
             android:inputType="phone"
             android:maxLength="10"
@@ -98,8 +100,10 @@
         <EditText
             android:id="@+id/etAddress"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_30sdp"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/_50sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
@@ -172,6 +176,7 @@
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:inputType="number"
+            style="@style/editBoxTextSize"
             android:maxLength="6"
             android:paddingLeft="@dimen/_10sdp" />
 
@@ -215,6 +220,7 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
+            style="@style/editBoxTextSize"
             android:gravity="center_vertical"
             android:inputType="number"
             android:maxLength="6"
@@ -359,6 +365,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
@@ -378,6 +385,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
@@ -407,6 +415,7 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
+            style="@style/editBoxTextSize"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
             android:paddingLeft="@dimen/_10sdp" />
@@ -425,6 +434,7 @@
             android:id="@+id/etToTimeBoys"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
+            style="@style/editBoxTextSize"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
@@ -455,6 +465,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
@@ -475,6 +486,7 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
+            style="@style/editBoxTextSize"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
             android:paddingLeft="@dimen/_10sdp" />
@@ -503,11 +515,9 @@
                     android:layout_marginRight="@dimen/_5sdp"
                     android:background="@drawable/btdark_blue_bg"
                     android:fontFamily="@font/subhead_text"
-                    android:paddingLeft="@dimen/_40sdp"
                     android:paddingTop="@dimen/_7sdp"
-                    android:paddingRight="@dimen/_40sdp"
                     android:paddingBottom="@dimen/_7sdp"
-                    android:text="@string/apply"
+                    android:text="@string/save"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_10ssp"
@@ -531,9 +541,7 @@
                     android:layout_marginRight="@dimen/_10sdp"
                     android:background="@drawable/btdark_red_bg"
                     android:fontFamily="@font/subhead_text"
-                    android:paddingLeft="@dimen/_40sdp"
                     android:paddingTop="@dimen/_7sdp"
-                    android:paddingRight="@dimen/_40sdp"
                     android:paddingBottom="@dimen/_7sdp"
                     android:text="@string/close"
                     android:textAlignment="center"

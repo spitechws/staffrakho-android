@@ -270,52 +270,93 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                         try {
 
                             binding.etCompanyAndStoreName.text =
-                                jsonObjectData["data"].asJsonObject["company_name"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["company_name"])
                             binding.etAddress.text =
-                                jsonObjectData["data"].asJsonObject["address"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["address"])
 
                             binding.etState.text =
-                                jsonObjectData["data"].asJsonObject["state_name"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["state_name"])
                             binding.etCity.text =
-                                jsonObjectData["data"].asJsonObject["city_name"].asString
-                            binding.etZip.text = jsonObjectData["data"].asJsonObject["zip"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["city_name"])
+                            binding.etZip.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["zip"])
 
                             binding.etOpeningHours.text =
-                                jsonObjectData["data"].asJsonObject["from_time"].asString + " - " + jsonObjectData["data"].asJsonObject["to_time"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["from_time"]) + " - " + checkFieldSting(
+                                    jsonObjectData["data"].asJsonObject["to_time"]
+                                )
 
-                            fromTime = jsonObjectData["data"].asJsonObject["from_time"].asString
-                            toTime = jsonObjectData["data"].asJsonObject["to_time"].asString
+                            fromTime =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["from_time"])
+                            toTime = checkFieldSting(jsonObjectData["data"].asJsonObject["to_time"])
 
                             binding.etWorkingHoursBoys.text =
-                                jsonObjectData["data"].asJsonObject["boys_from_time"].asString + " - " + jsonObjectData["data"].asJsonObject["boys_to_time"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["boys_from_time"]) + " - " + checkFieldSting(
+                                    jsonObjectData["data"].asJsonObject["boys_to_time"]
+                                )
 
                             fromTimeBoys =
-                                jsonObjectData["data"].asJsonObject["boys_from_time"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["boys_from_time"])
                             toTimeBoys =
-                                jsonObjectData["data"].asJsonObject["boys_to_time"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["boys_to_time"])
 
                             binding.etWorkingHoursGirls.text =
-                                jsonObjectData["data"].asJsonObject["girls_from_time"].asString + " - " + jsonObjectData["data"].asJsonObject["girls_to_time"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["girls_from_time"]) + " - " + checkFieldSting(
+                                    jsonObjectData["data"].asJsonObject["girls_to_time"]
+                                )
 
                             fromTimeGirls =
-                                jsonObjectData["data"].asJsonObject["girls_from_time"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["girls_from_time"])
                             toTimeGirls =
-                                jsonObjectData["data"].asJsonObject["girls_to_time"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["girls_to_time"])
 
-                            binding.etOpeningDays.text =
-                                jsonObjectData["data"].asJsonObject["opening_days"].asString
+                            binding.etOpeningDays.text = checkFieldSting(jsonObjectData["data"].asJsonObject["opening_days"])
 
 
                             binding.etContactNo.text =
-                                jsonObjectData["data"].asJsonObject["contact_no"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"])
                             binding.etNoOfFloor.text =
-                                jsonObjectData["data"].asJsonObject["floor"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["floor"])
                             binding.etCompanyLook.text =
-                                jsonObjectData["data"].asJsonObject["company_look_label"].asString
-                            binding.etTypeOfBusiness.text =
-                                jsonObjectData["data"].asJsonObject["business_type"].asString
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["company_look_label"])
 
-                             Glide.with(requireActivity())
+                            if (checkFieldArray(jsonObjectData["data"].asJsonObject["business_type"]) != null){
+                                binding.etTypeOfBusiness.text =
+                                    checkFieldArray(jsonObjectData["data"].asJsonObject["business_type"])!!.joinToString(",")
+                            }
+
+
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["logo"]))
+                                .placeholder(R.drawable.company_icon).into(binding.tvProfile)
+
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["banner"]))
+                                .placeholder(R.drawable.no_image).into(binding.tvBannerImage)
+
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["photo1"]))
+                                .placeholder(R.drawable.no_image).into(binding.tvIp1)
+
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["photo2"]))
+                                .placeholder(R.drawable.no_image).into(binding.tvIp2)
+
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["photo3"]))
+                                .placeholder(R.drawable.no_image).into(binding.tvIp3)
+
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["photo4"]))
+                                .placeholder(R.drawable.no_image).into(binding.tvEp1)
+
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["photo5"]))
+                                .placeholder(R.drawable.no_image).into(binding.tvEp2)
+
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["photo6"]))
+                                .placeholder(R.drawable.no_image).into(binding.tvEp3)
 
 
                             showDetails()
@@ -351,8 +392,15 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 1 -> { // Logo Upload
                     if (!isNetworkAvailable()) {
                         alertErrorDialog(getString(R.string.no_internet))
-                    }else{
-                        updateEmployerLogo(File(MediaUtility.getPath(requireContext(), data.data!!)))
+                    } else {
+                        updateEmployerLogo(
+                            File(
+                                MediaUtility.getPath(
+                                    requireContext(),
+                                    data.data!!
+                                )
+                            )
+                        )
                     }
 
                 }
@@ -360,8 +408,15 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 2 -> { // Upload Banner
                     if (!isNetworkAvailable()) {
                         alertErrorDialog(getString(R.string.no_internet))
-                    }else{
-                        updateEmployerBanner(File(MediaUtility.getPath(requireContext(), data.data!!)))
+                    } else {
+                        updateEmployerBanner(
+                            File(
+                                MediaUtility.getPath(
+                                    requireContext(),
+                                    data.data!!
+                                )
+                            )
+                        )
                     }
 
                 }
@@ -370,7 +425,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
 
                     if (!isNetworkAvailable()) {
                         alertErrorDialog(getString(R.string.no_internet))
-                    }else{
+                    } else {
                         updateEmployerInteriorPhoto(
                             File(
                                 MediaUtility.getPath(
@@ -386,7 +441,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 4 -> {// Upload Interior Photo 2
                     if (!isNetworkAvailable()) {
                         alertErrorDialog(getString(R.string.no_internet))
-                    }else{
+                    } else {
                         updateEmployerInteriorPhoto(
                             File(
                                 MediaUtility.getPath(
@@ -403,7 +458,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 5 -> {// Upload Interior Photo 3
                     if (!isNetworkAvailable()) {
                         alertErrorDialog(getString(R.string.no_internet))
-                    }else{
+                    } else {
                         updateEmployerInteriorPhoto(
                             File(
                                 MediaUtility.getPath(
@@ -419,7 +474,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 6 -> { // Upload Exterior Photo 1
                     if (!isNetworkAvailable()) {
                         alertErrorDialog(getString(R.string.no_internet))
-                    }else{
+                    } else {
                         updateEmployerExteriorPhoto(
                             File(
                                 MediaUtility.getPath(
@@ -436,7 +491,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 7 -> {// Upload Exterior Photo 2
                     if (!isNetworkAvailable()) {
                         alertErrorDialog(getString(R.string.no_internet))
-                    }else{
+                    } else {
                         updateEmployerExteriorPhoto(
                             File(
                                 MediaUtility.getPath(
@@ -452,7 +507,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 8 -> {// Upload Exterior Photo 3
                     if (!isNetworkAvailable()) {
                         alertErrorDialog(getString(R.string.no_internet))
-                    }else{
+                    } else {
                         updateEmployerExteriorPhoto(
                             File(
                                 MediaUtility.getPath(

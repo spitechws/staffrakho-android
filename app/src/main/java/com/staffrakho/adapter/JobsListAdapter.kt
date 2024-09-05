@@ -12,6 +12,7 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.dataModel.JobList
+import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.databinding.ItemAppliedJobBinding
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.SessionManager
@@ -22,7 +23,6 @@ class JobsListAdapter(
     var requireContext: Context,
     private val sourceFragment: String,
 ) : RecyclerView.Adapter<JobsListAdapter.Holder>() {
-
 
     class Holder(val binding: ItemAppliedJobBinding) : RecyclerView.ViewHolder(binding.root) {
         @SuppressLint("SetTextI18n")

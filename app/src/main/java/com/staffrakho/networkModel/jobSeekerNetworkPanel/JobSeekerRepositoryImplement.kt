@@ -1109,7 +1109,10 @@ class JobSeekerRepositoryImplement {
         stateId: String,
         cityId: String,
         currentPage: String,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        sortOrder: String,
+        sortField: String,
+
+        ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
         val obj: BaseResponse<JsonObject> = BaseResponse()
@@ -1122,7 +1125,9 @@ class JobSeekerRepositoryImplement {
             jobType,
             stateId,
             cityId,
-            currentPage
+            currentPage,
+            sortOrder,
+            sortField
         )
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(

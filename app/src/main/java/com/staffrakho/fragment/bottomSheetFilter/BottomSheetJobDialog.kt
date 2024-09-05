@@ -4,7 +4,10 @@ package com.staffrakho.fragment.bottomSheetFilter
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
 import android.app.Dialog
+import android.app.TimePickerDialog
 import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.ConnectivityManager
@@ -18,8 +21,10 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.CheckBox
 import android.widget.FrameLayout
 import android.widget.TextView
+import android.widget.TimePicker
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -30,9 +35,11 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.staffrakho.R
+import com.staffrakho.activity.IdentityActivity
 import com.staffrakho.dataModel.AllFilterList
 import com.staffrakho.dataModel.CategoryList
 import com.staffrakho.dataModel.CityList
+import com.staffrakho.dataModel.EducationList
 import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.dataModel.StateList
 import com.staffrakho.dataModel.SubCategoryList
@@ -58,9 +65,10 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
     private var selectedSubCategoryId: String? = null
     private var experienceId: String? = null
     private var statusId: String? = null
-    var selectedStateId: String? = null
-    var selectCityId: String? = null
-    var selectedSalaryRange: String? = null
+    private var selectedStateId: String? = null
+    private var selectCityId: String? = null
+    private var selectedSalaryRange: String? = null
+    private var selectedEducation : String? = null
 
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -180,6 +188,18 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             binding.etNumberOfVacancy.setText(jobDataModel!!.number_of_vacancy)
             binding.tvLastDate.text = jobDataModel!!.last_date
             binding.btnApplyFilter.text = getString(R.string.update)
+            binding.etPinCode.setText(jobDataModel!!.pin_code)
+            binding.etSkillRequired.setText(jobDataModel!!.required_skills)
+            binding.etPreferTime.setText(jobDataModel!!.preferred_call_time)
+            binding.etPhone.setText(jobDataModel!!.phone)
+            binding.etEmail.setText(jobDataModel!!.email)
+            binding.etWhatsAppNumber.setText(jobDataModel!!.whatsapp)
+
+            binding.btCall.isChecked = jobDataModel!!.call_apply == 1
+            binding.btWhatsApp.isChecked = jobDataModel!!.whatsapp_apply == 1
+            binding.btDirectApply.isChecked = jobDataModel!!.direct_apply == 1
+            binding.btMessage.isChecked = jobDataModel!!.message_apply == 1
+
         }
 
         if (!isNetworkAvailable()){
@@ -188,6 +208,7 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             getCategoryList()
             getAllFilterList()
             getStateList()
+            getEducationList()
         }
 
     }
@@ -242,10 +263,40 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
         } else if (selectedSubCategoryId == null) {
             alertErrorDialog(getString(R.string.select_the_sub_category))
             return false
+        } else if (jobTypeId  == null) {
+            alertErrorDialog(getString(R.string.select_the_job_type))
+            return false
+        } else if (experienceId  == null) {
+            alertErrorDialog(getString(R.string.select_the_minimum_required_experience))
+            return false
+        } else if (selectedEducation  == null) {
+            alertErrorDialog(getString(R.string.select_the_minimum_required_education))
+            return false
+        } else if (statusId  == null) {
+            alertErrorDialog(getString(R.string.select_the_job_status))
+            return false
+        } else if (binding.etSkillRequired.text.toString().isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_required_skill))
+            return false
         } else if (binding.etAddress.text.toString().isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_address))
             return false
-        } else {
+        } else if (selectedStateId  == null) {
+            alertErrorDialog(getString(R.string.select_the_state))
+            return false
+        } else if (selectCityId  == null) {
+            alertErrorDialog(getString(R.string.select_the_city))
+            return false
+        }  else if (binding.etPinCode.text.toString().isEmpty()) {
+            alertErrorDialog(getString(R.string.please_fill_the_pin_code))
+            return false
+        } else if (profileTypeId  == null) {
+            alertErrorDialog(getString(R.string.select_the_profile_type))
+            return false
+        }else if (selectedSalaryRange  == null) {
+            alertErrorDialog(getString(R.string.select_the_salary))
+            return false
+        }else {
             return true
         }
 
@@ -274,6 +325,17 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                 selectCityId.toString(),
                 profileTypeId.toString(),
                 selectedSalaryRange.toString(),
+                binding.etPinCode.text.toString(),
+                selectedEducation,
+                binding.etSkillRequired.text.toString(),
+                binding.etPreferTime.text.toString(),
+                binding.etPhone.text.toString(),
+                binding.etEmail.text.toString(),
+                binding.etWhatsAppNumber.text.toString(),
+                checkISChecked(binding.btDirectApply),
+                checkISChecked(binding.btCall),
+                checkISChecked(binding.btMessage),
+                checkISChecked(binding.btWhatsApp),
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
@@ -289,6 +351,14 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                 }
         }
 
+    }
+
+    private fun checkISChecked(button: CheckBox): Int {
+        return  if (button.isChecked){
+            1
+        }else{
+            0
+        }
     }
 
     // This Function is used for Update job data
@@ -315,7 +385,18 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
                 selectCityId.toString(),
                 profileTypeId.toString(),
                 selectedSalaryRange.toString(),
-            )
+                binding.etPinCode.text.toString(),
+                selectedEducation,
+                binding.etSkillRequired.text.toString(),
+                binding.etPreferTime.text.toString(),
+                binding.etPhone.text.toString(),
+                binding.etEmail.text.toString(),
+                binding.etWhatsAppNumber.text.toString(),
+                checkISChecked(binding.btDirectApply),
+                checkISChecked(binding.btCall),
+                checkISChecked(binding.btMessage),
+                checkISChecked(binding.btWhatsApp),
+                )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
@@ -481,6 +562,74 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
     }
 
+    // This Function is used for get all filter list form database
+    private fun getEducationList() {
+        lifecycleScope.launch {
+
+            employerViewModel.getEducation(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            val allFilterList =
+                                Gson().fromJson(jsonObjectData, EducationList::class.java)
+
+                            // Set Salary Range
+                            val education = mutableListOf("Select")
+                            education.addAll(allFilterList.data.map { it.name.toString() })
+                            val educationAdapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                education
+                            )
+                            educationAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerEducation.adapter = educationAdapter
+                            binding.spinnerEducation.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        selectedEducation = if (position > 0) {
+                                            allFilterList.data[position - 1].id
+                                        } else {
+                                            null
+                                        }
+
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+
+
+                            if (jobDataModel != null) {
+                                if (jobDataModel!!.required_education_label != "") {
+                                    val defaultIndex =
+                                        education.indexOf(jobDataModel!!.required_education_label)
+                                    if (defaultIndex != -1) {
+                                        binding.spinnerEducation.setSelection(defaultIndex)
+                                        selectedEducation = if (defaultIndex > 0) {
+                                            allFilterList.data[defaultIndex - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+                                }
+                            }
+
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+        }
+
+    }
     // This Function is used for get all filter list form database
     private fun getAllFilterList() {
         lifecycleScope.launch {
@@ -952,7 +1101,15 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
 
             }
         } else {
-            alertErrorDialog(jsonObject.message)
+            Toast.makeText(requireContext(), jsonObject.message, Toast.LENGTH_SHORT).show()
+            val sharedPreferences: SharedPreferences = requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
+            val editor: SharedPreferences.Editor = sharedPreferences.edit()
+
+            editor.clear()
+            editor.apply()
+            val intent = Intent(requireActivity() , IdentityActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
         }
         return null
     }
@@ -985,6 +1142,26 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             }
         }
         return false
+    }
+
+    @SuppressLint("DefaultLocale")
+    private fun openTimePicker(callback: (String) -> Unit) {
+        val calendar = Calendar.getInstance()
+        val hour = calendar[Calendar.HOUR_OF_DAY]
+        val minute = calendar[Calendar.MINUTE]
+
+        val timePickerDialog = TimePickerDialog(
+            requireContext(),
+            { _: TimePicker?, selectedHour: Int, selectedMinute: Int ->
+                val amPm = if (selectedHour < 12) "AM" else "PM"
+                val hourIn12Format = if (selectedHour % 12 == 0) 12 else selectedHour % 12
+                val formattedTime =
+                    String.format("%02d:%02d %s", hourIn12Format, selectedMinute, amPm)
+                callback(formattedTime)
+            }, hour, minute, false // Set is24HourView to false
+        )
+
+        timePickerDialog.show()
     }
 
 

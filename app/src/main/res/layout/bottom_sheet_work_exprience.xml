@@ -57,7 +57,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Category"
+            android:text="@string/category"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -83,7 +83,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Sub Category"
+            android:text="@string/sub_category"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -109,13 +109,14 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Shop Name "
+            android:text="@string/shop_name"
             android:textColor="@color/lightTextColor" />
 
         <EditText
             android:id="@+id/etShopName"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
+            style="@style/editBoxTextSize"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
@@ -128,13 +129,14 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Reason For Leave"
+            android:text="@string/reason_for_leave"
             android:textColor="@color/lightTextColor" />
 
         <EditText
             android:id="@+id/etReasonForLeave"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
+            style="@style/editBoxTextSize"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
@@ -146,13 +148,14 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="Roles &amp; Responsibilities"
+            android:text="@string/roles_amp_responsibilities"
             android:textColor="@color/lightTextColor" />
 
         <EditText
             android:id="@+id/etRolesResponsibilities"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
+            style="@style/editBoxTextSize"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
@@ -164,7 +167,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="From Date"
+            android:text="@string/from_date"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -211,7 +214,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="To Date"
+            android:text="@string/to_date"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout

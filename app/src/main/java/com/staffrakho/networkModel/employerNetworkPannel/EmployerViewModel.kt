@@ -28,6 +28,10 @@ class EmployerViewModel : ViewModel() {
         return employerRepositoryImplement.getAllFilterList(bearerToken)
     }
 
+    fun getEducation(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.getEducation(bearerToken)
+    }
+
     fun getStateList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.getStateList(bearerToken)
     }
@@ -50,6 +54,17 @@ class EmployerViewModel : ViewModel() {
 
     fun getApplicantsList(bearerToken: String , id : Int): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.getApplicantsList(bearerToken,id)
+    }
+   fun getVisitedProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.getVisitedProfile(bearerToken)
+    }
+
+   fun getShortListedProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.getShortListedProfile(bearerToken)
+    }
+
+   fun getNewProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.getNewProfile(bearerToken)
     }
 
     fun findPerfectEmployee(
@@ -98,7 +113,19 @@ class EmployerViewModel : ViewModel() {
         cityId: String,
         profileType: String,
         salary: String,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        pinCode: String?,
+        requiredEducation: String?,
+        requiredSkills: String?,
+        preferredCallTime: String?,
+        phone: String?,
+        email: String?,
+        whatsapp: String?,
+        directApply: Int?,
+        callApply: Int?,
+        messageApply: Int?,
+        whatsappApply: Int,
+
+        ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.addJobs(
             bearerToken,
             title,
@@ -118,6 +145,19 @@ class EmployerViewModel : ViewModel() {
             cityId,
             profileType,
             salary,
+            pinCode,
+            requiredEducation,
+            requiredSkills,
+            preferredCallTime,
+            phone,
+            email,
+            whatsapp,
+            directApply,
+            callApply,
+            messageApply,
+            whatsappApply
+
+
         )
     }
 
@@ -142,7 +182,19 @@ class EmployerViewModel : ViewModel() {
         cityId: String,
         profileType: String,
         salary: String,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        pinCode: String?,
+        requiredEducation: String?,
+        requiredSkills: String?,
+        preferredCallTime: String?,
+        phone: String?,
+        email: String?,
+        whatsapp: String?,
+        directApply: Int?,
+        callApply: Int?,
+        messageApply: Int?,
+        whatsappApply: Int,
+
+        ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.updateMyJobs(
             bearerToken,
             id,
@@ -163,6 +215,18 @@ class EmployerViewModel : ViewModel() {
             cityId,
             profileType,
             salary,
+            pinCode,
+            requiredEducation,
+            requiredSkills,
+            preferredCallTime,
+            phone,
+            email,
+            whatsapp,
+            directApply,
+            callApply,
+            messageApply,
+            whatsappApply
+
         )
     }
 
@@ -171,6 +235,34 @@ class EmployerViewModel : ViewModel() {
         jobId: Int,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.deleteMyJobs(bearerToken, jobId)
+    }
+
+    fun deleteShortListUser(
+        bearerToken: String,
+        jobId: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.deleteShortListUser(bearerToken, jobId)
+    }
+
+    fun shortListUser(
+        bearerToken: String,
+        userID: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.shortListUser(bearerToken, userID)
+    }
+
+    fun visitedUser(
+        bearerToken: String,
+        userID: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.visitedUser(bearerToken, userID)
+    }
+
+    fun changeJobStateActivate(
+        bearerToken: String,
+        jobId: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.changeJobStateActivate(bearerToken, jobId)
     }
 
     fun updateEmployerLogo(

@@ -9,6 +9,7 @@ data class DashboardCounterDataModel(
 data class Counters(
     val label: String,
     val count: String,
+    val key: String,
 )
 
 

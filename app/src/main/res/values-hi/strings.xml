@@ -69,11 +69,12 @@
     <string name="sub_category">उप श्रेणी<font color="#EE1D1D"> *</font></string>
     <string name="shop_name">दुकान का नाम<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">छुट्टी का कारण<font color="#EE1D1D"> *</font></string>
-    <string name="roles_amp_responsibilities"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]></string>
+    <string name="roles_amp_responsibilities"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">तारीख से<font color="#EE1D1D"> *</font></string>
     <string name="to_date">तारीख तक<font color="#EE1D1D"> *</font></string>
     <string name="company_name">कंपनी का नाम<font color="#EE1D1D"> *</font></string>
     <string name="contact_number">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
+    <string name="contact_number1">संपर्क नंबर</string>
     <string name="business_type">व्यापार प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="floor">मंजिल<font color="#EE1D1D"> *</font></string>
     <string name="company_look">ऑफिस/स्टोर लुक<font color="#EE1D1D"> *</font></string>
@@ -91,7 +92,7 @@
     <string name="description">कार्य विवरण</string>
     <string name="job_type">नौकरी का प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="job_gender">नौकरी के लिए पसंदीदा लिंग<font color="#EE1D1D"> *</font></string>
-    <string name="experience">न्यूनतम आवश्यकता अनुभव<font color="#EE1D1D"> *</font></string>
+    <string name="experience">न्यूनतम आवश्यक अनुभव<font color="#EE1D1D"> *</font></string>
     <string name="number_of_vacancy">रिक्तियों की संख्या<font color="#EE1D1D"> *</font></string>
     <string name="last_date">आवेदन करने की अंतिम तिथि</string>
     <string name="status">कार्य की स्थिति (सक्रिय/निष्क्रिय)<font color="#EE1D1D"> *</font></string>
@@ -123,7 +124,7 @@
     <string name="about_us">हमारे बारे में</string>
     <string name="contact_us">हमसे संपर्क करें</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
-    <string name="terms_amp_conditions"><![CDATA[शर्तें और नियम]]></string>
+    <string name="terms_amp_conditions">नियम और शर्तें</string>
     <string name="language">भाषा</string>
     <string name="delete_account">खाता हटाएं</string>
     <string name="logout">लॉग आउट</string>
@@ -187,6 +188,7 @@
     <string name="profile_type1">प्रोफाइल प्रकार</string>
     <string name="any_disability1">कोई विकलांगता</string>
     <string name="edit">संपादित करें</string>
+    <string name="resume">रिज्यूम</string>
     <string name="resume_update">रिज्यूम अपडेट</string>
     <string name="upload">अपलोड करें</string>
     <string name="choose_file">फाइल चुनें</string>
@@ -280,5 +282,40 @@
     <string name="last_date1">अंतिम तिथि</string>
     <string name="total_applicants">कुल आवेदक</string>
     <string name="user_profile">उपयोगकर्ता प्रोफ़ाइल</string>
+    <string name="all_jobs_posted_list">All Jobs Posted List</string>
+    <string name="staff_rakho">Staff Rakho</string>
+    <string name="a_fully_free_platform_for_all_the_employers_amp_jobseeker_to_search_amp_find_each_other"><![CDATA[A fully free platform for all the Employers & Jobseeker to Search & Find each other]]></string>
+    <string name="hindi_head">( सभी नियोक्ताओं और नौकरी चाहने वालों के लिए एक पूरी तरह से मुफ्त मंच, जहां वे एक-दूसरे को खोज और पा सकते हैं )</string>
+    <string name="select_your_field">Select Your Field</string>
+    <string name="head5">मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है |</string>
+    <string name="head6">मैं अपने लिए नौकरी ढूंढ रहा हूँ|</string>
+    <string name="no_record_found">कोई रिकॉर्ड नहीं मिला</string>
+    <string name="figure_out_your_top_five_priorities_whether_it_is_company_culture_salary">अपनी शीर्ष पाँच प्राथमिकताओं का पता लगाएं, चाहे वह कंपनी संस्कृति हो या वेतन।</string>
+    <string name="search_your_job">अपनी नौकरी खोजें</string>
+    <string name="role">उपयोगकर्ता भूमिका<font color="#EE1D1D"> *</font></string>
+    <string name="role1">उपयोगकर्ता भूमिका</string>
+    <string name="pin_code">पिन कोड<font color="#EE1D1D"> *</font></string>
+    <string name="please_fill_the_pin_code">कृपया पिन कोड भरें</string>
+    <string name="select_the_job_type">नौकरी का प्रकार चुनें</string>
+    <string name="minimum_education_required">न्यूनतम शिक्षा आवश्यक<font color="#EE1D1D"> *</font></string>
+    <string name="skill_required">आवश्यक कौशल<font color="#EE1D1D"> *</font></string>
+    <string name="fill_the_required_skill">आवश्यक कौशल भरें</string>
+    <string name="how_job_seeker_can_apply">नौकरी आवेदक कैसे आवेदन कर सकते हैं<font color="#EE1D1D"> *</font></string>
+    <string name="whatsapp_number">व्हाट्सएप नंबर</string>
+    <string name="email1">ईमेल</string>
+    <string name="select_the_minimum_required_experience">न्यूनतम आवश्यक अनुभव चुनें</string>
+    <string name="select_the_minimum_required_education">न्यूनतम आवश्यक शिक्षा चुनें</string>
+    <string name="select_the_job_status">नौकरी की स्थिति चुनें</string>
+    <string name="select_the_state">राज्य चुनें</string>
+    <string name="select_the_city">शहर चुनें</string>
+    <string name="select_the_salary">वेतन चुनें</string>
+    <string name="pin_code1">पिन कोड</string>
+    <string name="education_required">आवश्यक शिक्षा</string>
+    <string name="contact_details">संपर्क विवरण</string>
+    <string name="visited_profile">देखी गई प्रोफ़ाइल</string>
+    <string name="shortlist">शॉर्टलिस्ट</string>
+    <string name="already_shortlist">पहले से शॉर्टलिस्ट किया हुआ</string>
+    <string name="new_profile">नई प्रोफ़ाइल</string>
+    <string name="shortlisted_profile">शॉर्टलिस्ट की गई प्रोफ़ाइल</string>
 
 </resources>

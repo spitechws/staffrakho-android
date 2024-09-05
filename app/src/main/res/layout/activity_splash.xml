@@ -15,7 +15,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Staff Rakho"
+        android:text="@string/staff_rakho"
         android:fontFamily="@font/subhead_text"
         android:gravity="center"
         android:layout_marginHorizontal="@dimen/_20sdp"

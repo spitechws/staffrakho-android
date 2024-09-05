@@ -12,7 +12,7 @@ import com.staffrakho.databinding.ItemDashboardCounterBinding
 
 class DashboardCounterAdapter(
     private var notificationList: ArrayList<Counters>,
-    var requireContext: Activity
+    var requireContext: Activity,
 ) : RecyclerView.Adapter<DashboardCounterAdapter.Holder>() {
 
     class Holder(val binding: ItemDashboardCounterBinding) : RecyclerView.ViewHolder(binding.root) {
@@ -39,10 +39,32 @@ class DashboardCounterAdapter(
         val dataItem = notificationList[position]
         holder.bind(dataItem)
 
-        holder.itemView.setOnClickListener(){
-            if (notificationList[position].label == "Applied Jobs"){
+        holder.itemView.setOnClickListener() {
+            if (notificationList[position].key == "applied_jobs") {
                 Navigation.findNavController(holder.itemView).navigate(R.id.openAppliedJobScreen)
             }
+
+            if (notificationList[position].key == "job_posted") {
+                Navigation.findNavController(holder.itemView).navigate(R.id.openPostJobScreen)
+            }
+
+            if (notificationList[position].key == "application_received") {
+                Navigation.findNavController(holder.itemView).navigate(R.id.openPostJobScreen)
+            }
+
+            if (notificationList[position].key == "visited_profiles") {
+                Navigation.findNavController(holder.itemView).navigate(R.id.openVisitedProfileFragment)
+            }
+
+            if (notificationList[position].key == "new_profiles") {
+                Navigation.findNavController(holder.itemView).navigate(R.id.openNewProfileFragment)
+            }
+
+            if (notificationList[position].key == "shortlisted_profiles") {
+                Navigation.findNavController(holder.itemView).navigate(R.id.openShortListedProfileFragment)
+            }
+
+
         }
 
     }
