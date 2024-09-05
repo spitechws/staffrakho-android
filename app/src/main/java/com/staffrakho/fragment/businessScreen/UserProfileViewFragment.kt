@@ -96,8 +96,16 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.btPersonal.setOnClickListener(this)
         binding.btProfessional.setOnClickListener(this)
         binding.btViewResume.setOnClickListener(this)
-
         binding.btStatus.setOnClickListener(this)
+
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        } else {
+            lifecycleScope.launch {
+                employerViewModel.visitedUser(sessionManager.getBearerToken(), userId)
+            }
+        }
+
 
     }
 
@@ -257,6 +265,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         }
 
     }
+
 
     private fun deleteShortListUser() {
         binding.tvProgressBar.visibility = View.VISIBLE

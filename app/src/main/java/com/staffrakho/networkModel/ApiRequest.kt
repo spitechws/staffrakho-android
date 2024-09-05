@@ -473,6 +473,16 @@ class ApiInterface {
         )
     }
 
+    fun visitedUser(
+        bearerToken: String,
+        userId: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.visitedUser(
+            bearerToken,
+            userId,
+        )
+    }
+
     fun changeJobStateActivate(
         bearerToken: String,
         jobId: Int,
@@ -933,6 +943,14 @@ interface ApiRequest {
     @POST("profile/shortlisted-profiles")
     @FormUrlEncoded
     fun shortListUser(
+        @Header("Authorization") bearerToken: String,
+        @Field("jobseeker_id") id: Int,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @POST("profile/visited-profiles")
+    @FormUrlEncoded
+    fun visitedUser(
         @Header("Authorization") bearerToken: String,
         @Field("jobseeker_id") id: Int,
     ): Call<JsonObject?>

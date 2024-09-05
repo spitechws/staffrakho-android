@@ -18,7 +18,7 @@
         android:gravity="center"
         android:paddingHorizontal="@dimen/_5sdp"
         android:textColor="@color/blackTextColor"
-        android:textSize="@dimen/_13sdp" />
+        android:textSize="@dimen/_12sdp" />
 
     <TextView
         android:id="@+id/tvCount"
@@ -29,7 +29,7 @@
         android:fontFamily="@font/subhead_text"
         android:gravity="center"
         android:textColor="@color/blueTextColor"
-        android:textSize="@dimen/_30sdp" />
+        android:textSize="@dimen/_25sdp" />
 
 </LinearLayout>
 
