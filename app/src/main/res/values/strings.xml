@@ -115,7 +115,7 @@
     <string name="find_perfect_employee">find perfect employee</string>
     <string name="recent_profile">Recent Profile</string>
     <string name="find_perfect_job">Find Perfect Job</string>
-    <string name="english" >English</string>
+    <string name="english">English</string>
     <string name="hindi">हिन्‍दी</string>
     <string name="my_profile">My Profile</string>
     <string name="menu">Menu</string>
@@ -310,5 +310,8 @@
     <string name="pin_code1">Pin Code</string>
     <string name="education_required">Required Education</string>
     <string name="contact_details">Contact Details</string>
+    <string name="visited_profile">Visited Profile</string>
+    <string name="shortlist">Short List</string>
+    <string name="already_shortlist">Already Shortlisted</string>
 
 </resources>

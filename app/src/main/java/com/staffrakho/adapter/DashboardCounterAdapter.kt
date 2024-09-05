@@ -40,7 +40,7 @@ class DashboardCounterAdapter(
         holder.bind(dataItem)
 
         holder.itemView.setOnClickListener() {
-            if (notificationList[position].label == "Applied Jobs") {
+            if (notificationList[position].key == "applied_jobs") {
                 Navigation.findNavController(holder.itemView).navigate(R.id.openAppliedJobScreen)
             }
 
@@ -50,6 +50,18 @@ class DashboardCounterAdapter(
 
             if (notificationList[position].key == "application_received") {
                 Navigation.findNavController(holder.itemView).navigate(R.id.openPostJobScreen)
+            }
+
+            if (notificationList[position].key == "visited_profiles") {
+                Navigation.findNavController(holder.itemView).navigate(R.id.openVisitedProfileFragment)
+            }
+
+            if (notificationList[position].key == "new_profiles") {
+                Navigation.findNavController(holder.itemView).navigate(R.id.openNewProfileFragment)
+            }
+
+            if (notificationList[position].key == "shortlisted_profiles") {
+                Navigation.findNavController(holder.itemView).navigate(R.id.openShortListedProfileFragment)
             }
 
 

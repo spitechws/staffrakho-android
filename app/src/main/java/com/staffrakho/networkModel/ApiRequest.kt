@@ -419,6 +419,29 @@ class ApiInterface {
             id,
         )
     }
+    fun getVisitedProfile(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getVisitedProfile(
+            bearerToken,
+        )
+    }
+
+    fun getShortListedProfile(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getShortListedProfile(
+            bearerToken,
+        )
+    }
+
+    fun getNewProfile(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getNewProfile(
+            bearerToken,
+        )
+    }
 
     fun deleteMyJobs(
         bearerToken: String,
@@ -427,6 +450,26 @@ class ApiInterface {
         return apiRequest.deleteMyJobs(
             bearerToken,
             jobId,
+        )
+    }
+
+    fun deleteShortListUser(
+        bearerToken: String,
+        jobId: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.deleteShortListUser(
+            bearerToken,
+            jobId,
+        )
+    }
+
+    fun shortListUser(
+        bearerToken: String,
+        userId: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.shortListUser(
+            bearerToken,
+            userId,
         )
     }
 
@@ -855,10 +898,43 @@ interface ApiRequest {
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
+    @GET("profile/visited-profiles")
+    fun getVisitedProfile(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @GET("profile/shortlisted-profiles")
+    fun getShortListedProfile(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @GET("profile/new-profiles")
+    fun getNewProfile(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
     @DELETE("employer/job/{id}")
     fun deleteMyJobs(
         @Header("Authorization") bearerToken: String,
         @Path("id") id: Int,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @DELETE("profile/shortlisted-profiles/{id}")
+    fun deleteShortListUser(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @POST("profile/shortlisted-profiles")
+    @FormUrlEncoded
+    fun shortListUser(
+        @Header("Authorization") bearerToken: String,
+        @Field("jobseeker_id") id: Int,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
