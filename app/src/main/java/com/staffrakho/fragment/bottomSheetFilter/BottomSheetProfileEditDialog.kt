@@ -59,6 +59,7 @@ class BottomSheetProfileEditDialog(
     private val address: String,
     private val zip: String,
     private val phone: String,
+    private val role: String,
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetProfileEditBinding
@@ -123,6 +124,7 @@ class BottomSheetProfileEditDialog(
         binding.etBio.setText(about)
         binding.etAddress.setText(address)
         binding.etZip.setText(zip)
+        binding.etRole.setText(role)
         binding.etContactNumber.text = phone
 
         val disabilityList = ArrayList<String>()
@@ -216,6 +218,9 @@ class BottomSheetProfileEditDialog(
         if (binding.tvDate.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_date_of_birth))
             return false
+        } else if (binding.etRole.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_user_role))
+            return false
         } else if (selectedGenderId == null) {
             alertErrorDialog(getString(R.string.select_gender))
             return false
@@ -275,7 +280,8 @@ class BottomSheetProfileEditDialog(
                 physicalFitId,
                 selectedDebilityId,
                 profileTypeId,
-                binding.etBio.text.toString()
+                binding.etBio.text.toString(),
+                binding.etRole.text.toString()
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)

@@ -35,6 +35,7 @@ class JobSeekerViewModel : ViewModel() {
         disability: String?,
         profileType: String?,
         bio: String,
+        role: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.editProfile(
             bearerToken,
@@ -49,7 +50,8 @@ class JobSeekerViewModel : ViewModel() {
             physicallyFit,
             disability,
             profileType,
-            bio
+            bio,
+            role
         )
     }
 

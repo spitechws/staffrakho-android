@@ -35,11 +35,11 @@ import java.util.Locale
 open class BaseFragment : Fragment() {
 
 
-    fun  sessionEndDialog(msg:String?){
+    fun sessionEndDialog(msg: String?) {
         Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
         logOutAccount()
 
-        val sessionEndDialog= Dialog(requireActivity())
+        val sessionEndDialog = Dialog(requireActivity())
         sessionEndDialog.setCancelable(false)
         sessionEndDialog.setContentView(R.layout.alertbox_error)
         val layoutParams = WindowManager.LayoutParams()
@@ -51,20 +51,21 @@ open class BaseFragment : Fragment() {
         )
 
         sessionEndDialog.window!!.attributes = layoutParams
-        val tvTitle: TextView =sessionEndDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView =sessionEndDialog.findViewById(R.id.btn_ok)
-        tvTitle.text=msg
+        val tvTitle: TextView = sessionEndDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView = sessionEndDialog.findViewById(R.id.btn_ok)
+        tvTitle.text = msg
 
         btnOk.setOnClickListener {
             logOutAccount()
         }
 
         sessionEndDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-   //     sessionEndDialog.show()
+        //     sessionEndDialog.show()
     }
 
     fun isNetworkAvailable(): Boolean {
-        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val connectivityManager =
+            requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val capabilities =
                 connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
@@ -92,15 +93,15 @@ open class BaseFragment : Fragment() {
         return false
     }
 
-    fun  alertErrorDialog(msg:String?){
-        val alertErrorDialog= Dialog(requireActivity())
+    fun alertErrorDialog(msg: String?) {
+        val alertErrorDialog = Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message",msg.toString())
+        Log.e("Error Message", msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
@@ -108,9 +109,9 @@ open class BaseFragment : Fragment() {
 
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text=msg
+        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text = msg
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -120,18 +121,52 @@ open class BaseFragment : Fragment() {
         alertErrorDialog.show()
     }
 
-    fun logOutAccount(){
-        val sharedPreferences: SharedPreferences = requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
+    fun closeAppAlertDialog() {
+        val alertErrorDialog = Dialog(requireActivity())
+        alertErrorDialog.setCancelable(false)
+        alertErrorDialog.setContentView(R.layout.alertbox_closeapp)
+
+        val layoutParams = WindowManager.LayoutParams()
+        layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
+
+        alertErrorDialog.window!!.setLayout(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.WRAP_CONTENT
+        )
+
+        alertErrorDialog.window!!.attributes = layoutParams
+
+        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
+        val btnYes: TextView = alertErrorDialog.findViewById(R.id.btnYes)
+        val btnNo: TextView = alertErrorDialog.findViewById(R.id.btnNo)
+        tvTitle.text = getString(R.string.are_you_want_to_close_the_app)
+
+        btnYes.setOnClickListener {
+            requireActivity().finish()
+            alertErrorDialog.dismiss()
+        }
+
+        btnNo.setOnClickListener {
+            alertErrorDialog.dismiss()
+        }
+
+        alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertErrorDialog.show()
+    }
+
+    fun logOutAccount() {
+        val sharedPreferences: SharedPreferences =
+            requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
         val editor: SharedPreferences.Editor = sharedPreferences.edit()
 
         editor.clear()
         editor.apply()
-        val intent = Intent(requireActivity() , IdentityActivity::class.java)
+        val intent = Intent(requireActivity(), IdentityActivity::class.java)
         startActivity(intent)
         requireActivity().finish()
     }
 
-    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
+    fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
@@ -139,13 +174,13 @@ open class BaseFragment : Fragment() {
                     val jsonObjectData: JsonObject = jsonObject.response!!
                     val status = jsonObjectData["success"].asBoolean
 
-                    if (status){
+                    if (status) {
                         return jsonObjectData
-                    }else{
+                    } else {
                         alertErrorDialog(jsonObjectData["message"].asString)
                     }
 
-                }catch (e:Exception){
+                } catch (e: Exception) {
                     alertErrorDialog("Exception : $e")
                 }
 
@@ -203,12 +238,16 @@ open class BaseFragment : Fragment() {
             null
         }
     }
+
     fun setLocale(languageCode: String) {
         val locale = Locale(languageCode)
         Locale.setDefault(locale)
         val config = Configuration()
         config.setLocale(locale)
-        requireActivity().resources.updateConfiguration(config, requireActivity().resources.displayMetrics)
+        requireActivity().resources.updateConfiguration(
+            config,
+            requireActivity().resources.displayMetrics
+        )
     }
 
     @SuppressLint("ObsoleteSdkInt")
@@ -220,4 +259,4 @@ open class BaseFragment : Fragment() {
         }
     }
 
-  }
+}

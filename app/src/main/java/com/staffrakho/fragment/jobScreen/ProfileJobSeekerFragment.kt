@@ -195,6 +195,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     binding.etAddress.text.toString(),
                     binding.etZip.text.toString(),
                     binding.etPhone.text.toString(),
+                    binding.etRole.text.toString(),
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }

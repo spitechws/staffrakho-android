@@ -31,6 +31,7 @@ class OnBoardingActivity : BaseActivity() {
                 override fun handleOnBackPressed() {
                     val intent = Intent(this@OnBoardingActivity, IdentityActivity::class.java)
                     startActivity(intent)
+                    finish()
                 }
             }
 
