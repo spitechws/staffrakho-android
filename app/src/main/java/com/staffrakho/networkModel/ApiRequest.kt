@@ -154,6 +154,7 @@ class ApiInterface {
         disability: String?,
         profileType: String?,
         bio: String,
+        role: String,
     ): Call<JsonObject?> {
         return apiRequest.editProfile(
             bearerToken,
@@ -168,7 +169,8 @@ class ApiInterface {
             physicallyFit,
             disability,
             profileType,
-            bio
+            bio,
+            role
         )
     }
 
@@ -767,6 +769,7 @@ interface ApiRequest {
         @Field("disability") disability: String?,
         @Field("profile_type") profileType: String?,
         @Field("bio") bio: String,
+        @Field("role") role: String,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
