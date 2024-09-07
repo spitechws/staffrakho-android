@@ -171,9 +171,9 @@
 
     <fragment
         android:id="@+id/messageScreen"
-        android:name="com.staffrakho.fragment.commonScreen.MessageFragment"
+        android:name="com.staffrakho.fragment.commonScreen.MessageInboxFragment"
         android:label="Message Screen"
-        tools:layout="@layout/fragment_message">
+        tools:layout="@layout/fragment_message_inbox">
         <action
             android:id="@+id/openHomeScreen"
             app:destination="@id/HomeScreen" />
