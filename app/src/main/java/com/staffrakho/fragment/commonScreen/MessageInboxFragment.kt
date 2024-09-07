@@ -10,24 +10,24 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.staffrakho.R
 import com.staffrakho.activity.EmployerActivity
 import com.staffrakho.activity.JobActivity
-import com.staffrakho.adapter.NotificationAdapter
-import com.staffrakho.dataModel.NotificationData
-import com.staffrakho.databinding.FragmentMessageBinding
+import com.staffrakho.adapter.MessageInboxAdapter
+import com.staffrakho.dataModel.MessageInboxList
+import com.staffrakho.databinding.FragmentMessageInboxBinding
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
 import com.staffrakho.utility.SessionManager
 
 
-class MessageFragment : BaseFragment() {
+class MessageInboxFragment : BaseFragment() {
 
-    lateinit var binding : FragmentMessageBinding
+    private lateinit var binding : FragmentMessageInboxBinding
     private lateinit var sessionManager: SessionManager
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentMessageBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
+        binding = FragmentMessageInboxBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
         return binding.root
     }
 
@@ -52,19 +52,19 @@ class MessageFragment : BaseFragment() {
         }
 
         binding.notificationRecyclerView.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
-        binding.notificationRecyclerView.adapter = NotificationAdapter(getNotification(), requireActivity())
+        binding.notificationRecyclerView.adapter = MessageInboxAdapter(getNotification(), requireActivity())
     }
 
-    private fun getNotification(): ArrayList<NotificationData> {
-        val notificationList = ArrayList<NotificationData>()
+    private fun getNotification(): ArrayList<MessageInboxList> {
+        val notificationList = ArrayList<MessageInboxList>()
 
         for (i in 0..5){
             notificationList.add(
-                NotificationData(
-                "I got new notification",
-                "photo-1494790108377-be9c29b29330",
-                "2024-07-04T09:02:34Z"
-            )
+                MessageInboxList(
+                    "Pronero Consultancy Pvt Ltd",
+                    null,
+                    "Hii Rishabh"
+                )
             )
         }
 
@@ -73,13 +73,15 @@ class MessageFragment : BaseFragment() {
 
     override fun onResume() {
         super.onResume()
-       if (sessionManager.getUserType() == AppConstant.JOB_PERSON){
-           val activity =    requireActivity() as JobActivity
-           activity.openMessageScreen()
+        if (sessionManager.getUserType() == AppConstant.JOB_PERSON){
+            val activity =    requireActivity() as JobActivity
+            activity.openMessageScreen()
         }else{
-           val activity =   requireActivity() as EmployerActivity
-           activity.openMessageScreen()
+            val activity =   requireActivity() as EmployerActivity
+            activity.openMessageScreen()
         }
     }
+
+
 
 }

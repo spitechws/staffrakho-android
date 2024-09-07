@@ -5,8 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
-    tools:context=".fragment.commonScreen.MessageFragment">
-
+    tools:context=".fragment.commonScreen.MessageInboxFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
@@ -53,10 +52,10 @@
             android:id="@+id/notificationRecyclerView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            tools:itemCount="10"
             android:orientation="vertical"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/notification_item" />
+            tools:itemCount="10"
+            tools:listitem="@layout/item_message_inbox" />
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 

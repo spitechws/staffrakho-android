@@ -152,6 +152,7 @@ class EmployerActivity : BaseActivity(), View.OnClickListener {
                 findNavController(R.id.fragmentEmployerContainerView).navigate(R.id.menuScreen)
                 openMenuScreen()
             }
+            
         }
     }
 

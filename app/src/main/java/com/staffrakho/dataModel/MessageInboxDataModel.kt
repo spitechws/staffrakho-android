@@ -1,0 +1,13 @@
+package com.staffrakho.dataModel
+
+data class MessageInboxDataModel(
+    var message: String,
+    var status: Boolean,
+    var data: ArrayList<MessageInboxList>,
+)
+
+data class MessageInboxList(
+    val name: String?,
+    val profile_picture: String?,
+    val lastMessage: String,
+)
