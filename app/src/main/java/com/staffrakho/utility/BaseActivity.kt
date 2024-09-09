@@ -15,8 +15,12 @@ import android.view.WindowManager
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.gson.JsonArray
+import com.google.gson.JsonElement
+import com.google.gson.JsonObject
 import com.staffrakho.R
 import com.staffrakho.activity.IdentityActivity
+import com.staffrakho.networkModel.BaseResponse
 import java.util.Locale
 
 open class BaseActivity : AppCompatActivity() {
@@ -125,4 +129,56 @@ open class BaseActivity : AppCompatActivity() {
         config.setLocale(locale)
         resources.updateConfiguration(config, resources.displayMetrics)
     }
+
+
+    fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
+
+        if (!jsonObject.isIsError) {
+            if (jsonObject.response != null) {
+                try {
+                    val jsonObjectData: JsonObject = jsonObject.response!!
+                    val status = jsonObjectData["success"].asBoolean
+
+                    if (status) {
+                        return jsonObjectData
+                    } else {
+                        alertErrorDialog(jsonObjectData["message"].asString)
+                    }
+
+                } catch (e: Exception) {
+                    alertErrorDialog("Exception : $e")
+                }
+
+            }
+        } else {
+            sessionEndDialog(jsonObject.message)
+        }
+        return null
+    }
+
+    fun checkFieldSting(json: JsonElement?): String {
+        return if (json != null && !json.isJsonNull) {
+            json.asString
+        } else {
+            ""
+        }
+    }
+
+    fun checkFieldObject(json: JsonElement?): JsonObject? {
+        return if (json != null && !json.isJsonNull) {
+            json.asJsonObject
+        } else {
+            null
+        }
+    }
+
+    fun checkFieldArray(json: JsonElement?): JsonArray? {
+        return if (json != null && !json.isJsonNull) {
+            json.asJsonArray
+        } else {
+            null
+        }
+    }
+
+
 }

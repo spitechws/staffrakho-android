@@ -5,6 +5,7 @@ import com.google.gson.JsonObject
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.SingleLiveEvent
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
 
 
 class JobSeekerViewModel : ViewModel() {
@@ -199,6 +200,15 @@ class JobSeekerViewModel : ViewModel() {
         return jobSeekerRepositoryImplement.updateResume(bearerToken, pdfPart)
     }
 
+    fun sendMessage(
+        bearerToken: String,
+        id: Int,
+        message: RequestBody?,
+        attachment: MultipartBody.Part?,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.sendMessage(bearerToken, id, message, attachment)
+    }
+
     fun findJobList(
         bearerToken: String,
         categoryId: String,
@@ -238,6 +248,14 @@ class JobSeekerViewModel : ViewModel() {
 
     fun getAppliedJob(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.getAppliedJob(bearerToken)
+    }
+
+    fun getChannelList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getChannelList(bearerToken)
+    }
+
+    fun getChatHistory(bearerToken: String , id : Int): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getChatHistory(bearerToken , id)
     }
 
     fun getDashboardCounter(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {

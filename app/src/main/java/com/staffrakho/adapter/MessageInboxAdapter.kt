@@ -2,6 +2,7 @@ package com.staffrakho.adapter
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
@@ -10,6 +11,7 @@ import android.widget.PopupMenu
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.staffrakho.R
+import com.staffrakho.activity.ChatActivity
 import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.dataModel.MessageInboxList
 import com.staffrakho.databinding.ItemMessageInboxBinding
@@ -37,22 +39,22 @@ class MessageInboxAdapter(
 
     class Holder(val binding: ItemMessageInboxBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(dataItem: MessageInboxList, requireContext: Activity) {
-            binding.tvName.text = dataItem.name
-            binding.tvRole.text = dataItem.lastMessage
+            binding.tvName.text = dataItem.to_name
+            binding.tvRole.text = ""
 
             if (dataItem.profile_picture == null || dataItem.profile_picture == "") {
                 binding.tvLogo.visibility = View.GONE
                 binding.tvDefalutImage.visibility = View.VISIBLE
 
-                if (dataItem.name != null) {
-                    if (dataItem.name.split(" ").filter { it.isNotEmpty() }
+                if (dataItem.to_name != null) {
+                    if (dataItem.to_name.split(" ").filter { it.isNotEmpty() }
                             .joinToString("") { it[0].uppercase() }.length >= 2) {
                         binding.tvDefalutImage.text =
-                            dataItem.name.split(" ").filter { it.isNotEmpty() }
+                            dataItem.to_name.split(" ").filter { it.isNotEmpty() }
                                 .joinToString("") { it[0].uppercase() }.substring(0, 2)
                     } else {
                         binding.tvDefalutImage.text =
-                            dataItem.name.split(" ").filter { it.isNotEmpty() }
+                            dataItem.to_name.split(" ").filter { it.isNotEmpty() }
                                 .joinToString("") { it[0].uppercase() }
                     }
                 } else {
@@ -161,6 +163,13 @@ class MessageInboxAdapter(
         holder.bind(dataItem, requireContext)
 
 
+        holder.itemView.setOnClickListener(){
+            val intent = Intent(requireContext,ChatActivity::class.java)
+            intent.putExtra(AppConstant.CHANNEL_ID , dataItem.id)
+            intent.putExtra(AppConstant.RECEIVER_NAME ,  dataItem.to_name)
+            intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE ,  dataItem.profile_picture)
+            requireContext.startActivity(intent)
+        }
 
         holder.itemView.setOnTouchListener { _, event ->
             when (event.action) {

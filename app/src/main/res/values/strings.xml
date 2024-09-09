@@ -209,7 +209,7 @@
     <string name="privacy_and_policy">Privacy And Policy</string>
     <string name="route_not_found">Route Not Found</string>
     <string name="are_you_sure_you_want_to_delete_your_account">Are you sure you want to delete your account?</string>
-    <string name="are_you_sure_you_want_to_logout">Are you sure you want to logout?</string>
+    <string name="are_you_sure_you_want_to_logout">Are you sure want to logout?</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="message">Message</string>
@@ -316,6 +316,6 @@
     <string name="already_shortlist">Already Shortlisted</string>
     <string name="new_profile">New Profile</string>
     <string name="shortlisted_profile">Shortlisted Profile</string>
-    <string name="are_you_want_to_close_the_app">Are you want to close the app ?</string>
+    <string name="are_you_want_to_close_the_app">Are you sure want to close the app ?</string>
 
 </resources>

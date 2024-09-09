@@ -1,41 +1,43 @@
 package com.staffrakho.adapter
 
-import android.app.Activity
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.staffrakho.R
-import com.staffrakho.dataModel.ChatMessage
-import com.staffrakho.dataModel.MessageType
+import com.staffrakho.dataModel.ChatList
 
 
-class ChatAdapter(private val chatMessages: List<ChatMessage>) :
+class ChatAdapter(private val chatMessages: ArrayList<ChatList>, private var senderName: String) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     // Different View Types
     companion object {
         const val VIEW_TYPE_TEXT_SENT = 1
         const val VIEW_TYPE_TEXT_RECEIVED = 2
-        const val VIEW_TYPE_IMAGE_SENT = 3
-        const val VIEW_TYPE_IMAGE_RECEIVED = 4
-        const val VIEW_TYPE_PDF_SENT = 5
-        const val VIEW_TYPE_PDF_RECEIVED = 6
+        const val VIEW_TYPE_PDF_SENT = 3
+        const val VIEW_TYPE_PDF_RECEIVED = 4
     }
 
     override fun getItemViewType(position: Int): Int {
         val message = chatMessages[position]
-        return when {
-            message.type == MessageType.TEXT && message.isSent -> VIEW_TYPE_TEXT_SENT
-            message.type == MessageType.TEXT && !message.isSent -> VIEW_TYPE_TEXT_RECEIVED
-            message.type == MessageType.IMAGE && message.isSent -> VIEW_TYPE_IMAGE_SENT
-            message.type == MessageType.IMAGE && !message.isSent -> VIEW_TYPE_IMAGE_RECEIVED
-            message.type == MessageType.PDF && message.isSent -> VIEW_TYPE_PDF_SENT
-            else -> VIEW_TYPE_PDF_RECEIVED
+        return if (message.from_name == senderName) {
+            if (message.attachment != null) {
+                VIEW_TYPE_PDF_RECEIVED
+            } else {
+                VIEW_TYPE_TEXT_RECEIVED
+            }
+        } else {
+            if (message.attachment != null) {
+                VIEW_TYPE_PDF_SENT
+            } else {
+                VIEW_TYPE_TEXT_SENT
+            }
+
         }
+
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -49,14 +51,6 @@ class ChatAdapter(private val chatMessages: List<ChatMessage>) :
                     .inflate(R.layout.item_text_received, parent, false)
             )
 
-            VIEW_TYPE_IMAGE_SENT -> ImageViewHolder(
-                LayoutInflater.from(parent.context).inflate(R.layout.item_image_sent, parent, false)
-            )
-
-            VIEW_TYPE_IMAGE_RECEIVED -> ImageViewHolder(
-                LayoutInflater.from(parent.context)
-                    .inflate(R.layout.item_image_received, parent, false)
-            )
 
             VIEW_TYPE_PDF_SENT -> PdfViewHolder(
                 LayoutInflater.from(parent.context).inflate(R.layout.item_pdf_sent, parent, false)
@@ -73,7 +67,6 @@ class ChatAdapter(private val chatMessages: List<ChatMessage>) :
         val message = chatMessages[position]
         when (holder) {
             is TextViewHolder -> holder.bind(message)
-            is ImageViewHolder -> holder.bind(message)
             is PdfViewHolder -> holder.bind(message)
         }
     }
@@ -83,25 +76,26 @@ class ChatAdapter(private val chatMessages: List<ChatMessage>) :
     // ViewHolder for Text Messages
     inner class TextViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val textView: TextView = itemView.findViewById(R.id.text_message)
-        fun bind(message: ChatMessage) {
-            textView.text = message.content
-        }
-    }
-
-    // ViewHolder for Image Messages
-    inner class ImageViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val imageView: ImageView = itemView.findViewById(R.id.image_message)
-        fun bind(message: ChatMessage) {
-            Glide.with(itemView.context).load(message.content).into(imageView)
+        fun bind(message: ChatList) {
+            textView.text = message.message
         }
     }
 
     // ViewHolder for PDF Messages
     inner class PdfViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val pdfView: TextView = itemView.findViewById(R.id.pdf_message)
-        fun bind(message: ChatMessage) {
+        private val tvMessage: TextView = itemView.findViewById(R.id.tvMessage)
+        @SuppressLint("SetTextI18n")
+        fun bind(message: ChatList) {
             // Handle PDF binding, like opening the PDF viewer
-            pdfView.text = "PDF: ${message.content}"
+            pdfView.text = "${message.attachment}"
+            tvMessage.text = "${message.message}"
         }
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun addMessage(newMessage  : ChatList){
+        chatMessages.add(newMessage)
+        notifyDataSetChanged()
     }
 }

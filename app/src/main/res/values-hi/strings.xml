@@ -318,5 +318,6 @@
     <string name="already_shortlist">पहले से शॉर्टलिस्ट किया हुआ</string>
     <string name="new_profile">नई प्रोफ़ाइल</string>
     <string name="shortlisted_profile">शॉर्टलिस्ट की गई प्रोफ़ाइल</string>
+    <string name="are_you_want_to_close_the_app">क्या आप वाकई ऐप बंद करना चाहते हैं?</string>
 
 </resources>

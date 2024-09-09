@@ -1,11 +1,16 @@
 package com.staffrakho.dataModel
 
 data class ChatMessage(
-    val type: MessageType,
-    val content: String, // This can be text, image URL, or PDF file path
-    val isSent: Boolean // True if the message is sent, false if received
+    val data: ArrayList<ChatList>,
 )
 
-enum class MessageType {
-    TEXT, IMAGE, PDF
-}
+data class ChatList(
+    val id: Int,
+    val channel_id: Int,
+    val message: String?,
+    val attachment: String?,
+    val read_status: Int,
+    val from_name: String,
+    val to_name: String,
+)
+

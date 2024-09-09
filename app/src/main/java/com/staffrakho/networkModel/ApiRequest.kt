@@ -7,6 +7,7 @@ import okhttp3.Interceptor
 import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Call
 import retrofit2.Retrofit
@@ -421,6 +422,7 @@ class ApiInterface {
             id,
         )
     }
+
     fun getVisitedProfile(
         bearerToken: String,
     ): Call<JsonObject?> {
@@ -560,12 +562,37 @@ class ApiInterface {
         return apiRequest.getCityList(bearerToken, stateId)
     }
 
+    fun createChannelList(
+        bearerToken: String,
+        receiverID: String,
+    ): Call<JsonObject?> {
+        return apiRequest.createChannelList(bearerToken, receiverID)
+    }
+
+
+    fun sendMessage(
+        bearerToken: String,
+        id: Int,
+        message: RequestBody?,
+        attachment: MultipartBody.Part?,
+    ): Call<JsonObject?> {
+        return apiRequest.sendMessage(bearerToken, id,message,attachment)
+    }
+
     fun getCategoryList(bearerToken: String): Call<JsonObject?> {
         return apiRequest.getCategoryList(bearerToken)
     }
 
     fun getAppliedJob(bearerToken: String): Call<JsonObject?> {
         return apiRequest.getAppliedJob(bearerToken)
+    }
+
+    fun getChannelList(bearerToken: String): Call<JsonObject?> {
+        return apiRequest.getChannelList(bearerToken)
+    }
+
+    fun getChatHistory(bearerToken: String, id: Int): Call<JsonObject?> {
+        return apiRequest.getChatHistory(bearerToken, id)
     }
 
     fun getDashboardCounter(bearerToken: String): Call<JsonObject?> {
@@ -1052,6 +1079,17 @@ interface ApiRequest {
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
+    @GET("message/channel")
+    fun getChannelList(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @GET("message/message/{id}")
+    fun getChatHistory(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
 
     @GET("jobseeker/dashboard")
     fun getDashboardCounter(
@@ -1076,6 +1114,22 @@ interface ApiRequest {
     fun getCityList(
         @Header("Authorization") bearerToken: String,
         @Query("state_id") stateId: String,
+    ): Call<JsonObject?>
+
+    @POST("message/channel")
+    @FormUrlEncoded
+    fun createChannelList(
+        @Header("Authorization") bearerToken: String,
+        @Field("to_id") stateId: String,
+    ): Call<JsonObject?>
+
+    @Multipart
+    @POST("message/message/{id}")
+    fun sendMessage(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+        @Part("message") message: RequestBody?,
+        @Part attachment: MultipartBody.Part?,
     ): Call<JsonObject?>
 
 
@@ -1115,7 +1169,8 @@ interface ApiRequest {
     @POST("jobseeker/resume")
     @Multipart
     fun updateResume(
-        @Header("Authorization") bearerToken: String, @Part resume: MultipartBody.Part?,
+        @Header("Authorization") bearerToken: String,
+        @Part resume: MultipartBody.Part?,
     ): Call<JsonObject?>
 
     @GET("jobs")
