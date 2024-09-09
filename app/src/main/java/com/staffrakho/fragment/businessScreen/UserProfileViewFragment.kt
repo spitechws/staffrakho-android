@@ -305,7 +305,6 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
                                 intent.putExtra(AppConstant.RECEIVER_NAME , userName)
                                 intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE , userProfielPicture)
                                 requireActivity().startActivity(intent)
-
                             }
 
 
