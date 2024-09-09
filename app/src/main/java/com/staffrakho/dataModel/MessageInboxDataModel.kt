@@ -7,7 +7,8 @@ data class MessageInboxDataModel(
 )
 
 data class MessageInboxList(
-    val name: String?,
-    val profile_picture: String?,
-    val lastMessage: String,
+    val id: String,
+    val from_name: String,
+    val to_name: String,
+    val profile_picture: String? = null,
 )
