@@ -1214,7 +1214,7 @@ interface ApiRequest {
     @FormUrlEncoded
     fun applyTheJob(
         @Header("Authorization") bearerToken: String,
-        @Field("job_id") name: String,
+        @Field("job_id") jobId: String,
     ): Call<JsonObject?>
 
 
