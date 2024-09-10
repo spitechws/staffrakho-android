@@ -99,6 +99,26 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/role"
+            android:textColor="@color/lightTextColor" />
+
+        <EditText
+            android:id="@+id/etRole"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            style="@style/editBoxTextSize"
+            android:background="@drawable/editext_bg"
+            android:gravity="center_vertical"
+            android:inputType="text"
+            android:paddingLeft="@dimen/_10sdp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/normal_text"
+            android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/gender"
             android:textColor="@color/lightTextColor" />
 

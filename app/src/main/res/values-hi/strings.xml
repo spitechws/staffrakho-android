@@ -257,6 +257,7 @@
     <string name="select_the_sub_category">उपश्रेणी चुनें</string>
     <string name="fill_the_address">पता भरें</string>
     <string name="fill_the_date_of_birth">जन्म तिथि भरें</string>
+    <string name="fill_user_role">उपयोगकर्ता की भूमिका भरें</string>
     <string name="fill_the_skills">कौशल भरें</string>
     <string name="please_select_transport_facility">कृपया परिवहन सुविधा चुनें</string>
     <string name="select_the_physically_fit">शारीरिक रूप से फिट चुनें</string>
@@ -317,5 +318,6 @@
     <string name="already_shortlist">पहले से शॉर्टलिस्ट किया हुआ</string>
     <string name="new_profile">नई प्रोफ़ाइल</string>
     <string name="shortlisted_profile">शॉर्टलिस्ट की गई प्रोफ़ाइल</string>
+    <string name="are_you_want_to_close_the_app">क्या आप वाकई ऐप बंद करना चाहते हैं?</string>
 
 </resources>

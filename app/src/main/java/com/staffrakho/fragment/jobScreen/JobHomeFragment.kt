@@ -53,7 +53,7 @@ class JobHomeFragment : BaseFragment() {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    requireActivity().finish()
+                    closeAppAlertDialog()
                 }
             }
 

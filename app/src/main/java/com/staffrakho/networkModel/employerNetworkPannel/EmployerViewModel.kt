@@ -5,6 +5,7 @@ import com.google.gson.JsonObject
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.SingleLiveEvent
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
 
 
 class EmployerViewModel : ViewModel() {
@@ -44,6 +45,14 @@ class EmployerViewModel : ViewModel() {
         return employerRepositoryImplement.getCityList(bearerToken, stateId)
     }
 
+    fun createChannelList(
+        bearerToken: String,
+        receiverID: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.createChannelList(bearerToken, receiverID)
+    }
+
+
     fun getCategoryList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.getCategoryList(bearerToken)
     }
@@ -52,18 +61,19 @@ class EmployerViewModel : ViewModel() {
         return employerRepositoryImplement.getRecentProfiles(bearerToken)
     }
 
-    fun getApplicantsList(bearerToken: String , id : Int): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return employerRepositoryImplement.getApplicantsList(bearerToken,id)
+    fun getApplicantsList(bearerToken: String, id: Int): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.getApplicantsList(bearerToken, id)
     }
-   fun getVisitedProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+
+    fun getVisitedProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.getVisitedProfile(bearerToken)
     }
 
-   fun getShortListedProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+    fun getShortListedProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.getShortListedProfile(bearerToken)
     }
 
-   fun getNewProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+    fun getNewProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.getNewProfile(bearerToken)
     }
 

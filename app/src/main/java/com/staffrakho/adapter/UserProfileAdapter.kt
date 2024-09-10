@@ -28,6 +28,7 @@ class UserProfileAdapter(
     class Holder(val binding: ItemUserProfileBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(dataItem: UserData, requireContext: Activity) {
             binding.tvUserName.text = dataItem.name
+            binding.tvUserRole.text = dataItem.role
             if (dataItem.avatar == null || dataItem.avatar == "") {
                 binding.tvLogo.visibility = View.GONE
                 binding.tvDefalutImage.visibility = View.VISIBLE

@@ -29,6 +29,13 @@ object AppConstant {
     const val OTP = "otp"
 
 
+    //Chat KeyWork
+
+    const val CHANNEL_ID = "channelID"
+    const val RECEIVER_NAME = "userName"
+    const val RECEIVER_PROFILE_PICTURE = "userProfilePicture"
+
+
     // Validation On Search
 
     const val JOB_ID = "jobID"

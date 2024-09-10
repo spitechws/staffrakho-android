@@ -275,9 +275,6 @@ class BottomSheetEmployerProfileEditDialog(
         if (binding.etCompanyName.text.isEmpty()) {
             alertErrorDialog(getString(R.string.please_fill_the_company_name))
             return false
-        } else if (binding.etContactNumber.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_contact_number))
-            return false
         } else if (binding.etAddress.text.isEmpty()) {
             alertErrorDialog(getString(R.string.please_fill_the_address))
             return false

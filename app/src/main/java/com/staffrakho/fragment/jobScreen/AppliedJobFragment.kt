@@ -45,6 +45,7 @@ class AppliedJobFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
+
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
@@ -53,6 +54,8 @@ class AppliedJobFragment : BaseFragment() {
             }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
+
+        sessionManager.setSourceFragment(AppConstant.JOB_APPLIED_SCREEN)
 
         binding.appliedJobRefresh.setOnRefreshListener {
             if (!isNetworkAvailable()) {
@@ -104,7 +107,7 @@ class AppliedJobFragment : BaseFragment() {
                             binding.appliedJobRecyclerView.adapter = JobsListAdapter(
                                 jobList.data,
                                 requireContext(),
-                                AppConstant.HOME_SCREEN
+                                AppConstant.JOB_APPLIED_SCREEN
                             )
                         } catch (e: Exception) {
                             binding.noRecordDataBox.visibility = View.VISIBLE
