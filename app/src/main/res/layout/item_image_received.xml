@@ -15,7 +15,8 @@
         android:id="@+id/tvImageShow"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_130sdp"
-        android:scaleType="fitXY"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"/>
 
 

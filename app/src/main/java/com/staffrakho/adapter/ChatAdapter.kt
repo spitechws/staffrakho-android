@@ -113,6 +113,7 @@ class ChatAdapter(
         val message = chatMessages[position]
         when (holder) {
             is TextViewHolder -> holder.bind(message)
+            is ImageViewHolder -> holder.bind(message)
             is PdfViewHolder -> holder.bind(message)
         }
     }
