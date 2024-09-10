@@ -1,16 +1,29 @@
 package com.staffrakho.adapter
 
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.staffrakho.R
 import com.staffrakho.dataModel.ChatList
+import com.staffrakho.utility.AppConstant
+import com.staffrakho.utility.FileDownloader
+import java.net.URL
 
 
-class ChatAdapter(private val chatMessages: ArrayList<ChatList>, private var senderName: String) :
+class ChatAdapter(
+    private val chatMessages: ArrayList<ChatList>,
+    private var senderName: String,
+    private var requireContect: Activity,
+) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     // Different View Types
@@ -19,25 +32,49 @@ class ChatAdapter(private val chatMessages: ArrayList<ChatList>, private var sen
         const val VIEW_TYPE_TEXT_RECEIVED = 2
         const val VIEW_TYPE_PDF_SENT = 3
         const val VIEW_TYPE_PDF_RECEIVED = 4
+        const val VIEW_TYPE_IMAGE_SENT = 5
+        const val VIEW_TYPE_IMAGE_RECEIVED = 6
     }
+
 
     override fun getItemViewType(position: Int): Int {
         val message = chatMessages[position]
         return if (message.from_name == senderName) {
             if (message.attachment != null) {
-                VIEW_TYPE_PDF_RECEIVED
+                val ext = getFileExtensionFromUrl(AppConstant.MEDIA_BASE_URL + message.attachment)
+                Log.e("Extenssion", ext.toString())
+                if (ext == "jpg" || ext == "jpeg" || ext == "png") {
+                    VIEW_TYPE_IMAGE_RECEIVED
+                } else {
+                    VIEW_TYPE_PDF_RECEIVED
+                }
             } else {
                 VIEW_TYPE_TEXT_RECEIVED
             }
         } else {
             if (message.attachment != null) {
-                VIEW_TYPE_PDF_SENT
+                val ext = getFileExtensionFromUrl(AppConstant.MEDIA_BASE_URL + message.attachment)
+                Log.e("Extenssion", ext.toString())
+                if (ext == "jpg" || ext == "jpeg" || ext == "png") {
+                    VIEW_TYPE_IMAGE_SENT
+                } else {
+                    VIEW_TYPE_PDF_SENT
+                }
             } else {
                 VIEW_TYPE_TEXT_SENT
             }
 
         }
 
+    }
+
+    private fun getFileExtensionFromUrl(url: String): String? {
+        return try {
+            val fileName = URL(url).path.substringAfterLast('/')
+            fileName.substringAfterLast('.', "")
+        } catch (e: Exception) {
+            null
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -56,6 +93,15 @@ class ChatAdapter(private val chatMessages: ArrayList<ChatList>, private var sen
                 LayoutInflater.from(parent.context).inflate(R.layout.item_pdf_sent, parent, false)
             )
 
+            VIEW_TYPE_IMAGE_SENT -> ImageViewHolder(
+                LayoutInflater.from(parent.context).inflate(R.layout.item_image_sent, parent, false)
+            )
+
+            VIEW_TYPE_IMAGE_RECEIVED -> ImageViewHolder(
+                LayoutInflater.from(parent.context)
+                    .inflate(R.layout.item_image_received, parent, false)
+            )
+
             else -> PdfViewHolder(
                 LayoutInflater.from(parent.context)
                     .inflate(R.layout.item_pdf_received, parent, false)
@@ -67,6 +113,7 @@ class ChatAdapter(private val chatMessages: ArrayList<ChatList>, private var sen
         val message = chatMessages[position]
         when (holder) {
             is TextViewHolder -> holder.bind(message)
+            is ImageViewHolder -> holder.bind(message)
             is PdfViewHolder -> holder.bind(message)
         }
     }
@@ -83,18 +130,47 @@ class ChatAdapter(private val chatMessages: ArrayList<ChatList>, private var sen
 
     // ViewHolder for PDF Messages
     inner class PdfViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val pdfBox: ConstraintLayout = itemView.findViewById(R.id.pdfBox)
         private val pdfView: TextView = itemView.findViewById(R.id.pdf_message)
         private val tvMessage: TextView = itemView.findViewById(R.id.tvMessage)
+
         @SuppressLint("SetTextI18n")
         fun bind(message: ChatList) {
-            // Handle PDF binding, like opening the PDF viewer
+
+            pdfBox.setOnClickListener() {
+                FileDownloader.downloadFile(
+                    AppConstant.MEDIA_BASE_URL + message.attachment, itemView.context
+                )
+            }
+
             pdfView.text = "${message.attachment}"
             tvMessage.text = "${message.message}"
         }
     }
 
+    inner class ImageViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val imageBox: ConstraintLayout = itemView.findViewById(R.id.imageBox)
+        private val tvImageShow: ImageView = itemView.findViewById(R.id.tvImageShow)
+        private val tvMessage: TextView = itemView.findViewById(R.id.tvMessage)
+
+        @SuppressLint("SetTextI18n")
+        fun bind(message: ChatList) {
+            imageBox.setOnClickListener() {
+                FileDownloader.downloadFile(
+                    AppConstant.MEDIA_BASE_URL + message.attachment, itemView.context
+                )
+            }
+
+            Glide.with(requireContect)
+                .load(AppConstant.MEDIA_BASE_URL + message.attachment)
+                .into(tvImageShow)
+
+            tvMessage.text = "${message.message}"
+        }
+    }
+
     @SuppressLint("NotifyDataSetChanged")
-    fun addMessage(newMessage  : ChatList){
+    fun addMessage(newMessage: ChatList) {
         chatMessages.add(newMessage)
         notifyDataSetChanged()
     }
