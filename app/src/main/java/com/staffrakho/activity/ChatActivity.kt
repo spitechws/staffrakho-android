@@ -156,7 +156,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
                             val channelList =
                                 Gson().fromJson(jsonObjectData, ChatMessage::class.java)
 
-                            adapter = ChatAdapter(channelList.data, userName!!)
+                            adapter = ChatAdapter(channelList.data, userName!!,this@ChatActivity)
                             binding.chatRecyclerView.adapter = adapter
 
                             binding.chatRecyclerView.layoutManager = LinearLayoutManager(
