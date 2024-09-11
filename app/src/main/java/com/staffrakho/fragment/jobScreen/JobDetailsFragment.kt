@@ -54,6 +54,14 @@ class JobDetailsFragment : BaseFragment() {
                         findNavController().navigate(R.id.openHomeScreen)
                     } else if (sessionManager.getSourceFragment() == AppConstant.JOB_APPLIED_SCREEN) {
                         findNavController().navigate(R.id.openAppliedJobScreen)
+                    } else if (sessionManager.getSourceFragment() == AppConstant.SEARCH_JOB_SCREEN) {
+                        val bundle = Bundle()
+                        bundle.putString(AppConstant.CATEGORY_ID,requireArguments().getString(AppConstant.CATEGORY_ID))
+                        bundle.putString(AppConstant.SUB_CATEGORY_ID,requireArguments().getString(AppConstant.SUB_CATEGORY_ID))
+                        bundle.putString(AppConstant.JOB_TYPE,requireArguments().getString(AppConstant.JOB_TYPE))
+                        bundle.putString(AppConstant.STATE_ID,requireArguments().getString(AppConstant.STATE_ID))
+                        bundle.putString(AppConstant.CITY_ID,requireArguments().getString(AppConstant.CITY_ID))
+                        findNavController().navigate(R.id.openSearchJobScreen,bundle)
                     } else {
                         alertErrorDialog("Path Not Found")
                     }
@@ -76,6 +84,14 @@ class JobDetailsFragment : BaseFragment() {
                 findNavController().navigate(R.id.openHomeScreen)
             } else if (sessionManager.getSourceFragment() == AppConstant.JOB_APPLIED_SCREEN) {
                 findNavController().navigate(R.id.openAppliedJobScreen)
+            } else if (sessionManager.getSourceFragment() == AppConstant.SEARCH_JOB_SCREEN) {
+                val bundle = Bundle()
+                bundle.putString(AppConstant.CATEGORY_ID,requireArguments().getString(AppConstant.CATEGORY_ID))
+                bundle.putString(AppConstant.SUB_CATEGORY_ID,requireArguments().getString(AppConstant.SUB_CATEGORY_ID))
+                bundle.putString(AppConstant.JOB_TYPE,requireArguments().getString(AppConstant.JOB_TYPE))
+                bundle.putString(AppConstant.STATE_ID,requireArguments().getString(AppConstant.STATE_ID))
+                bundle.putString(AppConstant.CITY_ID,requireArguments().getString(AppConstant.CITY_ID))
+                findNavController().navigate(R.id.openSearchJobScreen,bundle)
             } else {
                 alertErrorDialog("Path Not Found")
             }

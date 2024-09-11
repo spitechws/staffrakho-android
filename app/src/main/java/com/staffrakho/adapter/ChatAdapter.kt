@@ -4,9 +4,11 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -14,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.staffrakho.R
 import com.staffrakho.dataModel.ChatList
+import com.staffrakho.dataModel.MessageInboxList
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.FileDownloader
 import java.net.URL
@@ -25,6 +28,16 @@ class ChatAdapter(
     private var requireContect: Activity,
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+
+    interface OnRequestAction {
+        fun deleteMessage(item: ChatList)
+    }
+
+    private var listener: OnRequestAction? = null
+
+    fun setOnRequestAction(listener: OnRequestAction) {
+        this.listener = listener
+    }
 
     // Different View Types
     companion object {
@@ -124,6 +137,29 @@ class ChatAdapter(
     inner class TextViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val textView: TextView = itemView.findViewById(R.id.text_message)
         fun bind(message: ChatList) {
+
+            itemView.setOnLongClickListener {
+                val popupMenu = PopupMenu(itemView.context, itemView)
+                popupMenu.menuInflater.inflate(R.menu.message_menu, popupMenu.menu)
+
+                popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
+                    when (menuItem.itemId) {
+
+                        R.id.btDeleteMessage -> {
+                            listener?.deleteMessage(message)
+                        }
+
+                    }
+                    true
+                }
+
+
+                // Showing the popup menu
+                popupMenu.show()
+
+                true
+            }
+
             textView.text = message.message
         }
     }
@@ -134,13 +170,36 @@ class ChatAdapter(
         private val pdfView: TextView = itemView.findViewById(R.id.pdf_message)
         private val tvMessage: TextView = itemView.findViewById(R.id.tvMessage)
 
-        @SuppressLint("SetTextI18n")
+        @SuppressLint("SetTextI18n", "ClickableViewAccessibility")
         fun bind(message: ChatList) {
 
             pdfBox.setOnClickListener() {
                 FileDownloader.downloadFile(
                     AppConstant.MEDIA_BASE_URL + message.attachment, itemView.context
                 )
+            }
+
+
+            itemView.setOnLongClickListener {
+                val popupMenu = PopupMenu(itemView.context, itemView)
+                popupMenu.menuInflater.inflate(R.menu.message_menu, popupMenu.menu)
+
+                popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
+                    when (menuItem.itemId) {
+
+                        R.id.btDeleteMessage -> {
+                            listener?.deleteMessage(message)
+                        }
+
+                    }
+                    true
+                }
+
+
+                // Showing the popup menu
+                popupMenu.show()
+
+                true
             }
 
             pdfView.text = "${message.attachment}"
@@ -161,6 +220,30 @@ class ChatAdapter(
                 )
             }
 
+            itemView.setOnLongClickListener {
+                val popupMenu = PopupMenu(itemView.context, itemView)
+                popupMenu.menuInflater.inflate(R.menu.message_menu, popupMenu.menu)
+
+                popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
+                    when (menuItem.itemId) {
+
+                        R.id.btDeleteMessage -> {
+                            listener?.deleteMessage(message)
+                        }
+
+                    }
+                    true
+                }
+
+
+                // Showing the popup menu
+                popupMenu.show()
+
+                true
+            }
+
+
+
             Glide.with(requireContect)
                 .load(AppConstant.MEDIA_BASE_URL + message.attachment)
                 .into(tvImageShow)
@@ -172,6 +255,7 @@ class ChatAdapter(
     @SuppressLint("NotifyDataSetChanged")
     fun addMessage(newMessage: ChatList) {
         chatMessages.add(newMessage)
+
         notifyDataSetChanged()
     }
 }

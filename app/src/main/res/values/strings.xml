@@ -208,7 +208,7 @@
     <string name="term_and_condition">Term And Condition</string>
     <string name="privacy_and_policy">Privacy And Policy</string>
     <string name="route_not_found">Route Not Found</string>
-    <string name="are_you_sure_you_want_to_delete_your_account">Are you sure you want to delete your account?</string>
+    <string name="are_you_sure_you_want_to_delete_your_account">Are you sure want to delete your account?</string>
     <string name="are_you_sure_you_want_to_logout">Are you sure want to logout?</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>

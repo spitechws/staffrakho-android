@@ -26,6 +26,15 @@ class SessionManager(var context: Context) {
         return "Bearer " + sharedPreferences.getString("token","").toString()
     }
 
+    fun setUserID(userId: String) {
+        editor.putString("userId", userId)
+        editor.apply()
+    }
+
+    fun getUserId(): String {
+        return  sharedPreferences.getString("userId","").toString()
+    }
+
     fun setSourceFragment(sourceFragment: String) {
         editor.putString(AppConstant.SOURCE_FRAGMENT, sourceFragment)
         editor.apply()

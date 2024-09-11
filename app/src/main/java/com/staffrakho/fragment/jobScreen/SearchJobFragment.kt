@@ -9,6 +9,7 @@ import android.widget.PopupMenu
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
@@ -120,9 +121,22 @@ class SearchJobFragment : BaseFragment() {
 
         jobAdapter = JobsListAdapter(jobList, requireContext(), AppConstant.HOME_SCREEN)
         binding.searchJobJobRecycleView.adapter = jobAdapter
+        jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
+            override fun viewJobs(item: JobList) {
+                sessionManager.setSourceFragment(AppConstant.SEARCH_JOB_SCREEN)
+                val bundle = Bundle()
+                bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
+                bundle.putString(AppConstant.CATEGORY_ID,requireArguments().getString(AppConstant.CATEGORY_ID))
+                bundle.putString(AppConstant.SUB_CATEGORY_ID,requireArguments().getString(AppConstant.SUB_CATEGORY_ID))
+                bundle.putString(AppConstant.JOB_TYPE,requireArguments().getString(AppConstant.JOB_TYPE))
+                bundle.putString(AppConstant.STATE_ID,requireArguments().getString(AppConstant.STATE_ID))
+                bundle.putString(AppConstant.CITY_ID,requireArguments().getString(AppConstant.CITY_ID))
+                findNavController().navigate(R.id.openJobDetailsScreen,bundle)
+            }
+
+        })
         val layoutManager = LinearLayoutManager(requireContext())
         binding.searchJobJobRecycleView.layoutManager = layoutManager
-
         binding.searchJobJobRecycleView.setOnScrollChangeListener { _, _, _, _, _ ->
             val visibleItemCount = layoutManager.childCount
             val totalItemCount = layoutManager.itemCount

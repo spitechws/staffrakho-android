@@ -209,6 +209,28 @@ class JobSeekerViewModel : ViewModel() {
         return jobSeekerRepositoryImplement.sendMessage(bearerToken, id, message, attachment)
     }
 
+    fun deleteChannel(
+        bearerToken: String,
+        id: Int,
+     ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.deleteChannel(bearerToken, id)
+    }
+
+    fun deleteParticularMessage(
+        bearerToken: String,
+        id: Int,
+     ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.deleteParticularMessage(bearerToken, id)
+    }
+
+    fun clearAllChat(
+        bearerToken: String,
+        id: Int,
+        toId: Int,
+     ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.clearAllChat(bearerToken, id,toId)
+    }
+
     fun findJobList(
         bearerToken: String,
         categoryId: String,

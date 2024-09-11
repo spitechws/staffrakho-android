@@ -576,7 +576,29 @@ class ApiInterface {
         message: RequestBody?,
         attachment: MultipartBody.Part?,
     ): Call<JsonObject?> {
-        return apiRequest.sendMessage(bearerToken, id,message,attachment)
+        return apiRequest.sendMessage(bearerToken, id, message, attachment)
+    }
+
+    fun deleteChannel(
+        bearerToken: String,
+        id: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.deleteChannel(bearerToken, id)
+    }
+
+    fun deleteParticularMessage(
+        bearerToken: String,
+        id: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.deleteParticularMessage(bearerToken, id)
+    }
+
+    fun clearAllChat(
+        bearerToken: String,
+        id: Int,
+        toId: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.clearAllChat(bearerToken, id,toId)
     }
 
     fun getCategoryList(bearerToken: String): Call<JsonObject?> {
@@ -1130,6 +1152,25 @@ interface ApiRequest {
         @Path("id") id: Int,
         @Part("message") message: RequestBody?,
         @Part attachment: MultipartBody.Part?,
+    ): Call<JsonObject?>
+
+    @DELETE("message/channel/{id}")
+    fun deleteChannel(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
+    @DELETE("message/message/{id}")
+    fun deleteParticularMessage(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
+    @DELETE("message/clear_chat/{id}")
+    fun clearAllChat(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+        @Query("to_id") toId: Int,
     ): Call<JsonObject?>
 
 

@@ -98,6 +98,10 @@
             android:id="@+id/openAppliedJobScreen"
             app:destination="@id/appliedJobScreen" />
 
+  <action
+            android:id="@+id/openSearchJobScreen"
+            app:destination="@id/searchJobScreen" />
+
 
     </fragment>
 

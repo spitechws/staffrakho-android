@@ -26,8 +26,6 @@ class MessageInboxAdapter(
 
     interface OnRequestAction {
         fun clearChat(item: MessageInboxList)
-        fun blockChat(item: MessageInboxList)
-        fun unBlockChat(item: MessageInboxList)
         fun deleteChat(item: MessageInboxList)
     }
 
@@ -199,10 +197,6 @@ class MessageInboxAdapter(
         val popupMenu = PopupMenu(requireContext, item)
         popupMenu.menuInflater.inflate(R.menu.chat_menu, popupMenu.menu)
 
-        val blockItem = popupMenu.menu.findItem(R.id.btBlockUnblock)
-        blockItem.title = "Block"
-        blockItem.title = "Unblock"
-
         popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
             when (menuItem.itemId) {
 
@@ -210,15 +204,6 @@ class MessageInboxAdapter(
                     listener?.clearChat(dataItem)
                 }
 
-                R.id.btBlockUnblock -> {
-                    if (menuItem.title == "Block") {
-                        listener?.blockChat(dataItem)
-                        menuItem.title = "Unblock"
-                    } else {
-                        listener?.unBlockChat(dataItem)
-                        menuItem.title = "Block"
-                    }
-                }
 
                 R.id.btDelete -> {
                     listener?.deleteChat(dataItem)
