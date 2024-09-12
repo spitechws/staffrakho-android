@@ -15,6 +15,7 @@ import com.staffrakho.R
 import com.staffrakho.activity.JobActivity
 import com.staffrakho.adapter.JobsListAdapter
 import com.staffrakho.dataModel.AppliedJobDataModel
+import com.staffrakho.dataModel.JobList
 import com.staffrakho.databinding.FragmentAppliedJobBinding
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.staffrakho.utility.AppConstant
@@ -104,11 +105,24 @@ class AppliedJobFragment : BaseFragment() {
 
                             binding.appliedJobRecyclerView.layoutManager =
                                 LinearLayoutManager(requireContext())
-                            binding.appliedJobRecyclerView.adapter = JobsListAdapter(
+                            val jobAdapter = JobsListAdapter(
                                 jobList.data,
                                 requireContext(),
                                 AppConstant.JOB_APPLIED_SCREEN
+
                             )
+                            binding.appliedJobRecyclerView.adapter = jobAdapter
+
+                            jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
+                                override fun viewJobs(item: JobList) {
+                                    sessionManager.setSourceFragment(AppConstant.JOB_APPLIED_SCREEN)
+                                    val bundle = Bundle()
+                                    bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
+                                    findNavController().navigate(R.id.openJobDetailsScreen, bundle)
+                                }
+
+                            })
+
                         } catch (e: Exception) {
                             binding.noRecordDataBox.visibility = View.VISIBLE
                             alertErrorDialog(e.message)

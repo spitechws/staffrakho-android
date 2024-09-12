@@ -98,6 +98,14 @@
             android:id="@+id/openAppliedJobScreen"
             app:destination="@id/appliedJobScreen" />
 
+        <action
+            android:id="@+id/openSearchJobScreen"
+            app:destination="@id/searchJobScreen" />
+
+        <action
+            android:id="@+id/openCompanyDetailFragment"
+            app:destination="@id/companyDetailFragment" />
+
 
     </fragment>
 
@@ -114,6 +122,20 @@
         <action
             android:id="@+id/openSearchJobScreen"
             app:destination="@id/searchJobScreen" />
+
+        <action
+            android:id="@+id/openJobDetailsScreen"
+            app:destination="@id/jobDetailsScreen" />
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/companyDetailFragment"
+        android:name="com.staffrakho.fragment.jobScreen.CompanyDetailFragment"
+        android:label="Company Detail Fragment"
+        tools:layout="@layout/fragment_company_detail">
+
 
         <action
             android:id="@+id/openJobDetailsScreen"

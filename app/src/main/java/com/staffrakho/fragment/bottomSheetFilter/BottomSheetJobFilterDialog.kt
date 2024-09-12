@@ -54,6 +54,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
     private var jobType: String = ""
     private var stateId: String = ""
     private var cityId: String = ""
+    private var businessType: String = ""
 
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -96,14 +97,14 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
-       
+
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
 
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
-        }else{
+        } else {
             getStateList()
             getCategoryList()
             getAllFilterList()
@@ -124,6 +125,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                 bundle.putString(AppConstant.STATE_ID, stateId)
                 bundle.putString(AppConstant.JOB_TYPE, jobType)
                 bundle.putString(AppConstant.SUB_CATEGORY_ID, subCategoryId)
+                bundle.putString(AppConstant.BUSINESS_TYPE, businessType)
                 findNavController().navigate(R.id.openSearchJobScreen, bundle)
             }
 
@@ -170,7 +172,38 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         id: Long,
                                     ) {
                                         jobType = if (position > 0) {
-                                            allFilterList.data.jobType[position-1].id
+                                            allFilterList.data.jobType[position - 1].id
+                                        } else {
+                                            ""
+                                        }
+
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+
+                            val businessTypeName = mutableListOf("Select")
+                            businessTypeName.addAll(allFilterList.data.businessType.map { it.name.toString() })
+
+                            val businessTypeAdapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                businessTypeName
+                            )
+                            businessTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerBusinessType.adapter = businessTypeAdapter
+                            binding.spinnerBusinessType.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        businessType = if (position > 0) {
+                                            allFilterList.data.businessType[position - 1].id
                                         } else {
                                             ""
                                         }
@@ -226,8 +259,8 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            categoryId = categoryList.data[position-1].id
-                                            getSubCategoryList(categoryList.data[position-1].id)
+                                            categoryId = categoryList.data[position - 1].id
+                                            getSubCategoryList(categoryList.data[position - 1].id)
                                         } else {
                                             categoryId = ""
                                         }
@@ -284,8 +317,8 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         id: Long,
                                     ) {
                                         subCategoryId = if (position > 0) {
-                                            subCategoryList.data[position-1].id
-                                        }else{
+                                            subCategoryList.data[position - 1].id
+                                        } else {
                                             ""
                                         }
 
@@ -339,7 +372,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         id: Long,
                                     ) {
                                         if (position > 0) {
-                                            stateId = stateList.data[position-1].id
+                                            stateId = stateList.data[position - 1].id
                                             getCityList(stateId)
                                         } else {
                                             stateId = ""
@@ -394,7 +427,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                                         id: Long,
                                     ) {
                                         cityId = if (position > 0) {
-                                            cityList.data[position-1].id
+                                            cityList.data[position - 1].id
                                         } else {
                                             ""
                                         }
@@ -414,7 +447,7 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
     }
 
     // This Function is used for check response of api
-    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
+    fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
 
         if (!jsonObject.isIsError) {
             if (jsonObject.response != null) {
@@ -422,25 +455,26 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
                     val jsonObjectData: JsonObject = jsonObject.response!!
                     val status = jsonObjectData["success"].asBoolean
 
-                    if (status){
+                    if (status) {
                         return jsonObjectData
-                    }else{
+                    } else {
                         alertErrorDialog(jsonObjectData["message"].asString)
                     }
 
-                }catch (e:Exception){
+                } catch (e: Exception) {
                     alertErrorDialog("Exception : $e")
                 }
 
             }
         } else {
             Toast.makeText(requireContext(), jsonObject.message, Toast.LENGTH_SHORT).show()
-            val sharedPreferences: SharedPreferences = requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
+            val sharedPreferences: SharedPreferences =
+                requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
             val editor: SharedPreferences.Editor = sharedPreferences.edit()
 
             editor.clear()
             editor.apply()
-            val intent = Intent(requireActivity() , IdentityActivity::class.java)
+            val intent = Intent(requireActivity(), IdentityActivity::class.java)
             startActivity(intent)
             requireActivity().finish()
         }
@@ -448,15 +482,15 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
     }
 
     // This Function is used for open alert error dialog
-    fun  alertErrorDialog(msg:String?){
-        val alertErrorDialog= Dialog(requireActivity())
+    fun alertErrorDialog(msg: String?) {
+        val alertErrorDialog = Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message",msg.toString())
+        Log.e("Error Message", msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
@@ -464,9 +498,9 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
 
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text=msg
+        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text = msg
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -477,7 +511,8 @@ class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickList
     }
 
     fun isNetworkAvailable(): Boolean {
-        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val connectivityManager =
+            requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val capabilities =
                 connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)

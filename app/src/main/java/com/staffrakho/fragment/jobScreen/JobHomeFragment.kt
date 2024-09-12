@@ -20,6 +20,7 @@ import com.staffrakho.adapter.DashboardCounterAdapter
 import com.staffrakho.adapter.JobsListAdapter
 import com.staffrakho.dataModel.AppliedJobDataModel
 import com.staffrakho.dataModel.DashboardCounterDataModel
+import com.staffrakho.dataModel.JobList
 import com.staffrakho.dataModel.PopularCategoryDataModel
 import com.staffrakho.databinding.FragmentJobHomeBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
@@ -38,7 +39,7 @@ class JobHomeFragment : BaseFragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding =
             FragmentJobHomeBinding.inflate(LayoutInflater.from(requireActivity()), container, false)
@@ -69,7 +70,7 @@ class JobHomeFragment : BaseFragment() {
             findNavController().navigate(R.id.openSearchJobScreen, bundle)
         }
 
-        binding.profileBox.setOnClickListener{
+        binding.profileBox.setOnClickListener {
             sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
             findNavController().navigate(R.id.openProfileScreen)
         }
@@ -77,7 +78,7 @@ class JobHomeFragment : BaseFragment() {
 
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
-        }else{
+        } else {
             getPopularCategory()
             getUserProfile()
             getRecentJobs()
@@ -91,19 +92,29 @@ class JobHomeFragment : BaseFragment() {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
 
-            jobSeekerViewModel.getPopularCategory(sessionManager.getBearerToken()).observe(viewLifecycleOwner) { jsonObject ->
-                val jsonObjectData = checkResponse(jsonObject)
-                if (jsonObjectData != null) {
-                    binding.tvProgressBar.visibility = View.GONE
-                    try {
-                        val category = Gson().fromJson(jsonObjectData,PopularCategoryDataModel::class.java)
-                        binding.popularCategoriesRecycleView.adapter = CategoryAdapter(category.data , requireActivity())
-                        binding.popularCategoriesRecycleView.layoutManager = GridLayoutManager(requireContext() , 3 , GridLayoutManager.VERTICAL , false)
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
+            jobSeekerViewModel.getPopularCategory(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        binding.tvProgressBar.visibility = View.GONE
+                        try {
+                            val category = Gson().fromJson(
+                                jsonObjectData,
+                                PopularCategoryDataModel::class.java
+                            )
+                            binding.popularCategoriesRecycleView.adapter =
+                                CategoryAdapter(category.data, requireActivity())
+                            binding.popularCategoriesRecycleView.layoutManager = GridLayoutManager(
+                                requireContext(),
+                                3,
+                                GridLayoutManager.VERTICAL,
+                                false
+                            )
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
                     }
                 }
-            }
 
         }
 
@@ -121,24 +132,26 @@ class JobHomeFragment : BaseFragment() {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
 
-            jobSeekerViewModel.getUserProfile(sessionManager.getBearerToken()).observe(viewLifecycleOwner) { jsonObject ->
-                val jsonObjectData = checkResponse(jsonObject)
-                if (jsonObjectData != null) {
-                    binding.tvProgressBar.visibility = View.GONE
-                    try {
-                        binding.tvUserName.text = jsonObjectData["data"].asJsonObject["name"].asString + " \uD83D\uDC4B"
+            jobSeekerViewModel.getUserProfile(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        binding.tvProgressBar.visibility = View.GONE
+                        try {
+                            binding.tvUserName.text =
+                                jsonObjectData["data"].asJsonObject["name"].asString + " \uD83D\uDC4B"
 
-                        Glide.with(requireActivity())
-                            .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["avatar"].asString)
-                            .placeholder(R.drawable.demo_user)
-                            .into(binding.tvProfile)
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + jsonObjectData["data"].asJsonObject["avatar"].asString)
+                                .placeholder(R.drawable.demo_user)
+                                .into(binding.tvProfile)
 
 
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
                     }
                 }
-            }
 
         }
     }
@@ -150,17 +163,31 @@ class JobHomeFragment : BaseFragment() {
         lifecycleScope.launch {
             jobSeekerViewModel.recentJobs(
                 sessionManager.getBearerToken(),
-             ).observe(viewLifecycleOwner){ jsonObject ->
+            ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
 
                 val jsonObjectData = checkResponse(jsonObject)
-                if (jsonObjectData != null){
+                if (jsonObjectData != null) {
                     try {
-                        val jobList = Gson().fromJson(jsonObjectData , AppliedJobDataModel::class.java)
-                        binding.recentJobRecycleView.layoutManager = LinearLayoutManager(requireContext())
-                        binding.recentJobRecycleView.adapter = JobsListAdapter(jobList.data, requireContext(), AppConstant.HOME_SCREEN)
-                    }catch (e :Exception){
+                        val jobList =
+                            Gson().fromJson(jsonObjectData, AppliedJobDataModel::class.java)
+                        binding.recentJobRecycleView.layoutManager =
+                            LinearLayoutManager(requireContext())
+                        val jobAdapter =
+                            JobsListAdapter(jobList.data, requireContext(), AppConstant.HOME_SCREEN)
+                        binding.recentJobRecycleView.adapter = jobAdapter
+                        jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
+                            override fun viewJobs(item: JobList) {
+                                sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
+                                val bundle = Bundle()
+                                bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
+                                findNavController().navigate(R.id.openJobDetailsScreen, bundle)
+                            }
+
+                        })
+
+                    } catch (e: Exception) {
                         alertErrorDialog(e.message.toString())
                     }
                 }
@@ -177,17 +204,24 @@ class JobHomeFragment : BaseFragment() {
         lifecycleScope.launch {
             jobSeekerViewModel.getDashboardCounter(
                 sessionManager.getBearerToken(),
-             ).observe(viewLifecycleOwner){ jsonObject ->
+            ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
 
                 val jsonObjectData = checkResponse(jsonObject)
-                if (jsonObjectData != null){
+                if (jsonObjectData != null) {
                     try {
-                        val jobList = Gson().fromJson(jsonObjectData , DashboardCounterDataModel::class.java)
-                        binding.dashboardCounterRecycleView.layoutManager = GridLayoutManager(requireContext(),2,GridLayoutManager.VERTICAL,false)
-                        binding.dashboardCounterRecycleView.adapter = DashboardCounterAdapter(jobList.data , requireActivity())
-                    }catch (e :Exception){
+                        val jobList =
+                            Gson().fromJson(jsonObjectData, DashboardCounterDataModel::class.java)
+                        binding.dashboardCounterRecycleView.layoutManager = GridLayoutManager(
+                            requireContext(),
+                            2,
+                            GridLayoutManager.VERTICAL,
+                            false
+                        )
+                        binding.dashboardCounterRecycleView.adapter =
+                            DashboardCounterAdapter(jobList.data, requireActivity())
+                    } catch (e: Exception) {
                         alertErrorDialog(e.message.toString())
                     }
                 }

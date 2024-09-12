@@ -6,10 +6,6 @@
         android:title="Clear Chat" />
 
     <item
-        android:id="@+id/btBlockUnblock"
-        android:title="Block" />
-
-    <item
         android:id="@+id/btDelete"
         android:title="Delete" />
 

@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.staffrakho.R
+import com.staffrakho.dataModel.FamilyDataModel
 import com.staffrakho.dataModel.JobList
 import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.databinding.ItemAppliedJobBinding
@@ -24,16 +25,20 @@ class JobsListAdapter(
     private val sourceFragment: String,
 ) : RecyclerView.Adapter<JobsListAdapter.Holder>() {
 
+    interface OnRequestAction {
+        fun viewJobs(item: JobList)
+    }
+
+    private var listener: OnRequestAction? = null
+
+    fun setOnRequestAction(listener: OnRequestAction) {
+        this.listener = listener
+    }
+
+
     class Holder(val binding: ItemAppliedJobBinding) : RecyclerView.ViewHolder(binding.root) {
         @SuppressLint("SetTextI18n")
         fun bind(dataItem: JobList, requireContext: Context, sourceFragment: String) {
-            val sessionManager = SessionManager(requireContext)
-            binding.btOpenProfile.setOnClickListener {
-                sessionManager.setSourceFragment(sourceFragment)
-                val bundle = Bundle()
-                bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(dataItem))
-                Navigation.findNavController(binding.root).navigate(R.id.openJobDetailsScreen, bundle)
-            }
 
             binding.tvJobTitle.text = dataItem.roles
             binding.tvCompanyName.text = dataItem.company_name
@@ -176,6 +181,11 @@ class JobsListAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = dataList[position]
         holder.bind(dataItem, requireContext, sourceFragment)
+
+        holder.binding.btOpenProfile.setOnClickListener {
+            listener?.viewJobs(dataItem)
+         }
+
     }
 
     fun addItems(newItems: ArrayList<JobList>) {

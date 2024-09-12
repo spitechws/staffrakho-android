@@ -576,7 +576,29 @@ class ApiInterface {
         message: RequestBody?,
         attachment: MultipartBody.Part?,
     ): Call<JsonObject?> {
-        return apiRequest.sendMessage(bearerToken, id,message,attachment)
+        return apiRequest.sendMessage(bearerToken, id, message, attachment)
+    }
+
+    fun deleteChannel(
+        bearerToken: String,
+        id: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.deleteChannel(bearerToken, id)
+    }
+
+    fun deleteParticularMessage(
+        bearerToken: String,
+        id: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.deleteParticularMessage(bearerToken, id)
+    }
+
+    fun clearAllChat(
+        bearerToken: String,
+        id: Int,
+        toId: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.clearAllChat(bearerToken, id, toId)
     }
 
     fun getCategoryList(bearerToken: String): Call<JsonObject?> {
@@ -705,6 +727,14 @@ class ApiInterface {
     ): Call<JsonObject?> {
         return apiRequest.applyTheJob(
             bearerToken, jobId
+        )
+    }
+
+    fun getCompanyDetails(
+        bearerToken: String, companyId: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getCompanyDetails(
+            bearerToken, companyId
         )
     }
 
@@ -1132,6 +1162,25 @@ interface ApiRequest {
         @Part attachment: MultipartBody.Part?,
     ): Call<JsonObject?>
 
+    @DELETE("message/channel/{id}")
+    fun deleteChannel(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
+    @DELETE("message/message/{id}")
+    fun deleteParticularMessage(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
+    @DELETE("message/clear_chat/{id}")
+    fun clearAllChat(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+        @Query("to_id") toId: Int,
+    ): Call<JsonObject?>
+
 
     @POST("jobseeker/photo")
     @Multipart
@@ -1215,6 +1264,13 @@ interface ApiRequest {
     fun applyTheJob(
         @Header("Authorization") bearerToken: String,
         @Field("job_id") jobId: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @GET("company/{company_id}")
+     fun getCompanyDetails(
+        @Header("Authorization") bearerToken: String,
+        @Path("company_id") companyId: String,
     ): Call<JsonObject?>
 
 

@@ -9,31 +9,21 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.PopupMenu
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.adapter.ChatAdapter
-import com.staffrakho.adapter.MessageInboxAdapter
 import com.staffrakho.dataModel.ChatList
 import com.staffrakho.dataModel.ChatMessage
-import com.staffrakho.dataModel.MessageInboxDataModel
-import com.staffrakho.dataModel.MessageInboxList
 import com.staffrakho.databinding.ActivityChatBinding
-import com.staffrakho.databinding.ActivityJobBinding
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseActivity
@@ -58,7 +48,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
     var userProfilePicture: String? = null
     var ChannelId: String? = null
 
-    lateinit var adapter  : ChatAdapter
+    lateinit var adapter: ChatAdapter
     var selectfile: File? = null
     var selectFileType: Int? = null
 
@@ -147,7 +137,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
 
         lifecycleScope.launch {
 
-            jobSeekerViewModel.getChatHistory(sessionManager.getBearerToken() , ChannelId!!.toInt())
+            jobSeekerViewModel.getChatHistory(sessionManager.getBearerToken(), ChannelId!!.toInt())
                 .observe(this@ChatActivity) { jsonObject ->
                     binding.tvProgressBar.visibility = View.GONE
                     val jsonObjectData = checkResponse(jsonObject)
@@ -156,15 +146,20 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
                             val channelList =
                                 Gson().fromJson(jsonObjectData, ChatMessage::class.java)
 
-                            adapter = ChatAdapter(channelList.data, userName!!,this@ChatActivity)
+                            adapter = ChatAdapter(channelList.data, userName!!, this@ChatActivity)
                             binding.chatRecyclerView.adapter = adapter
+
+                            adapter.setOnRequestAction(object : ChatAdapter.OnRequestAction {
+                                override fun deleteMessage(item: ChatList) {
+                                    deleteParticularMessage(item)
+                                }
+                            })
 
                             binding.chatRecyclerView.layoutManager = LinearLayoutManager(
                                 this@ChatActivity,
                                 LinearLayoutManager.VERTICAL,
                                 false
                             )
-
 
 
                         } catch (e: Exception) {
@@ -175,6 +170,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
         }
 
     }
+
 
     private fun setUserDetail() {
         binding.tvName.text = userName
@@ -294,11 +290,11 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
                 finish()
             }
 
-            R.id.btMenu ->{
+            R.id.btMenu -> {
                 openMenu()
             }
 
-            R.id.btRemoveFile ->{
+            R.id.btRemoveFile -> {
                 binding.fileSelectBox.visibility = View.GONE
                 selectfile = null
                 selectFileType = null
@@ -329,27 +325,16 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
         val popupMenu = PopupMenu(this, binding.btMenu)
         popupMenu.menuInflater.inflate(R.menu.chat_menu, popupMenu.menu)
 
-        val blockItem = popupMenu.menu.findItem(R.id.btBlockUnblock)
-        blockItem.title = "Block"
-        blockItem.title = "Unblock"
-
         popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
             when (menuItem.itemId) {
 
                 R.id.btClear -> {
-
+                    clearAllChat()
                 }
 
-                R.id.btBlockUnblock -> {
-                    if (menuItem.title == "Block") {
-                        menuItem.title = "Unblock"
-                    } else {
-                        menuItem.title = "Block"
-                    }
-                }
 
                 R.id.btDelete -> {
-
+                    deleteChannel()
                 }
 
             }
@@ -465,7 +450,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
             file?.asRequestBody("application/pdf".toMediaType())
         }
 
-        val part = if(file != null){
+        val part = if (file != null) {
             if (selectFileType == 0) {
                 body?.let {
                     MultipartBody.Part.createFormData("attachment", file?.name, it)
@@ -475,37 +460,25 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
                     MultipartBody.Part.createFormData("attachment", file?.name, it)
                 }
             }
-        }else{
+        } else {
             null
         }
 
 
         lifecycleScope.launch {
             jobSeekerViewModel.sendMessage(
-                sessionManager.getBearerToken(), ChannelId!!.toInt() , messagePart , part
+                sessionManager.getBearerToken(), ChannelId!!.toInt(), messagePart, part
             ).observe(this@ChatActivity) { jsonObject ->
                 val jsonObjectData = checkResponse(jsonObject)
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        val fileName = if (file != null){
-                            file.name
-                        }else{
-                            null
-                        }
 
-                        adapter.addMessage(ChatList(
-                            0,
-                            ChannelId!!.toInt(),
-                            message,
-                            fileName,
-                            0,
-                            "",
-                            userName!!,
-                        ))
-
-                        selectfile = null
+                        getChatHistory()
                         binding.etMessage.text = null
+                        binding.fileSelectBox.visibility = View.GONE
+                        selectfile = null
+                        selectFileType = null
 
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
@@ -516,5 +489,68 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
         }
 
     }
+
+    private fun deleteChannel() {
+        binding.tvProgressBar.visibility = View.VISIBLE
+
+        lifecycleScope.launch {
+
+            jobSeekerViewModel.deleteChannel(sessionManager.getBearerToken(), ChannelId!!.toInt())
+                .observe(this@ChatActivity) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            finish()
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.message)
+                        }
+                    }
+                }
+        }
+
+    }
+
+    private fun clearAllChat() {
+        binding.tvProgressBar.visibility = View.VISIBLE
+
+        lifecycleScope.launch {
+
+            jobSeekerViewModel.clearAllChat(sessionManager.getBearerToken(), ChannelId!!.toInt(), sessionManager.getUserId().toInt())
+                .observe(this@ChatActivity) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            getChatHistory()
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.message)
+                        }
+                    }
+                }
+        }
+
+    }
+
+    private fun deleteParticularMessage(item: ChatList) {
+        binding.tvProgressBar.visibility = View.VISIBLE
+
+        lifecycleScope.launch {
+
+            jobSeekerViewModel.deleteParticularMessage(sessionManager.getBearerToken(), item.id)
+                .observe(this@ChatActivity) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            getChatHistory()
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.message)
+                        }
+                    }
+                }
+        }
+    }
+
 
 }
