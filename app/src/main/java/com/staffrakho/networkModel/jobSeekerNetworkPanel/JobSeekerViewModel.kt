@@ -287,6 +287,9 @@ class JobSeekerViewModel : ViewModel() {
     fun applyTheJob(bearerToken: String, jobId: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.applyTheJob(bearerToken, jobId)
     }
+    fun getCompanyDetails(bearerToken: String, companyId: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getCompanyDetails(bearerToken, companyId)
+    }
 
 
 

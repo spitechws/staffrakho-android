@@ -37,14 +37,15 @@ class SearchJobFragment : BaseFragment() {
     private var jobType: String = ""
     private var stateId: String = ""
     private var cityId: String = ""
+    private var businessType: String = ""
     private var jobList = ArrayList<JobList>()
     private lateinit var jobAdapter: JobsListAdapter
     private var isLoading = false
     private var currentPage = 1
     private var totPage = 1
 
-    private var sortOrder : String = "desc"
-    private var sortField : String = "created_at"
+    private var sortOrder: String = "desc"
+    private var sortField: String = "created_at"
 
 
     override fun onCreateView(
@@ -103,6 +104,12 @@ class SearchJobFragment : BaseFragment() {
             ""
         }
 
+        businessType = if (requireArguments().getString(AppConstant.BUSINESS_TYPE) != null) {
+            requireArguments().getString(AppConstant.BUSINESS_TYPE)!!
+        } else {
+            ""
+        }
+
 
         binding.btFindEmployee.setOnClickListener {
             val bottomSheetFragment = BottomSheetJobFilterDialog()
@@ -126,12 +133,31 @@ class SearchJobFragment : BaseFragment() {
                 sessionManager.setSourceFragment(AppConstant.SEARCH_JOB_SCREEN)
                 val bundle = Bundle()
                 bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
-                bundle.putString(AppConstant.CATEGORY_ID,requireArguments().getString(AppConstant.CATEGORY_ID))
-                bundle.putString(AppConstant.SUB_CATEGORY_ID,requireArguments().getString(AppConstant.SUB_CATEGORY_ID))
-                bundle.putString(AppConstant.JOB_TYPE,requireArguments().getString(AppConstant.JOB_TYPE))
-                bundle.putString(AppConstant.STATE_ID,requireArguments().getString(AppConstant.STATE_ID))
-                bundle.putString(AppConstant.CITY_ID,requireArguments().getString(AppConstant.CITY_ID))
-                findNavController().navigate(R.id.openJobDetailsScreen,bundle)
+                bundle.putString(
+                    AppConstant.CATEGORY_ID,
+                    requireArguments().getString(AppConstant.CATEGORY_ID)
+                )
+                bundle.putString(
+                    AppConstant.SUB_CATEGORY_ID,
+                    requireArguments().getString(AppConstant.SUB_CATEGORY_ID)
+                )
+                bundle.putString(
+                    AppConstant.JOB_TYPE,
+                    requireArguments().getString(AppConstant.JOB_TYPE)
+                )
+                bundle.putString(
+                    AppConstant.STATE_ID,
+                    requireArguments().getString(AppConstant.STATE_ID)
+                )
+                bundle.putString(
+                    AppConstant.CITY_ID,
+                    requireArguments().getString(AppConstant.CITY_ID)
+                )
+                bundle.putString(
+                    AppConstant.BUSINESS_TYPE,
+                    requireArguments().getString(AppConstant.BUSINESS_TYPE)
+                )
+                findNavController().navigate(R.id.openJobDetailsScreen, bundle)
             }
 
         })
@@ -144,10 +170,10 @@ class SearchJobFragment : BaseFragment() {
 
             if (!isNetworkAvailable()) {
                 alertErrorDialog(getString(R.string.no_internet))
-            }else{
+            } else {
                 if (!isLoading) {
                     if ((visibleItemCount + pastVisibleItems) >= totalItemCount) {
-                        if (totPage  > currentPage){
+                        if (totPage > currentPage) {
                             isLoading = true
                             currentPage++
                             findMoreJobs()
@@ -161,7 +187,7 @@ class SearchJobFragment : BaseFragment() {
 
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
-        }else{
+        } else {
             findMoreJobs()
         }
 
@@ -169,18 +195,32 @@ class SearchJobFragment : BaseFragment() {
 
     // This Function is used for open Popup Menu
     private fun openMenu() {
-        val popupMenu = PopupMenu(requireContext() , binding.sortIcon)
+        val popupMenu = PopupMenu(requireContext(), binding.sortIcon)
         popupMenu.menuInflater.inflate(R.menu.sort_job_menu, popupMenu.menu)
         popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
             when (menuItem.itemId) {
 
                 R.id.btDateAcc -> {
                     sortOrder = "asc"
+                    sortField = "created_at"
                     findMoreJobs()
                 }
 
                 R.id.btDateDesc -> {
                     sortOrder = "desc"
+                    sortField = "created_at"
+                    findMoreJobs()
+                }
+
+                R.id.btSalaryAcc -> {
+                    sortOrder = "asc"
+                    sortField = "created_at"
+                    findMoreJobs()
+                }
+
+                R.id.btSalaryDesc -> {
+                    sortOrder = "desc"
+                    sortField = "created_at"
                     findMoreJobs()
                 }
 
@@ -220,9 +260,9 @@ class SearchJobFragment : BaseFragment() {
 
                         val list = Gson().fromJson(jsonObjectData, AppliedJobDataModel::class.java)
 
-                        if (list.data.isEmpty()){
+                        if (list.data.isEmpty()) {
                             binding.noRecordDataBox.visibility = View.VISIBLE
-                        }else{
+                        } else {
                             binding.noRecordDataBox.visibility = View.GONE
 
                         }
@@ -230,14 +270,14 @@ class SearchJobFragment : BaseFragment() {
                         jobAdapter.addItems(list.data)
 
 
-                        if (list.pagination != null){
+                        if (list.pagination != null) {
                             totPage = list.pagination.total_pages
                         }
 
                     } catch (e: Exception) {
                         alertErrorDialog(e.message.toString())
                     }
-                }else{
+                } else {
                     binding.noRecordDataBox.visibility = View.VISIBLE
                 }
 

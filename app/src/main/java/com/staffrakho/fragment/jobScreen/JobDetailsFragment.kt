@@ -1,5 +1,7 @@
 package com.staffrakho.fragment.jobScreen
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -56,12 +58,31 @@ class JobDetailsFragment : BaseFragment() {
                         findNavController().navigate(R.id.openAppliedJobScreen)
                     } else if (sessionManager.getSourceFragment() == AppConstant.SEARCH_JOB_SCREEN) {
                         val bundle = Bundle()
-                        bundle.putString(AppConstant.CATEGORY_ID,requireArguments().getString(AppConstant.CATEGORY_ID))
-                        bundle.putString(AppConstant.SUB_CATEGORY_ID,requireArguments().getString(AppConstant.SUB_CATEGORY_ID))
-                        bundle.putString(AppConstant.JOB_TYPE,requireArguments().getString(AppConstant.JOB_TYPE))
-                        bundle.putString(AppConstant.STATE_ID,requireArguments().getString(AppConstant.STATE_ID))
-                        bundle.putString(AppConstant.CITY_ID,requireArguments().getString(AppConstant.CITY_ID))
-                        findNavController().navigate(R.id.openSearchJobScreen,bundle)
+                        bundle.putString(
+                            AppConstant.CATEGORY_ID,
+                            requireArguments().getString(AppConstant.CATEGORY_ID)
+                        )
+                        bundle.putString(
+                            AppConstant.SUB_CATEGORY_ID,
+                            requireArguments().getString(AppConstant.SUB_CATEGORY_ID)
+                        )
+                        bundle.putString(
+                            AppConstant.JOB_TYPE,
+                            requireArguments().getString(AppConstant.JOB_TYPE)
+                        )
+                        bundle.putString(
+                            AppConstant.STATE_ID,
+                            requireArguments().getString(AppConstant.STATE_ID)
+                        )
+                        bundle.putString(
+                            AppConstant.CITY_ID,
+                            requireArguments().getString(AppConstant.CITY_ID)
+                        )
+                        bundle.putString(
+                            AppConstant.BUSINESS_TYPE,
+                            requireArguments().getString(AppConstant.BUSINESS_TYPE)
+                        )
+                        findNavController().navigate(R.id.openSearchJobScreen, bundle)
                     } else {
                         alertErrorDialog("Path Not Found")
                     }
@@ -86,16 +107,88 @@ class JobDetailsFragment : BaseFragment() {
                 findNavController().navigate(R.id.openAppliedJobScreen)
             } else if (sessionManager.getSourceFragment() == AppConstant.SEARCH_JOB_SCREEN) {
                 val bundle = Bundle()
-                bundle.putString(AppConstant.CATEGORY_ID,requireArguments().getString(AppConstant.CATEGORY_ID))
-                bundle.putString(AppConstant.SUB_CATEGORY_ID,requireArguments().getString(AppConstant.SUB_CATEGORY_ID))
-                bundle.putString(AppConstant.JOB_TYPE,requireArguments().getString(AppConstant.JOB_TYPE))
-                bundle.putString(AppConstant.STATE_ID,requireArguments().getString(AppConstant.STATE_ID))
-                bundle.putString(AppConstant.CITY_ID,requireArguments().getString(AppConstant.CITY_ID))
-                findNavController().navigate(R.id.openSearchJobScreen,bundle)
+                bundle.putString(
+                    AppConstant.CATEGORY_ID,
+                    requireArguments().getString(AppConstant.CATEGORY_ID)
+                )
+                bundle.putString(
+                    AppConstant.SUB_CATEGORY_ID,
+                    requireArguments().getString(AppConstant.SUB_CATEGORY_ID)
+                )
+                bundle.putString(
+                    AppConstant.JOB_TYPE,
+                    requireArguments().getString(AppConstant.JOB_TYPE)
+                )
+                bundle.putString(
+                    AppConstant.STATE_ID,
+                    requireArguments().getString(AppConstant.STATE_ID)
+                )
+                bundle.putString(
+                    AppConstant.CITY_ID,
+                    requireArguments().getString(AppConstant.CITY_ID)
+                )
+                bundle.putString(
+                    AppConstant.BUSINESS_TYPE,
+                    requireArguments().getString(AppConstant.BUSINESS_TYPE)
+                )
+                findNavController().navigate(R.id.openSearchJobScreen, bundle)
             } else {
                 alertErrorDialog("Path Not Found")
             }
         }
+
+        binding.tvDefalutImage.setOnClickListener(){
+            val bundle = Bundle()
+            bundle.putString(AppConstant.JOB_DETAIL , requireArguments().getString(AppConstant.JOB_DETAIL))
+            bundle.putString(AppConstant.COMPANY_ID , jobDetails.company_id)
+            findNavController().navigate(R.id.openCompanyDetailFragment, bundle)
+        }
+
+        binding.tvPhone.setOnClickListener() {
+            if (binding.tvPhone.text.isNotEmpty()) {
+                val phoneNumber = binding.tvPhone.text.toString()
+                val intent = Intent(Intent.ACTION_DIAL)
+                intent.data = Uri.parse("tel:$phoneNumber")
+                startActivity(intent)
+            }
+        }
+
+        binding.tvEmail.setOnClickListener() {
+            if (binding.tvEmail.text.isNotEmpty()) {
+                val emailIntent = Intent(Intent.ACTION_SENDTO)
+                emailIntent.data = Uri.parse("mailto:") // Only email apps should handle this
+                emailIntent.putExtra(
+                    Intent.EXTRA_EMAIL,
+                    arrayOf(binding.tvEmail.text.toString())
+                ) // Recipient email
+                emailIntent.putExtra(Intent.EXTRA_SUBJECT, "")
+                if (emailIntent.resolveActivity(requireActivity().packageManager) != null) {
+                    startActivity(emailIntent)
+                }
+            }
+
+        }
+        binding.tvWhatsup.setOnClickListener() {
+            if (binding.tvWhatsup.text.isNotEmpty()) {
+                val phoneNumber = binding.tvWhatsup.text.toString()
+                val url = "https://wa.me/$phoneNumber"
+                val intent = Intent(Intent.ACTION_VIEW)
+                intent.data = Uri.parse(url)
+                intent.setPackage("com.whatsapp")
+                if (intent.resolveActivity(requireActivity().packageManager) != null) {
+                    startActivity(intent)
+                } else {
+                    Toast.makeText(
+                        requireContext(),
+                        "WhatsApp is not installed.",
+                        Toast.LENGTH_SHORT
+                    )
+                        .show()
+                }
+            }
+        }
+
+
     }
 
     // This Function is used for set screen
@@ -228,11 +321,11 @@ class JobDetailsFragment : BaseFragment() {
             if (dataItem.already_applied == "0" && binding.btStatus.text == getString(R.string.Apply)) {
                 if (!isNetworkAvailable()) {
                     alertErrorDialog(getString(R.string.no_internet))
-                }else{
+                } else {
                     applyOnThisJob(dataItem.id)
                 }
 
-            }else{
+            } else {
                 Toast.makeText(requireContext(), "Already Applied Job", Toast.LENGTH_SHORT).show()
             }
         }

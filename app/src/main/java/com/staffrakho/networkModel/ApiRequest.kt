@@ -598,7 +598,7 @@ class ApiInterface {
         id: Int,
         toId: Int,
     ): Call<JsonObject?> {
-        return apiRequest.clearAllChat(bearerToken, id,toId)
+        return apiRequest.clearAllChat(bearerToken, id, toId)
     }
 
     fun getCategoryList(bearerToken: String): Call<JsonObject?> {
@@ -727,6 +727,14 @@ class ApiInterface {
     ): Call<JsonObject?> {
         return apiRequest.applyTheJob(
             bearerToken, jobId
+        )
+    }
+
+    fun getCompanyDetails(
+        bearerToken: String, companyId: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getCompanyDetails(
+            bearerToken, companyId
         )
     }
 
@@ -1256,6 +1264,13 @@ interface ApiRequest {
     fun applyTheJob(
         @Header("Authorization") bearerToken: String,
         @Field("job_id") jobId: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @GET("company/{company_id}")
+     fun getCompanyDetails(
+        @Header("Authorization") bearerToken: String,
+        @Path("company_id") companyId: String,
     ): Call<JsonObject?>
 
 

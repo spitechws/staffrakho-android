@@ -692,7 +692,7 @@
                     android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
                     android:singleLine="true"
-                    android:text=""
+                    android:textColor="@color/screenBackground"
                     android:textSize="@dimen/_10sdp" />
 
             </LinearLayout>
@@ -718,6 +718,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:textColor="@color/screenBackground"
                     android:singleLine="true"
                     android:text=""
                     android:textSize="@dimen/_10sdp" />
@@ -741,6 +742,7 @@
 
                 <TextView
                     android:id="@+id/tvWhatsup"
+                    android:textColor="@color/screenBackground"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
