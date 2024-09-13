@@ -53,6 +53,25 @@ class SessionManager(var context: Context) {
         return sharedPreferences.getInt(AppConstant.JOB_ID,0)
     }
 
+    fun setUserEmail(email: String?) {
+        editor.putString("email", email)
+        editor.apply()
+    }
+
+    fun getUserEmail(): String {
+        return sharedPreferences.getString("email", "").toString()
+    }
+
+    fun setUserPhone(phone: String?) {
+        editor.putString("phone", phone)
+        editor.apply()
+    }
+
+    fun getUserPhone(): String {
+        return sharedPreferences.getString("phone", "").toString()
+    }
+
+
 
     private var languageSharedPreferences: SharedPreferences =context.getSharedPreferences("staffAppLanguageStorage", Context.MODE_PRIVATE)
     private var languageEditor: SharedPreferences.Editor = languageSharedPreferences.edit()

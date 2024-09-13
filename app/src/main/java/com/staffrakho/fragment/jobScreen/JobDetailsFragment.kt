@@ -1,5 +1,6 @@
 package com.staffrakho.fragment.jobScreen
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -92,8 +93,8 @@ class JobDetailsFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         val arrayListJson = requireArguments().getString(AppConstant.JOB_DETAIL)
-        val type = object : TypeToken<JobList>() {}.type
-        val jobDetails: JobList = Gson().fromJson(arrayListJson, type)
+        val arrayType = object : TypeToken<JobList>() {}.type
+        val jobDetails: JobList = Gson().fromJson(arrayListJson, arrayType)
 
         Log.e("Attorney Detail", jobDetails.toString())
 
@@ -155,18 +156,21 @@ class JobDetailsFragment : BaseFragment() {
 
         binding.tvEmail.setOnClickListener() {
             if (binding.tvEmail.text.isNotEmpty()) {
-                val emailIntent = Intent(Intent.ACTION_SENDTO)
-                emailIntent.data = Uri.parse("mailto:") // Only email apps should handle this
-                emailIntent.putExtra(
-                    Intent.EXTRA_EMAIL,
-                    arrayOf(binding.tvEmail.text.toString())
-                ) // Recipient email
-                emailIntent.putExtra(Intent.EXTRA_SUBJECT, "")
-                if (emailIntent.resolveActivity(requireActivity().packageManager) != null) {
+                val email = binding.tvEmail.text.toString()
+                val emailIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_EMAIL, arrayOf(email))
+                    putExtra(Intent.EXTRA_SUBJECT, "") // Optional: set a subject if needed
+                    setPackage("com.google.android.gm") // Ensures Gmail is opened
+                }
+
+                try {
                     startActivity(emailIntent)
+                } catch (e: ActivityNotFoundException) {
+                    // Handle if Gmail is not installed
+                    Toast.makeText(requireContext(), "Gmail app is not installed", Toast.LENGTH_SHORT).show()
                 }
             }
-
         }
         binding.tvWhatsup.setOnClickListener() {
             if (binding.tvWhatsup.text.isNotEmpty()) {
