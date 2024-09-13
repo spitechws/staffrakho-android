@@ -317,5 +317,12 @@
     <string name="new_profile">New Profile</string>
     <string name="shortlisted_profile">Shortlisted Profile</string>
     <string name="are_you_want_to_close_the_app">Are you sure want to close the app ?</string>
+    <string name="account_setting">Account Setting</string>
+    <string name="change_email">Change Email</string>
+    <string name="new_email_address">New Email</string>
+    <string name="email_verify_type_your_code">Verification Code</string>
+    <string name="continue1">CONTINUE</string>
+    <string name="change_mobile_number">Change Phone Number</string>
+    <string name="new_mobile_number">New Phone Number</string>
 
 </resources>
