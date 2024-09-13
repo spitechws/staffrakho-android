@@ -104,8 +104,9 @@
             android:minHeight="@dimen/_50sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             style="@style/editBoxTextSize"
+            android:gravity="top"
+            android:paddingVertical="@dimen/_2sdp"
             android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
 
 

@@ -214,13 +214,13 @@ class SearchJobFragment : BaseFragment() {
 
                 R.id.btSalaryAcc -> {
                     sortOrder = "asc"
-                    sortField = "created_at"
+                    sortField = "salary"
                     findMoreJobs()
                 }
 
                 R.id.btSalaryDesc -> {
                     sortOrder = "desc"
-                    sortField = "created_at"
+                    sortField = "salary"
                     findMoreJobs()
                 }
 

@@ -194,7 +194,6 @@ class ApiInterface {
         companyLook: String?,
         openingDays: List<String>,
     ): Call<JsonObject?> {
-        val openingDaysStr = openingDays.joinToString(",")
 
         return apiRequest.editEmployerProfile(
             bearerToken,
@@ -213,7 +212,7 @@ class ApiInterface {
             girlsToTime,
             contactNo,
             companyLook,
-            openingDaysStr
+            openingDays
         )
     }
 
@@ -849,7 +848,7 @@ interface ApiRequest {
         @Field("girls_to_time") girlsToTime: String,
         @Field("contact_no") contactNo: String,
         @Field("company_look") companyLook: String?,
-        @Field("opening_days") openingDays: String,
+        @Field("opening_days[]") openingDays: List<String>,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
