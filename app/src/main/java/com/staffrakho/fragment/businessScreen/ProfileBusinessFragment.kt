@@ -271,6 +271,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
 
                             binding.etCompanyAndStoreName.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["company_name"])
+
                             binding.etAddress.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["address"])
 
@@ -310,8 +311,6 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             toTimeGirls =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["girls_to_time"])
 
-                            binding.etOpeningDays.text = checkFieldSting(jsonObjectData["data"].asJsonObject["opening_days"])
-
 
                             binding.etContactNo.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"])
@@ -320,11 +319,8 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                             binding.etCompanyLook.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["company_look_label"])
 
-                            if (checkFieldArray(jsonObjectData["data"].asJsonObject["business_type"]) != null){
-                                binding.etTypeOfBusiness.text =
-                                    checkFieldArray(jsonObjectData["data"].asJsonObject["business_type"])!!.joinToString(",")
-                            }
-
+                            binding.etTypeOfBusiness.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["business_type"])
 
                             Glide.with(requireActivity())
                                 .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["logo"]))
@@ -358,6 +354,10 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                                 .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["photo6"]))
                                 .placeholder(R.drawable.no_image).into(binding.tvEp3)
 
+
+                            if (checkFieldArray(jsonObjectData["data"].asJsonObject["opening_days"]) != null){
+                                binding.etOpeningDays.text = checkFieldArray(jsonObjectData["data"].asJsonObject["opening_days"])!!.joinToString(",")
+                            }
 
                             showDetails()
 
