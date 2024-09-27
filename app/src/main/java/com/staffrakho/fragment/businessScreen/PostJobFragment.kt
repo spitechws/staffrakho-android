@@ -20,8 +20,10 @@ import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.activity.EmployerActivity
 import com.staffrakho.adapter.PostJobAdapter
+import com.staffrakho.adapter.UserProfileAdapter
 import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.dataModel.PostJobDataModel
+import com.staffrakho.dataModel.UserProfileDataModel
 import com.staffrakho.databinding.FragmentPostJobBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobDialog
 import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
@@ -74,13 +76,18 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         }
 
 
-        binding.btAddJob.setOnClickListener(this)
-        if (!isNetworkAvailable()) {
-            alertErrorDialog(getString(R.string.no_internet))
-        } else {
-            getPostJobs()
+        binding.btOpenPostJob.setOnClickListener(){
+            openPostJob()
         }
 
+
+        binding.btOpenApplicantRecieve.setOnClickListener(){
+            openApplicantList()
+        }
+
+        binding.btAddJob.setOnClickListener(this)
+
+        openPostJob()
     }
 
     override fun onClick(p0: View?) {
@@ -91,6 +98,77 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
             }
 
          }
+    }
+
+
+    private fun openPostJob(){
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        } else {
+            getPostJobs()
+        }
+
+        binding.subHeader.visibility = View.VISIBLE
+        binding.appliedJobRefresh.visibility = View.VISIBLE
+        binding.ApplicantRecyclerView.visibility = View.GONE
+
+    }
+
+    private fun openApplicantList(){
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        } else {
+            getApplicantsList()
+        }
+
+        binding.subHeader.visibility = View.GONE
+        binding.appliedJobRefresh.visibility = View.GONE
+        binding.ApplicantRecyclerView.visibility = View.VISIBLE
+
+    }
+
+
+    // This Function is used for get applicants list from database
+    private fun getApplicantsList() {
+        binding.tvProgressBar.visibility = View.VISIBLE
+
+        lifecycleScope.launch {
+            employerViewModel.getApplicantsList(
+                sessionManager.getBearerToken(),
+                0,
+            ).observe(viewLifecycleOwner) { jsonObject ->
+
+                binding.tvProgressBar.visibility = View.GONE
+
+                val jsonObjectData = checkResponse(jsonObject)
+
+                if (jsonObjectData != null) {
+                    try {
+                        val jobList =
+                            Gson().fromJson(jsonObjectData, UserProfileDataModel::class.java)
+
+                        if (jobList.data.isEmpty()){
+                            binding.noRecordDataBox.visibility = View.VISIBLE
+                        }else{
+                            binding.noRecordDataBox.visibility = View.GONE
+
+                        }
+
+                        binding.ApplicantRecyclerView.adapter =
+                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.APPLICANTS_SCREEN)
+                        binding.ApplicantRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+
+                    } catch (e: Exception) {
+                        binding.noRecordDataBox.visibility = View.VISIBLE
+                        alertErrorDialog(e.message.toString())
+                    }
+                }else{
+                    binding.noRecordDataBox.visibility = View.VISIBLE
+                }
+
+            }
+
+        }
     }
 
     // This Function is used for add new jobs

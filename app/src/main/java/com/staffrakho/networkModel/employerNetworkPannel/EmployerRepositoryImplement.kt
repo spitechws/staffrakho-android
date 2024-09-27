@@ -1204,7 +1204,7 @@ class EmployerRepositoryImplement {
 
     fun getApplicantsList(
         bearerToken: String,
-        id: Int,
+        id: Int?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
