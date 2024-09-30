@@ -414,11 +414,9 @@ class ApiInterface {
 
     fun getApplicants(
         bearerToken: String,
-        id: Int?,
     ): Call<JsonObject?> {
         return apiRequest.getApplicants(
             bearerToken,
-            id,
         )
     }
 
@@ -960,10 +958,9 @@ interface ApiRequest {
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
-    @GET("employer/applicants/{id}")
+    @GET("employer/applicants")
     fun getApplicants(
         @Header("Authorization") bearerToken: String,
-        @Path("id") id: Int?,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")

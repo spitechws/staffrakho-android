@@ -20,6 +20,7 @@ object AppConstant {
     const val USER_PROFILE_VIEW_SCREEN = "userProfileViewScreen"
     const val USER_PROFILE_SCREEN = "userProfileScreen"
     const val APPLICANTS_SCREEN = "applicantsScreen"
+    const val POST_JOB_SCREEN = "postJobScreen"
     const val NEW_PROFILE_SCREEN = "newProfileScreen"
     const val SHORTLISTED_PROFILE_SCREEN = "shortListedProfileScreen"
     const val VISITED_PROFILE_SCREEN = "visitedProfileScreen"

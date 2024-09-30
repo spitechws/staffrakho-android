@@ -65,6 +65,8 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
                         findNavController().navigate(R.id.openHomeScreen)
                     } else if (sessionManager.getSourceFragment() == AppConstant.APPLICANTS_SCREEN) {
                         findNavController().navigate(R.id.openApplicantsScreen)
+                    } else if (sessionManager.getSourceFragment() == AppConstant.POST_JOB_SCREEN) {
+                        findNavController().navigate(R.id.openPostJobsScreen)
                     } else if (sessionManager.getSourceFragment() == AppConstant.NEW_PROFILE_SCREEN) {
                         findNavController().navigate(R.id.openNewProfileFragment)
                     } else if (sessionManager.getSourceFragment() == AppConstant.VISITED_PROFILE_SCREEN) {
@@ -237,7 +239,10 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
             R.id.btViewResume -> {
                 if (resumeUrl != null) {
                     val bundle = Bundle()
-                    bundle.putString(AppConstant.PDF_URL, AppConstant.MEDIA_BASE_URL + resumeUrl)
+                    bundle.putString(
+                        AppConstant.PDF_URL,
+                        AppConstant.MEDIA_BASE_URL + resumeUrl
+                    )
                     bundle.putString(
                         AppConstant.USER_DETAIL,
                         requireArguments().getString(AppConstant.USER_DETAIL)
@@ -289,7 +294,10 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            employerViewModel.createChannelList(sessionManager.getBearerToken(), userId.toString())
+            employerViewModel.createChannelList(
+                sessionManager.getBearerToken(),
+                userId.toString()
+            )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     binding.tvProgressBar.visibility = View.GONE
                     val jsonObjectData = checkResponse(jsonObject)
@@ -298,12 +306,15 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
 
                             val data = checkFieldObject(jsonObjectData["data"])
 
-                            if (data != null){
+                            if (data != null) {
                                 val channelId = checkFieldSting(data.get("id"))
-                                val intent = Intent(requireActivity(),ChatActivity::class.java)
-                                intent.putExtra(AppConstant.CHANNEL_ID , channelId)
-                                intent.putExtra(AppConstant.RECEIVER_NAME , userName)
-                                intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE , userProfielPicture)
+                                val intent = Intent(requireActivity(), ChatActivity::class.java)
+                                intent.putExtra(AppConstant.CHANNEL_ID, channelId)
+                                intent.putExtra(AppConstant.RECEIVER_NAME, userName)
+                                intent.putExtra(
+                                    AppConstant.RECEIVER_PROFILE_PICTURE,
+                                    userProfielPicture
+                                )
                                 requireActivity().startActivity(intent)
                             }
 

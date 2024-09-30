@@ -32,6 +32,7 @@ data class UserData(
     val transport_facility: String,
     val workExperience: ArrayList<WorkExperienceDataModel>?,
     val zip: String,
+    val job_title: String?= null,
 )
 
 

@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.activity.EmployerActivity
+import com.staffrakho.adapter.ApplicantsAdapter
 import com.staffrakho.adapter.PostJobAdapter
 import com.staffrakho.adapter.UserProfileAdapter
 import com.staffrakho.dataModel.MyJobs
@@ -123,10 +124,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            employerViewModel.getApplicantsList(
-                sessionManager.getBearerToken(),
-                0,
-            ).observe(viewLifecycleOwner) { jsonObject ->
+            employerViewModel.getApplicantsList(sessionManager.getBearerToken()).observe(viewLifecycleOwner) { jsonObject ->
                 binding.recyclerView.visibility = View.VISIBLE
 
                 binding.tvProgressBar.visibility = View.GONE
@@ -146,7 +144,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                         }
 
                         binding.recyclerView.adapter =
-                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.APPLICANTS_SCREEN)
+                            ApplicantsAdapter(jobList.data, requireActivity(), AppConstant.POST_JOB_SCREEN)
                         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
 
                     } catch (e: Exception) {

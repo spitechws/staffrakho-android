@@ -87,10 +87,10 @@ class PostJobAdapter(
                     listener?.viewItem(dataItem)
                 }
 
-                R.id.btViewApplicants -> {
+              /*  R.id.btViewApplicants -> {
                     listener?.viewApplicantsItem(dataItem)
                 }
-
+*/
                 R.id.btEdit -> {
                     listener?.editItem(dataItem)
                 }
