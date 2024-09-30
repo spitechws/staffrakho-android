@@ -22,7 +22,6 @@
     <string name="fill_registration_number">Registration Number field can\'t be empty!</string>
     <string name="fill_about">About field can\'t be empty!</string>
     <string name="fill_valid_phone">Please enter the valid phone number</string>
-    <string name="fill_valid_whatsup_phone">Please enter the valid whatsapp number</string>
     <string name="select_gender">Please select the gender</string>
     <string name="select_dob">Please select the Date of Birth</string>
     <string name="fill_password">Password field can\'t be empty!</string>
@@ -325,5 +324,8 @@
     <string name="continue1">CONTINUE</string>
     <string name="change_mobile_number">Change Phone Number</string>
     <string name="new_mobile_number">New Phone Number</string>
+    <string name="post_job1">Post Job</string>
+    <string name="applicant_recieve">Applicant Receive</string>
+    <string name="fill_valid_whatsup_phone">Please enter the valid whatsapp number</string>
 
 </resources>

@@ -8,23 +8,22 @@
     <string name="by_signing_up_you_agree_to_our_term_amp_condition">साइन अप करके आप हमारी शर्तों और नियमों से सहमत होते हैं</string>
     <string name="successfully">आपका खाता सफलतापूर्वक बनाया गया है।</string>
     <string name="password_change">आपका पासवर्ड सफलतापूर्वक बदल दिया गया है।</string>
-    <string name="jobRegisterText">चलो पंजीकरण करें। नौकरियों के लिए आवेदन करें!</string>
-    <string name="jobLogInText">चलो लॉग इन करें। नौकरियों के लिए आवेदन करें!</string>
-    <string name="businessRegisterText">चलो पंजीकरण करें। कर्मचारी ढूंढें!</string>
-    <string name="businessLogInText">चलो लॉग इन करें। कर्मचारी ढूंढें!</string>
+    <string name="jobRegisterText"> नौकरी पाने के लिए पंजीकरण करें!</string>
+    <string name="jobLogInText"> नौकरी पाने के लिए लॉग इन करें। </string>
+    <string name="businessRegisterText">कर्मचारी खोजने के लिए पंजीकरण करे !</string>
+    <string name="businessLogInText"> कर्मचारी खोजने के लिए लॉग इन करें।</string>
     <string name="server_error">सर्वर त्रुटि!</string>
     <string name="no_internet">कृपया अपना इंटरनेट कनेक्शन जांचें</string>
-    <string name="fill_name">नाम का फ़ील्ड खाली नहीं हो सकता!</string>
-    <string name="fill_email">ईमेल का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_name">नाम आवश्यक है </string>
+    <string name="fill_email">ईमेल आवश्यक है!</string>
     <string name="fill_valid_email">कृपया मान्य ईमेल दर्ज करें</string>
     <string name="fill_valid_email_phone">कृपया मान्य ईमेल/फोन दर्ज करें</string>
-    <string name="fill_phone">फोन नंबर का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_phone">फोन नंबर आवश्यक है!</string>
     <string name="fill_location">स्थान का फ़ील्ड खाली नहीं हो सकता!</string>
     <string name="fill_area_practice">कृपया अभ्यास का क्षेत्र चुनें</string>
-    <string name="fill_registration_number">पंजीकरण नंबर का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_registration_number">पंजीकरण संख्या आवश्यक है  !</string>
     <string name="fill_about">के बारे में का फ़ील्ड खाली नहीं हो सकता!</string>
     <string name="fill_valid_phone">कृपया मान्य फोन नंबर दर्ज करें</string>
-    <string name="fill_valid_whatsup_phone">कृपया मान्य व्हाट्सप्प  नंबर दर्ज करें</string>
     <string name="select_gender">कृपया लिंग चुनें</string>
     <string name="select_dob">कृपया जन्मतिथि चुनें</string>
     <string name="fill_password">पासवर्ड का फ़ील्ड खाली नहीं हो सकता!</string>
@@ -32,10 +31,10 @@
     <string name="confirm_password_validation_text">पासवर्ड और पुष्टि पासवर्ड मेल नहीं खाते</string>
     <string name="fill_message">संदेश का फ़ील्ड खाली नहीं हो सकता!</string>
     <string name="accept_term_condition">कृपया शर्तों और नियमों को स्वीकार करें</string>
-    <string name="fill_otp">ओटीपी का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_otp">ओटीपी आवश्यक है  !</string>
     <string name="fill_complete_otp">सही ओटीपी दर्ज करें</string>
-    <string name="fill_new_password">नया पासवर्ड का फ़ील्ड खाली नहीं हो सकता!</string>
-    <string name="fill_confirm_new_password">नया पासवर्ड पुष्टि का फ़ील्ड खाली नहीं हो सकता!</string>
+    <string name="fill_new_password">नया पासवर्ड आवश्यक है !</string>
+    <string name="fill_confirm_new_password">नया पासवर्ड पुष्टि आवश्यक है !</string>
     <string name="password_not_match">पासवर्ड मेल नहीं खा रहा है</string>
     <string name="otp_Send">ओटीपी सफलतापूर्वक भेजा गया</string>
     <string name="user_type_not_found">उपयोगकर्ता प्रकार नहीं मिला</string>
@@ -43,7 +42,7 @@
     <string name="valid_card_type">कृपया मान्य कार्ड विवरण दर्ज करें</string>
     <string name="valid_expireDate">कृपया मान्य समाप्ति तिथि दर्ज करें</string>
     <string name="valid_cvv">कृपया मान्य सीवीवी कोड दर्ज करें</string>
-    <string name="userType_not_found">हमने आपका उपयोगकर्ता प्रकार नहीं पाया। कृपया पुनः प्रयास करें!</string>
+    <string name="userType_not_found">हमें आपका उपयोगकर्ता प्रकार नहीं मिला । कृपया पुनः प्रयास करें!</string>
     <string name="email">ईमेल<font color="#EE1D1D"> *</font></string>
     <string name="fullName">पूरा नाम<font color="#EE1D1D"> *</font></string>
     <string name="phone">फोन<font color="#EE1D1D"> *</font></string>
@@ -54,7 +53,7 @@
     <string name="gender">लिंग<font color="#EE1D1D"> *</font></string>
     <string name="state">राज्य<font color="#EE1D1D"> *</font></string>
     <string name="city">शहर<font color="#EE1D1D"> *</font></string>
-    <string name="address">नौकरी के स्थान का <font color="#EE1D1D"> *</font></string>
+    <string name="address">कार्य स्थान  <font color="#EE1D1D"> *</font></string>
     <string name="full_address">पूरा पता<font color="#EE1D1D"> *</font></string>
     <string name="zip">पिन कोड<font color="#EE1D1D"> *</font></string>
     <string name="skill">कौशल<font color="#EE1D1D"> *</font></string>
@@ -87,8 +86,8 @@
     <string name="contact_no">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
     <string name="opening_days">खुलने के दिन<font color="#EE1D1D"> *</font></string>
     <string name="number_of_floor">आपके कार्यालय/स्टोर की मंजिलों की कुल संख्या<font color="#EE1D1D"> *</font></string>
-    <string name="working_hours_boys">लड़कों के काम के घंट</string>
-    <string name="working_hours_girls">लड़कियों के काम के घंटे</string>
+    <string name="working_hours_boys">लड़को का कार्य समय </string>
+    <string name="working_hours_girls">लड़कियों का कार्य समय</string>
     <string name="title">कार्य का नाम पद<font color="#EE1D1D"> *</font></string>
     <string name="description">कार्य विवरण</string>
     <string name="job_type">नौकरी का प्रकार<font color="#EE1D1D"> *</font></string>
@@ -170,7 +169,7 @@
     <string name="job_description">नौकरी विवरण</string>
     <string name="total_experience">कुल अनुभव</string>
     <string name="job_category">नौकरी श्रेणी</string>
-    <string name="total_vacancy">कुल रिक्ति</string>
+    <string name="total_vacancy">कुल रिक्तियाँ </string>
     <string name="position">पद</string>
     <string name="type">प्रकार</string>
     <string name="gender1">लिंग</string>
@@ -327,5 +326,8 @@
     <string name="continue1">जारी रखें</string>
     <string name="change_mobile_number">फोन नंबर बदलें</string>
     <string name="new_mobile_number">नया फोन नंबर</string>
+    <string name="post_job1">नौकरी पोस्ट करें</string>
+    <string name="applicant_recieve">आवेदन प्राप्त हुआ</string>
+    <string name="fill_valid_whatsup_phone">कृपया मान्य व्हाट्सएप नंबर दर्ज करें</string>
 
 </resources>

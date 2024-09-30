@@ -66,14 +66,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         binding.btBack.setOnClickListener {
             findNavController().navigate(R.id.openHomeScreen)
         }
-        binding.appliedJobRefresh.setOnRefreshListener {
-            if (!isNetworkAvailable()) {
-                alertErrorDialog(getString(R.string.no_internet))
-            } else {
-                getPostJobs()
-            }
 
-        }
 
 
         binding.btOpenPostJob.setOnClickListener(){
@@ -109,8 +102,6 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         }
 
         binding.subHeader.visibility = View.VISIBLE
-        binding.appliedJobRefresh.visibility = View.VISIBLE
-        binding.ApplicantRecyclerView.visibility = View.GONE
 
     }
 
@@ -122,14 +113,13 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         }
 
         binding.subHeader.visibility = View.GONE
-        binding.appliedJobRefresh.visibility = View.GONE
-        binding.ApplicantRecyclerView.visibility = View.VISIBLE
 
     }
 
 
     // This Function is used for get applicants list from database
     private fun getApplicantsList() {
+        binding.recyclerView.visibility = View.GONE
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
@@ -137,6 +127,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                 sessionManager.getBearerToken(),
                 0,
             ).observe(viewLifecycleOwner) { jsonObject ->
+                binding.recyclerView.visibility = View.VISIBLE
 
                 binding.tvProgressBar.visibility = View.GONE
 
@@ -154,15 +145,17 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
 
                         }
 
-                        binding.ApplicantRecyclerView.adapter =
+                        binding.recyclerView.adapter =
                             UserProfileAdapter(jobList.data, requireActivity(), AppConstant.APPLICANTS_SCREEN)
-                        binding.ApplicantRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+                        binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
 
                     } catch (e: Exception) {
+                        binding.recyclerView.visibility = View.GONE
                         binding.noRecordDataBox.visibility = View.VISIBLE
                         alertErrorDialog(e.message.toString())
                     }
                 }else{
+                    binding.recyclerView.visibility = View.GONE
                     binding.noRecordDataBox.visibility = View.VISIBLE
                 }
 
@@ -173,17 +166,18 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
 
     // This Function is used for add new jobs
     private fun getPostJobs() {
+        binding.recyclerView.visibility = View.GONE
         binding.tvProgressBar.visibility = View.VISIBLE
         lifecycleScope.launch {
             employerViewModel.getAllMyJobs(sessionManager.getBearerToken())
                 .observe(viewLifecycleOwner) { jsonObject ->
                     binding.tvProgressBar.visibility = View.GONE
-                    binding.appliedJobRefresh.isRefreshing = false
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
                             val jobList =
                                 Gson().fromJson(jsonObjectData, PostJobDataModel::class.java)
+                            binding.recyclerView.visibility = View.VISIBLE
 
                             if (jobList.data.isEmpty()) {
                                 binding.noRecordDataBox.visibility = View.VISIBLE
@@ -195,8 +189,8 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                             Log.e("Applied Job", jobList.toString())
 
                             val adapter = PostJobAdapter(jobList.data, requireActivity())
-                            binding.postJobRecyclerView.adapter = adapter
-                            binding.postJobRecyclerView.layoutManager =
+                            binding.recyclerView.adapter = adapter
+                            binding.recyclerView.layoutManager =
                                 LinearLayoutManager(requireContext())
 
                             adapter.setOnRequestAction(object : PostJobAdapter.OnRequestAction {
@@ -232,9 +226,11 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
 
                         } catch (e: Exception) {
                             binding.noRecordDataBox.visibility = View.VISIBLE
+                            binding.recyclerView.visibility = View.GONE
                             alertErrorDialog(e.message)
                         }
                     } else {
+                        binding.recyclerView.visibility = View.GONE
                         binding.noRecordDataBox.visibility = View.VISIBLE
                     }
                 }

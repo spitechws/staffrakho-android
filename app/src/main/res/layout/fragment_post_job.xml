@@ -56,7 +56,7 @@
             android:layout_weight="1"
             android:fontFamily="@font/subhead_text"
             android:gravity="center"
-            android:text="Post job"
+            android:text="@string/post_job1"
             android:textColor="@color/black" />
 
 
@@ -67,7 +67,7 @@
             android:layout_weight="1"
             android:fontFamily="@font/subhead_text"
             android:gravity="center"
-            android:text="Applicant Recieve"
+            android:text="@string/applicant_recieve"
             android:textColor="@color/black" />
 
 
@@ -113,45 +113,19 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-        android:id="@+id/appliedJobRefresh"
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:visibility="visible"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:orientation="vertical"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/subHeader">
+        app:layout_constraintTop_toBottomOf="@+id/subHeader"
+        tools:itemCount="10"
+        tools:listitem="@layout/item_post_job" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/postJobRecyclerView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:orientation="vertical"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:itemCount="10"
-            tools:listitem="@layout/item_post_job" />
-
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-        android:id="@+id/appliedJobRefresh1"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:visibility="visible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/subHeader">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/ApplicantRecyclerView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:orientation="vertical"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:itemCount="10"
-            tools:listitem="@layout/item_post_job" />
-
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/noRecordDataBox"
