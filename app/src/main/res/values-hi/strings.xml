@@ -283,11 +283,11 @@
     <string name="last_date1">अंतिम तिथि</string>
     <string name="total_applicants">कुल आवेदक</string>
     <string name="user_profile">उपयोगकर्ता प्रोफ़ाइल</string>
-    <string name="all_jobs_posted_list">All Jobs Posted List</string>
+    <string name="all_jobs_posted_list">सभी पोस्ट की गई नौकरिया</string>
     <string name="staff_rakho">Staff Rakho</string>
     <string name="a_fully_free_platform_for_all_the_employers_amp_jobseeker_to_search_amp_find_each_other">"A completely free platform for all employers and job seekers to search and connect with each other."</string>
     <string name="hindi_head">"सभी नियोक्ताओं और नौकरी चाहने वालों के लिए एक बिल्कुल मुफ्त मंच, जहाँ वे एक-दूसरे को आसानी से खोज सकते हैं और एक-दूसरे से संपर्क भी कर सकते हैं।"</string>
-    <string name="select_your_field">Select Your Field</string>
+    <string name="select_your_field">अपना फील्ड चुने </string>
     <string name="head5">मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है |</string>
     <string name="head6">मैं अपने लिए नौकरी ढूंढ रहा हूँ|</string>
     <string name="no_record_found">कोई रिकॉर्ड नहीं मिला</string>
@@ -299,7 +299,7 @@
     <string name="please_fill_the_pin_code">कृपया पिन कोड भरें</string>
     <string name="select_the_job_type">नौकरी का प्रकार चुनें</string>
     <string name="minimum_education_required">न्यूनतम शिक्षा आवश्यक<font color="#EE1D1D"> *</font></string>
-    <string name="skill_required">आवश्यक कौशल<font color="#EE1D1D"> *</font></string>
+    <string name="skill_required">आवश्यक कौशल <font color="#EE1D1D"> *</font></string>
     <string name="fill_the_required_skill">आवश्यक कौशल भरें</string>
     <string name="how_job_seeker_can_apply">नौकरी आवेदक कैसे आवेदन कर सकते हैं<font color="#EE1D1D"> *</font></string>
     <string name="whatsapp_number">व्हाट्सएप नंबर</string>
