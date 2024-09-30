@@ -803,7 +803,7 @@
                     android:paddingHorizontal="@dimen/_20sdp"
                     android:paddingVertical="@dimen/_5sdp"
                     android:textAlignment="center"
-                    android:text="Message"
+                    android:text="@string/message"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_11sdp"
                     app:layout_constraintRight_toRightOf="parent"
