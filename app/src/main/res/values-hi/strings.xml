@@ -24,6 +24,7 @@
     <string name="fill_registration_number">पंजीकरण नंबर का फ़ील्ड खाली नहीं हो सकता!</string>
     <string name="fill_about">के बारे में का फ़ील्ड खाली नहीं हो सकता!</string>
     <string name="fill_valid_phone">कृपया मान्य फोन नंबर दर्ज करें</string>
+    <string name="fill_valid_whatsup_phone">कृपया मान्य व्हाट्सप्प  नंबर दर्ज करें</string>
     <string name="select_gender">कृपया लिंग चुनें</string>
     <string name="select_dob">कृपया जन्मतिथि चुनें</string>
     <string name="fill_password">पासवर्ड का फ़ील्ड खाली नहीं हो सकता!</string>
@@ -319,5 +320,12 @@
     <string name="new_profile">नई प्रोफ़ाइल</string>
     <string name="shortlisted_profile">शॉर्टलिस्ट की गई प्रोफ़ाइल</string>
     <string name="are_you_want_to_close_the_app">क्या आप वाकई ऐप बंद करना चाहते हैं?</string>
+    <string name="account_setting">खाता सेटिंग</string>
+    <string name="change_email">ईमेल बदलें</string>
+    <string name="new_email_address">नया ईमेल पता</string>
+    <string name="email_verify_type_your_code">सत्यापन कोड</string>
+    <string name="continue1">जारी रखें</string>
+    <string name="change_mobile_number">फोन नंबर बदलें</string>
+    <string name="new_mobile_number">नया फोन नंबर</string>
 
 </resources>
