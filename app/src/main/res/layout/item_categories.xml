@@ -9,6 +9,13 @@
     android:orientation="vertical"
     android:paddingVertical="@dimen/_5sdp">
 
+
+    <ImageView
+        android:id="@+id/tvImage"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:src="@drawable/job_icon"/>
+
     <TextView
         android:id="@+id/tvCategoryName"
         android:layout_width="match_parent"

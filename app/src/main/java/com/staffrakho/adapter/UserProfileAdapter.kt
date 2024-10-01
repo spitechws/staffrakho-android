@@ -126,7 +126,8 @@ class UserProfileAdapter(
                 binding.tvLogo.visibility = View.VISIBLE
                 binding.tvDefalutImage.visibility = View.GONE
 
-                Glide.with(requireContext).load(AppConstant.MEDIA_BASE_URL + dataItem.avatar)
+                Glide.with(requireContext)
+                    .load(AppConstant.MEDIA_BASE_URL + dataItem.avatar)
                     .into(binding.tvLogo)
             }
         }
@@ -148,7 +149,8 @@ class UserProfileAdapter(
             sessionManager.setSourceFragment(sourceFragment)
             val bundle = Bundle()
             bundle.putString(AppConstant.USER_DETAIL, Gson().toJson(dataItem))
-            Navigation.findNavController(holder.itemView).navigate(R.id.openUserProfileViewScreen, bundle)
+            Navigation.findNavController(holder.itemView)
+                .navigate(R.id.openUserProfileViewScreen, bundle)
         }
         holder.bind(dataItem, requireContext)
     }

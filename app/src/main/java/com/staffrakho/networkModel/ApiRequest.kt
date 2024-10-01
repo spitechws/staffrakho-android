@@ -602,8 +602,13 @@ class ApiInterface {
         return apiRequest.getCategoryList(bearerToken)
     }
 
-    fun getAppliedJob(bearerToken: String): Call<JsonObject?> {
-        return apiRequest.getAppliedJob(bearerToken)
+
+    fun getAppliedJob(
+        bearerToken: String,
+        sortOrder: String,
+        sortField: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getAppliedJob(bearerToken, sortOrder, sortField)
     }
 
     fun getChannelList(bearerToken: String): Call<JsonObject?> {
@@ -1103,6 +1108,8 @@ interface ApiRequest {
     @GET("jobseeker/applied-jobs")
     fun getAppliedJob(
         @Header("Authorization") bearerToken: String,
+        @Query("sort_order") sortOrder: String,
+        @Query("sort_field") sortField: String,
     ): Call<JsonObject?>
 
     @GET("message/channel")
@@ -1264,7 +1271,7 @@ interface ApiRequest {
 
     @Headers("Accept: application/json")
     @GET("company/{company_id}")
-     fun getCompanyDetails(
+    fun getCompanyDetails(
         @Header("Authorization") bearerToken: String,
         @Path("company_id") companyId: String,
     ): Call<JsonObject?>

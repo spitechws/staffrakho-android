@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.PopupMenu
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -30,9 +31,12 @@ class AppliedJobFragment : BaseFragment() {
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
 
+    private var sortOrder: String = "desc"
+    private var sortField: String = "created_at"
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = FragmentAppliedJobBinding.inflate(
             LayoutInflater.from(requireActivity()),
@@ -62,29 +66,94 @@ class AppliedJobFragment : BaseFragment() {
             if (!isNetworkAvailable()) {
                 binding.appliedJobRefresh.isRefreshing = false
                 alertErrorDialog(getString(R.string.no_internet))
-            }else{
+            } else {
                 getAppliedJob()
             }
         }
 
-        binding.btBack.setOnClickListener{
+        binding.btBack.setOnClickListener {
             findNavController().navigate(R.id.openHomeScreen)
+        }
+
+
+        binding.sortIcon.setOnClickListener {
+            openMenu()
         }
 
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
-        }else{
+        } else {
             getAppliedJob()
         }
 
 
     }
 
+    private fun openMenu() {
+        val popupMenu = PopupMenu(requireContext(), binding.sortIcon)
+        popupMenu.menuInflater.inflate(R.menu.sort_job_menu, popupMenu.menu)
+        popupMenu.setOnMenuItemClickListener { menuItem -> // Toast message on menu item clicked
+            when (menuItem.itemId) {
+
+                R.id.btDateAcc -> {
+                    sortOrder = "asc"
+                    sortField = "created_at"
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    } else {
+                        getAppliedJob()
+                    }
+                }
+
+                R.id.btDateDesc -> {
+                    sortOrder = "desc"
+                    sortField = "created_at"
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    } else {
+                        getAppliedJob()
+                    }
+                }
+
+                R.id.btSalaryAcc -> {
+                    sortOrder = "asc"
+                    sortField = "salary"
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    } else {
+                        getAppliedJob()
+                    }
+                }
+
+                R.id.btSalaryDesc -> {
+                    sortOrder = "desc"
+                    sortField = "salary"
+                    if (!isNetworkAvailable()) {
+                        alertErrorDialog(getString(R.string.no_internet))
+                    } else {
+                        getAppliedJob()
+                    }
+                }
+
+            }
+            true
+        }
+
+
+        // Showing the popup menu
+        popupMenu.show()
+    }
+
+
     // This Function is used for get all Applied jobs from database
     private fun getAppliedJob() {
         binding.tvProgressBar.visibility = View.VISIBLE
         lifecycleScope.launch {
-            jobSeekerViewModel.getAppliedJob(sessionManager.getBearerToken())
+            jobSeekerViewModel.getAppliedJob(
+                sessionManager.getBearerToken(),
+                sortOrder,
+                sortField
+            )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     binding.appliedJobRefresh.isRefreshing = false
                     binding.tvProgressBar.visibility = View.GONE
@@ -94,11 +163,11 @@ class AppliedJobFragment : BaseFragment() {
                             val jobList =
                                 Gson().fromJson(jsonObjectData, AppliedJobDataModel::class.java)
 
-                            Log.e("Applied Job",jobList.toString())
+                            Log.e("Applied Job", jobList.toString())
 
-                            if (jobList.data.isEmpty()){
+                            if (jobList.data.isEmpty()) {
                                 binding.noRecordDataBox.visibility = View.VISIBLE
-                            }else{
+                            } else {
                                 binding.noRecordDataBox.visibility = View.GONE
 
                             }
@@ -127,7 +196,7 @@ class AppliedJobFragment : BaseFragment() {
                             binding.noRecordDataBox.visibility = View.VISIBLE
                             alertErrorDialog(e.message)
                         }
-                    }else{
+                    } else {
                         binding.noRecordDataBox.visibility = View.VISIBLE
                     }
                 }

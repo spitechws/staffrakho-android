@@ -212,14 +212,14 @@ class JobSeekerViewModel : ViewModel() {
     fun deleteChannel(
         bearerToken: String,
         id: Int,
-     ): SingleLiveEvent<BaseResponse<JsonObject>> {
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.deleteChannel(bearerToken, id)
     }
 
     fun deleteParticularMessage(
         bearerToken: String,
         id: Int,
-     ): SingleLiveEvent<BaseResponse<JsonObject>> {
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.deleteParticularMessage(bearerToken, id)
     }
 
@@ -227,8 +227,8 @@ class JobSeekerViewModel : ViewModel() {
         bearerToken: String,
         id: Int,
         toId: Int,
-     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepositoryImplement.clearAllChat(bearerToken, id,toId)
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.clearAllChat(bearerToken, id, toId)
     }
 
     fun findJobList(
@@ -268,16 +268,20 @@ class JobSeekerViewModel : ViewModel() {
         )
     }
 
-    fun getAppliedJob(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepositoryImplement.getAppliedJob(bearerToken)
+    fun getAppliedJob(
+        bearerToken: String,
+        sortOrder: String,
+        sortField: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getAppliedJob(bearerToken, sortOrder, sortField)
     }
 
     fun getChannelList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.getChannelList(bearerToken)
     }
 
-    fun getChatHistory(bearerToken: String , id : Int): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepositoryImplement.getChatHistory(bearerToken , id)
+    fun getChatHistory(bearerToken: String, id: Int): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getChatHistory(bearerToken, id)
     }
 
     fun getDashboardCounter(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
@@ -287,10 +291,13 @@ class JobSeekerViewModel : ViewModel() {
     fun applyTheJob(bearerToken: String, jobId: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.applyTheJob(bearerToken, jobId)
     }
-    fun getCompanyDetails(bearerToken: String, companyId: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+
+    fun getCompanyDetails(
+        bearerToken: String,
+        companyId: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.getCompanyDetails(bearerToken, companyId)
     }
-
 
 
 }

@@ -41,30 +41,33 @@
 
 
         <ImageView
+            android:id="@+id/btFindEmployee"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:layout_marginRight="@dimen/_15sdp"
+            android:fontFamily="@font/subhead_text"
+            android:src="@drawable/filetr_icon"
+            android:text="@string/find_perfect_job"
+            android:textAllCaps="true"
+            android:textSize="@dimen/_15sdp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintRight_toLeftOf="@id/sortIcon"
+            app:tint="@color/screenBackground" />
+
+
+        <ImageView
             android:id="@+id/sortIcon"
             android:layout_width="@dimen/_15sdp"
             android:layout_height="@dimen/_15sdp"
-            android:src="@drawable/filter_icon"
             android:layout_marginRight="@dimen/_15sdp"
+            android:src="@drawable/filter_icon"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <TextView
-        android:id="@+id/btFindEmployee"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="@dimen/_10sdp"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:fontFamily="@font/subhead_text"
-        android:text="@string/find_perfect_job"
-        android:textAllCaps="true"
-        android:textColor="@color/screenBackground"
-        android:textSize="@dimen/_15sdp"
-        app:layout_constraintTop_toBottomOf="@id/header" />
 
 
     <androidx.recyclerview.widget.RecyclerView
@@ -74,7 +77,7 @@
         android:orientation="vertical"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btFindEmployee"
+        app:layout_constraintTop_toBottomOf="@id/header"
         tools:itemCount="3"
         tools:listitem="@layout/item_applied_job" />
 
@@ -83,29 +86,28 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/btFindEmployee"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header">
 
         <ImageView
             android:id="@+id/noDataicon"
             android:layout_width="@dimen/_130sdp"
             android:layout_height="@dimen/_150sdp"
             android:src="@drawable/no_data_icon"
-            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="No Record Found"
-            app:layout_constraintTop_toBottomOf="@id/noDataicon"
+            android:fontFamily="@font/subhead_text"
             android:gravity="center"
-            android:textSize="@dimen/_20sdp"
+            android:text="No Record Found"
             android:textColor="@color/black"
-            android:fontFamily="@font/subhead_text"/>
-
+            android:textSize="@dimen/_20sdp"
+            app:layout_constraintTop_toBottomOf="@id/noDataicon" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

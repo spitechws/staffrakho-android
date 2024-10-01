@@ -72,6 +72,7 @@ class BottomSheetProfileEditDialog(
     var selectedStateId: String? = null
     var selectCityId: String? = null
     var selectedDebilityId: String? = null
+    var selectedMaritalStatusId: String? = null
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -127,6 +128,23 @@ class BottomSheetProfileEditDialog(
         binding.etRole.setText(role)
         binding.etContactNumber.text = phone
 
+
+        setDisabilitySpinner()
+        setMaritalStatusSpinner()
+
+
+
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        }else{
+            getAllFilterList()
+            getStateList()
+        }
+
+
+    }
+
+    private fun setDisabilitySpinner() {
         val disabilityList = ArrayList<String>()
         disabilityList.add("Select")
         disabilityList.add("Yes")
@@ -153,6 +171,14 @@ class BottomSheetProfileEditDialog(
                         null
                     }
 
+                    if (position == 1){
+                        binding.DetailofDisabilityHead.visibility = View.VISIBLE
+                        binding.etDetailofDisability.visibility = View.VISIBLE
+                    }else{
+                        binding.DetailofDisabilityHead.visibility = View.GONE
+                        binding.etDetailofDisability.visibility = View.GONE
+                    }
+
                 }
 
                 override fun onNothingSelected(parent: AdapterView<*>) {
@@ -169,17 +195,67 @@ class BottomSheetProfileEditDialog(
                 } else {
                     null
                 }
+
+                if (defaultIndex == 1){
+                    binding.etDetailofDisability.setText(disability)
+                    binding.DetailofDisabilityHead.visibility = View.VISIBLE
+                    binding.etDetailofDisability.visibility = View.VISIBLE
+                }else{
+                    binding.DetailofDisabilityHead.visibility = View.GONE
+                    binding.etDetailofDisability.visibility = View.GONE
+                }
             }
         }
 
+    }
 
-        if (!isNetworkAvailable()) {
-            alertErrorDialog(getString(R.string.no_internet))
-        }else{
-            getAllFilterList()
-            getStateList()
-        }
+    private fun setMaritalStatusSpinner() {
+        val maritalStatusList = ArrayList<String>()
+        maritalStatusList.add("Select")
+        maritalStatusList.add("Yes")
+        maritalStatusList.add("No")
 
+        val disabilityListAdapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            maritalStatusList
+        )
+        disabilityListAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerMaritalStatus.adapter = disabilityListAdapter
+        binding.spinnerMaritalStatus.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(
+                    parent: AdapterView<*>,
+                    view: View?,
+                    position: Int,
+                    id: Long,
+                ) {
+                    selectedMaritalStatusId = if (position > 0) {
+                        maritalStatusList[position]
+                    } else {
+                        null
+                    }
+
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>) {
+                    // Do nothing
+                }
+            }
+
+/*        if (disability != "") {
+            val defaultIndex = disabilityList.indexOf( "")
+            if (defaultIndex != -1) {
+                binding.spinnerMaritalStatus.setSelection(defaultIndex)
+                selectedMaritalStatusId = if (defaultIndex > 0) {
+                    maritalStatusList[defaultIndex]
+                } else {
+                    null
+                }
+
+
+            }
+        }*/
 
     }
 

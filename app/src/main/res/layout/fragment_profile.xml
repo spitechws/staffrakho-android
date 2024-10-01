@@ -103,46 +103,37 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <LinearLayout
+                android:id="@+id/btEdit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_15sdp"
                 android:orientation="horizontal"
+                android:gravity="center"
                 android:weightSum="2">
 
                 <TextView
-                    android:id="@+id/btPersonal"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:fontFamily="@font/normal_text"
+                    android:fontFamily="@font/subhead_text"
                     android:gravity="center"
                     android:text="@string/personal"
                     android:textColor="@color/screenBackground"
                     android:textSize="@dimen/_12sdp" />
 
-                <View
-                    android:layout_width="@dimen/_1sdp"
-                    android:layout_height="match_parent"
-                    android:background="@color/black" />
 
-                <TextView
-                    android:id="@+id/btProfessional"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/normal_text"
-                    android:gravity="center"
-                    android:text="@string/professional"
-                    android:textColor="@color/screenBackground"
-                    android:textSize="@dimen/_12sdp" />
+                <ImageView
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:src="@drawable/upload_pen_vector"/>
+
 
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/tvPersonalDetail"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:orientation="vertical"
                 android:visibility="visible">
 
@@ -393,7 +384,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"
                     android:layout_marginTop="@dimen/_5sdp"
-                    android:text="@string/physically_fit"
+                    android:text="@string/fitness_level"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -439,36 +430,33 @@
                     android:paddingLeft="@dimen/_10sdp" />
 
 
-                <TextView
-                    android:id="@+id/btEdit"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_40sdp"
-                    android:layout_marginLeft="@dimen/_40sdp"
-                    android:layout_marginTop="@dimen/_15sdp"
-                    android:layout_marginRight="@dimen/_40sdp"
-                    android:layout_marginBottom="@dimen/_40sdp"
-                    android:background="@drawable/btdark_blue_bg"
-                    android:fontFamily="@font/normal_text"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_20sdp"
+                    android:orientation="horizontal"
                     android:gravity="center"
-                    android:text="@string/edit"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/_13ssp"
-                    android:textStyle="bold" />
+                    android:weightSum="2">
 
-            </LinearLayout>
 
-            <LinearLayout
-                android:id="@+id/tvProfessionalDeatils"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:layout_marginBottom="@dimen/_20sdp"
-                android:orientation="vertical"
-                android:visibility="visible">
+
+                    <TextView
+                         android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/subhead_text"
+                        android:gravity="center"
+                        android:text="@string/professional"
+                        android:textColor="@color/screenBackground"
+                        android:textSize="@dimen/_12sdp" />
+
+                </LinearLayout>
+
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
                     android:orientation="horizontal">
 
                     <TextView
@@ -576,7 +564,6 @@
                     tools:itemCount="1"
                     tools:listitem="@layout/item_work_exprience" />
 
-
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -625,6 +612,7 @@
 
 
             </LinearLayout>
+
 
 
         </LinearLayout>

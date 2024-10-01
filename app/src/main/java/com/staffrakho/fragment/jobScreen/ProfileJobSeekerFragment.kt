@@ -130,8 +130,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         binding.btBack.setOnClickListener(this)
-        binding.btPersonal.setOnClickListener(this)
-        binding.btProfessional.setOnClickListener(this)
         binding.btDownload.setOnClickListener(this)
         binding.btEdit.setOnClickListener(this)
         binding.btProfileUpload.setOnClickListener(this)
@@ -139,7 +137,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         binding.btAddExpriecne.setOnClickListener(this)
         binding.btAddFamilyBackground.setOnClickListener(this)
 
-        showPersonal()
         val showScreen = try {
             requireArguments().getInt(AppConstant.SCREEN)
         } catch (e: Exception) {
@@ -162,13 +159,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 }
             }
 
-            R.id.btPersonal -> {
-                showPersonal()
-            }
 
-            R.id.btProfessional -> {
-                showProfessional()
-            }
 
             R.id.btDownload -> {
                 if (binding.btDownload.text != getString(R.string.upload)) {
@@ -346,11 +337,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
                             })
 
-                            if (showPage == 1) {
-                                showPersonal()
-                            } else {
-                                showProfessional()
-                            }
+
 
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
@@ -559,21 +546,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
     }
 
 
-    // This Function is used for show personal profile
-    private fun showPersonal() {
-        binding.btPersonal.setTextColor(resources.getColor(R.color.blueTextColor))
-        binding.btProfessional.setTextColor(resources.getColor(R.color.lightTextColor))
-        binding.tvPersonalDetail.visibility = View.VISIBLE
-        binding.tvProfessionalDeatils.visibility = View.GONE
-    }
 
-    // This Function is used for show professional profile
-    private fun showProfessional() {
-        binding.btPersonal.setTextColor(resources.getColor(R.color.lightTextColor))
-        binding.btProfessional.setTextColor(resources.getColor(R.color.blueTextColor))
-        binding.tvProfessionalDeatils.visibility = View.VISIBLE
-        binding.tvPersonalDetail.visibility = View.GONE
-    }
 
 
     // This Function is used for show delete Item alert box

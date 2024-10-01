@@ -81,8 +81,22 @@
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
 
+        <action
+            android:id="@+id/openAccountSettingFragment"
+            app:destination="@id/accountSettingFragment" />
+
     </fragment>
 
+    <fragment
+        android:id="@+id/accountSettingFragment"
+        android:name="com.staffrakho.fragment.commonScreen.AccountSettingFragment"
+        android:label="Account Setting Fragment"
+        tools:layout="@layout/fragment_account_setting">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/jobDetailsScreen"

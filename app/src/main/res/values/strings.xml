@@ -43,33 +43,44 @@
     <string name="userType_not_found">We are not found your user type . Please Try Again!</string>
     <string name="email">Email<font color="#EE1D1D"> *</font></string>
     <string name="fullName">Full Name<font color="#EE1D1D"> *</font></string>
-    <string name="phone">Phone Number<font color="#EE1D1D"> *</font></string>
+     <string name="phone">Phone Number<font color="#EE1D1D"> *</font></string>
     <string name="companyName">Company / firm /personal name<font color="#EE1D1D"> *</font></string>
     <string name="password">Password<font color="#EE1D1D"> *</font></string>
     <string name="confirmPassword">Confirm Password<font color="#EE1D1D"> *</font></string>
     <string name="date_of_birth">Date of Birth<font color="#EE1D1D"> *</font></string>
     <string name="gender">Gender<font color="#EE1D1D"> *</font></string>
-    <string name="job_gender">Preferred Gender for the Job<font color="#EE1D1D"> *</font></string>
+      <string name="job_gender">Preferred Gender for the Job<font color="#EE1D1D"> *</font></string>
     <string name="state">State<font color="#EE1D1D"> *</font></string>
     <string name="city">City<font color="#EE1D1D"> *</font></string>
     <string name="address">Full Job Location  <font color="#EE1D1D"> *</font></string>
     <string name="full_address">Full Address <font color="#EE1D1D"> *</font></string>
     <string name="zip">Pin Code<font color="#EE1D1D"> *</font></string>
+    <string name="your_Skills">Your Skills<font color="#EE1D1D"> *</font></string>
     <string name="skill">Skill<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">Transport Facility<font color="#EE1D1D"> *</font></string>
-    <string name="physically_fit">Physically Fit<font color="#EE1D1D"> *</font></string>
+    <string name="fitness_level">Fitness Level<font color="#EE1D1D"> *</font></string>
+    <string name="Transport_Facility_Available_in_your_area">Transport Facility Available in your area<font color="#EE1D1D"> *</font></string>
+    <string name="write_something_about_yourself">Write something about yourself<font color="#EE1D1D"> *</font></string>
     <string name="any_disability">Any Disability<font color="#EE1D1D"> *</font></string>
     <string name="profile_type">Profile Type<font color="#EE1D1D"> *</font></string>
     <string name="about">About<font color="#EE1D1D"> *</font></string>
     <string name="name">Name<font color="#EE1D1D"> *</font></string>
     <string name="relation">Relation<font color="#EE1D1D"> *</font></string>
-    <string name="living_with_you">Living With You<font color="#EE1D1D"> *</font></string>
+    <string name="living_with_you">Currently Living with You?”<font color="#EE1D1D"> *</font></string>
     <string name="category">Category<font color="#EE1D1D"> *</font></string>
     <string name="sub_category">Sub Category<font color="#EE1D1D"> *</font></string>
-    <string name="shop_name">Shop Name<font color="#EE1D1D"> *</font></string>
+    <string name="shop_name">Shop/Office/Person Name<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">Reason For Leave<font color="#EE1D1D"> *</font></string>
     <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">From Date<font color="#EE1D1D"> *</font></string>
+    <string name="sub_district">Sub District<font color="#EE1D1D"> *</font></string>
+    <string name="details_of_disability">Details of Disability <font color="#EE1D1D"> *</font></string>
+    <string name="village">Village<font color="#EE1D1D"> *</font></string>
+    <string name="age">Age<font color="#EE1D1D"> *</font></string>
+    <string name="marital_status">Marital Status<font color="#EE1D1D"> *</font></string>
+    <string name="worked">Worked<font color="#EE1D1D"> *</font></string>
+    <string name="from">From</string>
+    <string name="to">To</string>
     <string name="to_date">To Date<font color="#EE1D1D"> *</font></string>
     <string name="company_name">Company Name<font color="#EE1D1D"> *</font></string>
     <string name="contact_number">Contact Number<font color="#EE1D1D"> *</font></string>
@@ -100,7 +111,7 @@
     <string name="i_m_looking_for_a_job">I\'m Looking For A Job.</string>
     <string name="sign_up_as">Sign Up as</string>
     <string name="welcome">WELCOME!</string>
-    <string name="family_member">Family Member</string>
+    <string name="family_member">Family Members</string>
     <string name="filters">Filters</string>
     <string name="job_details">Job Details</string>
     <string name="save">Save</string>
@@ -109,6 +120,7 @@
     <string name="update">Update</string>
     <string name="profile_edit">Profile Edit</string>
     <string name="work_exprience">Work Experience</string>
+    <string name="previous_work_exprience">Previous Work Experience</string>
     <string name="applied_jobs">Applied Jobs</string>
     <string name="hh_mm">HH:MM</string>
     <string name="welcome_back">Welcome Back!</string>
@@ -177,6 +189,7 @@
     <string name="Apply">Apply</string>
     <string name="popular_categories">Popular Categories</string>
     <string name="recent_jobs">Recent Jobs</string>
+    <string name="your_profile_matching_jobs">Your Profile Matching Jobs</string>
     <string name="full_name1">Full Name</string>
     <string name="about1">About</string>
     <string name="date_of_birth1">Date of Birth</string>
@@ -291,8 +304,8 @@
     <string name="no_record_found">No Record Found</string>
     <string name="figure_out_your_top_five_priorities_whether_it_is_company_culture_salary">Figure out your top five priorities whether it is company culture, salary.</string>
     <string name="search_your_job">Search your job</string>
-    <string name="role">User Role<font color="#EE1D1D"> *</font></string>
-    <string name="role1">User Role</string>
+    <string name="role">Job Role Looking<font color="#EE1D1D"> *</font></string>
+    <string name="role1">Job Role Looking</string>
     <string name="pin_code">Pin Code<font color="#EE1D1D"> *</font></string>
     <string name="please_fill_the_pin_code">Please fill the pin code</string>
     <string name="select_the_job_type">Select The Job Type</string>

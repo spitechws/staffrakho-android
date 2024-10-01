@@ -56,18 +56,21 @@
     <string name="address">कार्य स्थान  <font color="#EE1D1D"> *</font></string>
     <string name="full_address">पूरा पता<font color="#EE1D1D"> *</font></string>
     <string name="zip">पिन कोड<font color="#EE1D1D"> *</font></string>
+    <string name="your_Skills">आपके कौशल<font color="#EE1D1D"> *</font></string>
     <string name="skill">कौशल<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">परिवहन सुविधा<font color="#EE1D1D"> *</font></string>
-    <string name="physically_fit">शारीरिक रूप से स्वस्थ<font color="#EE1D1D"> *</font></string>
+    <string name="fitness_level">फिटनेस स्तर<font color="#EE1D1D"> *</font></string>
+    <string name="Transport_Facility_Available_in_your_area">आपके क्षेत्र में परिवहन सुविधा उपलब्ध है<font color="#EE1D1D"> *</font></string>
+    <string name="write_something_about_yourself">अपने बारे में कुछ लिखें<font color="#EE1D1D"> *</font></string>
     <string name="any_disability">कोई विकलांगता<font color="#EE1D1D"> *</font></string>
     <string name="profile_type">प्रोफ़ाइल प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="about">के बारे में<font color="#EE1D1D"> *</font></string>
     <string name="name">नाम<font color="#EE1D1D"> *</font></string>
     <string name="relation">संबंध<font color="#EE1D1D"> *</font></string>
-    <string name="living_with_you">आपके साथ रह रहे हैं<font color="#EE1D1D"> *</font></string>
+    <string name="living_with_you">वर्तमान में आपके साथ रह रहे हैं?<font color="#EE1D1D"> *</font></string>
     <string name="category">श्रेणी<font color="#EE1D1D"> *</font></string>
     <string name="sub_category">उप श्रेणी<font color="#EE1D1D"> *</font></string>
-    <string name="shop_name">दुकान का नाम<font color="#EE1D1D"> *</font></string>
+    <string name="shop_name">दुकान/कार्यालय/व्यक्ति का नाम<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">छुट्टी का कारण<font color="#EE1D1D"> *</font></string>
     <string name="roles_amp_responsibilities"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">तारीख से<font color="#EE1D1D"> *</font></string>
@@ -75,6 +78,14 @@
     <string name="company_name">कंपनी का नाम<font color="#EE1D1D"> *</font></string>
     <string name="contact_number">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
     <string name="contact_number1">संपर्क नंबर</string>
+    <string name="sub_district">उप जिला<font color="#EE1D1D"> *</font></string>
+    <string name="details_of_disability">विकलांगता का विवरण <font color="#EE1D1D"> *</font></string>
+    <string name="village">गाँव<font color="#EE1D1D"> *</font></string>
+    <string name="age">आयु<font color="#EE1D1D"> *</font></string>
+    <string name="marital_status">वैवाहिक स्थिति<font color="#EE1D1D"> *</font></string>
+    <string name="worked">काम किया<font color="#EE1D1D"> *</font></string>
+    <string name="from">से</string>
+    <string name="to">तक</string>
     <string name="business_type">व्यापार प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="floor">मंजिल<font color="#EE1D1D"> *</font></string>
     <string name="company_look">ऑफिस/स्टोर लुक<font color="#EE1D1D"> *</font></string>
@@ -111,6 +122,7 @@
     <string name="update">अपडेट करें</string>
     <string name="profile_edit">प्रोफ़ाइल संपादित करें</string>
     <string name="work_exprience">कार्य अनुभव</string>
+    <string name="previous_work_exprience">पिछला कार्य अनुभव</string>
     <string name="applied_jobs">आवेदन की गई नौकरियां</string>
     <string name="hh_mm">घंटे:मिनट</string>
     <string name="welcome_back">स्वागत है!</string>
@@ -179,6 +191,7 @@
     <string name="Apply">लागू करें</string>
     <string name="popular_categories">लोकप्रिय श्रेणियाँ</string>
     <string name="recent_jobs">हाल की नौकरियाँ</string>
+    <string name="your_profile_matching_jobs">आपकी प्रोफ़ाइल से मेल खाने वाली नौकरियां</string>
     <string name="full_name1">पूरा नाम</string>
     <string name="about1">के बारे में</string>
     <string name="date_of_birth1">जन्म तिथि</string>

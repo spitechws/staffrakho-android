@@ -12,4 +12,5 @@ data class PopularCategoryList(
     val slug: String,
     val status: String,
     val jobs_count: String,
+    val category_img: String? = null,
 )

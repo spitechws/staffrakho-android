@@ -106,7 +106,7 @@ class JobHomeFragment : BaseFragment() {
                                 CategoryAdapter(category.data, requireActivity())
                             binding.popularCategoriesRecycleView.layoutManager = GridLayoutManager(
                                 requireContext(),
-                                3,
+                                2,
                                 GridLayoutManager.VERTICAL,
                                 false
                             )
