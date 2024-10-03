@@ -131,6 +131,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
+                        android:gravity="center"
                         android:paddingHorizontal="@dimen/_10sdp"
                         android:paddingVertical="@dimen/_10sdp">
 
@@ -146,7 +147,7 @@
                         <EditText
                             android:id="@+id/etEmail"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:background="@color/transparent"
                             android:fontFamily="@font/normal_text"
@@ -193,6 +194,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:gravity="center"
                             android:orientation="horizontal"
                             android:paddingHorizontal="@dimen/_10sdp"
                             android:paddingVertical="@dimen/_10sdp">
@@ -208,14 +210,14 @@
                             <EditText
                                 android:id="@+id/etEmailOTP"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:background="@color/transparent"
                                 android:fontFamily="@font/normal_text"
                                 android:gravity="center_vertical"
                                 android:inputType="number"
                                 android:maxLength="6"
-                                android:paddingLeft="@dimen/_12sdp"
+                                 android:paddingLeft="@dimen/_12sdp"
                                 android:textColor="@color/blackTextColor"
                                 android:textColorHint="@color/lightTextColor"
                                 style="@style/editBoxTextSize" />
@@ -322,6 +324,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="center"
                         android:orientation="horizontal"
                         android:paddingHorizontal="@dimen/_10sdp"
                         android:paddingVertical="@dimen/_10sdp">
@@ -338,12 +341,13 @@
                         <EditText
                             android:id="@+id/etPhone"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:background="@color/transparent"
                             android:fontFamily="@font/normal_text"
                             android:gravity="center_vertical"
                             android:inputType="phone"
+                            android:maxLength="10"
                             android:paddingLeft="@dimen/_12sdp"
                             android:textColor="@color/blackTextColor"
                             android:textColorHint="@color/lightTextColor"
@@ -386,6 +390,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:gravity="center"
                             android:orientation="horizontal"
                             android:paddingHorizontal="@dimen/_10sdp"
                             android:paddingVertical="@dimen/_10sdp">
@@ -401,7 +406,7 @@
                             <EditText
                                 android:id="@+id/etMobileOTP"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:background="@color/transparent"
                                 android:fontFamily="@font/normal_text"

@@ -119,7 +119,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                 app:spanCount="3"
+                 app:spanCount="2"
                 tools:itemCount="5"
                 tools:listitem="@layout/item_categories" />
 

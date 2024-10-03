@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/_100sdp"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/_3sdp"
+    android:layout_weight="1"
     android:background="@drawable/icon_bg"
     android:gravity="center"
-    android:layout_weight="1"
-    android:layout_margin="@dimen/_3sdp"
     android:orientation="vertical"
     android:paddingVertical="@dimen/_5sdp">
 
@@ -14,7 +14,7 @@
         android:id="@+id/tvImage"
         android:layout_width="@dimen/_40sdp"
         android:layout_height="@dimen/_40sdp"
-        android:src="@drawable/job_icon"/>
+        android:src="@drawable/job_icon" />
 
     <TextView
         android:id="@+id/tvCategoryName"
@@ -36,7 +36,7 @@
         android:fontFamily="@font/head_text"
         android:gravity="center"
         android:singleLine="true"
-       android:textColor="#424242"
+        android:textColor="#424242"
         android:textSize="@dimen/_25ssp"
         android:textStyle="bold" />
 
