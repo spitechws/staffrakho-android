@@ -175,7 +175,7 @@
             android:orientation="horizontal">
 
             <TextView
-                android:layout_width="@dimen/_40sdp"
+                android:layout_width="@dimen/_60sdp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:fontFamily="@font/normal_text"
@@ -232,7 +232,7 @@
             android:orientation="horizontal">
 
             <TextView
-                android:layout_width="@dimen/_40sdp"
+                android:layout_width="@dimen/_60sdp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:fontFamily="@font/normal_text"

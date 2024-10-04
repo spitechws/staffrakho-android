@@ -24,6 +24,8 @@
         android:fontFamily="@font/normal_text"
         android:gravity="center"
         android:maxLines="2"
+        android:paddingHorizontal="@dimen/_5sdp"
+        android:text="sadasd"
         android:textColor="#424242"
         android:textSize="@dimen/_12ssp"
         android:textStyle="bold" />
@@ -33,7 +35,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_3sdp"
+        android:paddingHorizontal="@dimen/_5sdp"
         android:fontFamily="@font/head_text"
+        android:text="sadasd"
         android:gravity="center"
         android:singleLine="true"
         android:textColor="#424242"
