@@ -234,10 +234,15 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     if (jsonObjectData != null) {
                         binding.tvProgressBar.visibility = View.GONE
                         try {
+                            sessionManager.setUserEmail(checkFieldSting(jsonObjectData["data"].asJsonObject["email"]))
+                            sessionManager.setUserPhone(checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"]))
+
                             binding.etName.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["name"])
                             binding.etEmail.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["email"])
+
+
                             binding.etPhone.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"])
                             binding.etGender.text =

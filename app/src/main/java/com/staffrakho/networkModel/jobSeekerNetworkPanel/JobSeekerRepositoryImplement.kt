@@ -16,7 +16,192 @@ class JobSeekerRepositoryImplement {
 
     private val apiInterface: ApiInterface = ApiInterface()
 
+    fun savedTheJob(
+        bearerToken: String,
+        jobId: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.savedTheJob(bearerToken, jobId)
+            .enqueue(object : Callback<JsonObject?> {
+                override fun onResponse(
+                    call: Call<JsonObject?>,
+                    response: Response<JsonObject?>,
+                ) {
+                    try {
+
+                        if (response.body() != null) {
+                            obj.setResponseAlt(response.body()!!)
+                            obj.setIsErrorAlt(false)
+                        } else {
+                            obj.setMessageAlt("Server error")
+                            obj.setIsErrorAlt(true)
+                        }
+                        data.value = obj
+                    } catch (e: Exception) {
+                        obj.setIsErrorAlt(true)
+                        obj.setMessageAlt(e.message.toString())
+                        data.value = obj
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<JsonObject?>,
+                    t: Throwable,
+                ) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(t.message.toString())
+                    data.value = obj
+                }
+
+            })
+
+        return data
+
+    }
+
+    fun unSavedJob(
+        bearerToken: String,
+        jobId: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.unSavedJob(bearerToken, jobId)
+            .enqueue(object : Callback<JsonObject?> {
+                override fun onResponse(
+                    call: Call<JsonObject?>,
+                    response: Response<JsonObject?>,
+                ) {
+                    try {
+
+                        if (response.body() != null) {
+                            obj.setResponseAlt(response.body()!!)
+                            obj.setIsErrorAlt(false)
+                        } else {
+                            obj.setMessageAlt("Server error")
+                            obj.setIsErrorAlt(true)
+                        }
+                        data.value = obj
+                    } catch (e: Exception) {
+                        obj.setIsErrorAlt(true)
+                        obj.setMessageAlt(e.message.toString())
+                        data.value = obj
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<JsonObject?>,
+                    t: Throwable,
+                ) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(t.message.toString())
+                    data.value = obj
+                }
+
+            })
+
+        return data
+
+    }
+
+
+
+    fun getUserEmployerProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.getUserEmployerProfile(bearerToken).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+
+    }
+
+    fun visitedJob(
+        bearerToken: String,
+        jobId: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.visitedJob(bearerToken, jobId).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
     fun getUserProfile(
         bearerToken: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
@@ -712,38 +897,39 @@ class JobSeekerRepositoryImplement {
         val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-        apiInterface.getAppliedJob(bearerToken,sortOrder,sortField).enqueue(object : Callback<JsonObject?> {
-            override fun onResponse(
-                call: Call<JsonObject?>,
-                response: Response<JsonObject?>,
-            ) {
-                try {
+        apiInterface.getAppliedJob(bearerToken, sortOrder, sortField)
+            .enqueue(object : Callback<JsonObject?> {
+                override fun onResponse(
+                    call: Call<JsonObject?>,
+                    response: Response<JsonObject?>,
+                ) {
+                    try {
 
-                    if (response.body() != null) {
-                        obj.setResponseAlt(response.body()!!)
-                        obj.setIsErrorAlt(false)
-                    } else {
-                        obj.setMessageAlt("Server error")
+                        if (response.body() != null) {
+                            obj.setResponseAlt(response.body()!!)
+                            obj.setIsErrorAlt(false)
+                        } else {
+                            obj.setMessageAlt("Server error")
+                            obj.setIsErrorAlt(true)
+                        }
+                        data.value = obj
+                    } catch (e: Exception) {
                         obj.setIsErrorAlt(true)
+                        obj.setMessageAlt(e.message.toString())
+                        data.value = obj
                     }
-                    data.value = obj
-                } catch (e: Exception) {
+                }
+
+                override fun onFailure(
+                    call: Call<JsonObject?>,
+                    t: Throwable,
+                ) {
                     obj.setIsErrorAlt(true)
-                    obj.setMessageAlt(e.message.toString())
+                    obj.setMessageAlt(t.message.toString())
                     data.value = obj
                 }
-            }
 
-            override fun onFailure(
-                call: Call<JsonObject?>,
-                t: Throwable,
-            ) {
-                obj.setIsErrorAlt(true)
-                obj.setMessageAlt(t.message.toString())
-                data.value = obj
-            }
-
-        })
+            })
 
         return data
 
@@ -922,13 +1108,146 @@ class JobSeekerRepositoryImplement {
 
     }
 
-    fun recentJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+
+
+    fun getRecentVisitedJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
         val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-        apiInterface.recentJobs(bearerToken).enqueue(object : Callback<JsonObject?> {
+        apiInterface.getRecentVisitedJobs(bearerToken).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
+
+
+    fun getNewJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.getNewJobs(bearerToken).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
+
+
+    fun getFavouriteJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.getFavouriteJobs(bearerToken).enqueue(object : Callback<JsonObject?> {
+            override fun onResponse(
+                call: Call<JsonObject?>,
+                response: Response<JsonObject?>,
+            ) {
+                try {
+
+                    if (response.body() != null) {
+                        obj.setResponseAlt(response.body()!!)
+                        obj.setIsErrorAlt(false)
+                    } else {
+                        obj.setMessageAlt("Server error")
+                        obj.setIsErrorAlt(true)
+                    }
+                    data.value = obj
+                } catch (e: Exception) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(e.message.toString())
+                    data.value = obj
+                }
+            }
+
+            override fun onFailure(
+                call: Call<JsonObject?>,
+                t: Throwable,
+            ) {
+                obj.setIsErrorAlt(true)
+                obj.setMessageAlt(t.message.toString())
+                data.value = obj
+            }
+
+        })
+
+        return data
+
+    }
+
+    fun getProfileMatchingJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.getProfileMatchingJobs(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
                 response: Response<JsonObject?>,
@@ -1495,5 +1814,201 @@ class JobSeekerRepositoryImplement {
 
     }
 
+
+    fun emailUpdateRequest(
+        bearerToken: String,
+        email: String,
+        userType: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.emailUpdateRequest(bearerToken, email, userType)
+            .enqueue(object : Callback<JsonObject?> {
+                override fun onResponse(
+                    call: Call<JsonObject?>,
+                    response: Response<JsonObject?>,
+                ) {
+                    try {
+
+                        if (response.body() != null) {
+                            obj.setResponseAlt(response.body()!!)
+                            obj.setIsErrorAlt(false)
+                        } else {
+                            obj.setMessageAlt("Server error")
+                            obj.setIsErrorAlt(true)
+                        }
+                        data.value = obj
+                    } catch (e: Exception) {
+                        obj.setIsErrorAlt(true)
+                        obj.setMessageAlt(e.message.toString())
+                        data.value = obj
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<JsonObject?>,
+                    t: Throwable,
+                ) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(t.message.toString())
+                    data.value = obj
+                }
+
+            })
+
+        return data
+
+    }
+
+
+    fun emailUpdate(
+        bearerToken: String,
+        email: String,
+        otp: String,
+        userType: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.emailUpdate(bearerToken, email, otp, userType)
+            .enqueue(object : Callback<JsonObject?> {
+                override fun onResponse(
+                    call: Call<JsonObject?>,
+                    response: Response<JsonObject?>,
+                ) {
+                    try {
+
+                        if (response.body() != null) {
+                            obj.setResponseAlt(response.body()!!)
+                            obj.setIsErrorAlt(false)
+                        } else {
+                            obj.setMessageAlt("Server error")
+                            obj.setIsErrorAlt(true)
+                        }
+                        data.value = obj
+                    } catch (e: Exception) {
+                        obj.setIsErrorAlt(true)
+                        obj.setMessageAlt(e.message.toString())
+                        data.value = obj
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<JsonObject?>,
+                    t: Throwable,
+                ) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(t.message.toString())
+                    data.value = obj
+                }
+
+            })
+
+        return data
+
+    }
+
+
+    fun mobileUpdateRequest(
+        bearerToken: String,
+        mobile: String,
+        userType: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.mobileUpdateRequest(bearerToken, mobile, userType)
+            .enqueue(object : Callback<JsonObject?> {
+                override fun onResponse(
+                    call: Call<JsonObject?>,
+                    response: Response<JsonObject?>,
+                ) {
+                    try {
+
+                        if (response.body() != null) {
+                            obj.setResponseAlt(response.body()!!)
+                            obj.setIsErrorAlt(false)
+                        } else {
+                            obj.setMessageAlt("Server error")
+                            obj.setIsErrorAlt(true)
+                        }
+                        data.value = obj
+                    } catch (e: Exception) {
+                        obj.setIsErrorAlt(true)
+                        obj.setMessageAlt(e.message.toString())
+                        data.value = obj
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<JsonObject?>,
+                    t: Throwable,
+                ) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(t.message.toString())
+                    data.value = obj
+                }
+
+            })
+
+        return data
+
+    }
+
+    fun mobileUpdate(
+        bearerToken: String,
+        mobile: String,
+        otp: String,
+        userType: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.mobileUpdate(bearerToken, mobile, otp, userType)
+            .enqueue(object : Callback<JsonObject?> {
+                override fun onResponse(
+                    call: Call<JsonObject?>,
+                    response: Response<JsonObject?>,
+                ) {
+                    try {
+
+                        if (response.body() != null) {
+                            obj.setResponseAlt(response.body()!!)
+                            obj.setIsErrorAlt(false)
+                        } else {
+                            obj.setMessageAlt("Server error")
+                            obj.setIsErrorAlt(true)
+                        }
+                        data.value = obj
+                    } catch (e: Exception) {
+                        obj.setIsErrorAlt(true)
+                        obj.setMessageAlt(e.message.toString())
+                        data.value = obj
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<JsonObject?>,
+                    t: Throwable,
+                ) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(t.message.toString())
+                    data.value = obj
+                }
+
+            })
+
+        return data
+
+    }
 
 }

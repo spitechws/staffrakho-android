@@ -193,6 +193,14 @@ class JobDetailsFragment : BaseFragment() {
         }
 
 
+        if (!isNetworkAvailable()) {
+            alertErrorDialog(getString(R.string.no_internet))
+        } else {
+            lifecycleScope.launch {
+                jobSeekerViewModel.visitedJob(sessionManager.getBearerToken(), jobDetails.id)
+            }
+        }
+
     }
 
     // This Function is used for set screen

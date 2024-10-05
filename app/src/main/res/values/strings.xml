@@ -340,5 +340,8 @@
     <string name="post_job1">Post Job</string>
     <string name="applicant_recieve">Applicant Receive</string>
     <string name="fill_valid_whatsup_phone">Please enter the valid whatsapp number</string>
+    <string name="recently_visited_jobs">Recently Visited Jobs</string>
+    <string name="favourite_liked_jobs">Favourite/Liked Jobs</string>
+    <string name="new_jobs">New Jobs</string>
 
 </resources>

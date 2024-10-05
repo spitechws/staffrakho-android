@@ -14,6 +14,18 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+
+        <ImageView
+            android:id="@+id/btBookmarkJob"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:src="@drawable/save_job_icon"
+            android:layout_marginTop="@dimen/_5sdp"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+
         <androidx.cardview.widget.CardView
             android:id="@+id/CVForMainImage"
             android:layout_width="@dimen/_70sdp"
@@ -66,6 +78,7 @@
              android:textColor="@color/black"
             android:textSize="@dimen/_10ssp"
             android:textStyle="bold"
+            android:layout_marginRight="@dimen/_25sdp"
             android:layout_marginTop="@dimen/_10sdp"
             app:layout_constraintLeft_toRightOf="@+id/CVForMainImage"
             app:layout_constraintRight_toRightOf="parent"
@@ -76,7 +89,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="@dimen/_10sdp"
-            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginTop="@dimen/_4sdp"
             android:fontFamily="@font/normal_text"
             android:singleLine="true"
              android:textColor="#424242"

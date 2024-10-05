@@ -26,7 +26,7 @@ class CategoryAdapter(
 
 
             Glide.with(requireContext)
-                .load(AppConstant.MEDIA_BASE_URL + dataItem.category_img)
+                .load(AppConstant.MEDIA_BASE_URL + dataItem.image)
                 .placeholder(R.drawable.job_icon)
                 .into(binding.tvImage)
 

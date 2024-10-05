@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -174,12 +175,7 @@ class AppliedJobFragment : BaseFragment() {
 
                             binding.appliedJobRecyclerView.layoutManager =
                                 LinearLayoutManager(requireContext())
-                            val jobAdapter = JobsListAdapter(
-                                jobList.data,
-                                requireContext(),
-                                AppConstant.JOB_APPLIED_SCREEN
-
-                            )
+                            val jobAdapter = JobsListAdapter(jobList.data, requireContext(),)
                             binding.appliedJobRecyclerView.adapter = jobAdapter
 
                             jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
@@ -188,6 +184,24 @@ class AppliedJobFragment : BaseFragment() {
                                     val bundle = Bundle()
                                     bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
                                     findNavController().navigate(R.id.openJobDetailsScreen, bundle)
+                                }
+
+                                override fun savedJob(item: JobList) {
+                                    if (!isNetworkAvailable()) {
+                                        alertErrorDialog(getString(R.string.no_internet))
+                                    } else {
+                                        savedTheJob(item)
+                                    }
+
+                                }
+
+                                override fun unSavedJob(item: JobList) {
+                                    if (!isNetworkAvailable()) {
+                                        alertErrorDialog(getString(R.string.no_internet))
+                                    } else {
+                                        unSavedTheJob(item)
+                                    }
+
                                 }
 
                             })
@@ -203,6 +217,68 @@ class AppliedJobFragment : BaseFragment() {
         }
 
     }
+
+    private fun savedTheJob(item: JobList) {
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
+
+            jobSeekerViewModel.savedTheJob(sessionManager.getBearerToken(), item.id)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+
+                            Toast.makeText(
+                                requireContext(),
+                                jsonObjectData["message"].asJsonArray[0].asString,
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            getAppliedJob()
+
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+
+        }
+
+
+    }
+
+    private fun unSavedTheJob(item: JobList) {
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
+
+            jobSeekerViewModel.unSavedJob(sessionManager.getBearerToken(), item.id)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+
+                            Toast.makeText(
+                                requireContext(),
+                                jsonObjectData["message"].asJsonArray[0].asString,
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            getAppliedJob()
+
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+
+        }
+
+    }
+
 
     override fun onResume() {
         super.onResume()

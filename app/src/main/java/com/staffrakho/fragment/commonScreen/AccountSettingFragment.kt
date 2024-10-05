@@ -23,6 +23,7 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentAccountSettingBinding
     lateinit var sessionManager: SessionManager
+
     lateinit var jobSeekerViewModel: JobSeekerViewModel
 
     override fun onCreateView(
@@ -63,6 +64,8 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
         binding.tvEmail.text = sessionManager.getUserEmail()
 
 
+
+
     }
 
     override fun onClick(v: View?) {
@@ -82,9 +85,9 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
                     alertErrorDialog(getString(R.string.fill_valid_phone))
                 } else {
                     if (binding.mobileVerificationBox.visibility == View.VISIBLE) {
-                        //     mobileUpdate()
+                        mobileUpdate()
                     } else {
-                        //   mobileUpdateRequest()
+                        mobileUpdateRequest()
                     }
                 }
             }
@@ -100,9 +103,9 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
                     alertErrorDialog(getString(R.string.fill_valid_email))
                 } else {
                     if (binding.emailVerificationBox.visibility == View.VISIBLE) {
-                        //   emailUpdate()
+                        emailUpdate()
                     } else {
-                        //   emailUpdateRequest()
+                        emailUpdateRequest()
                     }
                 }
             }
@@ -112,114 +115,118 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-    /*
-        private fun mobileUpdateRequest() {
-            binding.tvProgressBar.visibility = View.VISIBLE
 
-            lifecycleScope.launch {
-                jobSeekerViewModel.mobileUpdateRequest(
-                    sessionManager.getBearerToken(),
-                    binding.etPhone.text.toString()
-                ).observe(viewLifecycleOwner) { jsonObject ->
-                    binding.tvProgressBar.visibility = View.GONE
-                    val jsonObjectData = checkResponse(jsonObject)
+    private fun mobileUpdateRequest() {
+        binding.tvProgressBar.visibility = View.VISIBLE
 
-                    if (jsonObjectData != null) {
-                        try {
-                            binding.etPhone.isEnabled = false
-                            binding.mobileVerificationBox.visibility = View.VISIBLE
-                            binding.btSavePhone.text = getString(R.string.change_mobile_number)
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.message.toString())
-                        }
-                    }
-
-                }
-            }
-
-        }
-
-        private fun mobileUpdate() {
-            binding.tvProgressBar.visibility = View.VISIBLE
-            lifecycleScope.launch {
+        lifecycleScope.launch {
+            jobSeekerViewModel.mobileUpdateRequest(
+                sessionManager.getBearerToken(),
+                binding.etPhone.text.toString(),
+                sessionManager.getUserType()
+            ).observe(viewLifecycleOwner) { jsonObject ->
                 binding.tvProgressBar.visibility = View.GONE
-                jobSeekerViewModel.mobileUpdate(
-                    sessionManager.getBearerToken(),
-                    binding.etPhone.text.toString(),
-                    binding.etMobileOTP.text.toString()
-                ).observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-                            binding.tvPhone.text = binding.etPhone.text.toString()
-                            sessionManager.setUserPhone(binding.etPhone.text.toString())
-                            openDefaultScreen()
-                            binding.etPhone.text = null
-                            binding.etMobileOTP.text = null
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.message.toString())
-                        }
-                    }
+                val jsonObjectData = checkResponse(jsonObject)
 
+                if (jsonObjectData != null) {
+                    try {
+                        binding.etPhone.isEnabled = false
+                        binding.mobileVerificationBox.visibility = View.VISIBLE
+                        binding.btSavePhone.text = getString(R.string.change_mobile_number)
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.message.toString())
+                    }
                 }
+
             }
         }
 
-        private fun emailUpdateRequest() {
+    }
 
-            Log.e("Email",  binding.etEmail.text.toString() )
-
-            binding.tvProgressBar.visibility = View.VISIBLE
-            lifecycleScope.launch {
-                jobSeekerViewModel.emailUpdateRequest(
-                    sessionManager.getBearerToken(),
-                    binding.etEmail.text.toString()
-                ).observe(viewLifecycleOwner) { jsonObject ->
-                    binding.tvProgressBar.visibility = View.GONE
-                    val jsonObjectData = checkResponse(jsonObject)
-
-                    if (jsonObjectData != null) {
-                        try {
-                            binding.etEmail.isEnabled = false
-                            binding.emailVerificationBox.visibility = View.VISIBLE
-                            binding.btSaveEmail.text = getString(R.string.change_email)
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.message.toString())
-                        }
+    private fun mobileUpdate() {
+        binding.tvProgressBar.visibility = View.VISIBLE
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.GONE
+            jobSeekerViewModel.mobileUpdate(
+                sessionManager.getBearerToken(),
+                binding.etPhone.text.toString(),
+                binding.etMobileOTP.text.toString(),
+                sessionManager.getUserType()
+            ).observe(viewLifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(jsonObject)
+                if (jsonObjectData != null) {
+                    try {
+                        binding.tvPhone.text = binding.etPhone.text.toString()
+                        sessionManager.setUserPhone(binding.etPhone.text.toString())
+                        openDefaultScreen()
+                        binding.etPhone.text = null
+                        binding.etMobileOTP.text = null
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.message.toString())
                     }
-
                 }
+
             }
-
         }
+    }
 
-        private fun emailUpdate() {
-            binding.tvProgressBar.visibility = View.VISIBLE
-            lifecycleScope.launch {
+    private fun emailUpdateRequest() {
+
+        Log.e("Email", binding.etEmail.text.toString())
+
+        binding.tvProgressBar.visibility = View.VISIBLE
+        lifecycleScope.launch {
+            jobSeekerViewModel.emailUpdateRequest(
+                sessionManager.getBearerToken(),
+                binding.etEmail.text.toString(),
+                sessionManager.getUserType()
+            ).observe(viewLifecycleOwner) { jsonObject ->
                 binding.tvProgressBar.visibility = View.GONE
-                jobSeekerViewModel.emailUpdate(
-                    sessionManager.getBearerToken(),
-                    binding.etEmail.text.toString(),
-                    binding.etEmailOTP.text.toString()
-                ).observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-                            binding.tvEmail.text = binding.etEmail.text.toString()
-                            sessionManager.setUserEmail(binding.etEmail.text.toString())
-                            openDefaultScreen()
-                            binding.etEmail.text = null
-                            binding.etEmailOTP.text = null
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.message.toString())
-                        }
+                val jsonObjectData = checkResponse(jsonObject)
+
+                if (jsonObjectData != null) {
+                    try {
+                        binding.etEmail.isEnabled = false
+                        binding.emailVerificationBox.visibility = View.VISIBLE
+                        binding.btSaveEmail.text = getString(R.string.change_email)
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.message.toString())
                     }
-
                 }
-            }
 
+            }
         }
-    */
+
+    }
+
+    private fun emailUpdate() {
+        binding.tvProgressBar.visibility = View.VISIBLE
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.GONE
+            jobSeekerViewModel.emailUpdate(
+                sessionManager.getBearerToken(),
+                binding.etEmail.text.toString(),
+                binding.etEmailOTP.text.toString(),
+                sessionManager.getUserType()
+            ).observe(viewLifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(jsonObject)
+                if (jsonObjectData != null) {
+                    try {
+                        binding.tvEmail.text = binding.etEmail.text.toString()
+                        sessionManager.setUserEmail(binding.etEmail.text.toString())
+                        openDefaultScreen()
+                        binding.etEmail.text = null
+                        binding.etEmailOTP.text = null
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.message.toString())
+                    }
+                }
+
+            }
+        }
+
+    }
+
 
     private fun openDefaultScreen() {
         binding.showEmailBox.visibility = View.VISIBLE

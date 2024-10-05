@@ -269,6 +269,9 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                         binding.tvProgressBar.visibility = View.GONE
                         try {
 
+                            sessionManager.setUserEmail(checkFieldSting(jsonObjectData["data"].asJsonObject["email"]))
+                            sessionManager.setUserPhone(checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"]))
+
                             binding.etCompanyAndStoreName.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["company_name"])
 

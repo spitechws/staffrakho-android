@@ -17,6 +17,35 @@ class JobSeekerViewModel : ViewModel() {
         return jobSeekerRepositoryImplement.getUserProfile(bearerToken)
     }
 
+    fun savedTheJob(
+        bearerToken: String,
+        jobID: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.savedTheJob(bearerToken, jobID)
+    }
+
+
+
+    fun unSavedJob(
+        bearerToken: String,
+        jobID: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.unSavedJob(bearerToken, jobID)
+    }
+
+
+    fun visitedJob(
+        bearerToken: String,
+        jobID: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.visitedJob(bearerToken, jobID)
+    }
+
+    fun getUserEmployerProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getUserEmployerProfile(bearerToken)
+    }
+
+
     fun getPopularCategory(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.getPopularCategory(bearerToken)
     }
@@ -175,8 +204,21 @@ class JobSeekerViewModel : ViewModel() {
         return jobSeekerRepositoryImplement.getCategoryList(bearerToken)
     }
 
-    fun recentJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepositoryImplement.recentJobs(bearerToken)
+
+    fun getRecentVisitedJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getRecentVisitedJobs(bearerToken)
+    }
+
+    fun getNewJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getNewJobs(bearerToken)
+    }
+
+    fun getFavouriteJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getFavouriteJobs(bearerToken)
+    }
+
+    fun getProfileMatchingJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.getProfileMatchingJobs(bearerToken)
     }
 
 
@@ -297,6 +339,41 @@ class JobSeekerViewModel : ViewModel() {
         companyId: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.getCompanyDetails(bearerToken, companyId)
+    }
+
+
+    fun emailUpdateRequest(
+        bearerToken: String,
+        email: String,
+        userType: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.emailUpdateRequest(bearerToken, email, userType)
+    }
+
+    fun emailUpdate(
+        bearerToken: String,
+        email: String,
+        otp: String,
+        userType: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.emailUpdate(bearerToken, email, otp, userType)
+    }
+
+    fun mobileUpdateRequest(
+        bearerToken: String,
+        mobile: String,
+        userType: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.mobileUpdateRequest(bearerToken, mobile, userType)
+    }
+
+    fun mobileUpdate(
+        bearerToken: String,
+        mobile: String,
+        otp: String,
+        userType: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.mobileUpdate(bearerToken, mobile, otp, userType)
     }
 
 
