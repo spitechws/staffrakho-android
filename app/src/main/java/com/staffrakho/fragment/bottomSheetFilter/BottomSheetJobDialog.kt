@@ -47,6 +47,7 @@ import com.staffrakho.databinding.BottomSheetJobBinding
 import com.staffrakho.networkModel.BaseResponse
 import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
 import com.staffrakho.utility.SessionManager
+import com.staffrakho.utility.ValidationData
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -295,6 +296,15 @@ class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
             return false
         }else if (selectedSalaryRange  == null) {
             alertErrorDialog(getString(R.string.select_the_salary))
+            return false;
+        }else if (binding.etPhone.text.toString().isNotEmpty() && !ValidationData.isPhoneNumber(binding.etPhone.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_phone))
+            return false
+        }else if (binding.etWhatsAppNumber.text.toString().isNotEmpty() && !ValidationData.isPhoneNumber(binding.etWhatsAppNumber.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_whatsup_phone))
+            return false
+        }else if (binding.etEmail.text.toString().isNotEmpty() && !ValidationData.isEmail(binding.etEmail.text.toString())) {
+            alertErrorDialog(getString(R.string.fill_valid_email))
             return false
         }else {
             return true

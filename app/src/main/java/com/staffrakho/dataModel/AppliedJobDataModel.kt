@@ -39,6 +39,7 @@ data class JobList(
     val whatsapp: String,
     val direct_apply: Int,
     val call_apply: Int,
+    var is_favorite: Int,
     val message_apply: Int,
     val whatsapp_apply: Int,
     val last_date: String,

@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.PopupMenu
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -126,9 +127,10 @@ class SearchJobFragment : BaseFragment() {
 
 
 
-        jobAdapter = JobsListAdapter(jobList, requireContext(), AppConstant.HOME_SCREEN)
+        jobAdapter = JobsListAdapter(jobList, requireContext())
         binding.searchJobJobRecycleView.adapter = jobAdapter
         jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
+
             override fun viewJobs(item: JobList) {
                 sessionManager.setSourceFragment(AppConstant.SEARCH_JOB_SCREEN)
                 val bundle = Bundle()
@@ -160,7 +162,26 @@ class SearchJobFragment : BaseFragment() {
                 findNavController().navigate(R.id.openJobDetailsScreen, bundle)
             }
 
+            override fun savedJob(item: JobList) {
+                if (!isNetworkAvailable()) {
+                    alertErrorDialog(getString(R.string.no_internet))
+                } else {
+                    savedTheJob(item)
+                }
+
+            }
+
+            override fun unSavedJob(item: JobList) {
+                if (!isNetworkAvailable()) {
+                    alertErrorDialog(getString(R.string.no_internet))
+                } else {
+                    unSavedTheJob(item)
+                }
+
+            }
+
         })
+
         val layoutManager = LinearLayoutManager(requireContext())
         binding.searchJobJobRecycleView.layoutManager = layoutManager
         binding.searchJobJobRecycleView.setOnScrollChangeListener { _, _, _, _, _ ->
@@ -176,7 +197,7 @@ class SearchJobFragment : BaseFragment() {
                         if (totPage > currentPage) {
                             isLoading = true
                             currentPage++
-                            findMoreJobs()
+                            findMoreJobs(false)
                         }
                     }
                 }
@@ -188,10 +209,79 @@ class SearchJobFragment : BaseFragment() {
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
-            findMoreJobs()
+            findMoreJobs(true)
         }
 
     }
+
+    private fun savedTheJob(item: JobList) {
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
+
+            jobSeekerViewModel.savedTheJob(sessionManager.getBearerToken(), item.id)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+
+                            Toast.makeText(
+                                requireContext(),
+                                jsonObjectData["message"].asJsonArray[0].asString,
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            currentPage = 1
+                            jobList.clear()
+
+                            findMoreJobs(true)
+
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+
+        }
+
+
+    }
+
+    private fun unSavedTheJob(item: JobList) {
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
+
+            jobSeekerViewModel.unSavedJob(sessionManager.getBearerToken(), item.id)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+
+                            Toast.makeText(
+                                requireContext(),
+                                jsonObjectData["message"].asJsonArray[0].asString,
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            currentPage = 1
+                            jobList.clear()
+
+                            findMoreJobs(true)
+
+
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+
+        }
+
+    }
+
 
     // This Function is used for open Popup Menu
     private fun openMenu() {
@@ -203,25 +293,33 @@ class SearchJobFragment : BaseFragment() {
                 R.id.btDateAcc -> {
                     sortOrder = "asc"
                     sortField = "created_at"
-                    findMoreJobs()
+                    currentPage = 1
+                    jobList.clear()
+                    findMoreJobs(true)
                 }
 
                 R.id.btDateDesc -> {
                     sortOrder = "desc"
                     sortField = "created_at"
-                    findMoreJobs()
+                    currentPage = 1
+                    jobList.clear()
+                    findMoreJobs(true)
                 }
 
                 R.id.btSalaryAcc -> {
                     sortOrder = "asc"
                     sortField = "salary"
-                    findMoreJobs()
+                    currentPage = 1
+                    jobList.clear()
+                    findMoreJobs(true)
                 }
 
                 R.id.btSalaryDesc -> {
                     sortOrder = "desc"
                     sortField = "salary"
-                    findMoreJobs()
+                    currentPage = 1
+                    jobList.clear()
+                    findMoreJobs(true)
                 }
 
             }
@@ -235,7 +333,7 @@ class SearchJobFragment : BaseFragment() {
 
 
     // This Function is used for get Searchable Jobs
-    private fun findMoreJobs() {
+    private fun findMoreJobs(update : Boolean) {
         lifecycleScope.launch {
 
             binding.tvProgressBar.visibility = View.VISIBLE
@@ -267,7 +365,13 @@ class SearchJobFragment : BaseFragment() {
 
                         }
 
-                        jobAdapter.addItems(list.data)
+
+                        if (update){
+                            jobAdapter.updateAllList(list.data)
+                        }else{
+                            jobAdapter.addItems(list.data)
+                        }
+
 
 
                         if (list.pagination != null) {

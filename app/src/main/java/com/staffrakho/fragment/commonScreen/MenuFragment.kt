@@ -76,7 +76,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btAccountSetting ->{
-
+                findNavController().navigate(R.id.openAccountSettingFragment)
             }
 
             R.id.btMyProfile -> {

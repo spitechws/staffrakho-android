@@ -35,8 +35,7 @@ class PostJobAdapter(
         @SuppressLint("SetTextI18n")
         fun bind(dataItem: MyJobs, requireContext: Activity) {
             binding.jobTitle.text = dataItem.title
-         /*   binding.jobType.text = dataItem.type_label
-        */    binding.jobPosted.text = dataItem.created_at
+            binding.jobPosted.text = dataItem.created_at
             binding.tvTotApplicants.text = dataItem.applicant_count +" "+ requireContext.getString(R.string.Applicants)
 
 
@@ -88,10 +87,10 @@ class PostJobAdapter(
                     listener?.viewItem(dataItem)
                 }
 
-                R.id.btViewApplicants -> {
+              /*  R.id.btViewApplicants -> {
                     listener?.viewApplicantsItem(dataItem)
                 }
-
+*/
                 R.id.btEdit -> {
                     listener?.editItem(dataItem)
                 }

@@ -84,6 +84,11 @@
             android:id="@+id/openPostJobViewScreen"
             app:destination="@id/postJobViewScreen" />
 
+        <action
+            android:id="@+id/openUserProfileViewScreen"
+            app:destination="@id/userProfileViewScreen" />
+
+
     </fragment>
 
     <fragment
@@ -203,6 +208,10 @@
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
 
+        <action
+            android:id="@+id/openAccountSettingFragment"
+            app:destination="@id/accountSettingFragment" />
+
 
     </fragment>
 
@@ -231,6 +240,17 @@
         android:name="com.staffrakho.fragment.commonScreen.CMSFragment"
         android:label="CMS Screen"
         tools:layout="@layout/fragment_cms">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/accountSettingFragment"
+        android:name="com.staffrakho.fragment.commonScreen.AccountSettingFragment"
+        android:label="Account Setting Fragment"
+        tools:layout="@layout/fragment_account_setting">
         <action
             android:id="@+id/openMenuScreen"
             app:destination="@id/menuScreen" />
@@ -270,6 +290,10 @@
         <action
             android:id="@+id/openShortListedProfileFragment"
             app:destination="@id/shortListedProfileFragment" />
+
+        <action
+            android:id="@+id/openPostJobsScreen"
+            app:destination="@id/postJobScreen" />
 
     </fragment>
 

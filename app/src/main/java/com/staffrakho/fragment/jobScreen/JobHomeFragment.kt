@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -31,7 +32,7 @@ import com.staffrakho.utility.SessionManager
 import kotlinx.coroutines.launch
 
 
-class JobHomeFragment : BaseFragment() {
+class JobHomeFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentJobHomeBinding
     private lateinit var sessionManager: SessionManager
@@ -60,20 +61,12 @@ class JobHomeFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        binding.btJobs.setOnClickListener {
-            val bundle = Bundle()
-            bundle.putString(AppConstant.CATEGORY_ID, "")
-            bundle.putString(AppConstant.CITY_ID, "")
-            bundle.putString(AppConstant.STATE_ID, "")
-            bundle.putString(AppConstant.JOB_TYPE, "")
-            bundle.putString(AppConstant.SUB_CATEGORY_ID, "")
-            findNavController().navigate(R.id.openSearchJobScreen, bundle)
-        }
 
-        binding.profileBox.setOnClickListener {
-            sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
-            findNavController().navigate(R.id.openProfileScreen)
-        }
+        binding.btJobs.setOnClickListener(this)
+        binding.profileBox.setOnClickListener(this)
+        binding.btRecentlyJobs.setOnClickListener(this)
+        binding.btFavouriteJobs.setOnClickListener(this)
+        binding.btNewJobs.setOnClickListener(this)
 
 
         if (!isNetworkAvailable()) {
@@ -81,10 +74,43 @@ class JobHomeFragment : BaseFragment() {
         } else {
             getPopularCategory()
             getUserProfile()
-            getRecentJobs()
+            getProfileMatchingJobs()
             dashboardCounter()
         }
 
+    }
+
+    override fun onClick(v: View?) {
+        when (v!!.id) {
+
+            R.id.btJobs -> {
+                val bundle = Bundle()
+                bundle.putString(AppConstant.CATEGORY_ID, "")
+                bundle.putString(AppConstant.CITY_ID, "")
+                bundle.putString(AppConstant.STATE_ID, "")
+                bundle.putString(AppConstant.JOB_TYPE, "")
+                bundle.putString(AppConstant.SUB_CATEGORY_ID, "")
+                findNavController().navigate(R.id.openSearchJobScreen, bundle)
+            }
+
+            R.id.profileBox -> {
+                sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
+                findNavController().navigate(R.id.openProfileScreen)
+            }
+
+            R.id.btRecentlyJobs -> {
+                findNavController().navigate(R.id.openRecentJobsFragment)
+            }
+
+            R.id.btFavouriteJobs -> {
+                findNavController().navigate(R.id.openFavouriteFragment)
+            }
+
+            R.id.btNewJobs -> {
+                findNavController().navigate(R.id.openNewJobsFragment)
+            }
+
+        }
     }
 
     // This Function is used for get popular category from database
@@ -106,7 +132,7 @@ class JobHomeFragment : BaseFragment() {
                                 CategoryAdapter(category.data, requireActivity())
                             binding.popularCategoriesRecycleView.layoutManager = GridLayoutManager(
                                 requireContext(),
-                                3,
+                                2,
                                 GridLayoutManager.VERTICAL,
                                 false
                             )
@@ -138,6 +164,10 @@ class JobHomeFragment : BaseFragment() {
                     if (jsonObjectData != null) {
                         binding.tvProgressBar.visibility = View.GONE
                         try {
+
+                            sessionManager.setUserEmail(checkFieldSting(jsonObjectData["data"].asJsonObject["email"]))
+                            sessionManager.setUserPhone(checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"]))
+
                             binding.tvUserName.text =
                                 jsonObjectData["data"].asJsonObject["name"].asString + " \uD83D\uDC4B"
 
@@ -157,11 +187,11 @@ class JobHomeFragment : BaseFragment() {
     }
 
     // This Function is used for get Recent jobs from database
-    private fun getRecentJobs() {
+    private fun getProfileMatchingJobs() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            jobSeekerViewModel.recentJobs(
+            jobSeekerViewModel.getProfileMatchingJobs(
                 sessionManager.getBearerToken(),
             ).observe(viewLifecycleOwner) { jsonObject ->
 
@@ -172,17 +202,35 @@ class JobHomeFragment : BaseFragment() {
                     try {
                         val jobList =
                             Gson().fromJson(jsonObjectData, AppliedJobDataModel::class.java)
-                        binding.recentJobRecycleView.layoutManager =
+                        binding.matchingJobsbRecycleView.layoutManager =
                             LinearLayoutManager(requireContext())
                         val jobAdapter =
-                            JobsListAdapter(jobList.data, requireContext(), AppConstant.HOME_SCREEN)
-                        binding.recentJobRecycleView.adapter = jobAdapter
+                            JobsListAdapter(jobList.data, requireContext())
+                        binding.matchingJobsbRecycleView.adapter = jobAdapter
                         jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
                             override fun viewJobs(item: JobList) {
                                 sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
                                 val bundle = Bundle()
                                 bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
                                 findNavController().navigate(R.id.openJobDetailsScreen, bundle)
+                            }
+
+                            override fun savedJob(item: JobList) {
+                                if (!isNetworkAvailable()) {
+                                    alertErrorDialog(getString(R.string.no_internet))
+                                } else {
+                                    savedTheJob(item)
+                                }
+
+                            }
+
+                            override fun unSavedJob(item: JobList) {
+                                if (!isNetworkAvailable()) {
+                                    alertErrorDialog(getString(R.string.no_internet))
+                                } else {
+                                    unSavedTheJob(item)
+                                }
+
                             }
 
                         })
@@ -195,6 +243,67 @@ class JobHomeFragment : BaseFragment() {
             }
 
         }
+    }
+
+    private fun savedTheJob(item: JobList) {
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
+
+            jobSeekerViewModel.savedTheJob(sessionManager.getBearerToken(), item.id)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+
+                            Toast.makeText(
+                                requireContext(),
+                                jsonObjectData["message"].asJsonArray[0].asString,
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            getProfileMatchingJobs()
+
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+
+        }
+
+
+    }
+
+    private fun unSavedTheJob(item: JobList) {
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
+
+            jobSeekerViewModel.unSavedJob(sessionManager.getBearerToken(), item.id)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+
+                            Toast.makeText(
+                                requireContext(),
+                                jsonObjectData["message"].asJsonArray[0].asString,
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            getProfileMatchingJobs()
+
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                        }
+                    }
+                }
+
+        }
+
     }
 
     // This Function is used for get dashboard counter from database
@@ -230,6 +339,7 @@ class JobHomeFragment : BaseFragment() {
 
         }
     }
+
 
 }
 
