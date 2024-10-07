@@ -1,11 +1,9 @@
 package com.staffrakho.fragment.commonScreen
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -15,9 +13,7 @@ import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.activity.EmployerActivity
 import com.staffrakho.activity.JobActivity
-import com.staffrakho.adapter.JobsListAdapter
 import com.staffrakho.adapter.MessageInboxAdapter
-import com.staffrakho.dataModel.AppliedJobDataModel
 import com.staffrakho.dataModel.MessageInboxDataModel
 import com.staffrakho.dataModel.MessageInboxList
 import com.staffrakho.databinding.FragmentMessageInboxBinding
@@ -68,9 +64,11 @@ class MessageInboxFragment : BaseFragment() {
             findNavController().navigate(R.id.openHomeScreen)
         }
 
-        getChannelList()
 
     }
+
+
+
 
     private fun getChannelList() {
 
@@ -97,18 +95,11 @@ class MessageInboxFragment : BaseFragment() {
 
                             adapter.setOnRequestAction(object : MessageInboxAdapter.OnRequestAction{
                                 override fun clearChat(item: MessageInboxList) {
-                                    Toast.makeText(requireContext(), "Clear", Toast.LENGTH_SHORT).show()
-                                }
-                                override fun blockChat(item: MessageInboxList) {
-                                    Toast.makeText(requireContext(), "Block", Toast.LENGTH_SHORT).show()
-                                }
-
-                                override fun unBlockChat(item: MessageInboxList) {
-                                    Toast.makeText(requireContext(), "UnBlock", Toast.LENGTH_SHORT).show()
+                                    clearAllChat(item)
                                 }
 
                                 override fun deleteChat(item: MessageInboxList) {
-                                    Toast.makeText(requireContext(), "Delete", Toast.LENGTH_SHORT).show()
+                                    deleteChannel(item)
                                 }
 
                             } )
@@ -126,6 +117,7 @@ class MessageInboxFragment : BaseFragment() {
 
     override fun onResume() {
         super.onResume()
+        getChannelList()
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
             val activity = requireActivity() as JobActivity
             activity.openMessageScreen()
@@ -133,6 +125,48 @@ class MessageInboxFragment : BaseFragment() {
             val activity = requireActivity() as EmployerActivity
             activity.openMessageScreen()
         }
+    }
+
+    private fun deleteChannel(item: MessageInboxList) {
+        binding.tvProgressBar.visibility = View.VISIBLE
+
+        lifecycleScope.launch {
+
+            jobSeekerViewModel.deleteChannel(sessionManager.getBearerToken(), item.id.toInt())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            getChannelList()
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.message)
+                        }
+                    }
+                }
+        }
+
+    }
+
+    private fun clearAllChat(item: MessageInboxList) {
+        binding.tvProgressBar.visibility = View.VISIBLE
+
+        lifecycleScope.launch {
+
+            jobSeekerViewModel.clearAllChat(sessionManager.getBearerToken(), item.id.toInt(), sessionManager.getUserId().toInt())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.message)
+                        }
+                    }
+                }
+        }
+
     }
 
 

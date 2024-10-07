@@ -130,8 +130,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         binding.btBack.setOnClickListener(this)
-        binding.btPersonal.setOnClickListener(this)
-        binding.btProfessional.setOnClickListener(this)
         binding.btDownload.setOnClickListener(this)
         binding.btEdit.setOnClickListener(this)
         binding.btProfileUpload.setOnClickListener(this)
@@ -139,14 +137,9 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         binding.btAddExpriecne.setOnClickListener(this)
         binding.btAddFamilyBackground.setOnClickListener(this)
 
-        showPersonal()
-        val showScreen = try {
-            requireArguments().getInt(AppConstant.SCREEN)
-        } catch (e: Exception) {
-            1
-        }
 
-        getUserProfile(showScreen)
+
+        getUserProfile()
     }
 
     override fun onClick(v: View?) {
@@ -162,13 +155,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                 }
             }
 
-            R.id.btPersonal -> {
-                showPersonal()
-            }
-
-            R.id.btProfessional -> {
-                showProfessional()
-            }
 
             R.id.btDownload -> {
                 if (binding.btDownload.text != getString(R.string.upload)) {
@@ -179,6 +165,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     // openPdf(resumeUrl)
                 }
             }
+
 
             R.id.btEdit -> {
                 val bottomSheetFragment = BottomSheetProfileEditDialog(
@@ -196,6 +183,11 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     binding.etZip.text.toString(),
                     binding.etPhone.text.toString(),
                     binding.etRole.text.toString(),
+                    binding.etSubDistrict.text.toString(),
+                    binding.etVillage.text.toString(),
+                    binding.etAge.text.toString(),
+                    binding.etDisabilityDetails.text.toString(),
+                    binding.etMaritalStatus.text.toString(),
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
@@ -233,7 +225,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
     // This Function is used for get user profile from database
     @SuppressLint("SetTextI18n")
-    private fun getUserProfile(showPage: Int) { // 1 - personal //2 - Professional
+    private fun getUserProfile() { // 1 - personal //2 - Professional
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -243,15 +235,20 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     if (jsonObjectData != null) {
                         binding.tvProgressBar.visibility = View.GONE
                         try {
+                            sessionManager.setUserEmail(checkFieldSting(jsonObjectData["data"].asJsonObject["email"]))
+                            sessionManager.setUserPhone(checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"]))
+
                             binding.etName.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["name"])
                             binding.etEmail.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["email"])
+
+
                             binding.etPhone.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"])
                             binding.etGender.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["gender_label"])
-                           binding.etRole.text =
+                            binding.etRole.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["role"])
 
                             binding.tvDate.text =
@@ -277,6 +274,21 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["city_name"])
                             binding.etZip.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["zip"])
+
+                            binding.etSubDistrict.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["sub_district"])
+
+                            binding.etVillage.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["village"])
+
+                            binding.etAge.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["age_range_label"])
+
+                            binding.etDisabilityDetails.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["disability_details"])
+
+                            binding.etMaritalStatus.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["marrital_status_label"])
 
                             resumeUrl =
                                 AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["resume"])
@@ -346,11 +358,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
                             })
 
-                            if (showPage == 1) {
-                                showPersonal()
-                            } else {
-                                showProfessional()
-                            }
 
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
@@ -376,7 +383,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             "Family Background Deleted Successfully",
                             Toast.LENGTH_SHORT
                         ).show()
-                        getUserProfile(2)
+                        getUserProfile()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -402,7 +409,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             "Work Experience Deleted Successfully",
                             Toast.LENGTH_SHORT
                         ).show()
-                        getUserProfile(2)
+                        getUserProfile()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -547,7 +554,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             checkFieldSting(jsonObjectData["message"]),
                             Toast.LENGTH_SHORT
                         ).show()
-                        getUserProfile(2)
+                        getUserProfile()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -556,23 +563,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
             }
         }
 
-    }
-
-
-    // This Function is used for show personal profile
-    private fun showPersonal() {
-        binding.btPersonal.setTextColor(resources.getColor(R.color.blueTextColor))
-        binding.btProfessional.setTextColor(resources.getColor(R.color.lightTextColor))
-        binding.tvPersonalDetail.visibility = View.VISIBLE
-        binding.tvProfessionalDeatils.visibility = View.GONE
-    }
-
-    // This Function is used for show professional profile
-    private fun showProfessional() {
-        binding.btPersonal.setTextColor(resources.getColor(R.color.lightTextColor))
-        binding.btProfessional.setTextColor(resources.getColor(R.color.blueTextColor))
-        binding.tvProfessionalDeatils.visibility = View.VISIBLE
-        binding.tvPersonalDetail.visibility = View.GONE
     }
 
 

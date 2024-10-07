@@ -270,6 +270,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                     try {
                         Log.e("Sign Up Response", jsonObjectData.toString())
                         val data = jsonObjectData["data"].asJsonObject
+                        sessionManager.setUserID(data["id"].asString)
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())
@@ -309,6 +310,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                     try {
                         Log.e("Sign Up Response", jsonObjectData.toString())
                         val data = jsonObjectData["data"].asJsonObject
+                        sessionManager.setUserID(data["id"].asString)
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())
@@ -500,6 +502,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 if (jsonObjectData != null) {
                     try {
                         val data = jsonObjectData["data"].asJsonObject
+                        sessionManager.setUserID(data["id"].asString)
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())

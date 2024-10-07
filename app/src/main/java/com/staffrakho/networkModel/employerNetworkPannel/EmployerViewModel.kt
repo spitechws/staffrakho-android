@@ -61,8 +61,8 @@ class EmployerViewModel : ViewModel() {
         return employerRepositoryImplement.getRecentProfiles(bearerToken)
     }
 
-    fun getApplicantsList(bearerToken: String, id: Int): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return employerRepositoryImplement.getApplicantsList(bearerToken, id)
+    fun getApplicantsList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepositoryImplement.getApplicantsList(bearerToken)
     }
 
     fun getVisitedProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {

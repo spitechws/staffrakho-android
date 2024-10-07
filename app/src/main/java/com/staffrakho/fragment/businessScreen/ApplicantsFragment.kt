@@ -72,9 +72,7 @@ class ApplicantsFragment : BaseFragment() {
 
         lifecycleScope.launch {
             employerViewModel.getApplicantsList(
-                sessionManager.getBearerToken(),
-                sessionManager.getJobId()
-            ).observe(viewLifecycleOwner) { jsonObject ->
+                sessionManager.getBearerToken(),).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
 

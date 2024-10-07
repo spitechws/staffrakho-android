@@ -26,6 +26,15 @@ class SessionManager(var context: Context) {
         return "Bearer " + sharedPreferences.getString("token","").toString()
     }
 
+    fun setUserID(userId: String) {
+        editor.putString("userId", userId)
+        editor.apply()
+    }
+
+    fun getUserId(): String {
+        return  sharedPreferences.getString("userId","").toString()
+    }
+
     fun setSourceFragment(sourceFragment: String) {
         editor.putString(AppConstant.SOURCE_FRAGMENT, sourceFragment)
         editor.apply()
@@ -43,6 +52,25 @@ class SessionManager(var context: Context) {
     fun getJobId(): Int {
         return sharedPreferences.getInt(AppConstant.JOB_ID,0)
     }
+
+    fun setUserEmail(email: String?) {
+        editor.putString("email", email)
+        editor.apply()
+    }
+
+    fun getUserEmail(): String {
+        return sharedPreferences.getString("email", "").toString()
+    }
+
+    fun setUserPhone(phone: String?) {
+        editor.putString("phone", phone)
+        editor.apply()
+    }
+
+    fun getUserPhone(): String {
+        return sharedPreferences.getString("phone", "").toString()
+    }
+
 
 
     private var languageSharedPreferences: SharedPreferences =context.getSharedPreferences("staffAppLanguageStorage", Context.MODE_PRIVATE)

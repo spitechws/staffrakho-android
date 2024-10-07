@@ -82,43 +82,29 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <LinearLayout
+                android:id="@+id/btEdit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="center"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
                 <TextView
-                    android:id="@+id/btPersonal"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:fontFamily="@font/normal_text"
+                    android:fontFamily="@font/subhead_text"
                     android:gravity="center"
                     android:text="@string/personal"
                     android:textColor="@color/screenBackground"
                     android:textSize="@dimen/_12sdp" />
 
-                <View
-                    android:layout_width="@dimen/_1sdp"
-                    android:layout_height="match_parent"
-                    android:background="@color/black" />
 
-                <TextView
-                    android:id="@+id/btProfessional"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/normal_text"
-                    android:gravity="center"
-                    android:text="@string/professional"
-                    android:textColor="@color/screenBackground"
-                    android:textSize="@dimen/_12sdp" />
 
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/tvPersonalDetail"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginTop="@dimen/_20sdp"
@@ -646,14 +632,35 @@
 
             </LinearLayout>
 
+
             <LinearLayout
-                android:id="@+id/tvProfessionalDeatils"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="@font/subhead_text"
+                    android:gravity="center"
+                    android:text="@string/professional"
+                    android:textColor="@color/screenBackground"
+                    android:textSize="@dimen/_12sdp" />
+
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:layout_marginBottom="@dimen/_20sdp"
                 android:orientation="vertical"
                 android:visibility="visible">
+
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -803,7 +810,7 @@
                     android:paddingHorizontal="@dimen/_20sdp"
                     android:paddingVertical="@dimen/_5sdp"
                     android:textAlignment="center"
-                    android:text="Message"
+                    android:text="@string/message"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_11sdp"
                     app:layout_constraintRight_toRightOf="parent"

@@ -6,9 +6,9 @@
         android:id="@+id/btView"
         android:title="View" />
 
-    <item
+<!--    <item
         android:id="@+id/btViewApplicants"
-        android:title="Applicants" />
+        android:title="Applicants" />-->
 
     <item
         android:id="@+id/btEdit"

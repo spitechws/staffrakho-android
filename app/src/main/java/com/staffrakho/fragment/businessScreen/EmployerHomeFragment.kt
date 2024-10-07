@@ -172,6 +172,9 @@ class EmployerHomeFragment : BaseFragment() {
                         binding.tvProgressBar.visibility = View.GONE
                         try {
 
+                            sessionManager.setUserEmail(checkFieldSting(jsonObjectData["data"].asJsonObject["email"]))
+                            sessionManager.setUserPhone(checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"]))
+
                             binding.tvCompanyName.text =
                                 jsonObjectData["data"].asJsonObject["company_name"].asString + " \uD83D\uDC4B"
 

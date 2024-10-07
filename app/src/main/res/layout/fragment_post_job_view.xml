@@ -694,29 +694,28 @@
                 android:textColor="@color/blackTextColor"
                 android:textSize="@dimen/_12sdp" />
 
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_10sdp"
-                android:orientation="horizontal"
-                android:weightSum="3">
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                <ImageView
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
                     android:fontFamily="@font/subhead_text"
-                    android:text="@string/phone1"
-                    android:textSize="@dimen/_10sdp" />
+                    android:src="@drawable/call_icon"
+                    app:tint="@color/screenBackground" />
 
                 <TextView
                     android:id="@+id/tvPhone"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:paddingHorizontal="@dimen/_5sdp"
                     android:singleLine="true"
-                    android:text=""
+                    android:textColor="@color/blackTextColor"
                     android:textSize="@dimen/_10sdp" />
 
             </LinearLayout>
@@ -725,25 +724,24 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_10sdp"
-                android:orientation="horizontal"
-                android:weightSum="3">
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                <ImageView
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
                     android:fontFamily="@font/subhead_text"
-                    android:text="@string/email1"
-                    android:textSize="@dimen/_10sdp" />
+                    android:src="@drawable/email_icon"
+                    app:tint="@color/screenBackground" />
 
                 <TextView
                     android:id="@+id/tvEmail"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:paddingHorizontal="@dimen/_5sdp"
                     android:singleLine="true"
                     android:text=""
+                    android:textColor="@color/blackTextColor"
                     android:textSize="@dimen/_10sdp" />
 
             </LinearLayout>
@@ -752,25 +750,24 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_10sdp"
-                android:orientation="horizontal"
-                android:weightSum="3">
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                <ImageView
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
                     android:fontFamily="@font/subhead_text"
-                    android:text="@string/whatsapp_number"
-                    android:textSize="@dimen/_10sdp" />
+                    android:src="@drawable/whatsapp_icon"
+                    app:tint="@color/screenBackground" />
 
                 <TextView
                     android:id="@+id/tvWhatsup"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:paddingHorizontal="@dimen/_5sdp"
                     android:singleLine="true"
                     android:text=""
+                    android:textColor="@color/blackTextColor"
                     android:textSize="@dimen/_10sdp" />
 
             </LinearLayout>

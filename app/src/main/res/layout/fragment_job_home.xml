@@ -77,12 +77,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
                 android:fontFamily="@font/subhead_text"
+                android:gravity="center"
                 android:text="@string/find_perfect_job"
                 android:textAllCaps="true"
                 android:textColor="@color/screenBackground"
                 android:textSize="@dimen/_15sdp"
-                android:layout_marginBottom="@dimen/_5sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
@@ -118,7 +119,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                 app:spanCount="3"
+                app:spanCount="2"
                 tools:itemCount="5"
                 tools:listitem="@layout/item_categories" />
 
@@ -129,7 +130,7 @@
                 android:layout_marginTop="@dimen/_25sdp"
                 android:fontFamily="@font/subhead_text"
                 android:gravity="center"
-                android:text="@string/recent_jobs"
+                android:text="@string/your_profile_matching_jobs"
                 android:textColor="@color/blackTextColor"
                 android:textSize="@dimen/_15sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -139,13 +140,53 @@
 
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recentJobRecycleView"
+                android:id="@+id/matchingJobsbRecycleView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                 tools:itemCount="1"
+                tools:itemCount="1"
                 tools:listitem="@layout/item_applied_job" />
+
+
+            <TextView
+                android:id="@+id/btRecentlyJobs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:background="@drawable/btdark_green_bg"
+                android:fontFamily="@font/subhead_text"
+                android:gravity="center"
+                android:padding="@dimen/_3sdp"
+                android:text="@string/recently_visited_jobs"
+                android:textColor="@color/whiteTextColor"
+                android:textSize="@dimen/_12sdp" />
+
+            <TextView
+                android:id="@+id/btFavouriteJobs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:background="@drawable/btdark_red_bg"
+                android:fontFamily="@font/subhead_text"
+                android:gravity="center"
+                android:padding="@dimen/_3sdp"
+                android:text="@string/favourite_liked_jobs"
+                android:textColor="@color/whiteTextColor"
+                android:textSize="@dimen/_12sdp" />
+
+            <TextView
+                android:id="@+id/btNewJobs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:background="@drawable/btdark_orange_bg"
+                android:fontFamily="@font/subhead_text"
+                android:gravity="center"
+                android:padding="@dimen/_3sdp"
+                android:text="@string/new_jobs"
+                android:textColor="@color/whiteTextColor"
+                android:textSize="@dimen/_12sdp" />
 
         </LinearLayout>
 

@@ -52,6 +52,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         binding.btAboutUS.setOnClickListener(this)
+        binding.btAccountSetting.setOnClickListener(this)
         binding.btPrivacyAndPolicy.setOnClickListener(this)
         binding.btTermAndCondition.setOnClickListener(this)
         binding.btMyProfile.setOnClickListener(this)
@@ -72,6 +73,10 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
             R.id.btBack -> {
                 findNavController().navigate(R.id.openHomeScreen)
+            }
+
+            R.id.btAccountSetting ->{
+                findNavController().navigate(R.id.openAccountSettingFragment)
             }
 
             R.id.btMyProfile -> {

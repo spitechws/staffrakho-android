@@ -86,6 +86,23 @@ class ApiInterface {
         return apiRequest.employerRegister(name, email, mobile, password, cname)
     }
 
+    fun savedTheJob(
+        bearerToken: String,
+        jobID: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.savedTheJob(bearerToken, jobID)
+    }
+
+    fun unSavedJob(
+        bearerToken: String,
+        id: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.unSavedJob(
+            bearerToken,
+            id,
+        )
+    }
+
     fun socialLogIn(
         name: String,
         email: String,
@@ -115,6 +132,17 @@ class ApiInterface {
         bearerToken: String,
     ): Call<JsonObject?> {
         return apiRequest.getUserProfile(bearerToken)
+    }
+
+
+    fun visitedJob(
+        bearerToken: String,
+        jobID: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.visitedJob(
+            bearerToken,
+            jobID,
+        )
     }
 
     fun getUserEmployerProfile(
@@ -156,6 +184,11 @@ class ApiInterface {
         profileType: String?,
         bio: String,
         role: String,
+        subDistrict: String,
+        disabilityDetails: String,
+        ageRange: String?,
+        village: String,
+        marritalstatus: String?,
     ): Call<JsonObject?> {
         return apiRequest.editProfile(
             bearerToken,
@@ -171,8 +204,38 @@ class ApiInterface {
             disability,
             profileType,
             bio,
-            role
+            role,
+            subDistrict,
+            disabilityDetails,
+            ageRange,
+            village,
+            marritalstatus
         )
+    }
+
+    fun emailUpdateRequest(
+        bearerToken: String, email: String, userType: String,
+
+        ): Call<JsonObject?> {
+        return apiRequest.emailUpdateRequest(bearerToken, email, userType)
+    }
+
+    fun emailUpdate(
+        bearerToken: String, email: String, otp: String, userType: String,
+    ): Call<JsonObject?> {
+        return apiRequest.emailUpdate(bearerToken, email, otp, userType)
+    }
+
+    fun mobileUpdateRequest(
+        bearerToken: String, mobile: String, userType: String,
+    ): Call<JsonObject?> {
+        return apiRequest.mobileUpdateRequest(bearerToken, mobile, userType)
+    }
+
+    fun mobileUpdate(
+        bearerToken: String, mobile: String, otp: String, userType: String,
+    ): Call<JsonObject?> {
+        return apiRequest.mobileUpdate(bearerToken, mobile, otp, userType)
     }
 
     fun editEmployerProfile(
@@ -194,7 +257,6 @@ class ApiInterface {
         companyLook: String?,
         openingDays: List<String>,
     ): Call<JsonObject?> {
-        val openingDaysStr = openingDays.joinToString(",")
 
         return apiRequest.editEmployerProfile(
             bearerToken,
@@ -213,7 +275,7 @@ class ApiInterface {
             girlsToTime,
             contactNo,
             companyLook,
-            openingDaysStr
+            openingDays
         )
     }
 
@@ -415,11 +477,9 @@ class ApiInterface {
 
     fun getApplicants(
         bearerToken: String,
-        id: Int,
     ): Call<JsonObject?> {
         return apiRequest.getApplicants(
             bearerToken,
-            id,
         )
     }
 
@@ -576,15 +636,42 @@ class ApiInterface {
         message: RequestBody?,
         attachment: MultipartBody.Part?,
     ): Call<JsonObject?> {
-        return apiRequest.sendMessage(bearerToken, id,message,attachment)
+        return apiRequest.sendMessage(bearerToken, id, message, attachment)
+    }
+
+    fun deleteChannel(
+        bearerToken: String,
+        id: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.deleteChannel(bearerToken, id)
+    }
+
+    fun deleteParticularMessage(
+        bearerToken: String,
+        id: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.deleteParticularMessage(bearerToken, id)
+    }
+
+    fun clearAllChat(
+        bearerToken: String,
+        id: Int,
+        toId: Int,
+    ): Call<JsonObject?> {
+        return apiRequest.clearAllChat(bearerToken, id, toId)
     }
 
     fun getCategoryList(bearerToken: String): Call<JsonObject?> {
         return apiRequest.getCategoryList(bearerToken)
     }
 
-    fun getAppliedJob(bearerToken: String): Call<JsonObject?> {
-        return apiRequest.getAppliedJob(bearerToken)
+
+    fun getAppliedJob(
+        bearerToken: String,
+        sortOrder: String,
+        sortField: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getAppliedJob(bearerToken, sortOrder, sortField)
     }
 
     fun getChannelList(bearerToken: String): Call<JsonObject?> {
@@ -683,10 +770,36 @@ class ApiInterface {
         )
     }
 
-    fun recentJobs(
+
+
+       fun getRecentVisitedJobs(
         bearerToken: String,
     ): Call<JsonObject?> {
-        return apiRequest.recentJobs(
+        return apiRequest.getRecentVisitedJobs(
+            bearerToken,
+        )
+    }
+
+    fun getNewJobs(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getNewJobs(
+            bearerToken,
+        )
+    }
+
+    fun getFavouriteJobs(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getFavouriteJobs(
+            bearerToken,
+        )
+    }
+
+    fun getProfileMatchingJobs(
+        bearerToken: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getProfileMatchingJobs(
             bearerToken,
         )
     }
@@ -705,6 +818,14 @@ class ApiInterface {
     ): Call<JsonObject?> {
         return apiRequest.applyTheJob(
             bearerToken, jobId
+        )
+    }
+
+    fun getCompanyDetails(
+        bearerToken: String, companyId: String,
+    ): Call<JsonObject?> {
+        return apiRequest.getCompanyDetails(
+            bearerToken, companyId
         )
     }
 
@@ -759,6 +880,19 @@ interface ApiRequest {
         @Field("user_type") userType: String,
     ): Call<JsonObject?>
 
+    @POST("jobseeker/favorite-job")
+    @FormUrlEncoded
+    fun savedTheJob(
+        @Header("Authorization") bearerToken: String,
+        @Field("job_id") jobId: Int,
+    ): Call<JsonObject?>
+
+    @DELETE("jobseeker/favorite-job/{id}")
+    fun unSavedJob(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
 
     @Headers("Accept: application/json")
     @POST("forgot-password")
@@ -797,6 +931,11 @@ interface ApiRequest {
         @Field("profile_type") profileType: String?,
         @Field("bio") bio: String,
         @Field("role") role: String,
+        @Field("sub_district") subDistrict: String,
+        @Field("disability_details") disabilityDetails: String,
+        @Field("age_range") ageRange: String?,
+        @Field("village") village: String,
+        @Field("marrital_status") marritalstatus: String?,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
@@ -819,8 +958,45 @@ interface ApiRequest {
         @Field("girls_to_time") girlsToTime: String,
         @Field("contact_no") contactNo: String,
         @Field("company_look") companyLook: String?,
-        @Field("opening_days") openingDays: String,
+        @Field("opening_days[]") openingDays: List<String>,
     ): Call<JsonObject?>
+
+
+    @POST("account/email-update-request")
+    @FormUrlEncoded
+    fun emailUpdateRequest(
+        @Header("Authorization") bearerToken: String,
+        @Field("email") email: String,
+        @Field("user_type") userType: String,
+    ): Call<JsonObject?>
+
+
+    @PATCH("account/email-update")
+    @FormUrlEncoded
+    fun emailUpdate(
+        @Header("Authorization") bearerToken: String,
+        @Field("email") email: String,
+        @Field("otp") otp: String,
+        @Field("user_type") userType: String,
+    ): Call<JsonObject?>
+
+    @POST("account/mobile-update-request")
+    @FormUrlEncoded
+    fun mobileUpdateRequest(
+        @Header("Authorization") bearerToken: String,
+        @Field("mobile") mobile: String,
+        @Field("user_type") userType: String,
+    ): Call<JsonObject?>
+
+    @PATCH("account/mobile-update")
+    @FormUrlEncoded
+    fun mobileUpdate(
+        @Header("Authorization") bearerToken: String,
+        @Field("mobile") mobile: String,
+        @Field("otp") otp: String,
+        @Field("user_type") userType: String,
+    ): Call<JsonObject?>
+
 
     @Headers("Accept: application/json")
     @POST("jobseeker/work-experience")
@@ -931,10 +1107,9 @@ interface ApiRequest {
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
-    @GET("employer/applicants/{id}")
+    @GET("employer/applicants")
     fun getApplicants(
         @Header("Authorization") bearerToken: String,
-        @Path("id") id: Int,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
@@ -983,6 +1158,14 @@ interface ApiRequest {
     fun visitedUser(
         @Header("Authorization") bearerToken: String,
         @Field("jobseeker_id") id: Int,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @POST("jobseeker/visited-job")
+    @FormUrlEncoded
+    fun visitedJob(
+        @Header("Authorization") bearerToken: String,
+        @Field("job_id") id: Int,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
@@ -1077,6 +1260,8 @@ interface ApiRequest {
     @GET("jobseeker/applied-jobs")
     fun getAppliedJob(
         @Header("Authorization") bearerToken: String,
+        @Query("sort_order") sortOrder: String,
+        @Query("sort_field") sortField: String,
     ): Call<JsonObject?>
 
     @GET("message/channel")
@@ -1130,6 +1315,25 @@ interface ApiRequest {
         @Path("id") id: Int,
         @Part("message") message: RequestBody?,
         @Part attachment: MultipartBody.Part?,
+    ): Call<JsonObject?>
+
+    @DELETE("message/channel/{id}")
+    fun deleteChannel(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
+    @DELETE("message/message/{id}")
+    fun deleteParticularMessage(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
+    @DELETE("message/clear_chat/{id}")
+    fun clearAllChat(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+        @Query("to_id") toId: Int,
     ): Call<JsonObject?>
 
 
@@ -1198,8 +1402,24 @@ interface ApiRequest {
     ): Call<JsonObject?>
 
 
+
+   @GET("jobseeker/visited-jobs")
+    fun getRecentVisitedJobs(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
     @GET("recent-jobs")
-    fun recentJobs(
+    fun getNewJobs(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @GET("jobseeker/favorite-jobs")
+    fun getFavouriteJobs(
+        @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @GET("recommended-jobs")
+    fun getProfileMatchingJobs(
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
@@ -1215,6 +1435,13 @@ interface ApiRequest {
     fun applyTheJob(
         @Header("Authorization") bearerToken: String,
         @Field("job_id") jobId: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @GET("company/{company_id}")
+    fun getCompanyDetails(
+        @Header("Authorization") bearerToken: String,
+        @Path("company_id") companyId: String,
     ): Call<JsonObject?>
 
 

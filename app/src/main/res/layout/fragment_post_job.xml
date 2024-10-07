@@ -40,7 +40,41 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <androidx.constraintlayout.widget.ConstraintLayout 
+    <LinearLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        app:layout_constraintTop_toBottomOf="@id/header">
+
+
+        <TextView
+            android:id="@+id/btOpenPostJob"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/subhead_text"
+            android:gravity="center"
+            android:text="@string/post_job1"
+            android:textColor="@color/black" />
+
+
+        <TextView
+            android:id="@+id/btOpenApplicantRecieve"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/subhead_text"
+            android:gravity="center"
+            android:text="@string/applicant_recieve"
+            android:textColor="@color/black" />
+
+
+    </LinearLayout>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/subHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -48,7 +82,7 @@
         android:layout_marginTop="@dimen/_15sdp"
         android:orientation="horizontal"
         android:visibility="visible"
-        app:layout_constraintTop_toBottomOf="@id/header">
+        app:layout_constraintTop_toBottomOf="@id/tabLayout">
 
         <TextView
             android:layout_width="wrap_content"
@@ -65,12 +99,12 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="2"
+            android:background="@drawable/btdark_green_bg"
             android:fontFamily="@font/subhead_text"
             android:gravity="right"
-            android:paddingVertical="@dimen/_2sdp"
             android:paddingHorizontal="@dimen/_5sdp"
+            android:paddingVertical="@dimen/_2sdp"
             android:text="@string/post_job"
-            android:background="@drawable/btdark_green_bg"
             android:textColor="@color/whiteTextColor"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
@@ -79,54 +113,47 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-        android:id="@+id/appliedJobRefresh"
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
         android:layout_width="match_parent"
-        android:visibility="visible"
         android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:orientation="vertical"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/subHeader">
+        app:layout_constraintTop_toBottomOf="@+id/subHeader"
+        tools:itemCount="10"
+        tools:listitem="@layout/item_post_job" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/postJobRecyclerView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:layout_marginTop="@dimen/_5sdp"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:itemCount="10"
-            tools:listitem="@layout/item_post_job" />
-
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/noRecordDataBox"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/subHeader"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/subHeader">
 
         <ImageView
             android:id="@+id/noDataicon"
             android:layout_width="@dimen/_130sdp"
             android:layout_height="@dimen/_150sdp"
             android:src="@drawable/no_data_icon"
-            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/no_record_found"
-            app:layout_constraintTop_toBottomOf="@id/noDataicon"
+            android:fontFamily="@font/subhead_text"
             android:gravity="center"
-            android:textSize="@dimen/_20sdp"
+            android:text="@string/no_record_found"
             android:textColor="@color/black"
-            android:fontFamily="@font/subhead_text"/>
-
+            android:textSize="@dimen/_20sdp"
+            app:layout_constraintTop_toBottomOf="@id/noDataicon" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

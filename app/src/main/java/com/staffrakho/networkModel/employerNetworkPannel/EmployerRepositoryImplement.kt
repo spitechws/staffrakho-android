@@ -1204,14 +1204,13 @@ class EmployerRepositoryImplement {
 
     fun getApplicantsList(
         bearerToken: String,
-        id: Int,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
         val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-        apiInterface.getApplicants(bearerToken, id).enqueue(object : Callback<JsonObject?> {
+        apiInterface.getApplicants(bearerToken).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
                 response: Response<JsonObject?>,

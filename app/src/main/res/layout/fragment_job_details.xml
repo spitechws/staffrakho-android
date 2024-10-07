@@ -88,9 +88,9 @@
                             android:id="@+id/tvDefalutImage"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:textSize="@dimen/_35sdp"
                             android:fontFamily="@font/subhead_text"
-                            android:gravity="center"/>
+                            android:gravity="center"
+                            android:textSize="@dimen/_35sdp" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -109,8 +109,8 @@
                     android:textColor="@color/black"
                     android:textSize="@dimen/_14sdp"
                     android:textStyle="bold"
-                    app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintLeft_toRightOf="@+id/CVForMainImage"
+                    app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
@@ -122,8 +122,8 @@
                     android:singleLine="true"
                     android:textColor="#424242"
                     android:textSize="@dimen/_12sdp"
-                    app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintLeft_toRightOf="@+id/CVForMainImage"
+                    app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvJobTitle" />
 
                 <LinearLayout
@@ -158,8 +158,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_18sdp"
                     android:layout_marginTop="@dimen/_6sdp"
-                    app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintLeft_toRightOf="@id/CVForMainImage"
+                    app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/attorney_Location">
 
                     <ImageView
@@ -200,8 +200,6 @@
                 android:layout_marginHorizontal="@dimen/_10sdp"
                 android:fontFamily="@font/normal_text"
                 android:textSize="@dimen/_10sdp" />
-
-
 
 
             <TextView
@@ -259,11 +257,11 @@
 
                 <TextView
                     android:id="@+id/tvJobExprience"
-                    android:singleLine="true"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:singleLine="true"
                     android:text=""
                     android:textSize="@dimen/_10sdp" />
 
@@ -286,11 +284,11 @@
 
                 <TextView
                     android:id="@+id/tvCategory"
-                    android:singleLine="true"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:singleLine="true"
                     android:text=""
                     android:textSize="@dimen/_10sdp" />
 
@@ -368,10 +366,10 @@
                 <TextView
                     android:id="@+id/tvTotalVacancy"
                     android:layout_width="0dp"
-                    android:singleLine="true"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:singleLine="true"
                     android:text=""
                     android:textSize="@dimen/_10sdp" />
 
@@ -395,10 +393,10 @@
                 <TextView
                     android:id="@+id/tvPosition"
                     android:layout_width="0dp"
-                    android:singleLine="true"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:singleLine="true"
                     android:text=""
                     android:textSize="@dimen/_10sdp" />
 
@@ -451,8 +449,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
-                    android:singleLine="true"
                     android:fontFamily="@font/normal_text"
+                    android:singleLine="true"
                     android:text=""
                     android:textSize="@dimen/_10sdp" />
 
@@ -477,9 +475,9 @@
                     android:id="@+id/tvGender"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:singleLine="true"
                     android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:singleLine="true"
                     android:text=""
                     android:textSize="@dimen/_10sdp" />
 
@@ -504,9 +502,9 @@
                     android:id="@+id/tvState"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:singleLine="true"
                     android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:singleLine="true"
                     android:text=""
                     android:textSize="@dimen/_10sdp" />
 
@@ -531,9 +529,9 @@
                     android:id="@+id/tvCity"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:singleLine="true"
                     android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
+                    android:singleLine="true"
                     android:text=""
                     android:textSize="@dimen/_10sdp" />
 
@@ -674,25 +672,23 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_10sdp"
-                android:orientation="horizontal"
-                android:weightSum="3">
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                <ImageView
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
                     android:fontFamily="@font/subhead_text"
-                    android:text="@string/phone1"
-                    android:textSize="@dimen/_10sdp" />
+                    android:src="@drawable/call_icon"
+                    app:tint="@color/screenBackground" />
 
                 <TextView
                     android:id="@+id/tvPhone"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
                     android:singleLine="true"
-                    android:text=""
+                    android:paddingHorizontal="@dimen/_5sdp"
+                    android:textColor="@color/screenBackground"
                     android:textSize="@dimen/_10sdp" />
 
             </LinearLayout>
@@ -701,25 +697,24 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_10sdp"
-                android:orientation="horizontal"
-                android:weightSum="3">
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                <ImageView
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
                     android:fontFamily="@font/subhead_text"
-                    android:text="@string/email1"
-                    android:textSize="@dimen/_10sdp" />
+                    android:src="@drawable/email_icon"
+                    app:tint="@color/screenBackground" />
 
                 <TextView
                     android:id="@+id/tvEmail"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
                     android:singleLine="true"
                     android:text=""
+                    android:paddingHorizontal="@dimen/_5sdp"
+                    android:textColor="@color/screenBackground"
                     android:textSize="@dimen/_10sdp" />
 
             </LinearLayout>
@@ -728,25 +723,24 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_10sdp"
-                android:orientation="horizontal"
-                android:weightSum="3">
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                <ImageView
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
                     android:fontFamily="@font/subhead_text"
-                    android:text="@string/whatsapp_number"
-                    android:textSize="@dimen/_10sdp" />
+                    android:src="@drawable/whatsapp_icon"
+                    app:tint="@color/screenBackground" />
 
                 <TextView
                     android:id="@+id/tvWhatsup"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"
                     android:fontFamily="@font/normal_text"
                     android:singleLine="true"
                     android:text=""
+                    android:paddingHorizontal="@dimen/_5sdp"
+                    android:textColor="@color/screenBackground"
                     android:textSize="@dimen/_10sdp" />
 
             </LinearLayout>
@@ -755,18 +749,18 @@
                 android:id="@+id/btStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginRight="@dimen/_20sdp"
+                android:layout_marginBottom="@dimen/_20sdp"
                 android:background="@drawable/btdark_blue_bg"
                 android:paddingHorizontal="@dimen/_20sdp"
                 android:paddingVertical="@dimen/_5sdp"
-                android:layout_marginHorizontal="@dimen/_20sdp"
-                android:layout_marginRight="@dimen/_20sdp"
                 android:textAlignment="center"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_11sdp"
-                android:layout_marginTop="@dimen/_15sdp"
-                android:layout_marginBottom="@dimen/_20sdp"
-                app:layout_constraintTop_toBottomOf="@id/attorney_Location"
-                app:layout_constraintRight_toRightOf="parent" />
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/attorney_Location" />
 
 
         </LinearLayout>

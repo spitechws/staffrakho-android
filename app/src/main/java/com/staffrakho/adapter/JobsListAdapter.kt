@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.staffrakho.R
+import com.staffrakho.dataModel.FamilyDataModel
 import com.staffrakho.dataModel.JobList
 import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.databinding.ItemAppliedJobBinding
@@ -21,25 +22,38 @@ import kotlin.random.Random
 class JobsListAdapter(
     private var dataList: ArrayList<JobList>,
     var requireContext: Context,
-    private val sourceFragment: String,
 ) : RecyclerView.Adapter<JobsListAdapter.Holder>() {
+
+    interface OnRequestAction {
+        fun viewJobs(item: JobList)
+        fun savedJob(item: JobList)
+        fun unSavedJob(item: JobList)
+    }
+
+    private var listener: OnRequestAction? = null
+
+    fun setOnRequestAction(listener: OnRequestAction) {
+        this.listener = listener
+    }
+
 
     class Holder(val binding: ItemAppliedJobBinding) : RecyclerView.ViewHolder(binding.root) {
         @SuppressLint("SetTextI18n")
-        fun bind(dataItem: JobList, requireContext: Context, sourceFragment: String) {
-            val sessionManager = SessionManager(requireContext)
-            binding.btOpenProfile.setOnClickListener {
-                sessionManager.setSourceFragment(sourceFragment)
-                val bundle = Bundle()
-                bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(dataItem))
-                Navigation.findNavController(binding.root).navigate(R.id.openJobDetailsScreen, bundle)
-            }
+        fun bind(dataItem: JobList, requireContext: Context) {
 
             binding.tvJobTitle.text = dataItem.roles
             binding.tvCompanyName.text = dataItem.company_name
             binding.tvLoaction.text = dataItem.address
             binding.tvSalary.text = dataItem.salary_label
             binding.jobType.text = dataItem.type_label
+
+
+            if (dataItem.is_favorite == 1) {
+                binding.btBookmarkJob.setImageResource(R.drawable.bookmark_select_icon)
+            } else {
+                binding.btBookmarkJob.setImageResource(R.drawable.save_job_icon)
+            }
+
 
             if (dataItem.type_label != null) {
 
@@ -175,13 +189,35 @@ class JobsListAdapter(
     @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val dataItem = dataList[position]
-        holder.bind(dataItem, requireContext, sourceFragment)
+        holder.bind(dataItem, requireContext)
+
+        holder.binding.btOpenProfile.setOnClickListener {
+            listener?.viewJobs(dataItem)
+        }
+
+        holder.binding.btBookmarkJob.setOnClickListener() {
+            if (dataList[position].is_favorite == 1) {
+                dataList[position].is_favorite = 0
+                listener?.unSavedJob(dataList[position])
+                holder.binding.btBookmarkJob.setImageResource(R.drawable.save_job_icon)
+            } else {
+                dataList[position].is_favorite = 1
+                listener?.savedJob(dataList[position])
+                holder.binding.btBookmarkJob.setImageResource(R.drawable.bookmark_select_icon)
+            }
+        }
+
     }
 
     fun addItems(newItems: ArrayList<JobList>) {
         val startPosition = dataList.size
         dataList.addAll(newItems)
         notifyItemRangeInserted(startPosition, newItems.size)
+    }
+
+    fun updateAllList(newItems: ArrayList<JobList>) {
+        dataList = newItems
+        notifyDataSetChanged()
     }
 
 }

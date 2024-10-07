@@ -189,6 +189,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                 if (jsonObjectData != null) {
                     try {
                         val data = jsonObjectData["data"].asJsonObject
+                        sessionManager.setUserID(data["id"].asString)
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())
@@ -325,6 +326,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                 if (jsonObjectData != null) {
                     try {
                         val data = jsonObjectData["data"].asJsonObject
+                        sessionManager.setUserID(data["id"].asString)
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())

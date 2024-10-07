@@ -103,46 +103,37 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <LinearLayout
+                android:id="@+id/btEdit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="center"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
                 <TextView
-                    android:id="@+id/btPersonal"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:fontFamily="@font/normal_text"
+                    android:fontFamily="@font/subhead_text"
                     android:gravity="center"
                     android:text="@string/personal"
                     android:textColor="@color/screenBackground"
                     android:textSize="@dimen/_12sdp" />
 
-                <View
-                    android:layout_width="@dimen/_1sdp"
-                    android:layout_height="match_parent"
-                    android:background="@color/black" />
 
-                <TextView
-                    android:id="@+id/btProfessional"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/normal_text"
-                    android:gravity="center"
-                    android:text="@string/professional"
-                    android:textColor="@color/screenBackground"
-                    android:textSize="@dimen/_12sdp" />
+                <ImageView
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:src="@drawable/upload_pen_vector" />
+
 
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/tvPersonalDetail"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:orientation="vertical"
                 android:visibility="visible">
 
@@ -183,7 +174,6 @@
                     android:fontFamily="@font/normal_text"
                     android:text="@string/email"
                     android:textColor="@color/lightTextColor" />
-
 
 
                 <TextView
@@ -267,6 +257,38 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
+                    android:text="@string/sub_district"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etSubDistrict"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/village"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etVillage"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
                     android:text="@string/zip"
                     android:textColor="@color/lightTextColor" />
 
@@ -288,6 +310,55 @@
 
                 <TextView
                     android:id="@+id/etGender"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/age"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etAge"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/details_of_disability"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etDisabilityDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/marital_status"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etMaritalStatus"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_30sdp"
                     android:background="@drawable/editext_bg"
@@ -326,8 +397,8 @@
                         android:layout_height="match_parent"
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:background="@color/transparent"
-                        android:hint="@string/yyyy_mm_dd"
                         android:gravity="center_vertical"
+                        android:hint="@string/yyyy_mm_dd"
                         android:singleLine="true"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintLeft_toRightOf="@id/calenderIcon"
@@ -340,8 +411,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/normal_text"
                     android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
                     android:text="@string/about"
                     android:textColor="@color/lightTextColor" />
 
@@ -358,8 +429,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/normal_text"
                     android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
                     android:text="@string/skill"
                     android:textColor="@color/lightTextColor" />
 
@@ -391,9 +462,9 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/normal_text"
                     android:layout_marginTop="@dimen/_5sdp"
-                    android:text="@string/physically_fit"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/fitness_level"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -407,8 +478,8 @@
 
                 <TextView
                     android:layout_width="match_parent"
-                    android:layout_marginTop="@dimen/_5sdp"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
                     android:text="@string/profile_type"
                     android:textColor="@color/lightTextColor" />
@@ -439,36 +510,31 @@
                     android:paddingLeft="@dimen/_10sdp" />
 
 
-                <TextView
-                    android:id="@+id/btEdit"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_40sdp"
-                    android:layout_marginLeft="@dimen/_40sdp"
-                    android:layout_marginTop="@dimen/_15sdp"
-                    android:layout_marginRight="@dimen/_40sdp"
-                    android:layout_marginBottom="@dimen/_40sdp"
-                    android:background="@drawable/btdark_blue_bg"
-                    android:fontFamily="@font/normal_text"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_20sdp"
                     android:gravity="center"
-                    android:text="@string/edit"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/_13ssp"
-                    android:textStyle="bold" />
+                    android:orientation="horizontal"
+                    android:weightSum="2">
 
-            </LinearLayout>
 
-            <LinearLayout
-                android:id="@+id/tvProfessionalDeatils"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:layout_marginBottom="@dimen/_20sdp"
-                android:orientation="vertical"
-                android:visibility="visible">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fontFamily="@font/subhead_text"
+                        android:gravity="center"
+                        android:text="@string/professional"
+                        android:textColor="@color/screenBackground"
+                        android:textSize="@dimen/_12sdp" />
+
+                </LinearLayout>
+
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
                     android:orientation="horizontal">
 
                     <TextView
@@ -576,7 +642,6 @@
                     tools:itemCount="1"
                     tools:listitem="@layout/item_work_exprience" />
 
-
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -587,7 +652,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/normal_text"
-                        android:text="@string/family_background"
+                        android:text="@string/family_member"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_13sdp"
                         app:layout_constraintBottom_toBottomOf="parent"

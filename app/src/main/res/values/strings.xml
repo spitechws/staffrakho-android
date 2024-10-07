@@ -55,21 +55,32 @@
     <string name="address">Full Job Location  <font color="#EE1D1D"> *</font></string>
     <string name="full_address">Full Address <font color="#EE1D1D"> *</font></string>
     <string name="zip">Pin Code<font color="#EE1D1D"> *</font></string>
+    <string name="your_Skills">Your Skills<font color="#EE1D1D"> *</font></string>
     <string name="skill">Skill<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">Transport Facility<font color="#EE1D1D"> *</font></string>
-    <string name="physically_fit">Physically Fit<font color="#EE1D1D"> *</font></string>
+    <string name="fitness_level">Fitness Level<font color="#EE1D1D"> *</font></string>
+    <string name="Transport_Facility_Available_in_your_area">Transport Facility Available in your area<font color="#EE1D1D"> *</font></string>
+    <string name="write_something_about_yourself">Write something about yourself<font color="#EE1D1D"> *</font></string>
     <string name="any_disability">Any Disability<font color="#EE1D1D"> *</font></string>
     <string name="profile_type">Profile Type<font color="#EE1D1D"> *</font></string>
     <string name="about">About<font color="#EE1D1D"> *</font></string>
     <string name="name">Name<font color="#EE1D1D"> *</font></string>
     <string name="relation">Relation<font color="#EE1D1D"> *</font></string>
-    <string name="living_with_you">Living With You<font color="#EE1D1D"> *</font></string>
+    <string name="living_with_you">Currently Living with You?”<font color="#EE1D1D"> *</font></string>
     <string name="category">Category<font color="#EE1D1D"> *</font></string>
     <string name="sub_category">Sub Category<font color="#EE1D1D"> *</font></string>
-    <string name="shop_name">Shop Name<font color="#EE1D1D"> *</font></string>
+    <string name="shop_name">Shop/Office/Person Name<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">Reason For Leave<font color="#EE1D1D"> *</font></string>
     <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">From Date<font color="#EE1D1D"> *</font></string>
+    <string name="sub_district">Sub District<font color="#EE1D1D"> *</font></string>
+    <string name="details_of_disability">Details of Disability <font color="#EE1D1D"> *</font></string>
+    <string name="village">Village<font color="#EE1D1D"> *</font></string>
+    <string name="age">Age<font color="#EE1D1D"> *</font></string>
+    <string name="marital_status">Marital Status<font color="#EE1D1D"> *</font></string>
+    <string name="worked">Worked<font color="#EE1D1D"> *</font></string>
+    <string name="from">From</string>
+    <string name="to">To</string>
     <string name="to_date">To Date<font color="#EE1D1D"> *</font></string>
     <string name="company_name">Company Name<font color="#EE1D1D"> *</font></string>
     <string name="contact_number">Contact Number<font color="#EE1D1D"> *</font></string>
@@ -100,7 +111,7 @@
     <string name="i_m_looking_for_a_job">I\'m Looking For A Job.</string>
     <string name="sign_up_as">Sign Up as</string>
     <string name="welcome">WELCOME!</string>
-    <string name="family_member">Family Member</string>
+    <string name="family_member">Family Members</string>
     <string name="filters">Filters</string>
     <string name="job_details">Job Details</string>
     <string name="save">Save</string>
@@ -109,6 +120,7 @@
     <string name="update">Update</string>
     <string name="profile_edit">Profile Edit</string>
     <string name="work_exprience">Work Experience</string>
+    <string name="previous_work_exprience">Previous Work Experience</string>
     <string name="applied_jobs">Applied Jobs</string>
     <string name="hh_mm">HH:MM</string>
     <string name="welcome_back">Welcome Back!</string>
@@ -177,6 +189,7 @@
     <string name="Apply">Apply</string>
     <string name="popular_categories">Popular Categories</string>
     <string name="recent_jobs">Recent Jobs</string>
+    <string name="your_profile_matching_jobs">Your Profile Matching Jobs</string>
     <string name="full_name1">Full Name</string>
     <string name="about1">About</string>
     <string name="date_of_birth1">Date of Birth</string>
@@ -208,7 +221,7 @@
     <string name="term_and_condition">Term And Condition</string>
     <string name="privacy_and_policy">Privacy And Policy</string>
     <string name="route_not_found">Route Not Found</string>
-    <string name="are_you_sure_you_want_to_delete_your_account">Are you sure you want to delete your account?</string>
+    <string name="are_you_sure_you_want_to_delete_your_account">Are you sure want to delete your account?</string>
     <string name="are_you_sure_you_want_to_logout">Are you sure want to logout?</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
@@ -247,7 +260,7 @@
     <string name="please_fill_the_office_opening_time_for_girls">Please fill the office opening time for girls</string>
     <string name="please_fill_the_office_close_time_girls">Please fill the office close time girls</string>
     <string name="fill_the_family_member_name">Fill the family member name</string>
-    <string name="select_the_relation">Select the Relation</string>
+    <string name="select_the_relation">Select the relation</string>
     <string name="fill_the_title">Fill the Title</string>
     <string name="fill_the_description">Fill the Description</string>
     <string name="fill_the_roles_responsibility"><![CDATA[Fill the Roles & Responsibility]]></string>
@@ -283,16 +296,16 @@
     <string name="user_profile">User Profile</string>
     <string name="all_jobs_posted_list">All Jobs Posted List</string>
     <string name="staff_rakho">Staff Rakho</string>
-    <string name="a_fully_free_platform_for_all_the_employers_amp_jobseeker_to_search_amp_find_each_other"><![CDATA[A fully free platform for all the Employers & Jobseeker to Search & Find each other]]></string>
-    <string name="hindi_head">( सभी नियोक्ताओं और नौकरी चाहने वालों के लिए एक पूरी तरह से मुफ्त मंच, जहां वे एक-दूसरे को खोज और पा सकते हैं )</string>
+    <string name="a_fully_free_platform_for_all_the_employers_amp_jobseeker_to_search_amp_find_each_other">"A completely free platform for all employers and job seekers to search and connect with each other."</string>
+    <string name="hindi_head">"सभी नियोक्ताओं और नौकरी चाहने वालों के लिए एक बिल्कुल मुफ्त मंच, जहाँ वे एक-दूसरे को आसानी से खोज सकते हैं और एक-दूसरे से संपर्क भी कर सकते हैं।"</string>
     <string name="select_your_field">Select Your Field</string>
     <string name="head5">मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है |</string>
     <string name="head6">मैं अपने लिए नौकरी ढूंढ रहा हूँ|</string>
     <string name="no_record_found">No Record Found</string>
     <string name="figure_out_your_top_five_priorities_whether_it_is_company_culture_salary">Figure out your top five priorities whether it is company culture, salary.</string>
     <string name="search_your_job">Search your job</string>
-    <string name="role">User Role<font color="#EE1D1D"> *</font></string>
-    <string name="role1">User Role</string>
+    <string name="role">Job Role Looking<font color="#EE1D1D"> *</font></string>
+    <string name="role1">Job Role Looking</string>
     <string name="pin_code">Pin Code<font color="#EE1D1D"> *</font></string>
     <string name="please_fill_the_pin_code">Please fill the pin code</string>
     <string name="select_the_job_type">Select The Job Type</string>
@@ -317,5 +330,22 @@
     <string name="new_profile">New Profile</string>
     <string name="shortlisted_profile">Shortlisted Profile</string>
     <string name="are_you_want_to_close_the_app">Are you sure want to close the app ?</string>
+    <string name="account_setting">Account Setting</string>
+    <string name="change_email">Change Email</string>
+    <string name="new_email_address">New Email</string>
+    <string name="email_verify_type_your_code">Verification Code</string>
+    <string name="continue1">CONTINUE</string>
+    <string name="change_mobile_number">Change Phone Number</string>
+    <string name="new_mobile_number">New Phone Number</string>
+    <string name="post_job1">Post Job</string>
+    <string name="applicant_recieve">Applicant Receive</string>
+    <string name="fill_valid_whatsup_phone">Please enter the valid whatsapp number</string>
+    <string name="recently_visited_jobs">Recently Visited Jobs</string>
+    <string name="favourite_liked_jobs">Favourite/Liked Jobs</string>
+    <string name="new_jobs">New Jobs</string>
+    <string name="fill_the_village">Fill the village</string>
+    <string name="fill_the_sub_district">Fill the sub district</string>
+    <string name="please_select_the_age_range">PLease select the age range</string>
+    <string name="please_select_the_marital_status">Please Select The Marital Status</string>
 
 </resources>
