@@ -184,6 +184,11 @@ class ApiInterface {
         profileType: String?,
         bio: String,
         role: String,
+        subDistrict: String,
+        disabilityDetails: String,
+        ageRange: String?,
+        village: String,
+        marritalstatus: String?,
     ): Call<JsonObject?> {
         return apiRequest.editProfile(
             bearerToken,
@@ -199,7 +204,12 @@ class ApiInterface {
             disability,
             profileType,
             bio,
-            role
+            role,
+            subDistrict,
+            disabilityDetails,
+            ageRange,
+            village,
+            marritalstatus
         )
     }
 
@@ -921,6 +931,11 @@ interface ApiRequest {
         @Field("profile_type") profileType: String?,
         @Field("bio") bio: String,
         @Field("role") role: String,
+        @Field("sub_district") subDistrict: String,
+        @Field("disability_details") disabilityDetails: String,
+        @Field("age_range") ageRange: String?,
+        @Field("village") village: String,
+        @Field("marrital_status") marritalstatus: String?,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")

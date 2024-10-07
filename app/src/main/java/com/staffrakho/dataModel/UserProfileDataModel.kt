@@ -33,6 +33,12 @@ data class UserData(
     val workExperience: ArrayList<WorkExperienceDataModel>?,
     val zip: String,
     val job_title: String?= null,
+
+    val sub_district: String?= null,
+    val village: String?= null,
+    val age_range_label: String?= null,
+    val disability_details: String?= null,
+    val marrital_status_label: String?= null,
 )
 
 

@@ -100,9 +100,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         setProfile(userData)
 
         binding.btBack.setOnClickListener(this)
-        binding.btPersonal.setOnClickListener(this)
-        binding.btProfessional.setOnClickListener(this)
-        binding.btViewResume.setOnClickListener(this)
+         binding.btViewResume.setOnClickListener(this)
         binding.btStatus.setOnClickListener(this)
         binding.btMessage.setOnClickListener(this)
 
@@ -181,8 +179,6 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
             binding.familyBackgroundRecycleView.visibility = View.GONE
         }
 
-
-        showPersonal()
     }
 
     override fun onClick(v: View?) {
@@ -228,13 +224,6 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
                 }
             }
 
-            R.id.btPersonal -> {
-                showPersonal()
-            }
-
-            R.id.btProfessional -> {
-                showProfessional()
-            }
 
             R.id.btViewResume -> {
                 if (resumeUrl != null) {
@@ -359,21 +348,6 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
     }
 
 
-    // This Function is used for display personal screen
-    private fun showPersonal() {
-        binding.btPersonal.setTextColor(resources.getColor(R.color.blueTextColor))
-        binding.btProfessional.setTextColor(resources.getColor(R.color.lightTextColor))
-        binding.tvPersonalDetail.visibility = View.VISIBLE
-        binding.tvProfessionalDeatils.visibility = View.GONE
-    }
-
-    // This Function is used for display Professional screen
-    private fun showProfessional() {
-        binding.btPersonal.setTextColor(resources.getColor(R.color.lightTextColor))
-        binding.btProfessional.setTextColor(resources.getColor(R.color.blueTextColor))
-        binding.tvProfessionalDeatils.visibility = View.VISIBLE
-        binding.tvPersonalDetail.visibility = View.GONE
-    }
 
 
 }

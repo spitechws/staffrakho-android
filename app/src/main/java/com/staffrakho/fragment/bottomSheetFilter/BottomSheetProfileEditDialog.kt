@@ -60,6 +60,11 @@ class BottomSheetProfileEditDialog(
     private val zip: String,
     private val phone: String,
     private val role: String,
+    private val subDistrict: String,
+    private val village: String,
+    private val age: String,
+    private val disabilityDetails: String,
+    private val maritalStatus: String,
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetProfileEditBinding
@@ -128,6 +133,9 @@ class BottomSheetProfileEditDialog(
         binding.etAddress.setText(address)
         binding.etZip.setText(zip)
         binding.etRole.setText(role)
+        binding.etSubDistrict.setText(subDistrict)
+        binding.etVilage.setText(village)
+        binding.etDetailofDisability.setText(disabilityDetails)
         binding.etContactNumber.text = phone
 
 
@@ -175,9 +183,11 @@ class BottomSheetProfileEditDialog(
                     if (position == 1){
                         binding.DetailofDisabilityHead.visibility = View.VISIBLE
                         binding.etDetailofDisability.visibility = View.VISIBLE
+                        binding.etDetailofDisability.text = null
                     }else{
                         binding.DetailofDisabilityHead.visibility = View.GONE
                         binding.etDetailofDisability.visibility = View.GONE
+                        binding.etDetailofDisability.text = null
                     }
 
                 }
@@ -198,7 +208,6 @@ class BottomSheetProfileEditDialog(
                 }
 
                 if (defaultIndex == 1){
-                    binding.etDetailofDisability.setText(disability)
                     binding.DetailofDisabilityHead.visibility = View.VISIBLE
                     binding.etDetailofDisability.visibility = View.VISIBLE
                 }else{
@@ -258,6 +267,12 @@ class BottomSheetProfileEditDialog(
         } else if (selectCityId == null) {
             alertErrorDialog(getString(R.string.please_select_the_city))
             return false
+        } else if (binding.etSubDistrict.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_sub_district))
+            return false
+        } else if (binding.etVilage.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_the_village))
+            return false
         } else if (binding.etAddress.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_address))
             return false
@@ -269,6 +284,15 @@ class BottomSheetProfileEditDialog(
             return false
         } else if (selectedTransportId == null) {
             alertErrorDialog(getString(R.string.please_select_transport_facility))
+            return false
+        }else if (selectedMaritalStatusId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_marital_status))
+            return false
+        } else if (ageRangeID == null) {
+            alertErrorDialog(getString(R.string.please_select_the_age_range))
+            return false
+        } else if (disability == null) {
+            alertErrorDialog(getString(R.string.please_select_the_age_range))
             return false
         } else if (physicalFitId == null) {
             alertErrorDialog(getString(R.string.select_the_physically_fit))
@@ -309,7 +333,12 @@ class BottomSheetProfileEditDialog(
                 selectedDebilityId,
                 profileTypeId,
                 binding.etBio.text.toString(),
-                binding.etRole.text.toString()
+                binding.etRole.text.toString(),
+                binding.etSubDistrict.text.toString(),
+                binding.etDetailofDisability.text.toString(),
+                ageRangeID,
+                binding.etVilage.text.toString(),
+                selectedMaritalStatusId,
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
@@ -373,7 +402,7 @@ class BottomSheetProfileEditDialog(
                     position: Int,
                     id: Long,
                 ) {
-                    ageRangeID = if (position > 0) {
+                    selectedMaritalStatusId = if (position > 0) {
                         data[position - 1].id
                     } else {
                         null
@@ -386,11 +415,11 @@ class BottomSheetProfileEditDialog(
                 }
             }
 
-        if (profileType != "") {
-            val defaultIndex = list.indexOf(profileType)
+        if (maritalStatus != "") {
+            val defaultIndex = list.indexOf(maritalStatus)
             if (defaultIndex != -1) {
                 binding.spinnerMaritalStatus.setSelection(defaultIndex)
-                ageRangeID = if (defaultIndex > 0) {
+                selectedMaritalStatusId = if (defaultIndex > 0) {
                     data[defaultIndex - 1].id
                 } else {
                     null
@@ -431,8 +460,8 @@ class BottomSheetProfileEditDialog(
                 }
             }
 
-        if (profileType != "") {
-            val defaultIndex = list.indexOf(profileType)
+        if (age != "") {
+            val defaultIndex = list.indexOf(age)
             if (defaultIndex != -1) {
                 binding.spinnerAge.setSelection(defaultIndex)
                 ageRangeID = if (defaultIndex > 0) {

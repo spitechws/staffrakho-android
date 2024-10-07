@@ -137,13 +137,9 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         binding.btAddExpriecne.setOnClickListener(this)
         binding.btAddFamilyBackground.setOnClickListener(this)
 
-        val showScreen = try {
-            requireArguments().getInt(AppConstant.SCREEN)
-        } catch (e: Exception) {
-            1
-        }
 
-        getUserProfile(showScreen)
+
+        getUserProfile()
     }
 
     override fun onClick(v: View?) {
@@ -160,7 +156,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
             }
 
 
-
             R.id.btDownload -> {
                 if (binding.btDownload.text != getString(R.string.upload)) {
                     val bundle = Bundle()
@@ -170,6 +165,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     // openPdf(resumeUrl)
                 }
             }
+
 
             R.id.btEdit -> {
                 val bottomSheetFragment = BottomSheetProfileEditDialog(
@@ -187,6 +183,11 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     binding.etZip.text.toString(),
                     binding.etPhone.text.toString(),
                     binding.etRole.text.toString(),
+                    binding.etSubDistrict.text.toString(),
+                    binding.etVillage.text.toString(),
+                    binding.etAge.text.toString(),
+                    binding.etDisabilityDetails.text.toString(),
+                    binding.etMaritalStatus.text.toString(),
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
@@ -224,7 +225,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
 
     // This Function is used for get user profile from database
     @SuppressLint("SetTextI18n")
-    private fun getUserProfile(showPage: Int) { // 1 - personal //2 - Professional
+    private fun getUserProfile() { // 1 - personal //2 - Professional
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -247,7 +248,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"])
                             binding.etGender.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["gender_label"])
-                           binding.etRole.text =
+                            binding.etRole.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["role"])
 
                             binding.tvDate.text =
@@ -273,6 +274,21 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["city_name"])
                             binding.etZip.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["zip"])
+
+                            binding.etSubDistrict.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["sub_district"])
+
+                            binding.etVillage.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["village"])
+
+                            binding.etAge.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["age_range_label"])
+
+                            binding.etDisabilityDetails.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["disability_details"])
+
+                            binding.etMaritalStatus.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["marrital_status_label"])
 
                             resumeUrl =
                                 AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["resume"])
@@ -343,7 +359,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             })
 
 
-
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
                         }
@@ -368,7 +383,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             "Family Background Deleted Successfully",
                             Toast.LENGTH_SHORT
                         ).show()
-                        getUserProfile(2)
+                        getUserProfile()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -394,7 +409,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             "Work Experience Deleted Successfully",
                             Toast.LENGTH_SHORT
                         ).show()
-                        getUserProfile(2)
+                        getUserProfile()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -539,7 +554,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                             checkFieldSting(jsonObjectData["message"]),
                             Toast.LENGTH_SHORT
                         ).show()
-                        getUserProfile(2)
+                        getUserProfile()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -549,9 +564,6 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
         }
 
     }
-
-
-
 
 
     // This Function is used for show delete Item alert box
