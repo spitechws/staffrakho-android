@@ -9,7 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.navigation.fragment.findNavController
-import com.github.barteksc.pdfviewer.PDFView
+//import com.github.barteksc.pdfviewer.PDFView
 import com.staffrakho.R
 import com.staffrakho.databinding.FragmentPdfViewerBinding
 import com.staffrakho.utility.AppConstant
@@ -64,38 +64,38 @@ class PdfViewerFragment : BaseFragment() {
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
-            RetrievePDFFromURL(binding.idPDFView).execute(currentUrl)
+            //RetrievePDFFromURL(binding.idPDFView).execute(currentUrl)
         }
 
     }
 
-    class RetrievePDFFromURL(pdfView: PDFView) :
-        AsyncTask<String, Void, InputStream>() {
-        @SuppressLint("StaticFieldLeak")
-        val myPdfView: PDFView = pdfView
-
-        @Deprecated("Deprecated in Java")
-        override fun doInBackground(vararg params: String?): InputStream? {
-            var inputStream: InputStream? = null
-            try {
-                val url = URL(params[0])
-
-                val urlConnection: HttpURLConnection = url.openConnection() as HttpsURLConnection
-
-                if (urlConnection.responseCode == 200) {
-                    inputStream = BufferedInputStream(urlConnection.inputStream)
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-                return null
-            }
-            return inputStream
-        }
-
-        @Deprecated("Deprecated in Java", ReplaceWith("mypdfView.fromStream(result).load()"))
-        override fun onPostExecute(result: InputStream?) {
-            myPdfView.fromStream(result).load()
-
-        }
-    }
+//    class RetrievePDFFromURL(pdfView: PDFView) :
+//        AsyncTask<String, Void, InputStream>() {
+//        @SuppressLint("StaticFieldLeak")
+//        val myPdfView: PDFView = pdfView
+//
+//        @Deprecated("Deprecated in Java")
+//        override fun doInBackground(vararg params: String?): InputStream? {
+//            var inputStream: InputStream? = null
+//            try {
+//                val url = URL(params[0])
+//
+//                val urlConnection: HttpURLConnection = url.openConnection() as HttpsURLConnection
+//
+//                if (urlConnection.responseCode == 200) {
+//                    inputStream = BufferedInputStream(urlConnection.inputStream)
+//                }
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//                return null
+//            }
+//            return inputStream
+//        }
+//
+//        @Deprecated("Deprecated in Java", ReplaceWith("mypdfView.fromStream(result).load()"))
+//        override fun onPostExecute(result: InputStream?) {
+//            myPdfView.fromStream(result).load()
+//
+//        }
+//    }
 }
