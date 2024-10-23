@@ -7,7 +7,6 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
-        jcenter()
         mavenCentral()
         gradlePluginPortal()
     }
@@ -18,7 +17,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        jcenter()
+        gradlePluginPortal()
         maven {
             url = uri("https://jitpack.io")
         }
