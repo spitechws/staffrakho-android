@@ -342,5 +342,12 @@
     <string name="post_job1">नौकरी पोस्ट करें</string>
     <string name="applicant_recieve">आवेदन प्राप्त हुआ</string>
     <string name="fill_valid_whatsup_phone">कृपया मान्य व्हाट्सएप नंबर दर्ज करें</string>
+    <string name="recently_visited_jobs">हाल ही में देखे गए नौकरियां</string>
+    <string name="favourite_liked_jobs">पसंदीदा/लाइक की गई नौकरियां</string>
+    <string name="new_jobs">नई नौकरियां</string>
+    <string name="fill_the_village">गांव भरें</string>
+    <string name="fill_the_sub_district">उप जिला भरें</string>
+    <string name="please_select_the_age_range">कृपया आयु सीमा का चयन करें</string>
+    <string name="please_select_the_marital_status">कृपया वैवाहिक स्थिति का चयन करें</string>
 
 </resources>
