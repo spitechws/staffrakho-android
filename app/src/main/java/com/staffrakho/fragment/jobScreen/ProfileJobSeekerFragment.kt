@@ -188,6 +188,8 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     binding.etAge.text.toString(),
                     binding.etDisabilityDetails.text.toString(),
                     binding.etMaritalStatus.text.toString(),
+                    binding.etshortTermWork.text.toString(),
+                    binding.etCurrentlyJobStatus.text.toString(),
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }

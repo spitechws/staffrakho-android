@@ -155,68 +155,17 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/role"
+                    android:text="@string/zip"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
-                    android:id="@+id/etRole"
+                    android:id="@+id/etZip"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_30sdp"
                     android:background="@drawable/editext_bg"
                     android:gravity="center_vertical"
-                    android:paddingLeft="@dimen/_10sdp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/email"
-                    android:textColor="@color/lightTextColor" />
-
-
-                <TextView
-                    android:id="@+id/etEmail"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_30sdp"
-                    android:background="@drawable/editext_bg"
-                    android:gravity="center_vertical"
-                    android:paddingLeft="@dimen/_10sdp" />
-
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/phone"
-                    android:textColor="@color/lightTextColor" />
-
-                <TextView
-                    android:id="@+id/etPhone"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_30sdp"
-                    android:background="@drawable/editext_bg"
-                    android:gravity="center_vertical"
-                    android:paddingLeft="@dimen/_10sdp" />
-
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/address"
-                    android:textColor="@color/lightTextColor" />
-
-                <TextView
-                    android:id="@+id/etAddress"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/editext_bg"
-                    android:gravity="center_vertical"
-                    android:minHeight="@dimen/_40sdp"
                     android:paddingLeft="@dimen/_10sdp" />
 
                 <TextView
@@ -257,7 +206,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/sub_district"
+                    android:text="@string/sub_district1"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -273,43 +222,11 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/village"
+                    android:text="@string/village1"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
                     android:id="@+id/etVillage"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_30sdp"
-                    android:background="@drawable/editext_bg"
-                    android:gravity="center_vertical"
-                    android:paddingLeft="@dimen/_10sdp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/zip"
-                    android:textColor="@color/lightTextColor" />
-
-                <TextView
-                    android:id="@+id/etZip"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_30sdp"
-                    android:background="@drawable/editext_bg"
-                    android:gravity="center_vertical"
-                    android:paddingLeft="@dimen/_10sdp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/gender"
-                    android:textColor="@color/lightTextColor" />
-
-                <TextView
-                    android:id="@+id/etGender"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_30sdp"
                     android:background="@drawable/editext_bg"
@@ -332,17 +249,17 @@
                     android:gravity="center_vertical"
                     android:paddingLeft="@dimen/_10sdp" />
 
-
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/details_of_disability"
+                    android:text="@string/gender"
                     android:textColor="@color/lightTextColor" />
 
+
                 <TextView
-                    android:id="@+id/etDisabilityDetails"
+                    android:id="@+id/etGender"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_30sdp"
                     android:background="@drawable/editext_bg"
@@ -413,7 +330,24 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/about"
+                    android:text="@string/phone"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/about1"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -425,13 +359,12 @@
                     android:minHeight="@dimen/_50sdp"
                     android:paddingLeft="@dimen/_10sdp" />
 
-
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/skill"
+                    android:text="@string/skill1"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -442,12 +375,13 @@
                     android:gravity="center_vertical"
                     android:paddingLeft="@dimen/_10sdp" />
 
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/transport_facility"
+                    android:text="@string/transport_facility1"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
@@ -464,11 +398,44 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/fitness_level"
+                    android:text="@string/fitness_level1"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
                     android:id="@+id/etPhysically"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/any_disability1"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etDisability"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/details_of_disability1"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etDisabilityDetails"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_30sdp"
                     android:background="@drawable/editext_bg"
@@ -492,17 +459,83 @@
                     android:gravity="center_vertical"
                     android:paddingLeft="@dimen/_10sdp" />
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/email1"
+                    android:textColor="@color/lightTextColor" />
+
+
+                <TextView
+                    android:id="@+id/etEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/role"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etRole"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/any_disability"
+                    android:text="@string/address"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView
-                    android:id="@+id/etDisability"
+                    android:id="@+id/etAddress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/_40sdp"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/short_term_work"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etshortTermWork"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="@dimen/_10sdp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/normal_text"
+                    android:text="@string/current_job_status"
+                    android:textColor="@color/lightTextColor" />
+
+                <TextView
+                    android:id="@+id/etCurrentlyJobStatus"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_30sdp"
                     android:background="@drawable/editext_bg"

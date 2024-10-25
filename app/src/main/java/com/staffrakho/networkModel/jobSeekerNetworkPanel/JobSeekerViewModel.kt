@@ -25,7 +25,6 @@ class JobSeekerViewModel : ViewModel() {
     }
 
 
-
     fun unSavedJob(
         bearerToken: String,
         jobID: Int,
@@ -71,6 +70,7 @@ class JobSeekerViewModel : ViewModel() {
         ageRange: String?,
         village: String,
         marritalstatus: String?,
+        jobLookingStatus: String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.editProfile(
             bearerToken,
@@ -91,7 +91,8 @@ class JobSeekerViewModel : ViewModel() {
             disabilityDetails,
             ageRange,
             village,
-            marritalstatus
+            marritalstatus,
+            jobLookingStatus
         )
     }
 
@@ -290,6 +291,11 @@ class JobSeekerViewModel : ViewModel() {
         jobType: String,
         stateId: String,
         cityId: String,
+        gender: String,
+        salary: String,
+        zip: String,
+        businessType: String,
+        companyLook: String,
         currentPage: String,
         sortOrder: String,
         sortField: String,
@@ -302,6 +308,11 @@ class JobSeekerViewModel : ViewModel() {
             jobType,
             stateId,
             cityId,
+            gender,
+            salary,
+            zip,
+            businessType,
+            companyLook,
             currentPage,
             sortOrder,
             sortField
@@ -358,6 +369,20 @@ class JobSeekerViewModel : ViewModel() {
         userType: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return jobSeekerRepositoryImplement.emailUpdateRequest(bearerToken, email, userType)
+    }
+
+    fun changePassword(
+        bearerToken: String,
+        currentPassword: String,
+        password: String,
+        passwordConfirmation: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return jobSeekerRepositoryImplement.changePassword(
+            bearerToken,
+            currentPassword,
+            password,
+            passwordConfirmation
+        )
     }
 
     fun emailUpdate(

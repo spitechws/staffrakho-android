@@ -1,11 +1,14 @@
 package com.staffrakho.fragment.commonScreen
 
 import android.os.Bundle
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -25,6 +28,9 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
     lateinit var sessionManager: SessionManager
 
     lateinit var jobSeekerViewModel: JobSeekerViewModel
+    private var eye = false
+    private var confirmEye = false
+    private var currentEye = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -58,12 +64,15 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
         binding.btSaveEmail.setOnClickListener(this)
         binding.btChangeEmail.setOnClickListener(this)
         binding.btChangePhone.setOnClickListener(this)
+        binding.btChangePassword.setOnClickListener(this)
+        binding.confirmEye.setOnClickListener(this)
+        binding.Eye.setOnClickListener(this)
+        binding.currentEye.setOnClickListener(this)
+        binding.btResetPassword.setOnClickListener(this)
 
         openDefaultScreen()
         binding.tvPhone.text = sessionManager.getUserPhone()
         binding.tvEmail.text = sessionManager.getUserEmail()
-
-
 
 
     }
@@ -76,6 +85,16 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
 
             R.id.btChangePhone -> {
                 openChangePhone()
+            }
+
+            R.id.btResetPassword -> {
+                if (checkValidationForChangePassword()) {
+                    changePassword()
+                }
+            }
+
+            R.id.btChangePassword -> {
+                openChangePassword()
             }
 
             R.id.btSavePhone -> {
@@ -91,6 +110,53 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
                     }
                 }
             }
+
+            R.id.Eye -> {
+                if (eye) {
+                    eye = false
+                    binding.Eye.setImageResource(R.drawable.hidepass_icon)
+                    binding.etPassword.transformationMethod =
+                        PasswordTransformationMethod.getInstance()
+                } else {
+                    eye = true
+                    binding.Eye.setImageResource(R.drawable.showpass_icon)
+                    binding.etPassword.transformationMethod =
+                        HideReturnsTransformationMethod.getInstance()
+                }
+
+            }
+
+            R.id.currentEye -> {
+                if (currentEye) {
+                    currentEye = false
+                    binding.currentEye.setImageResource(R.drawable.hidepass_icon)
+                    binding.etCurrentPassword.transformationMethod =
+                        PasswordTransformationMethod.getInstance()
+                } else {
+                    currentEye = true
+                    binding.currentEye.setImageResource(R.drawable.showpass_icon)
+                    binding.etCurrentPassword.transformationMethod =
+                        HideReturnsTransformationMethod.getInstance()
+                }
+
+            }
+
+            R.id.confirmEye -> {
+                if (confirmEye) {
+                    confirmEye = false
+                    binding.confirmEye.setImageResource(R.drawable.hidepass_icon)
+                    binding.etConfirmPassword.transformationMethod =
+                        PasswordTransformationMethod.getInstance()
+
+                } else {
+                    confirmEye = true
+                    binding.confirmEye.setImageResource(R.drawable.showpass_icon)
+                    binding.etConfirmPassword.transformationMethod =
+                        HideReturnsTransformationMethod.getInstance()
+                }
+
+            }
+
 
             R.id.btChangeEmail -> {
                 openChangeEmail()
@@ -114,6 +180,27 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
         }
 
     }
+
+    private fun checkValidationForChangePassword(): Boolean {
+        if (binding.etCurrentPassword.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.please_fill_current_password))
+            return false
+        } else if (binding.etPassword.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.please_fill_new_password))
+            return false
+        } else if (binding.etConfirmPassword.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.please_fill_confirm_new_password))
+            return false
+        } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()){
+            alertErrorDialog(getString(R.string.new_password_and_confirm_new_password_is_not_matched))
+            return false
+        }else {
+            return true
+        }
+
+
+    }
+
 
 
     private fun mobileUpdateRequest() {
@@ -199,6 +286,36 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    private fun changePassword() {
+
+        Log.e("Email", binding.etEmail.text.toString())
+
+        binding.tvProgressBar.visibility = View.VISIBLE
+        lifecycleScope.launch {
+            jobSeekerViewModel.changePassword(
+                sessionManager.getBearerToken(),
+                binding.etCurrentPassword.text.toString(),
+                binding.etPassword.text.toString(),
+                binding.etConfirmPassword.text.toString(),
+            ).observe(viewLifecycleOwner) { jsonObject ->
+                binding.tvProgressBar.visibility = View.GONE
+                val jsonObjectData = checkResponse(jsonObject)
+
+                if (jsonObjectData != null) {
+                    try {
+                        binding.etEmail.isEnabled = false
+                        binding.emailVerificationBox.visibility = View.VISIBLE
+                        binding.btSaveEmail.text = getString(R.string.change_email)
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.message.toString())
+                    }
+                }
+
+            }
+        }
+
+    }
+
     private fun emailUpdate() {
         binding.tvProgressBar.visibility = View.VISIBLE
         lifecycleScope.launch {
@@ -239,6 +356,7 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
         binding.mobileVerificationBox.visibility = View.GONE
         binding.btSavePhone.text = getString(R.string.continue1)
         binding.btSaveEmail.text = getString(R.string.continue1)
+        binding.editPasswordBox.visibility = View.GONE
     }
 
     private fun openChangeEmail() {
@@ -246,6 +364,7 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
         binding.btChangeEmail.visibility = View.GONE
         binding.emailVerificationBox.visibility = View.GONE
         binding.editEmailBox.visibility = View.VISIBLE
+        binding.editPasswordBox.visibility = View.GONE
     }
 
     private fun openChangePhone() {
@@ -253,6 +372,15 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
         binding.btChangePhone.visibility = View.GONE
         binding.mobileVerificationBox.visibility = View.GONE
         binding.editPhoneBox.visibility = View.VISIBLE
+        binding.editPasswordBox.visibility = View.GONE
+    }
+
+    private fun openChangePassword() {
+        binding.showPhoneBox.visibility = View.GONE
+        binding.btChangePhone.visibility = View.GONE
+        binding.mobileVerificationBox.visibility = View.GONE
+        binding.editPhoneBox.visibility = View.GONE
+        binding.editPasswordBox.visibility = View.VISIBLE
     }
 
 
