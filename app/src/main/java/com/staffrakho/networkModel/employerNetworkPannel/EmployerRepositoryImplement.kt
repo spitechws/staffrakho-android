@@ -727,6 +727,9 @@ class EmployerRepositoryImplement {
         callApply: Int?,
         messageApply: Int?,
         whatsappApply: Int,
+        village: String,
+        subDistrict: String,
+        jobDuration: Int?,
 
         ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
@@ -763,7 +766,10 @@ class EmployerRepositoryImplement {
             directApply,
             callApply,
             messageApply,
-            whatsappApply
+            whatsappApply,
+            village,
+            subDistrict,
+            jobDuration
 
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(

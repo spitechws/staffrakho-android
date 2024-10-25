@@ -83,7 +83,6 @@ class ResetPasswordScreen : BaseFragment()  , View.OnClickListener {
                 }else{
                     resetPassword()
                 }
-
             }
 
             R.id.Eye -> {

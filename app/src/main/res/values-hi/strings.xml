@@ -57,11 +57,15 @@
     <string name="full_address">पूरा पता<font color="#EE1D1D"> *</font></string>
     <string name="zip">पिन कोड<font color="#EE1D1D"> *</font></string>
     <string name="your_Skills">आपका कौशल<font color="#EE1D1D"> *</font></string>
+    <string name="your_Skills1">आपका कौशल</string>
     <string name="skill">कौशल<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">परिवहन सुविधा<font color="#EE1D1D"> *</font></string>
     <string name="fitness_level">फिटनेस स्तर<font color="#EE1D1D"> *</font></string>
+    <string name="fitness_level1">फिटनेस स्तर</string>
     <string name="Transport_Facility_Available_in_your_area">आपके क्षेत्र में परिवहन सुविधा उपलब्ध है<font color="#EE1D1D"> *</font></string>
+    <string name="Transport_Facility_Available_in_your_area1">आपके क्षेत्र में परिवहन सुविधा उपलब्ध है</string>
     <string name="write_something_about_yourself">अपने बारे में कुछ लिखें<font color="#EE1D1D"> *</font></string>
+    <string name="write_something_about_yourself1">अपने बारे में कुछ लिखें</string>
     <string name="any_disability">कोई विकलांगता<font color="#EE1D1D"> *</font></string>
     <string name="profile_type">प्रोफ़ाइल प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="about"> बारे में<font color="#EE1D1D"> *</font></string>
@@ -79,10 +83,15 @@
     <string name="contact_number">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
     <string name="contact_number1">संपर्क नंबर</string>
     <string name="sub_district">उप जिला<font color="#EE1D1D"> *</font></string>
+    <string name="sub_district1">उप जिला</string>
     <string name="details_of_disability">विकलांगता का विवरण <font color="#EE1D1D"> *</font></string>
+    <string name="details_of_disability1">विकलांगता का विवरण</string>
     <string name="village">गाँव<font color="#EE1D1D"> *</font></string>
+    <string name="village1">गाँव</string>
     <string name="age">आयु<font color="#EE1D1D"> *</font></string>
+    <string name="age1">आयु</string>
     <string name="marital_status">वैवाहिक स्थिति<font color="#EE1D1D"> *</font></string>
+    <string name="marital_status1">वैवाहिक स्थिति</string>
     <string name="worked">काम किया<font color="#EE1D1D"> *</font></string>
     <string name="from">कब से</string>
     <string name="to">कब तक</string>

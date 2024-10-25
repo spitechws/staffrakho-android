@@ -20,6 +20,7 @@ data class AllFilterDataModel(
     val ready_for_short_terms_job: ArrayList<Model1>,
     val age_range: ArrayList<Model1>,
     val marrital_status: ArrayList<Model1>,
+    val job_looking_status: ArrayList<Model1>,
 )
 
 data class Model1(

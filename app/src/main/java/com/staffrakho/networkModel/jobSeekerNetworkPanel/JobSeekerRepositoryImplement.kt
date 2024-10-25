@@ -111,7 +111,6 @@ class JobSeekerRepositoryImplement {
     }
 
 
-
     fun getUserEmployerProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
 
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
@@ -202,6 +201,7 @@ class JobSeekerRepositoryImplement {
         return data
 
     }
+
     fun getUserProfile(
         bearerToken: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
@@ -315,6 +315,7 @@ class JobSeekerRepositoryImplement {
         ageRange: String?,
         village: String,
         marritalstatus: String?,
+        jobLookingStatus: String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
 
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
@@ -341,7 +342,8 @@ class JobSeekerRepositoryImplement {
             disabilityDetails,
             ageRange,
             village,
-            marritalstatus
+            marritalstatus,
+            jobLookingStatus
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
@@ -1119,7 +1121,6 @@ class JobSeekerRepositoryImplement {
     }
 
 
-
     fun getRecentVisitedJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -1766,6 +1767,11 @@ class JobSeekerRepositoryImplement {
         jobType: String,
         stateId: String,
         cityId: String,
+        gender: String,
+        salary: String,
+        zip: String,
+        businessType: String,
+        companyLook: String,
         currentPage: String,
         sortOrder: String,
         sortField: String,
@@ -1783,6 +1789,11 @@ class JobSeekerRepositoryImplement {
             jobType,
             stateId,
             cityId,
+            gender,
+            salary,
+            zip,
+            businessType,
+            companyLook,
             currentPage,
             sortOrder,
             sortField
@@ -1836,6 +1847,60 @@ class JobSeekerRepositoryImplement {
 
 
         apiInterface.emailUpdateRequest(bearerToken, email, userType)
+            .enqueue(object : Callback<JsonObject?> {
+                override fun onResponse(
+                    call: Call<JsonObject?>,
+                    response: Response<JsonObject?>,
+                ) {
+                    try {
+
+                        if (response.body() != null) {
+                            obj.setResponseAlt(response.body()!!)
+                            obj.setIsErrorAlt(false)
+                        } else {
+                            obj.setMessageAlt("Server error")
+                            obj.setIsErrorAlt(true)
+                        }
+                        data.value = obj
+                    } catch (e: Exception) {
+                        obj.setIsErrorAlt(true)
+                        obj.setMessageAlt(e.message.toString())
+                        data.value = obj
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<JsonObject?>,
+                    t: Throwable,
+                ) {
+                    obj.setIsErrorAlt(true)
+                    obj.setMessageAlt(t.message.toString())
+                    data.value = obj
+                }
+
+            })
+
+        return data
+
+    }
+
+    fun changePassword(
+        bearerToken: String,
+        currentPassword: String,
+        password: String,
+        passwordConfirmation: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
+
+        val obj: BaseResponse<JsonObject> = BaseResponse()
+
+
+        apiInterface.changePassword(
+            bearerToken,
+            currentPassword,
+            password,
+            passwordConfirmation
+        )
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(
                     call: Call<JsonObject?>,

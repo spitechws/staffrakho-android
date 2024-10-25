@@ -189,6 +189,7 @@ class ApiInterface {
         ageRange: String?,
         village: String,
         marritalstatus: String?,
+        jobLookingStatus: String?,
     ): Call<JsonObject?> {
         return apiRequest.editProfile(
             bearerToken,
@@ -209,7 +210,8 @@ class ApiInterface {
             disabilityDetails,
             ageRange,
             village,
-            marritalstatus
+            marritalstatus,
+            jobLookingStatus
         )
     }
 
@@ -218,6 +220,21 @@ class ApiInterface {
 
         ): Call<JsonObject?> {
         return apiRequest.emailUpdateRequest(bearerToken, email, userType)
+    }
+
+    fun changePassword(
+        bearerToken: String,
+        currentPassword: String,
+        password: String,
+        passwordConfirmation: String,
+
+        ): Call<JsonObject?> {
+        return apiRequest.changePassword(
+            bearerToken,
+            currentPassword,
+            password,
+            passwordConfirmation
+        )
     }
 
     fun emailUpdate(
@@ -334,6 +351,9 @@ class ApiInterface {
         callApply: Int?,
         messageApply: Int?,
         whatsappApply: Int,
+        village: String,
+        subDistrict: String,
+        jobDuration: Int?,
     ): Call<JsonObject?> {
         return apiRequest.addJobs(
             bearerToken,
@@ -364,7 +384,10 @@ class ApiInterface {
             directApply,
             callApply,
             messageApply,
-            whatsappApply
+            whatsappApply,
+            village,
+            subDistrict,
+            jobDuration
         )
 
     }
@@ -739,6 +762,11 @@ class ApiInterface {
         jobType: String,
         stateId: String,
         cityId: String,
+        gender: String,
+        salary: String,
+        zip: String,
+        businessType: String,
+        companyLook: String,
         currentPage: String,
         sortOrder: String,
         sortField: String,
@@ -750,6 +778,11 @@ class ApiInterface {
             jobType,
             stateId,
             cityId,
+            gender,
+            salary,
+            zip,
+            businessType,
+            companyLook,
             currentPage,
             sortOrder,
             sortField
@@ -771,8 +804,7 @@ class ApiInterface {
     }
 
 
-
-       fun getRecentVisitedJobs(
+    fun getRecentVisitedJobs(
         bearerToken: String,
     ): Call<JsonObject?> {
         return apiRequest.getRecentVisitedJobs(
@@ -936,6 +968,7 @@ interface ApiRequest {
         @Field("age_range") ageRange: String?,
         @Field("village") village: String,
         @Field("marrital_status") marritalstatus: String?,
+        @Field("job_looking_status") jobLookingStatus: String?,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
@@ -968,6 +1001,15 @@ interface ApiRequest {
         @Header("Authorization") bearerToken: String,
         @Field("email") email: String,
         @Field("user_type") userType: String,
+    ): Call<JsonObject?>
+
+    @POST("account/change-password")
+    @FormUrlEncoded
+    fun changePassword(
+        @Header("Authorization") bearerToken: String,
+        @Field("current_password") currentPassword: String,
+        @Field("password") password: String,
+        @Field("password_confirmation") passwordConfirmation: String,
     ): Call<JsonObject?>
 
 
@@ -1045,6 +1087,9 @@ interface ApiRequest {
         @Field("call_apply") callApply: Int?,
         @Field("message_apply") messageApply: Int?,
         @Field("whatsapp_apply") whatsappApply: Int,
+        @Field("village") village: String,
+        @Field("sub_district") subDistrict: String,
+        @Field("job_duration") jobDuration: Int?,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
@@ -1385,6 +1430,11 @@ interface ApiRequest {
         @Query("type") jobType: String,
         @Query("state_id") stateId: String,
         @Query("city_id") cityId: String,
+        @Query("gender") gender: String,
+        @Query("salary") salary: String,
+        @Query("zip") zip: String,
+        @Query("business_type") businessType: String,
+        @Query("company_look") companyLook: String,
         @Query("current_page") currentPage: String,
         @Query("sort_order") sortOrder: String,
         @Query("sort_field") sortField: String,
@@ -1402,8 +1452,7 @@ interface ApiRequest {
     ): Call<JsonObject?>
 
 
-
-   @GET("jobseeker/visited-jobs")
+    @GET("jobseeker/visited-jobs")
     fun getRecentVisitedJobs(
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
