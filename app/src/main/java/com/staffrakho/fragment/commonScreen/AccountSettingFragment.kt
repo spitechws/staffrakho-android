@@ -303,9 +303,9 @@ class AccountSettingFragment : BaseFragment(), View.OnClickListener {
 
                 if (jsonObjectData != null) {
                     try {
-                        binding.etEmail.isEnabled = false
-                        binding.emailVerificationBox.visibility = View.VISIBLE
-                        binding.btSaveEmail.text = getString(R.string.change_email)
+                        Toast.makeText(requireContext(),
+                            getString(R.string.password_changed_successfully), Toast.LENGTH_SHORT).show()
+                        logOutAccount()
                     } catch (e: Exception) {
                         alertErrorDialog(e.message.toString())
                     }
