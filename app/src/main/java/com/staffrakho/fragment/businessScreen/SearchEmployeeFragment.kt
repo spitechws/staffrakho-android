@@ -16,6 +16,7 @@ import com.staffrakho.dataModel.UserData
 import com.staffrakho.dataModel.UserProfileDataModel
 import com.staffrakho.databinding.FragmentSearchEmployeeBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetEmployeeFilterDialog
+import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
 import com.staffrakho.networkModel.employerNetworkPannel.EmployerViewModel
 import com.staffrakho.utility.AppConstant
 import com.staffrakho.utility.BaseFragment
@@ -28,11 +29,20 @@ class SearchEmployeeFragment : BaseFragment() {
     lateinit var binding: FragmentSearchEmployeeBinding
     private lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
+
     private var categoryId: String = ""
     private var subCategoryId: String = ""
     private var jobType: String = ""
     private var stateId: String = ""
     private var cityId: String = ""
+    private var pinCode: String = ""
+
+    private var businessType: String = ""
+    private var genderID: String = ""
+    private var selectedSalaryRange: String = ""
+    private var companyLookId: String = ""
+    private var selectedMaritalStatusId: String = ""
+
     private var jobList = ArrayList<UserData>()
     private lateinit var jobAdapter: UserProfileAdapter
     private var isLoading = false
@@ -79,6 +89,13 @@ class SearchEmployeeFragment : BaseFragment() {
             ""
         }
 
+
+        pinCode = if (requireArguments().getString(AppConstant.PIN_CODE) != null) {
+            requireArguments().getString(AppConstant.PIN_CODE)!!
+        } else {
+            ""
+        }
+
         jobType = if (requireArguments().getString(AppConstant.JOB_TYPE) != null) {
             requireArguments().getString(AppConstant.JOB_TYPE)!!
         } else {
@@ -96,15 +113,50 @@ class SearchEmployeeFragment : BaseFragment() {
             ""
         }
 
+        businessType = if (requireArguments().getString(AppConstant.BUSINESS_TYPE) != null) {
+            requireArguments().getString(AppConstant.BUSINESS_TYPE)!!
+        } else {
+            ""
+        }
+
+        genderID = if (requireArguments().getString(AppConstant.GENDER) != null) {
+            requireArguments().getString(AppConstant.GENDER)!!
+        } else {
+            ""
+        }
+
+
+        selectedSalaryRange = if (requireArguments().getString(AppConstant.SALARY_RANGE) != null) {
+            requireArguments().getString(AppConstant.SALARY_RANGE)!!
+        } else {
+            ""
+        }
+
+        companyLookId = if (requireArguments().getString(AppConstant.COMPANY_LOOK) != null) {
+            requireArguments().getString(AppConstant.COMPANY_LOOK)!!
+        } else {
+            ""
+        }
+
+
+        selectedMaritalStatusId = if (requireArguments().getString(AppConstant.MARITAL_STATUS) != null) {
+            requireArguments().getString(AppConstant.MARITAL_STATUS)!!
+        } else {
+            ""
+        }
+
 
         binding.btFindEmployee.setOnClickListener {
-            val bottomSheetFragment = BottomSheetEmployeeFilterDialog()
+            val bottomSheetFragment = BottomSheetJobFilterDialog()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
         binding.btBack.setOnClickListener {
             findNavController().navigate(R.id.openHomeScreen)
         }
+
+
+
 
         jobAdapter =
             UserProfileAdapter(jobList, requireActivity(), AppConstant.SEARCH_EMPLOYEE_SCREEN)

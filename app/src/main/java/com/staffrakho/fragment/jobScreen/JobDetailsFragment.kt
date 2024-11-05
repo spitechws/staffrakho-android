@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
+import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.staffrakho.R
@@ -32,6 +33,7 @@ class JobDetailsFragment : BaseFragment() {
     lateinit var binding: FragmentJobDetailsBinding
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

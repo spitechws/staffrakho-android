@@ -134,7 +134,9 @@ class EmployerViewModel : ViewModel() {
         callApply: Int?,
         messageApply: Int?,
         whatsappApply: Int,
-
+        village: String,
+        subDistrict: String,
+        jobDuration: Int?,
         ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepositoryImplement.addJobs(
             bearerToken,
@@ -165,7 +167,10 @@ class EmployerViewModel : ViewModel() {
             directApply,
             callApply,
             messageApply,
-            whatsappApply
+            whatsappApply,
+            village,
+            subDistrict,
+            jobDuration
 
 
         )

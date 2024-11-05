@@ -4,21 +4,22 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.FullScreenContentCallback
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.adapter.JobsListAdapter
 import com.staffrakho.dataModel.AppliedJobDataModel
 import com.staffrakho.dataModel.JobList
-import com.staffrakho.dataModel.MyJobs
 import com.staffrakho.databinding.FragmentSearchJobBinding
 import com.staffrakho.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
 import com.staffrakho.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
@@ -33,12 +34,21 @@ class SearchJobFragment : BaseFragment() {
     lateinit var binding: FragmentSearchJobBinding
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
+
     private var categoryId: String = ""
     private var subCategoryId: String = ""
     private var jobType: String = ""
     private var stateId: String = ""
     private var cityId: String = ""
+    private var pinCode: String = ""
+
     private var businessType: String = ""
+    private var genderID: String = ""
+    private var selectedSalaryRange: String = ""
+    private var companyLookId: String = ""
+    private var selectedMaritalStatusId: String = ""
+
+
     private var jobList = ArrayList<JobList>()
     private lateinit var jobAdapter: JobsListAdapter
     private var isLoading = false
@@ -48,6 +58,7 @@ class SearchJobFragment : BaseFragment() {
     private var sortOrder: String = "desc"
     private var sortField: String = "created_at"
 
+    private var interstitialAd: InterstitialAd? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -88,6 +99,13 @@ class SearchJobFragment : BaseFragment() {
             ""
         }
 
+
+        pinCode = if (requireArguments().getString(AppConstant.PIN_CODE) != null) {
+            requireArguments().getString(AppConstant.PIN_CODE)!!
+        } else {
+            ""
+        }
+
         jobType = if (requireArguments().getString(AppConstant.JOB_TYPE) != null) {
             requireArguments().getString(AppConstant.JOB_TYPE)!!
         } else {
@@ -107,6 +125,32 @@ class SearchJobFragment : BaseFragment() {
 
         businessType = if (requireArguments().getString(AppConstant.BUSINESS_TYPE) != null) {
             requireArguments().getString(AppConstant.BUSINESS_TYPE)!!
+        } else {
+            ""
+        }
+
+        genderID = if (requireArguments().getString(AppConstant.GENDER) != null) {
+            requireArguments().getString(AppConstant.GENDER)!!
+        } else {
+            ""
+        }
+
+
+        selectedSalaryRange = if (requireArguments().getString(AppConstant.SALARY_RANGE) != null) {
+            requireArguments().getString(AppConstant.SALARY_RANGE)!!
+        } else {
+            ""
+        }
+
+        companyLookId = if (requireArguments().getString(AppConstant.COMPANY_LOOK) != null) {
+            requireArguments().getString(AppConstant.COMPANY_LOOK)!!
+        } else {
+            ""
+        }
+
+
+        selectedMaritalStatusId = if (requireArguments().getString(AppConstant.MARITAL_STATUS) != null) {
+            requireArguments().getString(AppConstant.MARITAL_STATUS)!!
         } else {
             ""
         }
@@ -132,34 +176,7 @@ class SearchJobFragment : BaseFragment() {
         jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
 
             override fun viewJobs(item: JobList) {
-                sessionManager.setSourceFragment(AppConstant.SEARCH_JOB_SCREEN)
-                val bundle = Bundle()
-                bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
-                bundle.putString(
-                    AppConstant.CATEGORY_ID,
-                    requireArguments().getString(AppConstant.CATEGORY_ID)
-                )
-                bundle.putString(
-                    AppConstant.SUB_CATEGORY_ID,
-                    requireArguments().getString(AppConstant.SUB_CATEGORY_ID)
-                )
-                bundle.putString(
-                    AppConstant.JOB_TYPE,
-                    requireArguments().getString(AppConstant.JOB_TYPE)
-                )
-                bundle.putString(
-                    AppConstant.STATE_ID,
-                    requireArguments().getString(AppConstant.STATE_ID)
-                )
-                bundle.putString(
-                    AppConstant.CITY_ID,
-                    requireArguments().getString(AppConstant.CITY_ID)
-                )
-                bundle.putString(
-                    AppConstant.BUSINESS_TYPE,
-                    requireArguments().getString(AppConstant.BUSINESS_TYPE)
-                )
-                findNavController().navigate(R.id.openJobDetailsScreen, bundle)
+                loadInterstitialAd(item)
             }
 
             override fun savedJob(item: JobList) {
@@ -211,6 +228,71 @@ class SearchJobFragment : BaseFragment() {
         } else {
             findMoreJobs(true)
         }
+
+    }
+
+    private fun loadInterstitialAd(item: JobList) {
+        val adRequest = AdRequest.Builder().build()
+
+        InterstitialAd.load(requireActivity(), AppConstant.ADD_UNIT_ID, adRequest,
+            object : InterstitialAdLoadCallback() {
+                override fun onAdLoaded(ad: InterstitialAd) {
+                    interstitialAd = ad
+                    interstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
+                        override fun onAdDismissedFullScreenContent() {
+                            interstitialAd = null  // Load a new ad after the old one is dismissed
+                            showJobDetailsPage(item)
+                        }
+
+                        override fun onAdFailedToShowFullScreenContent(error: com.google.android.gms.ads.AdError) {
+                            interstitialAd = null
+                            showJobDetailsPage(item)
+                        }
+                    }
+                    showInterstitialAd(item)
+                }
+
+                override fun onAdFailedToLoad(error: com.google.android.gms.ads.LoadAdError) {
+                    interstitialAd = null
+                }
+            })
+    }
+
+    private fun showInterstitialAd(item: JobList) {
+        interstitialAd?.show(requireActivity()) ?: run {
+            showJobDetailsPage(item)
+        }
+    }
+
+    private fun showJobDetailsPage(item: JobList){
+        sessionManager.setSourceFragment(AppConstant.SEARCH_JOB_SCREEN)
+        val bundle = Bundle()
+        bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
+        bundle.putString(
+            AppConstant.CATEGORY_ID,
+            requireArguments().getString(AppConstant.CATEGORY_ID)
+        )
+        bundle.putString(
+            AppConstant.SUB_CATEGORY_ID,
+            requireArguments().getString(AppConstant.SUB_CATEGORY_ID)
+        )
+        bundle.putString(
+            AppConstant.JOB_TYPE,
+            requireArguments().getString(AppConstant.JOB_TYPE)
+        )
+        bundle.putString(
+            AppConstant.STATE_ID,
+            requireArguments().getString(AppConstant.STATE_ID)
+        )
+        bundle.putString(
+            AppConstant.CITY_ID,
+            requireArguments().getString(AppConstant.CITY_ID)
+        )
+        bundle.putString(
+            AppConstant.BUSINESS_TYPE,
+            requireArguments().getString(AppConstant.BUSINESS_TYPE)
+        )
+        findNavController().navigate(R.id.openJobDetailsScreen, bundle)
 
     }
 
@@ -345,6 +427,11 @@ class SearchJobFragment : BaseFragment() {
                 jobType,
                 stateId,
                 cityId,
+                genderID,
+                selectedSalaryRange,
+                pinCode,
+                businessType,
+                companyLookId,
                 currentPage.toString(),
                 sortOrder,
                 sortField

@@ -11,6 +11,10 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.FullScreenContentCallback
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.gson.Gson
 import com.staffrakho.R
 import com.staffrakho.adapter.JobsListAdapter
@@ -31,6 +35,8 @@ class FavouriteFragment : BaseFragment() {
     lateinit var binding: FragmentFavouriteBinding
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
+
+    private var interstitialAd: InterstitialAd? = null
 
 
     override fun onCreateView(
@@ -95,10 +101,7 @@ class FavouriteFragment : BaseFragment() {
                         binding.recycleView.adapter = jobAdapter
                         jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
                             override fun viewJobs(item: JobList) {
-                                sessionManager.setSourceFragment(AppConstant.RECENT_JOBS)
-                                val bundle = Bundle()
-                                bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
-                                findNavController().navigate(R.id.openJobDetailsScreen, bundle)
+                                loadInterstitialAd(item)
                             }
 
                             override fun savedJob(item: JobList) {
@@ -128,6 +131,45 @@ class FavouriteFragment : BaseFragment() {
             }
 
         }
+    }
+    private fun loadInterstitialAd(item: JobList) {
+        val adRequest = AdRequest.Builder().build()
+
+        InterstitialAd.load(requireActivity(), AppConstant.ADD_UNIT_ID, adRequest,
+            object : InterstitialAdLoadCallback() {
+                override fun onAdLoaded(ad: InterstitialAd) {
+                    interstitialAd = ad
+                    interstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
+                        override fun onAdDismissedFullScreenContent() {
+                            interstitialAd = null  // Load a new ad after the old one is dismissed
+                            showJobDetailsPage(item)
+                        }
+
+                        override fun onAdFailedToShowFullScreenContent(error: com.google.android.gms.ads.AdError) {
+                            interstitialAd = null
+                            showJobDetailsPage(item)
+                        }
+                    }
+                    showInterstitialAd(item)
+                }
+
+                override fun onAdFailedToLoad(error: com.google.android.gms.ads.LoadAdError) {
+                    interstitialAd = null
+                }
+            })
+    }
+
+    private fun showInterstitialAd(item: JobList) {
+        interstitialAd?.show(requireActivity()) ?: run {
+            showJobDetailsPage(item)
+        }
+    }
+
+    private fun showJobDetailsPage(item: JobList){
+        sessionManager.setSourceFragment(AppConstant.FAVORITE_JOBS)
+        val bundle = Bundle()
+        bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
+        findNavController().navigate(R.id.openJobDetailsScreen, bundle)
     }
 
     private fun savedTheJob(item: JobList) {

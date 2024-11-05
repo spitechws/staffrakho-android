@@ -4,11 +4,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
+    android:orientation="horizontal"
     tools:context=".fragment.commonScreen.PdfViewerFragment">
 
 
     <!--on below line we are creating our pdf view-->
-    <com.github.barteksc.pdfviewer.PDFView
+    <TextView
         android:id="@+id/idPDFView"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />

@@ -60,11 +60,11 @@
 
         <EditText
             android:id="@+id/etTitle"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            style="@style/editBoxTextSize"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
 
@@ -79,10 +79,10 @@
 
         <EditText
             android:id="@+id/etDescription"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="top|left"
             android:minHeight="@dimen/_80sdp"
@@ -100,10 +100,10 @@
 
         <EditText
             android:id="@+id/etRolesResponsibilities"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
@@ -250,10 +250,10 @@
 
         <EditText
             android:id="@+id/etNumberOfVacancy"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="38dp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:inputType="number"
@@ -271,11 +271,11 @@
 
         <EditText
             android:id="@+id/etSkillRequired"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            style="@style/editBoxTextSize"
             android:gravity="center_vertical"
             android:inputType="number"
             android:paddingLeft="@dimen/_10sdp" />
@@ -344,7 +344,6 @@
         </LinearLayout>
 
 
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -356,10 +355,10 @@
 
         <EditText
             android:id="@+id/etPhone"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:inputType="phone"
@@ -377,12 +376,12 @@
 
         <EditText
             android:id="@+id/etEmail"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            style="@style/editBoxTextSize"
             android:inputType="textEmailAddress"
             android:paddingLeft="@dimen/_10sdp" />
 
@@ -397,12 +396,12 @@
 
         <EditText
             android:id="@+id/etWhatsAppNumber"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            style="@style/editBoxTextSize"
             android:inputType="phone"
             android:maxLength="10"
             android:paddingLeft="@dimen/_10sdp" />
@@ -418,17 +417,15 @@
             android:textColor="@color/lightTextColor" />
 
 
-
         <EditText
             android:id="@+id/etPreferTime"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
-            style="@style/editBoxTextSize"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/_10sdp" />
-
 
 
         <TextView
@@ -542,10 +539,10 @@
 
         <EditText
             android:id="@+id/etAddress"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="top|left"
             android:minHeight="@dimen/_50sdp"
@@ -609,15 +606,57 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/sub_district"
+            android:textColor="@color/lightTextColor" />
+
+        <EditText
+            android:id="@+id/etSubDistrict"
+            style="@style/editBoxTextSize"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:background="@drawable/editext_bg"
+            android:gravity="center_vertical"
+            android:inputType="number"
+            android:maxLength="6"
+            android:paddingLeft="@dimen/_10sdp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/normal_text"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/village"
+            android:textColor="@color/lightTextColor" />
+
+        <EditText
+            android:id="@+id/etVillage"
+            style="@style/editBoxTextSize"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:background="@drawable/editext_bg"
+            android:gravity="center_vertical"
+            android:inputType="number"
+            android:maxLength="6"
+            android:paddingLeft="@dimen/_10sdp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/normal_text"
+            android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/pin_code"
             android:textColor="@color/lightTextColor" />
 
         <EditText
             android:id="@+id/etPinCode"
+            style="@style/editBoxTextSize"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:inputType="number"
@@ -647,6 +686,45 @@
                 android:paddingLeft="@dimen/_10sdp" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <CheckBox
+            android:id="@+id/isShotTermJobCheckBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:fontFamily="@font/normal_text"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:text="@string/short_term_work"
+            android:textColor="@color/lightTextColor" />
+
+        <TextView
+            android:id="@+id/durationHead"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/normal_text"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/duration"
+            android:textColor="@color/lightTextColor" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/durationSelectBox"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:background="@drawable/editext_bg">
+
+            <Spinner
+                android:id="@+id/spinnerDuration"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/_10sdp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         <TextView
             android:layout_width="match_parent"

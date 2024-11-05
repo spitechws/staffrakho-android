@@ -81,7 +81,9 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
             R.id.btMyProfile -> {
                 sessionManager.setSourceFragment(AppConstant.MENU_SCREEN)
-                findNavController().navigate(R.id.openProfileScreen)
+                val bundle = Bundle()
+                bundle.putString(AppConstant.SOURCE_FRAGMENT , AppConstant.MENU_SCREEN)
+                findNavController().navigate(R.id.openProfileScreen,bundle)
             }
 
             R.id.btAboutUS -> {

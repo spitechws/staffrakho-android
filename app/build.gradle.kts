@@ -14,8 +14,8 @@ android {
         applicationId = "com.staffrakho"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -28,6 +28,7 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -41,6 +42,7 @@ android {
         viewBinding = true
         dataBinding =  true
     }
+    buildToolsVersion = "34.0.0"
 
 }
 
@@ -94,7 +96,11 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.play.services.auth)
     implementation (libs.firebase.messaging.ktx)
-    implementation (libs.android.pdf.viewer)
+
+    // Google Add
+    implementation (libs.play.services.ads)
+
+//    implementation (libs.android.pdf.viewer)
 
 
 }
