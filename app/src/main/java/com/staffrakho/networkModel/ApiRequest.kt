@@ -1003,7 +1003,7 @@ interface ApiRequest {
         @Field("user_type") userType: String,
     ): Call<JsonObject?>
 
-    @POST("account/change-password")
+    @PATCH("account/change-password")
     @FormUrlEncoded
     fun changePassword(
         @Header("Authorization") bearerToken: String,
