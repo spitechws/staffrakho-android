@@ -65,6 +65,8 @@ class BottomSheetProfileEditDialog(
     private val age: String,
     private val disabilityDetails: String,
     private val maritalStatus: String,
+    private val shortTermJobStatus: String,
+    private val currentJobStatus: String,
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetProfileEditBinding
@@ -80,6 +82,7 @@ class BottomSheetProfileEditDialog(
     var selectedDebilityId: String? = null
     var ageRangeID: String? = null
     var selectedMaritalStatusId: String? = null
+    var selectedCurrentJobStatusId: String? = null
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -142,10 +145,9 @@ class BottomSheetProfileEditDialog(
         setDisabilitySpinner()
 
 
-
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
-        }else{
+        } else {
             getAllFilterList()
             getStateList()
         }
@@ -180,11 +182,11 @@ class BottomSheetProfileEditDialog(
                         null
                     }
 
-                    if (position == 1){
+                    if (position == 1) {
                         binding.DetailofDisabilityHead.visibility = View.VISIBLE
                         binding.etDetailofDisability.visibility = View.VISIBLE
                         binding.etDetailofDisability.text = null
-                    }else{
+                    } else {
                         binding.DetailofDisabilityHead.visibility = View.GONE
                         binding.etDetailofDisability.visibility = View.GONE
                         binding.etDetailofDisability.text = null
@@ -207,12 +209,60 @@ class BottomSheetProfileEditDialog(
                     null
                 }
 
-                if (defaultIndex == 1){
+                if (defaultIndex == 1) {
                     binding.DetailofDisabilityHead.visibility = View.VISIBLE
                     binding.etDetailofDisability.visibility = View.VISIBLE
-                }else{
+                } else {
                     binding.DetailofDisabilityHead.visibility = View.GONE
                     binding.etDetailofDisability.visibility = View.GONE
+                }
+            }
+        }
+
+    }
+
+    private fun setCurrentJobSpinner() {
+        val currentJobList = ArrayList<String>()
+        currentJobList.add("Select")
+        currentJobList.add("Currently Not Working(I Need job)")
+        currentJobList.add("Currently working (Not looking for job)")
+        currentJobList.add("Currently working (Interested in new job)")
+
+        val disabilityListAdapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            currentJobList
+        )
+        disabilityListAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerCurrentJobStatus.adapter = disabilityListAdapter
+        binding.spinnerCurrentJobStatus.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(
+                    parent: AdapterView<*>,
+                    view: View?,
+                    position: Int,
+                    id: Long,
+                ) {
+                    selectedCurrentJobStatusId = if (position > 0) {
+                        currentJobList[position]
+                    } else {
+                        null
+                    }
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>) {
+                    // Do nothing
+                }
+            }
+
+        if (currentJobStatus != "") {
+            val defaultIndex = currentJobList.indexOf(currentJobStatus)
+            if (defaultIndex != -1) {
+                binding.spinnerCurrentJobStatus.setSelection(defaultIndex)
+                selectedCurrentJobStatusId = if (defaultIndex > 0) {
+                    currentJobList[defaultIndex]
+                } else {
+                    null
                 }
             }
         }
@@ -227,7 +277,7 @@ class BottomSheetProfileEditDialog(
                 if (checkValidation()) {
                     if (!isNetworkAvailable()) {
                         alertErrorDialog(getString(R.string.no_internet))
-                    }else{
+                    } else {
                         updateProfile()
                     }
                 }
@@ -285,7 +335,7 @@ class BottomSheetProfileEditDialog(
         } else if (selectedTransportId == null) {
             alertErrorDialog(getString(R.string.please_select_transport_facility))
             return false
-        }else if (selectedMaritalStatusId == null) {
+        } else if (selectedMaritalStatusId == null) {
             alertErrorDialog(getString(R.string.please_select_the_marital_status))
             return false
         } else if (ageRangeID == null) {
@@ -297,19 +347,18 @@ class BottomSheetProfileEditDialog(
         } else if (physicalFitId == null) {
             alertErrorDialog(getString(R.string.select_the_physically_fit))
             return false
-        } else   if (selectedDebilityId == null) {
+        } else if (selectedDebilityId == null) {
             alertErrorDialog(getString(R.string.select_the_disability))
             return false
-        } else  if (profileTypeId  == null) {
+        } else if (profileTypeId == null) {
             alertErrorDialog(getString(R.string.select_the_profile_type))
             return false
-        } else  if (binding.etBio.text.isEmpty()) {
+        } else if (binding.etBio.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_bio))
             return false
         } else {
             return true
         }
-
 
 
     }
@@ -339,12 +388,17 @@ class BottomSheetProfileEditDialog(
                 ageRangeID,
                 binding.etVilage.text.toString(),
                 selectedMaritalStatusId,
+                selectedCurrentJobStatusId
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
-                            Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
+                            Toast.makeText(
+                                requireContext(),
+                                jsonObjectData["message"].asString,
+                                Toast.LENGTH_SHORT
+                            ).show()
                             dismiss()
                             findNavController().navigate(R.id.openProfileScreen)
                         } catch (e: Exception) {
@@ -364,7 +418,8 @@ class BottomSheetProfileEditDialog(
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
                         try {
-                            val allFilterList = Gson().fromJson(jsonObjectData, AllFilterList::class.java)
+                            val allFilterList =
+                                Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
                             setGenderSpinner(allFilterList)
                             setTransportSpinner(allFilterList)
@@ -373,6 +428,7 @@ class BottomSheetProfileEditDialog(
                             setShortTermJobSpinner(allFilterList)
                             setAgeRange(allFilterList)
                             setMaritalStatus(allFilterList)
+                            setCurrentJobStatus(allFilterList)
 
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
@@ -420,6 +476,51 @@ class BottomSheetProfileEditDialog(
             if (defaultIndex != -1) {
                 binding.spinnerMaritalStatus.setSelection(defaultIndex)
                 selectedMaritalStatusId = if (defaultIndex > 0) {
+                    data[defaultIndex - 1].id
+                } else {
+                    null
+                }
+            }
+        }
+    }
+
+    private fun setCurrentJobStatus(allFilterList: AllFilterList) {
+        val data = allFilterList.data.marrital_status
+        val list = mutableListOf("Select")
+        list.addAll(data.map { it.name.toString() })
+        val adapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            list
+        )
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerCurrentJobStatus.adapter = adapter
+        binding.spinnerCurrentJobStatus.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(
+                    parent: AdapterView<*>,
+                    view: View?,
+                    position: Int,
+                    id: Long,
+                ) {
+                    selectedCurrentJobStatusId = if (position > 0) {
+                        data[position - 1].id
+                    } else {
+                        null
+                    }
+
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>) {
+                    // Do nothing
+                }
+            }
+
+        if (currentJobStatus != "") {
+            val defaultIndex = list.indexOf(currentJobStatus)
+            if (defaultIndex != -1) {
+                binding.spinnerCurrentJobStatus.setSelection(defaultIndex)
+                selectedCurrentJobStatusId = if (defaultIndex > 0) {
                     data[defaultIndex - 1].id
                 } else {
                     null
@@ -505,8 +606,8 @@ class BottomSheetProfileEditDialog(
                 }
             }
 
-        if (profileType != "") {
-            val defaultIndex = list.indexOf(profileType)
+        if (shortTermJobStatus != "") {
+            val defaultIndex = list.indexOf(shortTermJobStatus)
             if (defaultIndex != -1) {
                 binding.spinnerShortTermJob.setSelection(defaultIndex)
                 shortTermJobID = if (defaultIndex > 0) {
@@ -908,12 +1009,13 @@ class BottomSheetProfileEditDialog(
             }
         } else {
             Toast.makeText(requireContext(), jsonObject.message, Toast.LENGTH_SHORT).show()
-            val sharedPreferences: SharedPreferences = requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
+            val sharedPreferences: SharedPreferences =
+                requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
             val editor: SharedPreferences.Editor = sharedPreferences.edit()
 
             editor.clear()
             editor.apply()
-            val intent = Intent(requireActivity() , IdentityActivity::class.java)
+            val intent = Intent(requireActivity(), IdentityActivity::class.java)
             startActivity(intent)
             requireActivity().finish()
         }
@@ -921,7 +1023,8 @@ class BottomSheetProfileEditDialog(
     }
 
     fun isNetworkAvailable(): Boolean {
-        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val connectivityManager =
+            requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val capabilities =
                 connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)

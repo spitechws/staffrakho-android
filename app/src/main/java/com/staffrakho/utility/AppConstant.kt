@@ -2,6 +2,9 @@ package com.staffrakho.utility
 
 object AppConstant {
 
+    //const val ADD_UNIT_ID = "ca-app-pub-2511375634467526/1521733792" //Live
+    const val ADD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712"  //Test
+
     const val API_BASE_URL = "https://staffrakho.pronerostaging.in/api/"
     const val MEDIA_BASE_URL = "https://staffrakho.pronerostaging.in/"
 
@@ -49,6 +52,11 @@ object AppConstant {
     const val CATEGORY_ID = "categoryId"
     const val SUB_CATEGORY_ID = "subCategoryId"
     const val BUSINESS_TYPE = "businessType"
+    const val COMPANY_LOOK = "companyLook"
+    const val PIN_CODE = "pinCode"
+    const val GENDER = "gender"
+    const val SALARY_RANGE = "salaryRange"
+    const val MARITAL_STATUS = "maritalStatus"
     const val JOB_TYPE = "jobType"
     const val STATE_ID = "stateId"
     const val CITY_ID = "cityId"
