@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/HomeScreen"
-        android:name="com.apanajob.fragment.JobSeeker.JobHomeFragment"
+        android:name="com.apanajob.fragment.JobSeeker.HomeFragment"
         android:label="Home Screen"
         tools:layout="@layout/fragment_job_home">
 

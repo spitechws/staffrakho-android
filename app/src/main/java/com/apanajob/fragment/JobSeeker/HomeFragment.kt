@@ -31,7 +31,7 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
 
-class JobHomeFragment : BaseFragment(), View.OnClickListener {
+class HomeFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentJobHomeBinding
     private lateinit var sessionManager: SessionManager

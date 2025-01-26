@@ -190,6 +190,7 @@ class ApiInterface {
         village: String,
         marritalstatus: String?,
         jobLookingStatus: String?,
+        readyForShortTerm: String?,
     ): Call<JsonObject?> {
         return apiRequest.editProfile(
             bearerToken,
@@ -211,7 +212,8 @@ class ApiInterface {
             ageRange,
             village,
             marritalstatus,
-            jobLookingStatus
+            jobLookingStatus,
+            readyForShortTerm
         )
     }
 
@@ -969,6 +971,7 @@ interface ApiRequest {
         @Field("village") village: String,
         @Field("marrital_status") marritalstatus: String?,
         @Field("job_looking_status") jobLookingStatus: String?,
+        @Field("interested_for_short_term_jobs") readyForShortTerm: String?,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")

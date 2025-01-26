@@ -316,6 +316,7 @@ class JobSeekerRepositoryImplement {
         village: String,
         marritalstatus: String?,
         jobLookingStatus: String?,
+        readyForShortTerm: String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
 
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
@@ -343,7 +344,8 @@ class JobSeekerRepositoryImplement {
             ageRange,
             village,
             marritalstatus,
-            jobLookingStatus
+            jobLookingStatus,
+            readyForShortTerm,
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,

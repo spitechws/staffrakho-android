@@ -145,7 +145,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/sub_district1"
+            android:text="@string/sub_district"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -165,7 +165,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/village1"
+            android:text="@string/village"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -329,7 +329,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/write_something_about_yourself1"
+            android:text="@string/write_something_about_yourself"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -370,7 +370,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/Transport_Facility_Available_in_your_area1"
+            android:text="@string/Transport_Facility_Available_in_your_area"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -394,7 +394,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/fitness_level1"
+            android:text="@string/fitness_level"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -419,7 +419,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/any_disability1"
+            android:text="@string/any_disability"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
