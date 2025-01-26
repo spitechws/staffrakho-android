@@ -84,6 +84,7 @@ class BottomSheetProfileEditDialog(
     var ageRangeID: String? = null
     var selectedMaritalStatusId: String? = null
     var selectedCurrentJobStatusId: String? = null
+    var readyForShortTerm: String? = null
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -145,6 +146,7 @@ class BottomSheetProfileEditDialog(
 
 
         setDisabilitySpinner()
+        setCurrentJobSpinner()
 
 
         if (!isNetworkAvailable()) {
@@ -390,7 +392,8 @@ class BottomSheetProfileEditDialog(
                 ageRangeID,
                 binding.etVilage.text.toString(),
                 selectedMaritalStatusId,
-                selectedCurrentJobStatusId
+                selectedCurrentJobStatusId,
+                readyForShortTerm
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
