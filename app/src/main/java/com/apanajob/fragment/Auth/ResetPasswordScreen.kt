@@ -1,4 +1,4 @@
-package com.apanajob.fragment.authScreens
+package com.apanajob.fragment.Auth
 
 import android.app.Dialog
 import android.graphics.Color

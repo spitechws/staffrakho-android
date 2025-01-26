@@ -6,9 +6,9 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import com.apanajob.activity.EmployerActivity
+import com.apanajob.activity.EmployerHomeActivity
 import com.apanajob.activity.IdentityActivity
-import com.apanajob.activity.JobActivity
+import com.apanajob.activity.JobseekerHomeActivity
 import com.apanajob.databinding.ActivitySplashBinding
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseActivity
@@ -41,11 +41,11 @@ class SplashActivity : BaseActivity() {
             }else{
                 Log.e("user type" ,sessionManager.getUserType() )
                 if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
-                    val intent = Intent(this, JobActivity::class.java)
+                    val intent = Intent(this, JobseekerHomeActivity::class.java)
                     startActivity(intent)
                     finish()
                 } else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON) {
-                    val intent = Intent(this, EmployerActivity::class.java)
+                    val intent = Intent(this, EmployerHomeActivity::class.java)
                     startActivity(intent)
                     finish()
                 } else {

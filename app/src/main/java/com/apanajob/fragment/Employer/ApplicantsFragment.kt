@@ -1,4 +1,4 @@
-package com.apanajob.fragment.businessScreen
+package com.apanajob.fragment.Employer
 
 import android.os.Bundle
 import android.view.LayoutInflater

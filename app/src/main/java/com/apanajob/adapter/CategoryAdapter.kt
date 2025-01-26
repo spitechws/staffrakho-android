@@ -1,6 +1,7 @@
 package com.apanajob.adapter
 
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -20,14 +21,10 @@ class CategoryAdapter(
 
     class Holder(val binding: ItemCategoriesBinding) :
         RecyclerView.ViewHolder(binding.root) {
-        fun bind(dataItem: PopularCategoryList, requireContext: Activity) {
+        fun bind(dataItem: PopularCategoryList, requireContext: Context) {
             binding.tvCategoryName.text = dataItem.name
-            binding.tvTotJob.text = dataItem.jobs_count
-
-
             Glide.with(requireContext)
                 .load(AppConstant.MEDIA_BASE_URL + dataItem.image)
-                .placeholder(R.drawable.job_icon)
                 .into(binding.tvImage)
 
         }

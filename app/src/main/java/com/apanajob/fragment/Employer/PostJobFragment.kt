@@ -1,4 +1,4 @@
-package com.apanajob.fragment.businessScreen
+package com.apanajob.fragment.Employer
 
 import android.annotation.SuppressLint
 import android.app.Dialog
@@ -18,7 +18,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
 import com.apanajob.R
-import com.apanajob.activity.EmployerActivity
+import com.apanajob.activity.EmployerHomeActivity
 import com.apanajob.adapter.ApplicantsAdapter
 import com.apanajob.adapter.PostJobAdapter
 import com.apanajob.dataModel.MyJobs
@@ -334,7 +334,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
-        val activity = requireActivity() as EmployerActivity
+        val activity = requireActivity() as EmployerHomeActivity
         activity.openMyJobScreen()
     }
 

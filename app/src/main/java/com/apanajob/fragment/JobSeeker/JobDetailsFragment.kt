@@ -1,4 +1,4 @@
-package com.apanajob.fragment.jobScreen
+package com.apanajob.fragment.JobSeeker
 
 import android.content.ActivityNotFoundException
 import android.content.Intent

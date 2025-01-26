@@ -1,4 +1,4 @@
-package com.apanajob.fragment.businessScreen
+package com.apanajob.fragment.Employer
 
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.apanajob.R
-import com.apanajob.activity.EmployerActivity
+import com.apanajob.activity.EmployerHomeActivity
 import com.apanajob.adapter.DashboardCounterAdapter
 import com.apanajob.adapter.UserProfileAdapter
 import com.apanajob.dataModel.DashboardCounterDataModel
@@ -86,7 +86,7 @@ class EmployerHomeFragment : BaseFragment() {
 
     override fun onResume() {
         super.onResume()
-        val activity = requireActivity() as EmployerActivity
+        val activity = requireActivity() as EmployerHomeActivity
         activity.openHomeScreen()
     }
 

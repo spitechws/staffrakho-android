@@ -1,4 +1,4 @@
-package com.apanajob.fragment.jobScreen
+package com.apanajob.fragment.JobSeeker
 
 import android.os.Bundle
 import android.util.Log
@@ -14,7 +14,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
 import com.apanajob.R
-import com.apanajob.activity.JobActivity
+import com.apanajob.activity.JobseekerHomeActivity
 import com.apanajob.adapter.JobsListAdapter
 import com.apanajob.dataModel.AppliedJobDataModel
 import com.apanajob.dataModel.JobList
@@ -282,7 +282,7 @@ class AppliedJobFragment : BaseFragment() {
 
     override fun onResume() {
         super.onResume()
-        val activity = requireActivity() as JobActivity
+        val activity = requireActivity() as JobseekerHomeActivity
         activity.openAppliedJobScreen()
     }
 

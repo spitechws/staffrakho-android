@@ -1,4 +1,4 @@
-package com.apanajob.fragment.authScreens
+package com.apanajob.fragment.Auth
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -28,9 +28,9 @@ import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import com.google.firebase.messaging.FirebaseMessaging
 import com.apanajob.R
-import com.apanajob.activity.EmployerActivity
+import com.apanajob.activity.EmployerHomeActivity
 import com.apanajob.activity.IdentityActivity
-import com.apanajob.activity.JobActivity
+import com.apanajob.activity.JobseekerHomeActivity
 import com.apanajob.databinding.FragmentSignInBinding
 import com.apanajob.networkModel.authNetworkPannel.AuthViewModel
 import com.apanajob.utility.AppConstant
@@ -206,11 +206,11 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
     // This function is used for open Home Panel
     private fun openHomeScreen() {
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
-            val intent = Intent(requireContext(), JobActivity::class.java)
+            val intent = Intent(requireContext(), JobseekerHomeActivity::class.java)
             startActivity(intent)
             requireActivity().finish()
         } else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON) {
-            val intent = Intent(requireContext(), EmployerActivity::class.java)
+            val intent = Intent(requireContext(), EmployerHomeActivity::class.java)
             startActivity(intent)
             requireActivity().finish()
         } else {

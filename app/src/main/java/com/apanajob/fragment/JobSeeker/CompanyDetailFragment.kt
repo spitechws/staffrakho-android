@@ -1,4 +1,4 @@
-package com.apanajob.fragment.jobScreen
+package com.apanajob.fragment.JobSeeker
 
 import android.annotation.SuppressLint
 import android.os.Bundle

@@ -11,8 +11,8 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
 import com.apanajob.R
-import com.apanajob.activity.EmployerActivity
-import com.apanajob.activity.JobActivity
+import com.apanajob.activity.EmployerHomeActivity
+import com.apanajob.activity.JobseekerHomeActivity
 import com.apanajob.adapter.MessageInboxAdapter
 import com.apanajob.dataModel.MessageInboxDataModel
 import com.apanajob.dataModel.MessageInboxList
@@ -119,10 +119,10 @@ class MessageInboxFragment : BaseFragment() {
         super.onResume()
         getChannelList()
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
-            val activity = requireActivity() as JobActivity
+            val activity = requireActivity() as JobseekerHomeActivity
             activity.openMessageScreen()
         } else {
-            val activity = requireActivity() as EmployerActivity
+            val activity = requireActivity() as EmployerHomeActivity
             activity.openMessageScreen()
         }
     }

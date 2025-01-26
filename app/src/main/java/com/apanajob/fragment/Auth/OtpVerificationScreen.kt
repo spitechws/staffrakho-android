@@ -1,4 +1,4 @@
-package com.apanajob.fragment.authScreens
+package com.apanajob.fragment.Auth
 
 import android.annotation.SuppressLint
 import android.app.Dialog
@@ -15,8 +15,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.navigation.fragment.findNavController
 import com.ozcanalasalvar.otp_view.view.OtpView
 import com.apanajob.R
-import com.apanajob.activity.EmployerActivity
-import com.apanajob.activity.JobActivity
+import com.apanajob.activity.EmployerHomeActivity
+import com.apanajob.activity.JobseekerHomeActivity
 import com.apanajob.databinding.FragmentOtpVerificationScreenBinding
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
@@ -150,11 +150,11 @@ class OtpVerificationScreen : BaseFragment(), View.OnClickListener {
     // This Function is used for open Home Panel
     private fun openHomeScreen() {
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON){
-            val intent = Intent(requireContext() , JobActivity::class.java)
+            val intent = Intent(requireContext() , JobseekerHomeActivity::class.java)
             startActivity(intent)
             requireActivity().finish()
         }else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON){
-            val intent = Intent(requireContext() , EmployerActivity::class.java)
+            val intent = Intent(requireContext() , EmployerHomeActivity::class.java)
             startActivity(intent)
             requireActivity().finish()
         }else{

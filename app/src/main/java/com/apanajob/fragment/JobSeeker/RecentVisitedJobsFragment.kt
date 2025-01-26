@@ -1,4 +1,4 @@
-package com.apanajob.fragment.jobScreen
+package com.apanajob.fragment.JobSeeker
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -19,7 +19,7 @@ import com.apanajob.R
 import com.apanajob.adapter.JobsListAdapter
 import com.apanajob.dataModel.AppliedJobDataModel
 import com.apanajob.dataModel.JobList
-import com.apanajob.databinding.FragmentFavouriteBinding
+import com.apanajob.databinding.FragmentRecentVistedJobsBinding
 import com.apanajob.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
@@ -27,10 +27,10 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
 
-class FavouriteFragment : BaseFragment() {
+class RecentVisitedJobsFragment : BaseFragment() {
 
 
-    lateinit var binding: FragmentFavouriteBinding
+    lateinit var binding: FragmentRecentVistedJobsBinding
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
 
@@ -41,7 +41,7 @@ class FavouriteFragment : BaseFragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        binding = FragmentFavouriteBinding.inflate(
+        binding = FragmentRecentVistedJobsBinding.inflate(
             LayoutInflater.from(requireActivity()),
             container,
             false
@@ -63,25 +63,25 @@ class FavouriteFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        binding.btBack.setOnClickListener() {
+        binding.btBack.setOnClickListener(){
             findNavController().navigate(R.id.openHomeScreen)
         }
-
 
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
-            getFavouriteJobs()
+            getRecentVisitedJobs()
         }
+
 
     }
 
 
-    private fun getFavouriteJobs() {
+    private fun getRecentVisitedJobs() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            jobSeekerViewModel.getFavouriteJobs(
+            jobSeekerViewModel.getRecentVisitedJobs(
                 sessionManager.getBearerToken(),
             ).observe(viewLifecycleOwner) { jsonObject ->
 
@@ -99,6 +99,7 @@ class FavouriteFragment : BaseFragment() {
                         binding.recycleView.adapter = jobAdapter
                         jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
                             override fun viewJobs(item: JobList) {
+                                sessionManager.setSourceFragment(AppConstant.RECENT_JOBS)
                                 loadInterstitialAd(item)
                             }
 
@@ -119,6 +120,7 @@ class FavouriteFragment : BaseFragment() {
                                 }
 
                             }
+
                         })
 
                     } catch (e: Exception) {
@@ -130,6 +132,7 @@ class FavouriteFragment : BaseFragment() {
 
         }
     }
+
     private fun loadInterstitialAd(item: JobList) {
         val adRequest = AdRequest.Builder().build()
 
@@ -164,7 +167,7 @@ class FavouriteFragment : BaseFragment() {
     }
 
     private fun showJobDetailsPage(item: JobList){
-        sessionManager.setSourceFragment(AppConstant.FAVORITE_JOBS)
+        sessionManager.setSourceFragment(AppConstant.RECENT_JOBS)
         val bundle = Bundle()
         bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
         findNavController().navigate(R.id.openJobDetailsScreen, bundle)
@@ -187,7 +190,7 @@ class FavouriteFragment : BaseFragment() {
                                 Toast.LENGTH_SHORT
                             ).show()
 
-                            getFavouriteJobs()
+                            getRecentVisitedJobs()
 
 
                         } catch (e: Exception) {
@@ -218,7 +221,7 @@ class FavouriteFragment : BaseFragment() {
                                 Toast.LENGTH_SHORT
                             ).show()
 
-                            getFavouriteJobs()
+                            getRecentVisitedJobs()
 
 
                         } catch (e: Exception) {
@@ -230,6 +233,9 @@ class FavouriteFragment : BaseFragment() {
         }
 
     }
+
+
+
 
 
 }

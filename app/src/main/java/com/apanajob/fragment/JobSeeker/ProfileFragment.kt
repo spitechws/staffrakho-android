@@ -1,4 +1,4 @@
-package com.apanajob.fragment.jobScreen
+package com.apanajob.fragment.JobSeeker
 
 import android.annotation.SuppressLint
 import android.app.Dialog
@@ -51,7 +51,7 @@ import java.io.FileOutputStream
 import java.io.InputStream
 
 
-class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
+class ProfileFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentProfileBinding
     private lateinit var sessionManager: SessionManager
@@ -177,6 +177,7 @@ class ProfileJobSeekerFragment : BaseFragment(), View.OnClickListener {
                     binding.etDisability.text.toString(),
                     binding.etProfileType.text.toString(),
                     binding.etBio.text.toString(),
+                    binding.etName.text.toString(),
                     binding.etState.text.toString(),
                     binding.etCity.text.toString(),
                     binding.etAddress.text.toString(),

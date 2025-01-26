@@ -54,6 +54,7 @@ class BottomSheetProfileEditDialog(
     private val disability: String,
     private val profileType: String,
     private val about: String,
+    private val name: String,
     private val state: String,
     private val city: String,
     private val address: String,
@@ -133,6 +134,7 @@ class BottomSheetProfileEditDialog(
         binding.tvDate.text = dob
         binding.etSkill.setText(skill)
         binding.etBio.setText(about)
+        binding.etFullName.setText(name)
         binding.etAddress.setText(address)
         binding.etZip.setText(zip)
         binding.etRole.setText(role)

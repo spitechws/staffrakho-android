@@ -1,4 +1,4 @@
-package com.apanajob.fragment.jobScreen
+package com.apanajob.fragment.JobSeeker
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -19,7 +19,7 @@ import com.apanajob.R
 import com.apanajob.adapter.JobsListAdapter
 import com.apanajob.dataModel.AppliedJobDataModel
 import com.apanajob.dataModel.JobList
-import com.apanajob.databinding.FragmentRecentVistedJobsBinding
+import com.apanajob.databinding.FragmentNewJobsBinding
 import com.apanajob.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
@@ -27,10 +27,11 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
 
-class RecentVisitedJobsFragment : BaseFragment() {
+class NewJobsFragment : BaseFragment() {
 
 
-    lateinit var binding: FragmentRecentVistedJobsBinding
+
+    lateinit var binding: FragmentNewJobsBinding
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
 
@@ -41,7 +42,7 @@ class RecentVisitedJobsFragment : BaseFragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        binding = FragmentRecentVistedJobsBinding.inflate(
+        binding = FragmentNewJobsBinding.inflate(
             LayoutInflater.from(requireActivity()),
             container,
             false
@@ -67,21 +68,21 @@ class RecentVisitedJobsFragment : BaseFragment() {
             findNavController().navigate(R.id.openHomeScreen)
         }
 
+
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
-            getRecentVisitedJobs()
+            getNewJobs()
         }
-
 
     }
 
 
-    private fun getRecentVisitedJobs() {
+    private fun getNewJobs() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            jobSeekerViewModel.getRecentVisitedJobs(
+            jobSeekerViewModel.getNewJobs(
                 sessionManager.getBearerToken(),
             ).observe(viewLifecycleOwner) { jsonObject ->
 
@@ -99,7 +100,6 @@ class RecentVisitedJobsFragment : BaseFragment() {
                         binding.recycleView.adapter = jobAdapter
                         jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
                             override fun viewJobs(item: JobList) {
-                                sessionManager.setSourceFragment(AppConstant.RECENT_JOBS)
                                 loadInterstitialAd(item)
                             }
 
@@ -167,11 +167,12 @@ class RecentVisitedJobsFragment : BaseFragment() {
     }
 
     private fun showJobDetailsPage(item: JobList){
-        sessionManager.setSourceFragment(AppConstant.RECENT_JOBS)
+        sessionManager.setSourceFragment(AppConstant.NEW_JOBS)
         val bundle = Bundle()
         bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
         findNavController().navigate(R.id.openJobDetailsScreen, bundle)
     }
+
 
     private fun savedTheJob(item: JobList) {
         lifecycleScope.launch {
@@ -190,7 +191,7 @@ class RecentVisitedJobsFragment : BaseFragment() {
                                 Toast.LENGTH_SHORT
                             ).show()
 
-                            getRecentVisitedJobs()
+                            getNewJobs()
 
 
                         } catch (e: Exception) {
@@ -221,7 +222,7 @@ class RecentVisitedJobsFragment : BaseFragment() {
                                 Toast.LENGTH_SHORT
                             ).show()
 
-                            getRecentVisitedJobs()
+                            getNewJobs()
 
 
                         } catch (e: Exception) {
@@ -233,8 +234,6 @@ class RecentVisitedJobsFragment : BaseFragment() {
         }
 
     }
-
-
 
 
 

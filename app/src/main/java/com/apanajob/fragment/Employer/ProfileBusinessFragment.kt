@@ -1,4 +1,4 @@
-package com.apanajob.fragment.businessScreen
+package com.apanajob.fragment.Employer
 
 import android.annotation.SuppressLint
 import android.content.DialogInterface

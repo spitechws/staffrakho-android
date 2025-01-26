@@ -14,8 +14,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.apanajob.R
-import com.apanajob.activity.EmployerActivity
-import com.apanajob.activity.JobActivity
+import com.apanajob.activity.EmployerHomeActivity
+import com.apanajob.activity.JobseekerHomeActivity
 import com.apanajob.databinding.FragmentMenuBinding
 import com.apanajob.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
@@ -135,10 +135,10 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
     override fun onResume() {
         super.onResume()
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
-            val activity = requireActivity() as JobActivity
+            val activity = requireActivity() as JobseekerHomeActivity
             activity.openMenuScreen()
         } else {
-            val activity = requireActivity() as EmployerActivity
+            val activity = requireActivity() as EmployerHomeActivity
             activity.openMenuScreen()
         }
     }

@@ -5,18 +5,18 @@ import android.os.Bundle
 import android.view.View
 import androidx.navigation.findNavController
 import com.apanajob.R
-import com.apanajob.databinding.ActivityJobBinding
+import com.apanajob.databinding.ActivityEmpolyeerActivotyBinding
 import com.apanajob.utility.BaseActivity
 import com.apanajob.utility.SessionManager
 
-class JobActivity : BaseActivity(), View.OnClickListener {
+class EmployerHomeActivity : BaseActivity(), View.OnClickListener {
 
-    lateinit var binding: ActivityJobBinding
+    lateinit var binding: ActivityEmpolyeerActivotyBinding
     lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityJobBinding.inflate(layoutInflater)
+        binding = ActivityEmpolyeerActivotyBinding.inflate(layoutInflater)
         setContentView(binding.root)
         sessionManager = SessionManager(this)
 
@@ -26,38 +26,12 @@ class JobActivity : BaseActivity(), View.OnClickListener {
             setLocale("hi")
         }
 
-
         binding.btHomeBottomMenu.setOnClickListener(this)
-        binding.btAppliedJobsBottomMenu.setOnClickListener(this)
+        binding.btMyJobsBottomMenu.setOnClickListener(this)
         binding.btMessageBottomMenu.setOnClickListener(this)
         binding.btMenuBottomMenu.setOnClickListener(this)
 
         openHomeScreen()
-    }
-
-    override fun onClick(view: View?) {
-        when (view!!.id) {
-            R.id.btHomeBottomMenu -> {
-                findNavController(R.id.fragmentJobContainerView).navigate(R.id.HomeScreen)
-                openHomeScreen()
-            }
-
-            R.id.btAppliedJobsBottomMenu -> {
-                findNavController(R.id.fragmentJobContainerView).navigate(R.id.appliedJobScreen)
-                openAppliedJobScreen()
-            }
-
-            R.id.btMessageBottomMenu -> {
-                findNavController(R.id.fragmentJobContainerView).navigate(R.id.messageScreen)
-                openMessageScreen()
-            }
-
-            R.id.btMenuBottomMenu -> {
-                findNavController(R.id.fragmentJobContainerView).navigate(R.id.menuScreen)
-                openMenuScreen()
-            }
-        }
-
     }
 
     // This Function is used for open Home Screen
@@ -65,8 +39,8 @@ class JobActivity : BaseActivity(), View.OnClickListener {
         //Home Icon
         binding.homeIcon.setColorFilter(getColor(R.color.selectMenuColor), PorterDuff.Mode.SRC_IN)
 
-        //applied Jobs Icon
-        binding.appliedJobsIcon.setColorFilter(
+        //My Jobs Icon
+        binding.myJobsIcon.setColorFilter(
             getColor(R.color.unSelectMenuColor),
             PorterDuff.Mode.SRC_IN
         )
@@ -81,16 +55,15 @@ class JobActivity : BaseActivity(), View.OnClickListener {
         binding.menuIcon.setColorFilter(getColor(R.color.unSelectMenuColor), PorterDuff.Mode.SRC_IN)
     }
 
-    // This Function is used for open Applied Job Screen
-    fun openAppliedJobScreen() {
+    // This Function is used for open Mty Jobs Screen
+    fun openMyJobScreen() {
         //Home Icon
         binding.homeIcon.setColorFilter(getColor(R.color.unSelectMenuColor), PorterDuff.Mode.SRC_IN)
 
-        //applied Jobs Icon
-        binding.appliedJobsIcon.setColorFilter(
-            getColor(R.color.selectMenuColor),
-            PorterDuff.Mode.SRC_IN
-        )
+
+        //My Jobs Icon
+        binding.myJobsIcon.setColorFilter(getColor(R.color.selectMenuColor), PorterDuff.Mode.SRC_IN)
+
 
         //Message Icon
         binding.messageIcon.setColorFilter(
@@ -107,8 +80,9 @@ class JobActivity : BaseActivity(), View.OnClickListener {
         //Home Icon
         binding.homeIcon.setColorFilter(getColor(R.color.unSelectMenuColor), PorterDuff.Mode.SRC_IN)
 
-        //applied Jobs Icon
-        binding.appliedJobsIcon.setColorFilter(
+
+        //My Jobs Icon
+        binding.myJobsIcon.setColorFilter(
             getColor(R.color.unSelectMenuColor),
             PorterDuff.Mode.SRC_IN
         )
@@ -128,8 +102,8 @@ class JobActivity : BaseActivity(), View.OnClickListener {
         //Home Icon
         binding.homeIcon.setColorFilter(getColor(R.color.unSelectMenuColor), PorterDuff.Mode.SRC_IN)
 
-        //applied Jobs Icon
-        binding.appliedJobsIcon.setColorFilter(
+        //My Jobs Icon
+        binding.myJobsIcon.setColorFilter(
             getColor(R.color.unSelectMenuColor),
             PorterDuff.Mode.SRC_IN
         )
@@ -142,6 +116,31 @@ class JobActivity : BaseActivity(), View.OnClickListener {
 
         //Menu Icon
         binding.menuIcon.setColorFilter(getColor(R.color.selectMenuColor), PorterDuff.Mode.SRC_IN)
+    }
+
+    override fun onClick(view: View?) {
+        when (view!!.id) {
+            R.id.btHomeBottomMenu -> {
+                findNavController(R.id.fragmentEmployerContainerView).navigate(R.id.HomeScreen)
+                openHomeScreen()
+            }
+
+            R.id.btMyJobsBottomMenu -> {
+                findNavController(R.id.fragmentEmployerContainerView).navigate(R.id.postJobScreen)
+                openMyJobScreen()
+            }
+
+            R.id.btMessageBottomMenu -> {
+                findNavController(R.id.fragmentEmployerContainerView).navigate(R.id.messageScreen)
+                openMessageScreen()
+            }
+
+            R.id.btMenuBottomMenu -> {
+                findNavController(R.id.fragmentEmployerContainerView).navigate(R.id.menuScreen)
+                openMenuScreen()
+            }
+
+        }
     }
 
 }

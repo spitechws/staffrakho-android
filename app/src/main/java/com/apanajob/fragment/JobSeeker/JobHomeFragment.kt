@@ -1,4 +1,4 @@
-package com.apanajob.fragment.jobScreen
+package com.apanajob.fragment.JobSeeker
 
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -15,7 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.apanajob.R
-import com.apanajob.activity.JobActivity
+import com.apanajob.activity.JobseekerHomeActivity
 import com.apanajob.adapter.CategoryAdapter
 import com.apanajob.adapter.DashboardCounterAdapter
 import com.apanajob.adapter.JobsListAdapter
@@ -147,7 +147,7 @@ class JobHomeFragment : BaseFragment(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
-        val activity = requireActivity() as JobActivity
+        val activity = requireActivity() as JobseekerHomeActivity
         activity.openHomeScreen()
     }
 
