@@ -46,6 +46,15 @@ class EmployerHomeFragment : BaseFragment() {
     }
 
 
+    private  fun findEmployee(){
+        val bundle = Bundle()
+        bundle.putString(AppConstant.CATEGORY_ID, "")
+        bundle.putString(AppConstant.CITY_ID, "")
+        bundle.putString(AppConstant.STATE_ID, "")
+        bundle.putString(AppConstant.JOB_TYPE, "")
+        bundle.putString(AppConstant.SUB_CATEGORY_ID, "")
+        findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
+    }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
@@ -60,13 +69,10 @@ class EmployerHomeFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         binding.btFindEmployee.setOnClickListener {
-            val bundle = Bundle()
-            bundle.putString(AppConstant.CATEGORY_ID, "")
-            bundle.putString(AppConstant.CITY_ID, "")
-            bundle.putString(AppConstant.STATE_ID, "")
-            bundle.putString(AppConstant.JOB_TYPE, "")
-            bundle.putString(AppConstant.SUB_CATEGORY_ID, "")
-            findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
+            findEmployee()
+        }
+        binding.imgFindEmployee.setOnClickListener {
+            findEmployee()
         }
 
         binding.profileBox.setOnClickListener {

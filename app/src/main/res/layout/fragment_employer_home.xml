@@ -82,6 +82,14 @@
                 android:textColor="@color/screenBackground"
                 android:textSize="@dimen/_15sdp" />
 
+            <ImageView
+                android:id="@+id/imgFindEmployee"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:contentDescription="@string/staffrakho"
+                android:src="@drawable/find_employee"
+                android:scaleType="fitXY"/>
+
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/dashboardCounterRecycleView"
