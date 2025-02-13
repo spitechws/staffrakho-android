@@ -413,7 +413,8 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
+            app:isMandatory="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
@@ -439,14 +440,14 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
             android:id="@+id/DetailofDisabilityHead"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/details_of_disability1"
+            android:text="@string/details_of_disability"
             android:textColor="@color/lightTextColor" />
 
         <EditText

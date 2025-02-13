@@ -83,8 +83,7 @@
     <string name="contact_number">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
     <string name="contact_number1">संपर्क नंबर</string>
     <string name="sub_district">उप जिला</string>
-    <string name="details_of_disability">विकलांगता का विवरण <font color="#EE1D1D"> *</font></string>
-    <string name="details_of_disability1">विकलांगता का विवरण</string>
+    <string name="details_of_disability">विकलांगता का विवरण</string>
     <string name="village">गाँव</string>
     <string name="age">आयु<font color="#EE1D1D"> *</font></string>
     <string name="age1">आयु</string>

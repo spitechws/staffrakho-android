@@ -427,12 +427,12 @@
                     android:gravity="center_vertical"
                     android:paddingLeft="@dimen/_10sdp" />
 
-                <TextView
+                <com.apanajob.customView.CustomTextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
-                    android:text="@string/details_of_disability1"
+                    android:text="@string/details_of_disability"
                     android:textColor="@color/lightTextColor" />
 
                 <TextView

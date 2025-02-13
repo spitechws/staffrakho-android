@@ -78,8 +78,7 @@
     <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">From Date<font color="#EE1D1D"> *</font></string>
     <string name="sub_district">Sub District</string>
-    <string name="details_of_disability">Details of Disability <font color="#EE1D1D"> *</font></string>
-    <string name="details_of_disability1">Details of Disability</string>
+    <string name="details_of_disability">Details of Disability</string>
     <string name="village">Village/Town</string>
     <string name="age">Age<font color="#EE1D1D"> *</font></string>
     <string name="age1">Age</string>
