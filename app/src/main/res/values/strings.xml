@@ -42,7 +42,7 @@
     <string name="valid_cvv">Please enter valid CVV Code</string>
     <string name="userType_not_found">We are not found your user type . Please Try Again!</string>
     <string name="email">Email<font color="#EE1D1D"> *</font></string>
-    <string name="fullName">Full Name<font color="#EE1D1D"> *</font></string>
+    <string name="fullName">Full Name</string>
     <string name="phone">Phone Number<font color="#EE1D1D"> *</font></string>
     <string name="companyName">Company / firm /personal name<font color="#EE1D1D"> *</font></string>
     <string name="password">Password<font color="#EE1D1D"> *</font></string>

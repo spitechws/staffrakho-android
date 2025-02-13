@@ -137,7 +137,7 @@
                 android:orientation="vertical"
                 android:visibility="visible">
 
-                <TextView
+                <com.apanajob.customView.CustomTextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/normal_text"

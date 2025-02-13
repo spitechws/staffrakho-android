@@ -44,7 +44,7 @@
     <string name="valid_cvv">कृपया मान्य सीवीवी कोड दर्ज करें</string>
     <string name="userType_not_found">हमें आपका उपयोगकर्ता प्रकार नहीं मिला । कृपया पुनः प्रयास करें!</string>
     <string name="email">ईमेल<font color="#EE1D1D"> *</font></string>
-    <string name="fullName">पूरा नाम<font color="#EE1D1D"> *</font></string>
+    <string name="fullName">पूरा नाम</string>
     <string name="phone">फोन<font color="#EE1D1D"> *</font></string>
     <string name="companyName">कंपनी/फर्म/व्यक्तिगत नाम<font color="#EE1D1D"> *</font></string>
     <string name="password">पासवर्ड<font color="#EE1D1D"> *</font></string>

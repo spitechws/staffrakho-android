@@ -68,7 +68,8 @@
                 android:textColor="@color/lightTextColor"
                 android:textSize="@dimen/_12sdp" />
 
-            <TextView
+            <com.apanajob.customView.CustomTextView
+                app:isMandatory="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_40sdp"
