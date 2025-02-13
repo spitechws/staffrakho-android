@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">स्टाफ रखो</string>
+    <string name="app_name">अपना जॉब</string>
     <string name="hello_blank_fragment">हैलो ब्लैंक फ्रेगमेंट</string>
     <string name="register_account">कोई खाता नहीं है? पंजीकरण करें</string>
     <string name="login_account">क्या आपके पास खाता है? लॉग इन करें</string>
@@ -44,7 +44,7 @@
     <string name="valid_cvv">कृपया मान्य सीवीवी कोड दर्ज करें</string>
     <string name="userType_not_found">हमें आपका उपयोगकर्ता प्रकार नहीं मिला । कृपया पुनः प्रयास करें!</string>
     <string name="email">ईमेल<font color="#EE1D1D"> *</font></string>
-    <string name="fullName">पूरा नाम<font color="#EE1D1D"> *</font></string>
+    <string name="fullName">पूरा नाम</string>
     <string name="phone">फोन<font color="#EE1D1D"> *</font></string>
     <string name="companyName">कंपनी/फर्म/व्यक्तिगत नाम<font color="#EE1D1D"> *</font></string>
     <string name="password">पासवर्ड<font color="#EE1D1D"> *</font></string>
@@ -54,8 +54,8 @@
     <string name="state">राज्य<font color="#EE1D1D"> *</font></string>
     <string name="city">शहर<font color="#EE1D1D"> *</font></string>
     <string name="address">कार्य स्थान  <font color="#EE1D1D"> *</font></string>
-    <string name="full_address">पूरा पता<font color="#EE1D1D"> *</font></string>
-    <string name="zip">पिन कोड<font color="#EE1D1D"> *</font></string>
+    <string name="full_address">पूरा पता</string>
+    <string name="zip">पिन कोड</string>
     <string name="your_Skills">आपका कौशल<font color="#EE1D1D"> *</font></string>
     <string name="your_Skills1">आपका कौशल</string>
     <string name="skill">कौशल<font color="#EE1D1D"> *</font></string>
@@ -82,12 +82,9 @@
     <string name="company_name">कंपनी का नाम<font color="#EE1D1D"> *</font></string>
     <string name="contact_number">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
     <string name="contact_number1">संपर्क नंबर</string>
-    <string name="sub_district">उप जिला<font color="#EE1D1D"> *</font></string>
-    <string name="sub_district1">उप जिला</string>
-    <string name="details_of_disability">विकलांगता का विवरण <font color="#EE1D1D"> *</font></string>
-    <string name="details_of_disability1">विकलांगता का विवरण</string>
-    <string name="village">गाँव<font color="#EE1D1D"> *</font></string>
-    <string name="village1">गाँव</string>
+    <string name="sub_district">उप जिला</string>
+    <string name="details_of_disability">विकलांगता का विवरण</string>
+    <string name="village">गाँव</string>
     <string name="age">आयु<font color="#EE1D1D"> *</font></string>
     <string name="age1">आयु</string>
     <string name="marital_status">वैवाहिक स्थिति<font color="#EE1D1D"> *</font></string>

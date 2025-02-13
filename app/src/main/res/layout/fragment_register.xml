@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
-    tools:context=".fragment.authScreens.RegisterFragment">
+    tools:context=".fragment.Auth.RegisterFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
@@ -68,7 +68,8 @@
                 android:textColor="@color/lightTextColor"
                 android:textSize="@dimen/_12sdp" />
 
-            <TextView
+            <com.apanajob.customView.CustomTextView
+                app:isMandatory="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_40sdp"

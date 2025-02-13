@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.staffrakho"
+    namespace = "com.apanajob"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.staffrakho"
+        applicationId = "com.apanajob"
         minSdk = 24
         targetSdk = 34
         versionCode = 2

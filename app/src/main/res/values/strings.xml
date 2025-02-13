@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Staff Rakho</string>
+    <string name="app_name">Apana Job</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="register_account">Haven’t an account? Register</string>
     <string name="login_account">Have an account? Log in</string>
@@ -42,7 +42,7 @@
     <string name="valid_cvv">Please enter valid CVV Code</string>
     <string name="userType_not_found">We are not found your user type . Please Try Again!</string>
     <string name="email">Email<font color="#EE1D1D"> *</font></string>
-    <string name="fullName">Full Name<font color="#EE1D1D"> *</font></string>
+    <string name="fullName">Full Name</string>
     <string name="phone">Phone Number<font color="#EE1D1D"> *</font></string>
     <string name="companyName">Company / firm /personal name<font color="#EE1D1D"> *</font></string>
     <string name="password">Password<font color="#EE1D1D"> *</font></string>
@@ -53,8 +53,8 @@
     <string name="state">State<font color="#EE1D1D"> *</font></string>
     <string name="city">City<font color="#EE1D1D"> *</font></string>
     <string name="address">Full Job Location  <font color="#EE1D1D"> *</font></string>
-    <string name="full_address">Full Address <font color="#EE1D1D"> *</font></string>
-    <string name="zip">Pin Code<font color="#EE1D1D"> *</font></string>
+    <string name="full_address">Full Address</string>
+    <string name="zip">Pin Code</string>
     <string name="your_Skills">Your Skills<font color="#EE1D1D"> *</font></string>
     <string name="your_Skills1">Your Skills</string>
     <string name="skill">Skill<font color="#EE1D1D"> *</font></string>
@@ -77,12 +77,9 @@
     <string name="reason_for_leave">Reason For Leave<font color="#EE1D1D"> *</font></string>
     <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">From Date<font color="#EE1D1D"> *</font></string>
-    <string name="sub_district">Sub District<font color="#EE1D1D"> *</font></string>
-    <string name="sub_district1">Sub District</string>
-    <string name="details_of_disability">Details of Disability <font color="#EE1D1D"> *</font></string>
-    <string name="details_of_disability1">Details of Disability</string>
-    <string name="village">Village/Town<font color="#EE1D1D"> *</font></string>
-    <string name="village1">Village/Town</string>
+    <string name="sub_district">Sub District</string>
+    <string name="details_of_disability">Details of Disability</string>
+    <string name="village">Village/Town</string>
     <string name="age">Age<font color="#EE1D1D"> *</font></string>
     <string name="age1">Age</string>
     <string name="marital_status">Marital Status<font color="#EE1D1D"> *</font></string>
@@ -357,7 +354,7 @@
     <string name="please_select_the_age_range">PLease select the age range</string>
     <string name="please_select_the_marital_status">Please Select The Marital Status</string>
     <string name="short_term_work">Short term Job</string>
-    <string name="current_job_status">Current Job Status</string>
+    <string name="current_job_status">Current Job Status <font color="#EE1D1D"> *</font></string>
     <string name="change_password">Change Password</string>
     <string name="advance_filter">Advance Filter</string>
     <string name="salary_range">Salary Range</string>
@@ -367,5 +364,6 @@
     <string name="please_fill_confirm_new_password">Please fill confirm new password</string>
     <string name="new_password_and_confirm_new_password_is_not_matched">New password and confirm new password is not matched</string>
     <string name="password_changed_successfully">Password Changed Successfully !!</string>
+    <string name="staffrakho">Staffrakho</string>
 
 </resources>
