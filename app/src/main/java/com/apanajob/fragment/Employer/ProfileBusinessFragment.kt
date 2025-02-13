@@ -18,7 +18,7 @@ import com.bumptech.glide.Glide
 import com.github.dhaval2404.imagepicker.ImagePicker
 import com.apanajob.R
 import com.apanajob.databinding.FragmentProfileBusinessBinding
-import com.apanajob.fragment.bottomSheetFilter.BottomSheetEmployerProfileEditDialog
+import com.apanajob.fragment.bottomSheet.EmployerProfileEditBottomSheet
 import com.apanajob.networkModel.employerNetworkPannel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
@@ -126,7 +126,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btEdit -> {
-                val bottomSheetFragment = BottomSheetEmployerProfileEditDialog(
+                val bottomSheetFragment = EmployerProfileEditBottomSheet(
                     binding.etCompanyAndStoreName.text.toString(),
                     binding.etContactNo.text.toString(),
                     binding.etAddress.text.toString(),

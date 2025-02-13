@@ -1,4 +1,4 @@
-package com.apanajob.fragment.bottomSheetFilter
+package com.apanajob.fragment.bottomSheet
 
 
 import android.annotation.SuppressLint
@@ -53,7 +53,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-class BottomSheetJobDialog(private var jobDataModel: MyJobs?) :
+class JobBottomSheet(private var jobDataModel: MyJobs?) :
     BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetJobBinding

@@ -1,4 +1,4 @@
-package com.apanajob.fragment.bottomSheetFilter
+package com.apanajob.fragment.bottomSheet
 
 import android.annotation.SuppressLint
 import android.app.Dialog
@@ -44,7 +44,7 @@ import kotlinx.coroutines.launch
 import java.util.Calendar
 
 
-class BottomSheetEmployerProfileEditDialog(
+class EmployerProfileEditBottomSheet(
     private var companyName: String,
     private var contactNumber: String,
     private var address: String,

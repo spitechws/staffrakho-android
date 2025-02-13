@@ -34,9 +34,9 @@ import com.apanajob.dataModel.FamilyDataModel
 import com.apanajob.dataModel.FamilyList
 import com.apanajob.dataModel.WorkExperienceDataModel
 import com.apanajob.databinding.FragmentProfileBinding
-import com.apanajob.fragment.bottomSheetFilter.BottomSheetFamilyMemberDialog
-import com.apanajob.fragment.bottomSheetFilter.BottomSheetProfileEditDialog
-import com.apanajob.fragment.bottomSheetFilter.BottomSheetWorkExperienceDialog
+import com.apanajob.fragment.bottomSheet.FamilyMemberBottomSheet
+import com.apanajob.fragment.bottomSheet.ProfileEditBottomSheet
+import com.apanajob.fragment.bottomSheet.WorkExperienceBottomSheet
 import com.apanajob.networkModel.jobSeekerNetworkPanel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
@@ -168,7 +168,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
 
             R.id.btEdit -> {
-                val bottomSheetFragment = BottomSheetProfileEditDialog(
+                val bottomSheetFragment = ProfileEditBottomSheet(
                     binding.tvDate.text.toString(),
                     binding.etGender.text.toString(),
                     binding.etSkill.text.toString(),
@@ -197,12 +197,12 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
 
             R.id.btAddExpriecne -> {
-                val bottomSheetFragment = BottomSheetWorkExperienceDialog(null)
+                val bottomSheetFragment = WorkExperienceBottomSheet(null)
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
 
             R.id.btAddFamilyBackground -> {
-                val bottomSheetFragment = BottomSheetFamilyMemberDialog(null)
+                val bottomSheetFragment = FamilyMemberBottomSheet(null)
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
 
@@ -323,7 +323,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                                 WorkExperienceAdapter.OnRequestAction {
 
                                 override fun editItem(item: WorkExperienceDataModel) {
-                                    val bottomSheetFragment = BottomSheetWorkExperienceDialog(item)
+                                    val bottomSheetFragment = WorkExperienceBottomSheet(item)
                                     bottomSheetFragment.show(
                                         childFragmentManager, bottomSheetFragment.tag
                                     )
@@ -347,7 +347,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                             familyAdapter.setOnRequestAction(object :
                                 FamilyRelationAdapter.OnRequestAction {
                                 override fun editItem(item: FamilyDataModel) {
-                                    val bottomSheetFragment = BottomSheetFamilyMemberDialog(
+                                    val bottomSheetFragment = FamilyMemberBottomSheet(
                                         item,
                                     )
                                     bottomSheetFragment.show(

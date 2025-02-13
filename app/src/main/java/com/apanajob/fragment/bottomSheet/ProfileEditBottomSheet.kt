@@ -1,4 +1,4 @@
-package com.apanajob.fragment.bottomSheetFilter
+package com.apanajob.fragment.bottomSheet
 
 
 import android.annotation.SuppressLint
@@ -45,7 +45,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-class BottomSheetProfileEditDialog(
+class ProfileEditBottomSheet(
     private val dob: String,
     val gender: String,
     private val skill: String,

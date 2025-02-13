@@ -25,7 +25,7 @@ import com.apanajob.dataModel.MyJobs
 import com.apanajob.dataModel.PostJobDataModel
 import com.apanajob.dataModel.UserProfileDataModel
 import com.apanajob.databinding.FragmentPostJobBinding
-import com.apanajob.fragment.bottomSheetFilter.BottomSheetJobDialog
+import com.apanajob.fragment.bottomSheet.JobBottomSheet
 import com.apanajob.networkModel.employerNetworkPannel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
@@ -86,7 +86,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(p0: View?) {
         when (p0!!.id) {
             R.id.btAddJob -> {
-                val bottomSheetFragment = BottomSheetJobDialog(null)
+                val bottomSheetFragment = JobBottomSheet(null)
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
 
@@ -273,7 +273,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
 
     // This Function is used for edit job
     private fun editJobs(item: MyJobs) {
-        val bottomSheetFragment = BottomSheetJobDialog(item)
+        val bottomSheetFragment = JobBottomSheet(item)
         bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
     }
 

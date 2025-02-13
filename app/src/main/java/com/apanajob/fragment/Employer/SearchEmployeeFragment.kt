@@ -15,7 +15,7 @@ import com.apanajob.adapter.UserProfileAdapter
 import com.apanajob.dataModel.UserData
 import com.apanajob.dataModel.UserProfileDataModel
 import com.apanajob.databinding.FragmentSearchEmployeeBinding
-import com.apanajob.fragment.bottomSheetFilter.BottomSheetJobFilterDialog
+import com.apanajob.fragment.bottomSheet.JobFilterBottomSheet
 import com.apanajob.networkModel.employerNetworkPannel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
@@ -146,7 +146,7 @@ class SearchEmployeeFragment : BaseFragment() {
 
 
         binding.btFindEmployee.setOnClickListener {
-            val bottomSheetFragment = BottomSheetJobFilterDialog()
+            val bottomSheetFragment = JobFilterBottomSheet()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 

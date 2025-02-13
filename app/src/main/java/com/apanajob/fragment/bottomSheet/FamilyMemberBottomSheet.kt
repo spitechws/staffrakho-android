@@ -1,4 +1,4 @@
-package com.apanajob.fragment.bottomSheetFilter
+package com.apanajob.fragment.bottomSheet
 
 
 import android.annotation.SuppressLint
@@ -41,7 +41,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
-class BottomSheetFamilyMemberDialog(
+class FamilyMemberBottomSheet(
     val item: FamilyDataModel?,
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 

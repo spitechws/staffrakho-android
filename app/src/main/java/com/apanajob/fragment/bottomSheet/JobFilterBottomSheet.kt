@@ -1,4 +1,4 @@
-package com.apanajob.fragment.bottomSheetFilter
+package com.apanajob.fragment.bottomSheet
 
 import android.annotation.SuppressLint
 import android.app.Dialog
@@ -43,7 +43,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
-class BottomSheetJobFilterDialog : BottomSheetDialogFragment(), View.OnClickListener {
+class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetFilterBinding
 
