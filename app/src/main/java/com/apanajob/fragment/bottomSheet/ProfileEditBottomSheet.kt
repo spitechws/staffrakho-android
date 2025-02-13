@@ -144,10 +144,7 @@ class ProfileEditBottomSheet(
         binding.etDetailofDisability.setText(disabilityDetails)
         binding.etContactNumber.text = phone
 
-
         setDisabilitySpinner()
-        setCurrentJobSpinner()
-
 
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
@@ -155,8 +152,6 @@ class ProfileEditBottomSheet(
             getAllFilterList()
             getStateList()
         }
-
-
     }
 
     private fun setDisabilitySpinner() {
@@ -225,53 +220,6 @@ class ProfileEditBottomSheet(
 
     }
 
-    private fun setCurrentJobSpinner() {
-        val currentJobList = ArrayList<String>()
-        currentJobList.add("Select")
-        currentJobList.add("Currently Not Working(I Need job)")
-        currentJobList.add("Currently working (Not looking for job)")
-        currentJobList.add("Currently working (Interested in new job)")
-
-        val disabilityListAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            currentJobList
-        )
-        disabilityListAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerCurrentJobStatus.adapter = disabilityListAdapter
-        binding.spinnerCurrentJobStatus.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    selectedCurrentJobStatusId = if (position > 0) {
-                        currentJobList[position]
-                    } else {
-                        null
-                    }
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-        if (currentJobStatus != "") {
-            val defaultIndex = currentJobList.indexOf(currentJobStatus)
-            if (defaultIndex != -1) {
-                binding.spinnerCurrentJobStatus.setSelection(defaultIndex)
-                selectedCurrentJobStatusId = if (defaultIndex > 0) {
-                    currentJobList[defaultIndex]
-                } else {
-                    null
-                }
-            }
-        }
-
-    }
 
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -490,7 +438,7 @@ class ProfileEditBottomSheet(
     }
 
     private fun setCurrentJobStatus(allFilterList: AllFilterList) {
-        val data = allFilterList.data.marrital_status
+        val data = allFilterList.data.job_looking_status
         val list = mutableListOf("Select")
         list.addAll(data.map { it.name.toString() })
         val adapter = ArrayAdapter(
