@@ -55,7 +55,7 @@
     <string name="city">शहर<font color="#EE1D1D"> *</font></string>
     <string name="address">कार्य स्थान  <font color="#EE1D1D"> *</font></string>
     <string name="full_address">पूरा पता<font color="#EE1D1D"> *</font></string>
-    <string name="zip">पिन कोड<font color="#EE1D1D"> *</font></string>
+    <string name="zip">पिन कोड</string>
     <string name="your_Skills">आपका कौशल<font color="#EE1D1D"> *</font></string>
     <string name="your_Skills1">आपका कौशल</string>
     <string name="skill">कौशल<font color="#EE1D1D"> *</font></string>

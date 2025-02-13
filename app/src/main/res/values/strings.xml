@@ -54,7 +54,7 @@
     <string name="city">City<font color="#EE1D1D"> *</font></string>
     <string name="address">Full Job Location  <font color="#EE1D1D"> *</font></string>
     <string name="full_address">Full Address <font color="#EE1D1D"> *</font></string>
-    <string name="zip">Pin Code<font color="#EE1D1D"> *</font></string>
+    <string name="zip">Pin Code</string>
     <string name="your_Skills">Your Skills<font color="#EE1D1D"> *</font></string>
     <string name="your_Skills1">Your Skills</string>
     <string name="skill">Skill<font color="#EE1D1D"> *</font></string>

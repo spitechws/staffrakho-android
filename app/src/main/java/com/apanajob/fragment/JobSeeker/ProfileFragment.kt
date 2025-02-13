@@ -293,6 +293,9 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                             binding.etMaritalStatus.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["marrital_status_label"])
 
+                            binding.etCurrentlyJobStatus.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["job_looking_status_label"])
+
                             resumeUrl =
                                 AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["resume"])
 
