@@ -269,12 +269,6 @@ class ProfileEditBottomSheet(
         } else if (selectCityId == null) {
             alertErrorDialog(getString(R.string.please_select_the_city))
             return false
-        } else if (binding.etSubDistrict.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_sub_district))
-            return false
-        } else if (binding.etVilage.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_village))
-            return false
         } else if (binding.etAddress.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_address))
             return false

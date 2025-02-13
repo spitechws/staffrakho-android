@@ -54,7 +54,7 @@
     <string name="state">राज्य<font color="#EE1D1D"> *</font></string>
     <string name="city">शहर<font color="#EE1D1D"> *</font></string>
     <string name="address">कार्य स्थान  <font color="#EE1D1D"> *</font></string>
-    <string name="full_address">पूरा पता<font color="#EE1D1D"> *</font></string>
+    <string name="full_address">पूरा पता</string>
     <string name="zip">पिन कोड</string>
     <string name="your_Skills">आपका कौशल<font color="#EE1D1D"> *</font></string>
     <string name="your_Skills1">आपका कौशल</string>
@@ -82,12 +82,10 @@
     <string name="company_name">कंपनी का नाम<font color="#EE1D1D"> *</font></string>
     <string name="contact_number">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
     <string name="contact_number1">संपर्क नंबर</string>
-    <string name="sub_district">उप जिला<font color="#EE1D1D"> *</font></string>
-    <string name="sub_district1">उप जिला</string>
+    <string name="sub_district">उप जिला</string>
     <string name="details_of_disability">विकलांगता का विवरण <font color="#EE1D1D"> *</font></string>
     <string name="details_of_disability1">विकलांगता का विवरण</string>
-    <string name="village">गाँव<font color="#EE1D1D"> *</font></string>
-    <string name="village1">गाँव</string>
+    <string name="village">गाँव</string>
     <string name="age">आयु<font color="#EE1D1D"> *</font></string>
     <string name="age1">आयु</string>
     <string name="marital_status">वैवाहिक स्थिति<font color="#EE1D1D"> *</font></string>

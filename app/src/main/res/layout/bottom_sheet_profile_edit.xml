@@ -139,7 +139,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
@@ -159,7 +159,7 @@
             android:inputType="text"
             android:paddingLeft="@dimen/_10sdp" />
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
@@ -507,13 +507,14 @@
             android:paddingLeft="@dimen/_10sdp" />
 
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
+            app:isMandatory="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/address"
+            android:text="@string/full_address"
             android:textColor="@color/lightTextColor" />
 
         <EditText
