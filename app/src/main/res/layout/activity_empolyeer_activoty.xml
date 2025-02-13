@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
-    tools:context=".activity.EmployerActivity">
+    tools:context=".activity.EmployerHomeActivity">
 
 
     <androidx.fragment.app.FragmentContainerView
@@ -69,7 +69,7 @@
                 android:id="@+id/myJobsIcon"
                 android:layout_width="@dimen/_25sdp"
                 android:layout_height="@dimen/_25sdp"
-                android:src="@drawable/saved_job" />
+                android:src="@drawable/job_icon" />
 
             <TextView
                 android:layout_width="match_parent"

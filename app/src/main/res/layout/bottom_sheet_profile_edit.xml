@@ -48,7 +48,8 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ViewOrange" />
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
+            app:isMandatory="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
@@ -139,13 +140,13 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/sub_district1"
+            android:text="@string/sub_district"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -159,13 +160,13 @@
             android:inputType="text"
             android:paddingLeft="@dimen/_10sdp" />
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/village1"
+            android:text="@string/village"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -329,7 +330,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/write_something_about_yourself1"
+            android:text="@string/write_something_about_yourself"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -370,7 +371,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/Transport_Facility_Available_in_your_area1"
+            android:text="@string/Transport_Facility_Available_in_your_area"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -394,7 +395,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/fitness_level1"
+            android:text="@string/fitness_level"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -413,13 +414,14 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
+            app:isMandatory="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/any_disability1"
+            android:text="@string/any_disability"
             android:textColor="@color/lightTextColor" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -439,14 +441,14 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
             android:id="@+id/DetailofDisabilityHead"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/details_of_disability1"
+            android:text="@string/details_of_disability"
             android:textColor="@color/lightTextColor" />
 
         <EditText
@@ -507,13 +509,14 @@
             android:paddingLeft="@dimen/_10sdp" />
 
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
+            app:isMandatory="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/address"
+            android:text="@string/full_address"
             android:textColor="@color/lightTextColor" />
 
         <EditText
