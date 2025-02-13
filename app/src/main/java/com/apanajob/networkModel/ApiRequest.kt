@@ -1,5 +1,6 @@
 package com.apanajob.networkModel
 
+import android.util.Log
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
 import com.apanajob.utility.AppConstant
@@ -8,6 +9,7 @@ import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
+import okhttp3.ResponseBody
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Call
 import retrofit2.Retrofit
@@ -33,17 +35,43 @@ class ApiInterface {
 
     init {
 
-        val headerInterceptor = Interceptor { chain ->
-            val originalRequest: Request = chain.request()
-            val requestWithHeaders: Request = originalRequest.newBuilder()
-                .addHeader("Accept", "application/json")
+        val customLoggingInterceptor = Interceptor { chain ->
+            val request = chain.request()
+
+            // Log Request Details
+            val requestBody = request.body
+            val requestBuffer = okio.Buffer()
+            requestBody?.writeTo(requestBuffer)
+            val requestBodyString = requestBuffer.readUtf8()
+
+            // Proceed with the request and capture the response
+            val response = chain.proceed(request)
+
+            // Read and log the response body (Clone it first)
+            val responseBody = response.body
+            val responseBodyString = responseBody?.string() ?: "No response body"
+
+            // Create a single log entry with new lines
+            val logMessage = """
+                🔹 API CALL
+                ➡️ URL: ${request.url}
+                ➡️ Method: ${request.method}
+                ➡️ Headers: ${request.headers}
+                ➡️ Body: $requestBodyString
+                ------------------------------------------------------
+                🔹 API RESPONSE
+                ⬅️ Code: ${response.code}
+                ⬅️ Body: $responseBodyString
+            """.trimIndent()
+
+            Log.d("API_LOG", logMessage)
+
+            // Create a new response because response body can be read only once
+            response.newBuilder()
+                .body(ResponseBody.create(responseBody?.contentType(), responseBodyString))
                 .build()
-            chain.proceed(requestWithHeaders)
         }
 
-        val loggingInterceptor = HttpLoggingInterceptor().apply {
-            this.level = HttpLoggingInterceptor.Level.BODY
-        }
 
 
         val okHttpClient = OkHttpClient.Builder()
@@ -51,8 +79,7 @@ class ApiInterface {
             .readTimeout(40, TimeUnit.SECONDS)
             .writeTimeout(40, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
-            .addInterceptor(loggingInterceptor)
-            .addInterceptor(headerInterceptor)
+            .addInterceptor(customLoggingInterceptor)
             .build()
 
         val gson = GsonBuilder()
@@ -66,8 +93,6 @@ class ApiInterface {
             .build()
 
         apiRequest = retrofit.create(ApiRequest::class.java)
-
-
     }
 
     fun signIn(emailOrPhone: String, password: String, userType: String): Call<JsonObject?> {
