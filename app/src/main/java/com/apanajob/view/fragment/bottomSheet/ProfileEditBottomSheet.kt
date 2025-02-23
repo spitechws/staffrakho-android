@@ -33,11 +33,11 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.apanajob.R
 import com.apanajob.view.activity.IdentityActivity
-import com.apanajob.data.model.AllFilterList
-import com.apanajob.data.model.CityList
-import com.apanajob.data.model.StateList
+import com.apanajob.data.models.AllFilterList
+import com.apanajob.data.models.CityList
+import com.apanajob.data.models.StateList
 import com.apanajob.databinding.BottomSheetProfileEditBinding
-import com.apanajob.data.BaseResponse
+import com.apanajob.data.models.BaseResponse
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch

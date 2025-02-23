@@ -9,7 +9,7 @@ import android.widget.ImageView
 import android.widget.PopupMenu
 import androidx.recyclerview.widget.RecyclerView
 import com.apanajob.R
-import com.apanajob.data.model.FamilyDataModel
+import com.apanajob.data.models.FamilyDataModel
 import com.apanajob.databinding.ItemFamillyBackgroundBinding
 
 class FamilyRelationAdapter(

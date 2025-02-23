@@ -21,8 +21,8 @@ import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.adapter.ChatAdapter
-import com.apanajob.data.model.ChatList
-import com.apanajob.data.model.ChatMessage
+import com.apanajob.data.models.ChatList
+import com.apanajob.data.models.ChatMessage
 import com.apanajob.databinding.ActivityChatBinding
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant

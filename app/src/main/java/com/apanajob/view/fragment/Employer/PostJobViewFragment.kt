@@ -11,7 +11,7 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.apanajob.R
-import com.apanajob.data.model.MyJobs
+import com.apanajob.data.models.MyJobs
 import com.apanajob.databinding.FragmentPostJobViewBinding
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager

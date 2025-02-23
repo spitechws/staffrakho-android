@@ -2,8 +2,8 @@ package com.apanajob.viewModel
 
 import androidx.lifecycle.ViewModel
 import com.google.gson.JsonObject
-import com.apanajob.data.BaseResponse
-import com.apanajob.data.SingleLiveEvent
+import com.apanajob.data.models.BaseResponse
+import com.apanajob.data.models.SingleLiveEvent
 import com.apanajob.data.repository.AuthRepository
 
 

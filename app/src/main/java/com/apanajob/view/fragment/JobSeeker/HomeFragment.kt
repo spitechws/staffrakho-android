@@ -19,10 +19,10 @@ import com.apanajob.view.activity.JobseekerHomeActivity
 import com.apanajob.view.adapter.CategoryAdapter
 import com.apanajob.view.adapter.DashboardCounterAdapter
 import com.apanajob.view.adapter.JobsListAdapter
-import com.apanajob.data.model.AppliedJobDataModel
-import com.apanajob.data.model.DashboardCounterDataModel
-import com.apanajob.data.model.JobList
-import com.apanajob.data.model.PopularCategoryDataModel
+import com.apanajob.data.models.AppliedJobDataModel
+import com.apanajob.data.models.DashboardCounterDataModel
+import com.apanajob.data.models.JobList
+import com.apanajob.data.models.PopularCategoryDataModel
 import com.apanajob.databinding.FragmentJobHomeBinding
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant

@@ -21,9 +21,9 @@ import com.apanajob.R
 import com.apanajob.view.activity.EmployerHomeActivity
 import com.apanajob.view.adapter.ApplicantsAdapter
 import com.apanajob.view.adapter.PostJobAdapter
-import com.apanajob.data.model.MyJobs
-import com.apanajob.data.model.PostJobDataModel
-import com.apanajob.data.model.UserProfileDataModel
+import com.apanajob.data.models.MyJobs
+import com.apanajob.data.models.PostJobDataModel
+import com.apanajob.data.models.UserProfileDataModel
 import com.apanajob.databinding.FragmentPostJobBinding
 import com.apanajob.view.fragment.bottomSheet.JobBottomSheet
 import com.apanajob.viewModel.EmployerViewModel

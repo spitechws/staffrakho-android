@@ -33,11 +33,11 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.apanajob.R
 import com.apanajob.view.activity.IdentityActivity
-import com.apanajob.data.model.CategoryList
-import com.apanajob.data.model.SubCategoryList
-import com.apanajob.data.model.WorkExperienceDataModel
+import com.apanajob.data.models.CategoryList
+import com.apanajob.data.models.SubCategoryList
+import com.apanajob.data.models.WorkExperienceDataModel
 import com.apanajob.databinding.BottomSheetWorkExprienceBinding
-import com.apanajob.data.BaseResponse
+import com.apanajob.data.models.BaseResponse
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager

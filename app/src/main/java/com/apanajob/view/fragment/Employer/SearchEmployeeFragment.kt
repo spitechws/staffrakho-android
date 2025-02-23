@@ -12,8 +12,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.adapter.UserProfileAdapter
-import com.apanajob.data.model.UserData
-import com.apanajob.data.model.UserProfileDataModel
+import com.apanajob.data.models.UserData
+import com.apanajob.data.models.UserProfileDataModel
 import com.apanajob.databinding.FragmentSearchEmployeeBinding
 import com.apanajob.view.fragment.bottomSheet.JobFilterBottomSheet
 import com.apanajob.viewModel.EmployerViewModel

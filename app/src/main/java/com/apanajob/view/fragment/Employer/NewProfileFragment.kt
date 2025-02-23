@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.adapter.UserProfileAdapter
-import com.apanajob.data.model.UserProfileDataModel
+import com.apanajob.data.models.UserProfileDataModel
 import com.apanajob.databinding.FragmentNewProfileBinding
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant

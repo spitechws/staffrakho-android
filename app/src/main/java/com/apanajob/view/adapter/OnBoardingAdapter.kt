@@ -4,7 +4,7 @@ import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.apanajob.data.model.OnBoardingModel
+import com.apanajob.data.models.OnBoardingModel
 import com.apanajob.databinding.ItemOnbaordingBinding
 
 class OnBoardingAdapter(private var dataList: ArrayList<OnBoardingModel>) : RecyclerView.Adapter<OnBoardingAdapter.ViewHolder>() {

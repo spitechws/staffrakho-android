@@ -9,7 +9,7 @@ import androidx.navigation.Navigation
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.apanajob.R
-import com.apanajob.data.model.PopularCategoryList
+import com.apanajob.data.models.PopularCategoryList
 import com.apanajob.databinding.ItemCategoriesBinding
 import com.apanajob.utility.AppConstant
 

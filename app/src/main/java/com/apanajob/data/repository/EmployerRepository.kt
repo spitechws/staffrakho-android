@@ -2,8 +2,8 @@ package com.apanajob.data.repository
 
 import com.apanajob.data.api.ApiInterface
 import com.google.gson.JsonObject
-import com.apanajob.data.BaseResponse
-import com.apanajob.data.SingleLiveEvent
+import com.apanajob.data.models.BaseResponse
+import com.apanajob.data.models.SingleLiveEvent
 import okhttp3.MultipartBody
 import retrofit2.Call
 import retrofit2.Callback

@@ -30,9 +30,9 @@ import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.adapter.FamilyRelationAdapter
 import com.apanajob.view.adapter.WorkExperienceAdapter
-import com.apanajob.data.model.FamilyDataModel
-import com.apanajob.data.model.FamilyList
-import com.apanajob.data.model.WorkExperienceDataModel
+import com.apanajob.data.models.FamilyDataModel
+import com.apanajob.data.models.FamilyList
+import com.apanajob.data.models.WorkExperienceDataModel
 import com.apanajob.databinding.FragmentProfileBinding
 import com.apanajob.view.fragment.bottomSheet.FamilyMemberBottomSheet
 import com.apanajob.view.fragment.bottomSheet.ProfileEditBottomSheet

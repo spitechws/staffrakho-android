@@ -14,8 +14,8 @@ import com.apanajob.R
 import com.apanajob.view.activity.EmployerHomeActivity
 import com.apanajob.view.activity.JobseekerHomeActivity
 import com.apanajob.view.adapter.MessageInboxAdapter
-import com.apanajob.data.model.MessageInboxDataModel
-import com.apanajob.data.model.MessageInboxList
+import com.apanajob.data.models.MessageInboxDataModel
+import com.apanajob.data.models.MessageInboxList
 import com.apanajob.databinding.FragmentMessageInboxBinding
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant

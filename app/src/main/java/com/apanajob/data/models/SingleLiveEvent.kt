@@ -1,4 +1,4 @@
-package com.apanajob.data
+package com.apanajob.data.models
 
 import androidx.annotation.MainThread
 import androidx.lifecycle.LifecycleOwner

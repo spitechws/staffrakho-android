@@ -22,7 +22,7 @@ import com.apanajob.R
 import com.apanajob.view.activity.ChatActivity
 import com.apanajob.view.adapter.FamilyRelationAdapter
 import com.apanajob.view.adapter.WorkExperienceAdapter
-import com.apanajob.data.model.UserData
+import com.apanajob.data.models.UserData
 import com.apanajob.databinding.FragmentUserProfileViewBinding
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant

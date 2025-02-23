@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.RecyclerView
 import com.apanajob.R
-import com.apanajob.data.model.Counters
+import com.apanajob.data.models.Counters
 import com.apanajob.databinding.ItemDashboardCounterBinding
 
 

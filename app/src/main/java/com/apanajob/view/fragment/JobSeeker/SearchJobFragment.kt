@@ -18,8 +18,8 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.adapter.JobsListAdapter
-import com.apanajob.data.model.AppliedJobDataModel
-import com.apanajob.data.model.JobList
+import com.apanajob.data.models.AppliedJobDataModel
+import com.apanajob.data.models.JobList
 import com.apanajob.databinding.FragmentSearchJobBinding
 import com.apanajob.view.fragment.bottomSheet.JobFilterBottomSheet
 import com.apanajob.viewModel.JobSeekerViewModel

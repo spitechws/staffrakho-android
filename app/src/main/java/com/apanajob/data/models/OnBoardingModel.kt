@@ -1,4 +1,4 @@
-package com.apanajob.data.model
+package com.apanajob.data.models
 
 data class OnBoardingModel(
     var itemImage: Int,

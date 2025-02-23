@@ -2,8 +2,8 @@ package com.apanajob.data.repository
 
 import com.google.gson.JsonObject
 import com.apanajob.data.`ApiInterface.kt`
-import com.apanajob.data.BaseResponse
-import com.apanajob.data.SingleLiveEvent
+import com.apanajob.data.models.BaseResponse
+import com.apanajob.data.models.SingleLiveEvent
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response

@@ -12,7 +12,7 @@ import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.apanajob.R
-import com.apanajob.data.model.CMSDataModel
+import com.apanajob.data.models.CMSDataModel
 import com.apanajob.databinding.FragmentCmsBinding
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant

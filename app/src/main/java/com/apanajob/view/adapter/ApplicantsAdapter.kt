@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.apanajob.R
-import com.apanajob.data.model.UserData
+import com.apanajob.data.models.UserData
 import com.apanajob.databinding.ItemApplicantsBinding
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager

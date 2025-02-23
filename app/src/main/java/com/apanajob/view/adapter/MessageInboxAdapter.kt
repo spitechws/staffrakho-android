@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.apanajob.R
 import com.apanajob.view.activity.ChatActivity
-import com.apanajob.data.model.MessageInboxList
+import com.apanajob.data.models.MessageInboxList
 import com.apanajob.databinding.ItemMessageInboxBinding
 import com.apanajob.utility.AppConstant
 import kotlin.random.Random

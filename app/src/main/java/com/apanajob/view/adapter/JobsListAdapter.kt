@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.apanajob.R
-import com.apanajob.data.model.JobList
+import com.apanajob.data.models.JobList
 import com.apanajob.databinding.ItemAppliedJobBinding
 import com.apanajob.utility.AppConstant
 import kotlin.random.Random

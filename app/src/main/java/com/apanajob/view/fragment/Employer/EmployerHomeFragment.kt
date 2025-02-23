@@ -17,8 +17,8 @@ import com.apanajob.R
 import com.apanajob.view.activity.EmployerHomeActivity
 import com.apanajob.view.adapter.DashboardCounterAdapter
 import com.apanajob.view.adapter.UserProfileAdapter
-import com.apanajob.data.model.DashboardCounterDataModel
-import com.apanajob.data.model.UserProfileDataModel
+import com.apanajob.data.models.DashboardCounterDataModel
+import com.apanajob.data.models.UserProfileDataModel
 import com.apanajob.databinding.FragmentEmployerHomeBinding
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant

@@ -32,10 +32,10 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.apanajob.R
 import com.apanajob.view.activity.IdentityActivity
-import com.apanajob.data.model.AllFilterList
-import com.apanajob.data.model.FamilyDataModel
+import com.apanajob.data.models.AllFilterList
+import com.apanajob.data.models.FamilyDataModel
 import com.apanajob.databinding.BottomSheetFamilyMemberBinding
-import com.apanajob.data.BaseResponse
+import com.apanajob.data.models.BaseResponse
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager

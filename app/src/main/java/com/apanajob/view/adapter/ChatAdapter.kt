@@ -13,7 +13,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.apanajob.R
-import com.apanajob.data.model.ChatList
+import com.apanajob.data.models.ChatList
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.FileDownloader
 import java.net.URL
