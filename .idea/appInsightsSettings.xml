@@ -24,9 +24,9 @@
               <option name="connection">
                 <ConnectionSetting>
                   <option name="appId" value="com.apanajob" />
-                  <option name="mobileSdkAppId" value="1:369827758383:android:ce2e7b132d9ca04dc261da" />
-                  <option name="projectId" value="staffrakho" />
-                  <option name="projectNumber" value="369827758383" />
+                  <option name="mobileSdkAppId" value="1:187996355633:android:3729b7410000e5f2532910" />
+                  <option name="projectId" value="apanajob-new" />
+                  <option name="projectNumber" value="187996355633" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

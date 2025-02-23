@@ -277,7 +277,7 @@
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:inputType="number"
+            android:inputType="text"
             android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
@@ -480,7 +480,8 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
+        <com.apanajob.customView.CustomTextView
+            app:isMandatory="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
@@ -617,8 +618,7 @@
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:inputType="number"
-            android:maxLength="6"
+            android:inputType="text"
             android:paddingLeft="@dimen/_10sdp" />
 
         <TextView
@@ -638,8 +638,7 @@
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:inputType="number"
-            android:maxLength="6"
+            android:inputType="text"
             android:paddingLeft="@dimen/_10sdp" />
 
         <TextView

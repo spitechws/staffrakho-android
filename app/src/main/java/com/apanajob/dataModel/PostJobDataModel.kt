@@ -41,6 +41,8 @@ data class MyJobs(
     val experience: String,
     val gender: String,
     val salary: String,
+    val job_duration:String,
+    val job_duration_label:String,
     val company_logo: String?,
     val company_name: String?,
     val sub_category_id: String,

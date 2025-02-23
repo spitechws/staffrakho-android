@@ -70,7 +70,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
     private var selectCityId: String? = null
     private var selectedSalaryRange: String? = null
     private var selectedEducation: String? = null
-
+    private var selectedDuration: String? = null
     private var isDuration: Int? = null
 
 
@@ -172,18 +172,18 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
     }
 
     private fun setDurationSpinner() {
-        val status = ArrayList<String>()
-        status.add("Select")
-        status.add("1 Day")
-        status.add("1 Week")
-        status.add("1 Month")
-        status.add("3 Months")
-        status.add("6 Months")
+        val duration = ArrayList<String>()
+        duration.add("Select")
+        duration.add("1 Day")
+        duration.add("1 Week")
+        duration.add("1 Month")
+        duration.add("3 Months")
+        duration.add("6 Months")
 
         val statusAdapter = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_spinner_item,
-            status
+            duration
         )
         statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spinnerDuration.adapter = statusAdapter
@@ -210,8 +210,8 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
             }
 
         if (jobDataModel != null) {
-            if (jobDataModel!!.status != "") {
-                val defaultIndex = status.indexOf("")
+            if (jobDataModel!!.job_duration != "") {
+                val defaultIndex = duration.indexOf("")
                 if (defaultIndex != -1) {
                     binding.spinnerDuration.setSelection(defaultIndex)
                     if (defaultIndex > 0){
@@ -679,7 +679,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
                             val allFilterList =
                                 Gson().fromJson(jsonObjectData, EducationList::class.java)
 
-                            // Set Salary Range
+                            // Set Education
                             val education = mutableListOf("Select")
                             education.addAll(allFilterList.data.map { it.name.toString() })
                             val educationAdapter = ArrayAdapter(
@@ -747,6 +747,53 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
                         try {
                             val allFilterList =
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
+
+                            // Set Duration
+                            val jobDuration = mutableListOf("Select")
+                            jobDuration.addAll(allFilterList.data.salaryRange.map { it.name.toString() })
+                            val durationAdapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                jobDuration
+                            )
+                            durationAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerSalary.adapter = durationAdapter
+                            binding.spinnerSalary.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        selectedSalaryRange = if (position > 0) {
+                                            allFilterList.data.salaryRange[position - 1].id
+                                        } else {
+                                            null
+                                        }
+
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+
+
+                            if (jobDataModel != null) {
+                                if (jobDataModel!!.job_duration_label != "") {
+                                    val defaultIndex =
+                                        jobDuration.indexOf(jobDataModel!!.job_duration_label)
+                                    if (defaultIndex != -1) {
+                                        binding.spinnerSalary.setSelection(defaultIndex)
+                                        selectedSalaryRange = if (defaultIndex > 0) {
+                                            allFilterList.data.salaryRange[defaultIndex - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+                                }
+                            }
 
                             // Set Salary Range
                             val salaryRange = mutableListOf("Select")
