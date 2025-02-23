@@ -1,0 +1,73 @@
+package com.apanajob.viewModel
+
+import androidx.lifecycle.ViewModel
+import com.google.gson.JsonObject
+import com.apanajob.data.BaseResponse
+import com.apanajob.data.SingleLiveEvent
+import com.apanajob.data.repository.AuthRepository
+
+
+class AuthViewModel : ViewModel() {
+
+    private val authRepository: AuthRepository = AuthRepository()
+
+
+
+    fun login(
+        emailOrPhone: String,
+        getPassword: String,
+        userType : String
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return authRepository.login(emailOrPhone, getPassword ,userType)
+    }
+
+    fun register(
+        name: String,
+        email: String,
+        mobile: String,
+        password: String,
+        gender: String,
+        dob: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return authRepository.register(name, email ,mobile , password,gender,dob)
+    }
+    fun employerRegister(
+        name: String,
+        email: String,
+        mobile: String,
+        password: String,
+        cName: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return authRepository.employerRegister(name, email ,mobile , password,cName)
+    }
+
+
+    fun forgetPassword(
+        username: String,
+        userType: String,
+      ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return authRepository.forgetPassword(username,userType)
+    }
+
+
+    fun resetPassword(
+        username: String,
+        userType: String,
+        password: String,
+        passwordConfirmation: String,
+        otp: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return authRepository.resetPassword(username,userType,password,passwordConfirmation,otp)
+    }
+
+    fun socialLogIn(
+        name: String,
+        email: String,
+        socialType: String,
+        socialId: String,
+        userType: String,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return authRepository.socialLogIn(name, email, socialType, socialId, userType)
+    }
+
+}

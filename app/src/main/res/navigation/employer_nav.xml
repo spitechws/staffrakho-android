@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/HomeScreen"
-        android:name="com.apanajob.fragment.Employer.EmployerHomeFragment"
+        android:name="com.apanajob.view.fragment.Employer.EmployerHomeFragment"
         android:label="Home Screen"
         tools:layout="@layout/fragment_employer_home">
         <action
@@ -43,7 +43,7 @@
 
     <fragment
         android:id="@+id/searchEmployeeScreen"
-        android:name="com.apanajob.fragment.Employer.SearchEmployeeFragment"
+        android:name="com.apanajob.view.fragment.Employer.SearchEmployeeFragment"
         android:label="Search Employee Screen"
         tools:layout="@layout/fragment_search_employee">
 
@@ -65,7 +65,7 @@
 
     <fragment
         android:id="@+id/postJobScreen"
-        android:name="com.apanajob.fragment.Employer.PostJobFragment"
+        android:name="com.apanajob.view.fragment.Employer.PostJobFragment"
         android:label="Post Job Screen"
         tools:layout="@layout/fragment_post_job">
 
@@ -93,7 +93,7 @@
 
     <fragment
         android:id="@+id/postJobViewScreen"
-        android:name="com.apanajob.fragment.Employer.PostJobViewFragment"
+        android:name="com.apanajob.view.fragment.Employer.PostJobViewFragment"
         android:label="Post job View Screen"
         tools:layout="@layout/fragment_post_job_view">
 
@@ -106,7 +106,7 @@
 
     <fragment
         android:id="@+id/applicantsScreen"
-        android:name="com.apanajob.fragment.Employer.ApplicantsFragment"
+        android:name="com.apanajob.view.fragment.Employer.ApplicantsFragment"
         android:label="Applicants Screen"
         tools:layout="@layout/fragment_applicants">
 
@@ -123,7 +123,7 @@
 
     <fragment
         android:id="@+id/visitedProfileFragment"
-        android:name="com.apanajob.fragment.Employer.VisitedProfileFragment"
+        android:name="com.apanajob.view.fragment.Employer.VisitedProfileFragment"
         android:label="VisitedProfileFragment"
         tools:layout="@layout/fragment_visted_profile">
 
@@ -140,7 +140,7 @@
     </fragment>
     <fragment
         android:id="@+id/newProfileFragment"
-        android:name="com.apanajob.fragment.Employer.NewProfileFragment"
+        android:name="com.apanajob.view.fragment.Employer.NewProfileFragment"
         android:label="NewProfileFragment"
         tools:layout="@layout/fragment_new_profile">
 
@@ -158,7 +158,7 @@
 
     <fragment
         android:id="@+id/shortListedProfileFragment"
-        android:name="com.apanajob.fragment.Employer.ShortListedProfileFragment"
+        android:name="com.apanajob.view.fragment.Employer.ShortListedProfileFragment"
         android:label="ShortListedProfileFragment"
         tools:layout="@layout/fragment_short_listed_profile">
 
@@ -176,7 +176,7 @@
 
     <fragment
         android:id="@+id/messageScreen"
-        android:name="com.apanajob.fragment.commonScreen.MessageInboxFragment"
+        android:name="com.apanajob.view.fragment.commonScreen.MessageInboxFragment"
         android:label="Message Screen"
         tools:layout="@layout/fragment_message_inbox">
         <action
@@ -188,7 +188,7 @@
 
     <fragment
         android:id="@+id/menuScreen"
-        android:name="com.apanajob.fragment.commonScreen.MenuFragment"
+        android:name="com.apanajob.view.fragment.commonScreen.MenuFragment"
         android:label="MenuScreen"
         tools:layout="@layout/fragment_menu">
         <action
@@ -218,7 +218,7 @@
 
     <fragment
         android:id="@+id/profileScreen"
-        android:name="com.apanajob.fragment.Employer.ProfileBusinessFragment"
+        android:name="com.apanajob.view.fragment.Employer.ProfileBusinessFragment"
         android:label="Profile  Screen"
         tools:layout="@layout/fragment_profile_business">
         <action
@@ -237,7 +237,7 @@
 
     <fragment
         android:id="@+id/CMSScreen"
-        android:name="com.apanajob.fragment.commonScreen.CMSFragment"
+        android:name="com.apanajob.view.fragment.commonScreen.CMSFragment"
         android:label="CMS Screen"
         tools:layout="@layout/fragment_cms">
         <action
@@ -248,7 +248,7 @@
 
     <fragment
         android:id="@+id/accountSettingFragment"
-        android:name="com.apanajob.fragment.commonScreen.AccountSettingFragment"
+        android:name="com.apanajob.view.fragment.commonScreen.AccountSettingFragment"
         android:label="Account Setting Fragment"
         tools:layout="@layout/fragment_account_setting">
         <action
@@ -260,7 +260,7 @@
 
     <fragment
         android:id="@+id/userProfileViewScreen"
-        android:name="com.apanajob.fragment.Employer.UserProfileViewFragment"
+        android:name="com.apanajob.view.fragment.Employer.UserProfileViewFragment"
         android:label="User Profile Screen"
         tools:layout="@layout/fragment_user_profile_view">
         <action
@@ -299,7 +299,7 @@
 
     <fragment
         android:id="@+id/PDFScreen"
-        android:name="com.apanajob.fragment.commonScreen.PdfViewerFragment"
+        android:name="com.apanajob.view.fragment.commonScreen.PdfViewerFragment"
         android:label="PDF Screen"
         tools:layout="@layout/fragment_pdf_viewer">
 

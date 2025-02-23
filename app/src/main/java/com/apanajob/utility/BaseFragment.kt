@@ -22,8 +22,8 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.apanajob.R
-import com.apanajob.activity.IdentityActivity
-import com.apanajob.networkModel.BaseResponse
+import com.apanajob.view.activity.IdentityActivity
+import com.apanajob.data.BaseResponse
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
