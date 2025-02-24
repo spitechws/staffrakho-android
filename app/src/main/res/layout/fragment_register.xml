@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_15sdp"
-        android:paddingLeft="@dimen/_10sdp"
+        android:paddingStart="@dimen/_10sdp"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
@@ -30,7 +30,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:paddingLeft="@dimen/_10sdp"
+        android:paddingStart="@dimen/_10sdp"
         android:orientation="vertical"
         android:paddingRight="@dimen/_10sdp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -103,7 +103,7 @@
                     android:background="@color/transparent"
                     android:hint="@string/full_name"
                     android:inputType="textEmailAddress"
-                    style="@style/editBoxTextSize"
+                    style="@style/editText"
                     android:singleLine="true"
                     android:textColor="@color/black"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -149,7 +149,7 @@
                     android:inputType="textEmailAddress"
                     android:singleLine="true"
                     android:textColor="@color/black"
-                    style="@style/editBoxTextSize"
+                    style="@style/editText"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toRightOf="@id/mailIcon"
                     app:layout_constraintRight_toRightOf="parent"
@@ -193,7 +193,7 @@
                     android:inputType="phone"
                     android:singleLine="true"
                     android:textColor="@color/black"
-                    style="@style/editBoxTextSize"
+                    style="@style/editText"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toRightOf="@id/phoneIcon"
                     app:layout_constraintRight_toRightOf="parent"
@@ -239,7 +239,7 @@
                     android:inputType="textEmailAddress"
                     android:singleLine="true"
                     android:textColor="@color/black"
-                    style="@style/editBoxTextSize"
+                    style="@style/editText"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toRightOf="@id/companyIcon"
                     app:layout_constraintRight_toRightOf="parent"
@@ -277,14 +277,14 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:paddingLeft="@dimen/_10sdp"
+                        android:paddingStart="@dimen/_10sdp"
                         android:text="@string/male"/>
 
 
                     <RadioButton
                         android:id="@+id/btFemale"
                         android:layout_width="0dp"
-                        android:paddingLeft="@dimen/_10sdp"
+                        android:paddingStart="@dimen/_10sdp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:text="@string/female"/>
@@ -331,7 +331,7 @@
                     android:inputType="date"
                     android:singleLine="true"
                     android:textColor="@color/black"
-                    style="@style/editBoxTextSize"
+                    style="@style/editText"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toRightOf="@id/calenderIcon"
                     app:layout_constraintRight_toRightOf="parent"
@@ -376,7 +376,7 @@
                     android:inputType="textPassword"
                     android:singleLine="true"
                     android:textColor="@color/black"
-                    style="@style/editBoxTextSize"
+                    style="@style/editText"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toRightOf="@id/passwordIcon"
                     app:layout_constraintRight_toLeftOf="@id/Eye"
@@ -432,7 +432,7 @@
                     android:inputType="textPassword"
                     android:singleLine="true"
                     android:textColor="@color/black"
-                    style="@style/editBoxTextSize"
+                    style="@style/editText"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toRightOf="@id/confirmPasswordIcon"
                     app:layout_constraintRight_toLeftOf="@id/confirmEye"
