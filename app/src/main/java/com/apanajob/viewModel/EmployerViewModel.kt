@@ -104,7 +104,8 @@ class EmployerViewModel : ViewModel() {
         return employerRepository.getSubCategoryList(bearerToken, categoryId)
     }
 
-    fun addJobs(
+    fun saveJobs(
+        id: Int?,
         bearerToken: String,
         title: String,
         description: String,
@@ -139,7 +140,8 @@ class EmployerViewModel : ViewModel() {
         isShortTermJob:Int?,
         jobDuration: String?,
         ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return employerRepository.addJobs(
+        return employerRepository.saveJobs(
+            id,
             bearerToken,
             title,
             description,
@@ -177,73 +179,7 @@ class EmployerViewModel : ViewModel() {
     }
 
 
-    fun updateMyJobs(
-        bearerToken: String,
-        id: Int,
-        title: String,
-        description: String,
-        roles: String,
-        categoryId: String,
-        subCategoryId: String,
-        position: String,
-        address: String,
-        type: String,
-        experience: String,
-        numberOfVacancy: String,
-        gender: String,
-        status: String,
-        lastDate: String,
-        stateId: String,
-        cityId: String,
-        profileType: String,
-        salary: String,
-        pinCode: String?,
-        requiredEducation: String?,
-        requiredSkills: String?,
-        preferredCallTime: String?,
-        phone: String?,
-        email: String?,
-        whatsapp: String?,
-        directApply: Int?,
-        callApply: Int?,
-        messageApply: Int?,
-        whatsappApply: Int,
 
-        ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return employerRepository.updateMyJobs(
-            bearerToken,
-            id,
-            title,
-            description,
-            roles,
-            categoryId,
-            subCategoryId,
-            position,
-            address,
-            type,
-            experience,
-            numberOfVacancy,
-            gender,
-            status,
-            lastDate,
-            stateId,
-            cityId,
-            profileType,
-            salary,
-            pinCode,
-            requiredEducation,
-            requiredSkills,
-            preferredCallTime,
-            phone,
-            email,
-            whatsapp,
-            directApply,
-            callApply,
-            messageApply,
-            whatsappApply
-
-        )
-    }
 
     fun deleteMyJobs(
         bearerToken: String,

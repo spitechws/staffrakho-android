@@ -696,7 +696,8 @@ class EmployerRepository {
     }
 
 
-    fun addJobs(
+    fun saveJobs(
+        id:Int?,
         bearerToken: String,
         title: String,
         description: String,
@@ -737,7 +738,8 @@ class EmployerRepository {
         val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-        apiInterface.addJobs(
+        apiInterface.saveJobs(
+            id,
             bearerToken,
             title,
             description,
@@ -809,112 +811,7 @@ class EmployerRepository {
 
     }
 
-    fun updateMyJobs(
-        bearerToken: String,
-        id: Int,
-        title: String,
-        description: String,
-        roles: String,
-        categoryId: String,
-        subCategoryId: String,
-        position: String,
-        address: String,
-        type: String,
-        experience: String,
-        numberOfVacancy: String,
-        gender: String,
-        status: String,
-        lastDate: String,
-        stateId: String,
-        cityId: String,
-        profileType: String,
-        salary: String,
-        pinCode: String?,
-        requiredEducation: String?,
-        requiredSkills: String?,
-        preferredCallTime: String?,
-        phone: String?,
-        email: String?,
-        whatsapp: String?,
-        directApply: Int?,
-        callApply: Int?,
-        messageApply: Int?,
-        whatsappApply: Int,
 
-        ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
-
-        val obj: BaseResponse<JsonObject> = BaseResponse()
-
-
-        apiInterface.updateMyJobs(
-            bearerToken,
-            id,
-            title,
-            description,
-            roles,
-            categoryId,
-            subCategoryId,
-            position,
-            address,
-            type,
-            experience,
-            numberOfVacancy,
-            gender,
-            status,
-            lastDate,
-            stateId,
-            cityId,
-            profileType,
-            salary,
-            pinCode,
-            requiredEducation,
-            requiredSkills,
-            preferredCallTime,
-            phone,
-            email,
-            whatsapp,
-            directApply,
-            callApply,
-            messageApply,
-            whatsappApply
-
-        ).enqueue(object : Callback<JsonObject?> {
-            override fun onResponse(
-                call: Call<JsonObject?>,
-                response: Response<JsonObject?>,
-            ) {
-                try {
-
-                    if (response.body() != null) {
-                        obj.setResponseAlt(response.body()!!)
-                        obj.setIsErrorAlt(false)
-                    } else {
-                        obj.setMessageAlt("Server error")
-                        obj.setIsErrorAlt(true)
-                    }
-                    data.value = obj
-                } catch (e: Exception) {
-                    obj.setIsErrorAlt(true)
-                    obj.setMessageAlt(e.message.toString())
-                    data.value = obj
-                }
-            }
-
-            override fun onFailure(
-                call: Call<JsonObject?>,
-                t: Throwable,
-            ) {
-                obj.setIsErrorAlt(true)
-                obj.setMessageAlt(t.message.toString())
-                data.value = obj
-            }
-
-        })
-
-        return data
-
-    }
 
 
     fun deleteMyJobs(

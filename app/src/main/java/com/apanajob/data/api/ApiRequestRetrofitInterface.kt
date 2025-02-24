@@ -295,7 +295,10 @@ interface ApiRequestRetrofitInterface {
         @Field("call_apply") callApply: Int?,
         @Field("message_apply") messageApply: Int?,
         @Field("whatsapp_apply") whatsappApply: Int,
-
+        @Field("village") village: String,
+        @Field("sub_district") subDistrict: String,
+        @Field("is_short_term_job") isShortTermJob: Int?,
+        @Field("job_duration") jobDuration: String?,
         ): Call<JsonObject?>
 
     @Headers("Accept: application/json")

@@ -351,7 +351,8 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
     // This Function is used for add job data
     private fun addJobs() {
         lifecycleScope.launch {
-            employerViewModel.addJobs(
+            employerViewModel.saveJobs(
+                null,
                 sessionManager.getBearerToken(),
                 binding.etTitle.text.toString(),
                 binding.etDescription.text.toString(),
@@ -418,9 +419,9 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
     private fun updateJobs() {
         lifecycleScope.launch {
 
-            employerViewModel.updateMyJobs(
-                sessionManager.getBearerToken(),
+            employerViewModel.saveJobs(
                 jobDataModel!!.id,
+                sessionManager.getBearerToken(),
                 binding.etTitle.text.toString(),
                 binding.etDescription.text.toString(),
                 binding.etRolesResponsibilities.text.toString(),
@@ -449,6 +450,10 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
                 checkISChecked(binding.btCall),
                 checkISChecked(binding.btMessage),
                 checkISChecked(binding.btWhatsApp),
+                binding.etVillage.text.toString(),
+                binding.etSubDistrict.text.toString(),
+                isDuration,
+                selectedDuration
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)

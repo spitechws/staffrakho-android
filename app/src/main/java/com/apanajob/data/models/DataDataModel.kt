@@ -94,12 +94,6 @@ data class SubCategoryList(
     val data: ArrayList<CategoryDataModel>,
 )
 
-data class SubCategoryDataModel(
-    val id: String,
-    val name: String,
-    val slug: String,
-    val category_id: String,
-)
 
 data class EducationList(
     val data: ArrayList<EducationDataModel>,
