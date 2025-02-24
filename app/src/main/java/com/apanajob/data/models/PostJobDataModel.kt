@@ -58,5 +58,6 @@ data class MyJobs(
     val company_look_label: String,
     val business_type_label: String,
     val gender_label: String,
+    val is_short_term_job:String,
     val required_education_label: String,
 )

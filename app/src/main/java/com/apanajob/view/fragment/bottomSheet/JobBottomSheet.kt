@@ -73,7 +73,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
     private var selectedSalaryRange: String? = null
     private var selectedEducation: String? = null
     private var selectedDuration: String? = null
-    private var isDuration: Int? = null
+
 
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -131,7 +131,6 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
             } else {
                 binding.durationHead.visibility = View.GONE
                 binding.durationSelectBox.visibility = View.GONE
-                isDuration = null
             }
         }
 
@@ -171,6 +170,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
             binding.btWhatsApp.isChecked = jobDataModel!!.whatsapp_apply == 1
             binding.btDirectApply.isChecked = jobDataModel!!.direct_apply == 1
             binding.btMessage.isChecked = jobDataModel!!.message_apply == 1
+            binding.isShotTermJobCheckBox.isChecked = jobDataModel!!.is_short_term_job == "1"
         }
     }
 
@@ -384,7 +384,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
                 checkISChecked(binding.btWhatsApp),
                 binding.etVillage.text.toString(),
                 binding.etSubDistrict.text.toString(),
-                isDuration,
+                checkISChecked(binding.isShotTermJobCheckBox),
                 selectedDuration
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
@@ -452,7 +452,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
                 checkISChecked(binding.btWhatsApp),
                 binding.etVillage.text.toString(),
                 binding.etSubDistrict.text.toString(),
-                isDuration,
+                checkISChecked(binding.isShotTermJobCheckBox),
                 selectedDuration
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
