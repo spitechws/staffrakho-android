@@ -1,7 +1,7 @@
 package com.apanajob.data.repository
 
 import com.google.gson.JsonObject
-import com.apanajob.data.`ApiInterface.kt`
+import com.apanajob.data.api.ApiInterface
 import com.apanajob.data.models.BaseResponse
 import com.apanajob.data.models.SingleLiveEvent
 import okhttp3.MultipartBody
@@ -14,7 +14,7 @@ import retrofit2.Response
 class JobSeekerRepository {
 
 
-    private val apiInterface: `ApiInterface.kt` = `ApiInterface.kt`()
+    private val apiInterface: ApiInterface = ApiInterface()
 
     fun savedTheJob(
         bearerToken: String,
