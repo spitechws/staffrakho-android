@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bottom_white_layout">
+    android:background="@drawable/bottom_white_layout"
+    tools:ignore="RtlSymmetry">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -47,7 +48,7 @@
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/title"/>
+            android:text="@string/title" />
 
         <EditText
             android:id="@+id/etTitle"
@@ -56,7 +57,7 @@
             android:paddingStart="@dimen/_10sdp" />
 
         <TextView
-           style="@style/textView"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -88,20 +89,16 @@
             android:paddingStart="@dimen/_10sdp" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/category"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/category" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg">
-
 
             <Spinner
                 android:id="@+id/spinnerCategory"
@@ -109,18 +106,13 @@
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_10sdp" />
-
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/sub_category"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/sub_category" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -128,26 +120,20 @@
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg">
 
-
             <Spinner
                 android:id="@+id/spinnerSubCategory"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_10sdp" />
-
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/job_type"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/job_type" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -405,7 +391,7 @@
 
 
         <TextView
-           style="@style/textView"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/job_gender"
@@ -455,14 +441,14 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <com.apanajob.view.customView.CustomTextView
-            app:isMandatory="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/last_date"
-            android:textColor="@color/lightTextColor" />
+            android:textColor="@color/lightTextColor"
+            app:isMandatory="true" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -596,54 +582,36 @@
             android:paddingStart="@dimen/_10sdp" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/village"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/village" />
 
         <EditText
             android:id="@+id/etVillage"
             style="@style/editText"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
-            android:inputType="text"
             android:paddingStart="@dimen/_10sdp" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/pin_code"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/pin_code" />
 
         <EditText
             android:id="@+id/etPinCode"
             style="@style/editText"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
             android:inputType="number"
             android:maxLength="6"
             android:paddingStart="@dimen/_10sdp" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/profile_type"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/profile_type" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -664,23 +632,20 @@
             android:id="@+id/isShotTermJobCheckBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_20sdp"
             android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/normal_text"
             android:gravity="center_vertical"
             android:paddingHorizontal="@dimen/_10sdp"
-            android:fontFamily="@font/normal_text"
-            android:layout_marginHorizontal="@dimen/_20sdp"
             android:text="@string/short_term_work"
             android:textColor="@color/lightTextColor" />
 
         <TextView
             android:id="@+id/durationHead"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/duration"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/duration"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/durationSelectBox"
@@ -700,13 +665,10 @@
 
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/salary"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/salary"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"

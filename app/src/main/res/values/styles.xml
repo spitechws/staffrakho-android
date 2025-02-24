@@ -9,6 +9,7 @@
         <item name="android:gravity">center_vertical</item>
         <item name="android:fontFamily">@font/normal_text</item>
         <item name="android:background">@drawable/editext_bg</item>
+        <item name="android:inputType">text</item>
     </style>
 
     <style name="editTextMultiline" parent="@style/editText">

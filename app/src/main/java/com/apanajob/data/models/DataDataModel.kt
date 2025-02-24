@@ -1,32 +1,48 @@
 package com.apanajob.data.models
 
+import android.widget.Spinner
+import kotlin.reflect.KMutableProperty0
+
 data class AllFilterList(
     val data: AllFilterDataModel,
 )
 
 data class AllFilterDataModel(
-    val relations: ArrayList<Model1>,
-    val salaryRange: ArrayList<Model1>,
-    val profileType: ArrayList<Model1>,
-    val gender: ArrayList<Model1>,
-    val experiences: ArrayList<Model1>,
-    val companyLook: ArrayList<Model1>,
-    val transportFacility: ArrayList<Model1>,
-    val physicalFit: ArrayList<Model1>,
-    val workingDays: ArrayList<Model1>,
-    val jobType: ArrayList<Model1>,
-    val businessType: ArrayList<Model1>,
+    val relations: ArrayList<FilterItem>,
+    val salaryRange: ArrayList<FilterItem>,
+    val profileType: ArrayList<FilterItem>,
+    val gender: ArrayList<FilterItem>,
+    val experiences: ArrayList<FilterItem>,
+    val companyLook: ArrayList<FilterItem>,
+    val transportFacility: ArrayList<FilterItem>,
+    val physicalFit: ArrayList<FilterItem>,
+    val workingDays: ArrayList<FilterItem>,
+    val jobType: ArrayList<FilterItem>,
+    val businessType: ArrayList<FilterItem>,
     val category: ArrayList<Model2>,
-    val ready_for_short_terms_job: ArrayList<Model1>,
-    val age_range: ArrayList<Model1>,
-    val marrital_status: ArrayList<Model1>,
-    val job_looking_status: ArrayList<Model1>,
+    val ready_for_short_terms_job: ArrayList<FilterItem>,
+    val age_range: ArrayList<FilterItem>,
+    val marrital_status: ArrayList<FilterItem>,
+    val job_looking_status: ArrayList<FilterItem>,
+    val short_term_job_duration: ArrayList<FilterItem>,
 )
 
-data class Model1(
-    val id: String,
-    val name: String?,
+// Interface for common structure
+interface HasNameAndId {
+    val name: String
+    val id: String
+}
+
+data class FilterItem(override val name: String, override val id: String) : HasNameAndId
+
+data class DropdownConfig(
+    val spinner: Spinner,
+    val dataList: List<HasNameAndId>,
+    val defaultLabel: String,
+    val selectedIdRef: KMutableProperty0<String?>
 )
+
+
 
 data class Model2(
     val id: String,

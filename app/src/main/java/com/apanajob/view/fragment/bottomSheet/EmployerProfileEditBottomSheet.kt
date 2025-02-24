@@ -484,9 +484,9 @@ class EmployerProfileEditBottomSheet(
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        selectBusinessTypeId = if (position > 0) {
+                                        selectBusinessTypeId = if (position > 0) ({
                                             allFilterList.data.businessType[position - 1].id
-                                        } else {
+                                        }).toString() else {
                                             null
                                         }
 
@@ -501,9 +501,9 @@ class EmployerProfileEditBottomSheet(
                             val defaultIndex = businessTypeList.indexOf(businessType)
                             if (defaultIndex != -1) {
                                 binding.spinnerBusinessType.setSelection(defaultIndex)
-                                selectBusinessTypeId = if (defaultIndex > 0) {
+                                selectBusinessTypeId = if (defaultIndex > 0) ({
                                     allFilterList.data.businessType[defaultIndex - 1].id
-                                } else {
+                                }).toString() else {
                                     null
                                 }
                             }
@@ -527,9 +527,9 @@ class EmployerProfileEditBottomSheet(
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        companyLookId = if (position > 0) {
+                                        companyLookId = if (position > 0) ({
                                             allFilterList.data.companyLook[position - 1].id
-                                        } else {
+                                        }).toString() else {
                                             null
                                         }
                                     }
@@ -543,9 +543,9 @@ class EmployerProfileEditBottomSheet(
                             val defaultIndex2 = companyLookName.indexOf(companyLook)
                             if (defaultIndex2 != -1) {
                                 binding.spinnerCompanyLook.setSelection(defaultIndex2)
-                                companyLookId = if (defaultIndex2 > 0) {
+                                companyLookId = if (defaultIndex2 > 0) ({
                                     allFilterList.data.companyLook[defaultIndex2 - 1].id
-                                } else {
+                                }).toString() else {
                                     null
                                 }
                             }

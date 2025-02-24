@@ -405,9 +405,9 @@ class ProfileEditBottomSheet(
                     position: Int,
                     id: Long,
                 ) {
-                    selectedMaritalStatusId = if (position > 0) {
+                    selectedMaritalStatusId = if (position > 0) ({
                         data[position - 1].id
-                    } else {
+                    }).toString() else {
                         null
                     }
 
@@ -422,9 +422,9 @@ class ProfileEditBottomSheet(
             val defaultIndex = list.indexOf(maritalStatus)
             if (defaultIndex != -1) {
                 binding.spinnerMaritalStatus.setSelection(defaultIndex)
-                selectedMaritalStatusId = if (defaultIndex > 0) {
+                selectedMaritalStatusId = if (defaultIndex > 0) ({
                     data[defaultIndex - 1].id
-                } else {
+                }).toString() else {
                     null
                 }
             }
@@ -450,9 +450,9 @@ class ProfileEditBottomSheet(
                     position: Int,
                     id: Long,
                 ) {
-                    selectedCurrentJobStatusId = if (position > 0) {
+                    selectedCurrentJobStatusId = if (position > 0) ({
                         data[position - 1].id
-                    } else {
+                    }).toString() else {
                         null
                     }
 
@@ -467,9 +467,9 @@ class ProfileEditBottomSheet(
             val defaultIndex = list.indexOf(currentJobStatus)
             if (defaultIndex != -1) {
                 binding.spinnerCurrentJobStatus.setSelection(defaultIndex)
-                selectedCurrentJobStatusId = if (defaultIndex > 0) {
+                selectedCurrentJobStatusId = if (defaultIndex > 0) ({
                     data[defaultIndex - 1].id
-                } else {
+                }).toString() else {
                     null
                 }
             }
@@ -495,9 +495,9 @@ class ProfileEditBottomSheet(
                     position: Int,
                     id: Long,
                 ) {
-                    ageRangeID = if (position > 0) {
+                    ageRangeID = if (position > 0) ({
                         data[position - 1].id
-                    } else {
+                    }).toString() else {
                         null
                     }
 
@@ -512,9 +512,9 @@ class ProfileEditBottomSheet(
             val defaultIndex = list.indexOf(age)
             if (defaultIndex != -1) {
                 binding.spinnerAge.setSelection(defaultIndex)
-                ageRangeID = if (defaultIndex > 0) {
+                ageRangeID = if (defaultIndex > 0) ({
                     data[defaultIndex - 1].id
-                } else {
+                }).toString() else {
                     null
                 }
             }
@@ -540,9 +540,9 @@ class ProfileEditBottomSheet(
                     position: Int,
                     id: Long,
                 ) {
-                    shortTermJobID = if (position > 0) {
+                    shortTermJobID = if (position > 0) ({
                         data[position - 1].id
-                    } else {
+                    }).toString() else {
                         null
                     }
 
@@ -557,9 +557,9 @@ class ProfileEditBottomSheet(
             val defaultIndex = list.indexOf(shortTermJobStatus)
             if (defaultIndex != -1) {
                 binding.spinnerShortTermJob.setSelection(defaultIndex)
-                shortTermJobID = if (defaultIndex > 0) {
+                shortTermJobID = if (defaultIndex > 0) ({
                     data[defaultIndex - 1].id
-                } else {
+                }).toString() else {
                     null
                 }
             }
@@ -584,9 +584,9 @@ class ProfileEditBottomSheet(
                     position: Int,
                     id: Long,
                 ) {
-                    profileTypeId = if (position > 0) {
+                    profileTypeId = if (position > 0) ({
                         allFilterList.data.profileType[position - 1].id
-                    } else {
+                    }).toString() else {
                         null
                     }
 
@@ -601,9 +601,9 @@ class ProfileEditBottomSheet(
             val defaultIndex = profileTypeName.indexOf(profileType)
             if (defaultIndex != -1) {
                 binding.spinnerProfileType.setSelection(defaultIndex)
-                profileTypeId = if (defaultIndex > 0) {
+                profileTypeId = if (defaultIndex > 0) ({
                     allFilterList.data.profileType[defaultIndex - 1].id
-                } else {
+                }).toString() else {
                     null
                 }
             }
@@ -628,9 +628,9 @@ class ProfileEditBottomSheet(
                     position: Int,
                     id: Long,
                 ) {
-                    physicalFitId = if (position > 0) {
+                    physicalFitId = if (position > 0) ({
                         allFilterList.data.physicalFit[position - 1].id
-                    } else {
+                    }).toString() else {
                         null
                     }
                 }
@@ -644,9 +644,9 @@ class ProfileEditBottomSheet(
             val defaultIndex = physicalFitName.indexOf(physicalFit)
             if (defaultIndex != -1) {
                 binding.spinnerPhysicallyFit.setSelection(defaultIndex)
-                physicalFitId = if (defaultIndex > 0) {
+                physicalFitId = if (defaultIndex > 0) ({
                     allFilterList.data.physicalFit[defaultIndex - 1].id
-                } else {
+                }).toString() else {
                     null
                 }
             }
@@ -671,9 +671,9 @@ class ProfileEditBottomSheet(
                     position: Int,
                     id: Long,
                 ) {
-                    selectedTransportId = if (position > 0) {
+                    selectedTransportId = if (position > 0) ({
                         allFilterList.data.transportFacility[position - 1].id
-                    } else {
+                    }).toString() else {
                         null
                     }
                 }
@@ -687,9 +687,9 @@ class ProfileEditBottomSheet(
             val defaultIndex = transportName.indexOf(transportFacility)
             if (defaultIndex != -1) {
                 binding.spinnerTransportFacility.setSelection(defaultIndex)
-                selectedTransportId = if (defaultIndex > 0) {
+                selectedTransportId = if (defaultIndex > 0) ({
                     allFilterList.data.transportFacility[defaultIndex - 1].id
-                } else {
+                }).toString() else {
                     null
                 }
             }
@@ -714,9 +714,9 @@ class ProfileEditBottomSheet(
                     position: Int,
                     id: Long,
                 ) {
-                    selectedGenderId = if (position > 0) {
+                    selectedGenderId = if (position > 0) ({
                         allFilterList.data.gender[position - 1].id
-                    } else {
+                    }).toString() else {
                         null
                     }
 
@@ -731,9 +731,9 @@ class ProfileEditBottomSheet(
             val defaultIndex = genderNames.indexOf(gender)
             if (defaultIndex != -1) {
                 binding.spinnerGender.setSelection(defaultIndex)
-                selectedGenderId = if (defaultIndex > 0) {
+                selectedGenderId = if (defaultIndex > 0) ({
                     allFilterList.data.gender[defaultIndex - 1].id
-                } else {
+                }).toString() else {
                     null
                 }
             }

@@ -225,9 +225,9 @@ class FamilyMemberBottomSheet(
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        relationId = if (position > 0) {
+                                        relationId = if (position > 0) ({
                                             allFilterList.data.relations[position - 1].id
-                                        } else {
+                                        }).toString() else {
                                             null // or any other default value
                                         }
                                     }
@@ -244,9 +244,9 @@ class FamilyMemberBottomSheet(
                                 val defaultIndex = relationsName.indexOf(defaultRelation)
                                 if (defaultIndex != -1) {
                                     binding.spinnerRelation.setSelection(defaultIndex)
-                                    relationId = if (defaultIndex > 0) {
+                                    relationId = if (defaultIndex > 0) ({
                                         allFilterList.data.relations[defaultIndex - 1].id
-                                    } else {
+                                    }).toString() else {
                                         null // or any other default value
                                     }
                                 }

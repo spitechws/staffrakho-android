@@ -48,6 +48,8 @@ data class MyJobs(
     val sub_category_id: String,
     val state_id: String,
     val city_id: String,
+    val village: String,
+    val sub_district: String,
     val profile_type: String,
     val created_at: String,
     val applicant_count: String,

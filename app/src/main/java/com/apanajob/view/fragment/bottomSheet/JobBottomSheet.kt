@@ -4,7 +4,6 @@ package com.apanajob.view.fragment.bottomSheet
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
 import android.app.Dialog
-import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -23,8 +22,8 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.CheckBox
 import android.widget.FrameLayout
+import android.widget.Spinner
 import android.widget.TextView
-import android.widget.TimePicker
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -45,6 +44,8 @@ import com.apanajob.data.models.StateList
 import com.apanajob.data.models.SubCategoryList
 import com.apanajob.databinding.BottomSheetJobBinding
 import com.apanajob.data.models.BaseResponse
+import com.apanajob.data.models.DropdownConfig
+import com.apanajob.data.models.HasNameAndId
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
@@ -52,6 +53,7 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import kotlin.reflect.KMutableProperty0
 
 class JobBottomSheet(private var jobDataModel: MyJobs?) :
     BottomSheetDialogFragment(), View.OnClickListener {
@@ -133,7 +135,21 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
             }
         }
 
+        if (isNetworkAvailable()) {
+            loadData()
+        } else {
+            alertErrorDialog(getString(R.string.no_internet))
+        }
 
+    }
+
+
+    private fun loadData(){
+        getCategoryList()
+        getAllFilterList()
+        getStateList()
+        getEducationList()
+        selectStatusSpinner()
 
         if (jobDataModel != null) {
             binding.etTitle.setText(jobDataModel!!.title)
@@ -149,83 +165,15 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
             binding.etPhone.setText(jobDataModel!!.phone)
             binding.etEmail.setText(jobDataModel!!.email)
             binding.etWhatsAppNumber.setText(jobDataModel!!.whatsapp)
-
+            binding.etVillage.setText(jobDataModel!!.village)
+            binding.etSubDistrict.setText(jobDataModel!!.sub_district)
             binding.btCall.isChecked = jobDataModel!!.call_apply == 1
             binding.btWhatsApp.isChecked = jobDataModel!!.whatsapp_apply == 1
             binding.btDirectApply.isChecked = jobDataModel!!.direct_apply == 1
             binding.btMessage.isChecked = jobDataModel!!.message_apply == 1
-
         }
-
-        if (!isNetworkAvailable()) {
-            alertErrorDialog(getString(R.string.no_internet))
-        } else {
-            getCategoryList()
-            getAllFilterList()
-            getStateList()
-            getEducationList()
-        }
-
-
-        selectStatusSpinner()
-        setDurationSpinner()
     }
 
-    private fun setDurationSpinner() {
-        val duration = ArrayList<String>()
-        duration.add("Select")
-        duration.add("1 Day")
-        duration.add("1 Week")
-        duration.add("1 Month")
-        duration.add("3 Months")
-        duration.add("6 Months")
-
-        val statusAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            duration
-        )
-        statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerDuration.adapter = statusAdapter
-        binding.spinnerDuration.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    if (position > 0){
-                        isDuration = position
-                    }else{
-                        isDuration = null
-                    }
-
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-        if (jobDataModel != null) {
-            if (jobDataModel!!.job_duration != "") {
-                val defaultIndex = duration.indexOf("")
-                if (defaultIndex != -1) {
-                    binding.spinnerDuration.setSelection(defaultIndex)
-                    if (defaultIndex > 0){
-                        isDuration = defaultIndex
-                    }else{
-                        isDuration = null
-                    }
-                }
-            }
-        }
-
-
-
-    }
 
     private fun selectStatusSpinner() {
         val status = ArrayList<String>()
@@ -266,12 +214,16 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
 
         if (jobDataModel != null) {
             if (jobDataModel!!.status != "") {
-                val value = if (jobDataModel!!.status == "0") {
-                    "InActive"
-                } else if (jobDataModel!!.status == "1") {
-                    "Active"
-                } else {
-                    "Select"
+                val value = when (jobDataModel!!.status) {
+                    "0" -> {
+                        "InActive"
+                    }
+                    "1" -> {
+                        "Active"
+                    }
+                    else -> {
+                        "Select"
+                    }
                 }
 
                 val defaultIndex = status.indexOf(value)
@@ -373,7 +325,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
             return false
         } else if (selectedSalaryRange == null) {
             alertErrorDialog(getString(R.string.select_the_salary))
-            return false;
+            return false
         } else if (binding.etPhone.text.toString().isNotEmpty() && !ValidationData.isPhoneNumber(
                 binding.etPhone.text.toString()
             )
@@ -681,7 +633,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
 
                             // Set Education
                             val education = mutableListOf("Select")
-                            education.addAll(allFilterList.data.map { it.name.toString() })
+                            education.addAll(allFilterList.data.map { it.name })
                             val educationAdapter = ArrayAdapter(
                                 requireContext(),
                                 android.R.layout.simple_spinner_item,
@@ -736,6 +688,55 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
 
     }
 
+    private  fun setDropdowns(jsonObjectData:JsonObject){
+        try {
+            val allFilterList = Gson().fromJson(jsonObjectData, AllFilterList::class.java)
+
+            // Define dropdown data mapping
+            val dropdownConfigs = listOf(
+                DropdownConfig(binding.spinnerDuration, allFilterList.data.short_term_job_duration, jobDataModel?.job_duration_label ?: "", ::selectedDuration),
+                DropdownConfig(binding.spinnerSalary, allFilterList.data.salaryRange, jobDataModel?.salary_label ?: "", ::selectedSalaryRange),
+                DropdownConfig(binding.spinnerGender, allFilterList.data.gender, jobDataModel?.gender_label ?: "", ::selectedGenderId),
+                DropdownConfig(binding.spinnerProfileType, allFilterList.data.profileType, jobDataModel?.profile_type_label ?: "", ::profileTypeId),
+                DropdownConfig(binding.spinnerExperience, allFilterList.data.experiences, jobDataModel?.experience_label ?: "", ::experienceId),
+                DropdownConfig(binding.spinnerJobType, allFilterList.data.jobType, jobDataModel?.type_label ?: "", ::jobTypeId)
+            )
+
+            // Set up all spinners dynamically
+            dropdownConfigs.forEach { (spinner, dataList, defaultLabel, selectedIdRef) ->
+                setupSpinner(spinner, dataList, defaultLabel, selectedIdRef)
+            }
+        } catch (e: Exception) {
+            alertErrorDialog(e.toString())
+        }
+    }
+
+
+
+    // Helper function to set up a spinner
+    private fun <T> setupSpinner(spinner: Spinner, dataList: List<T>, defaultLabel: String, selectedIdRef: KMutableProperty0<String?>) where T : HasNameAndId {
+        val items = mutableListOf("Select").apply { addAll(dataList.map { it.name }) }
+
+        val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, items)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinner.adapter = adapter
+
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                selectedIdRef.set((if (position > 0) dataList[position - 1].id else null).toString())
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) {}
+        }
+
+        // Set default selection
+        val defaultIndex = items.indexOf(defaultLabel)
+        if (defaultIndex != -1) {
+            spinner.setSelection(defaultIndex)
+            selectedIdRef.set((if (defaultIndex > 0) dataList[defaultIndex - 1].id else null).toString())
+        }
+    }
+
     // This Function is used for get all filter list form database
     private fun getAllFilterList() {
         lifecycleScope.launch {
@@ -744,292 +745,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
-                        try {
-                            val allFilterList =
-                                Gson().fromJson(jsonObjectData, AllFilterList::class.java)
-
-                            // Set Duration
-                            val jobDuration = mutableListOf("Select")
-                            jobDuration.addAll(allFilterList.data.salaryRange.map { it.name.toString() })
-                            val durationAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                jobDuration
-                            )
-                            durationAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerSalary.adapter = durationAdapter
-                            binding.spinnerSalary.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        selectedSalaryRange = if (position > 0) {
-                                            allFilterList.data.salaryRange[position - 1].id
-                                        } else {
-                                            null
-                                        }
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-
-                            if (jobDataModel != null) {
-                                if (jobDataModel!!.job_duration_label != "") {
-                                    val defaultIndex =
-                                        jobDuration.indexOf(jobDataModel!!.job_duration_label)
-                                    if (defaultIndex != -1) {
-                                        binding.spinnerSalary.setSelection(defaultIndex)
-                                        selectedSalaryRange = if (defaultIndex > 0) {
-                                            allFilterList.data.salaryRange[defaultIndex - 1].id
-                                        } else {
-                                            null
-                                        }
-                                    }
-                                }
-                            }
-
-                            // Set Salary Range
-                            val salaryRange = mutableListOf("Select")
-                            salaryRange.addAll(allFilterList.data.salaryRange.map { it.name.toString() })
-                            val salaryAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                salaryRange
-                            )
-                            salaryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerSalary.adapter = salaryAdapter
-                            binding.spinnerSalary.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        selectedSalaryRange = if (position > 0) {
-                                            allFilterList.data.salaryRange[position - 1].id
-                                        } else {
-                                            null
-                                        }
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-
-                            if (jobDataModel != null) {
-                                if (jobDataModel!!.salary_label != "") {
-                                    val defaultIndex =
-                                        salaryRange.indexOf(jobDataModel!!.salary_label)
-                                    if (defaultIndex != -1) {
-                                        binding.spinnerSalary.setSelection(defaultIndex)
-                                        selectedSalaryRange = if (defaultIndex > 0) {
-                                            allFilterList.data.salaryRange[defaultIndex - 1].id
-                                        } else {
-                                            null
-                                        }
-                                    }
-                                }
-                            }
-
-                            // Set Genders
-                            val genderNames = mutableListOf("Select")
-                            genderNames.addAll(allFilterList.data.gender.map { it.name.toString() })
-                            val adapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                genderNames
-                            )
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerGender.adapter = adapter
-                            binding.spinnerGender.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        selectedGenderId = if (position > 0) {
-                                            allFilterList.data.gender[position - 1].id
-                                        } else {
-                                            null
-                                        }
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-                            if (jobDataModel != null) {
-                                if (jobDataModel!!.gender_label != "") {
-                                    val defaultIndex =
-                                        genderNames.indexOf(jobDataModel!!.gender_label)
-                                    if (defaultIndex != -1) {
-                                        binding.spinnerGender.setSelection(defaultIndex)
-                                        selectedGenderId = if (defaultIndex > 0) {
-                                            allFilterList.data.gender[defaultIndex - 1].id
-                                        } else {
-                                            null
-                                        }
-                                    }
-                                }
-                            }
-
-
-                            // Set Profile Type
-                            val profileTypeName = mutableListOf("Select")
-                            profileTypeName.addAll(allFilterList.data.profileType.map { it.name.toString() })
-                            val profileTypeAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                profileTypeName
-                            )
-                            profileTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerProfileType.adapter = profileTypeAdapter
-                            binding.spinnerProfileType.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        profileTypeId = if (position > 0) {
-                                            allFilterList.data.profileType[position - 1].id
-                                        } else {
-                                            null
-                                        }
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-                            if (jobDataModel != null) {
-                                if (jobDataModel!!.profile_type_label != "") {
-                                    val defaultIndex =
-                                        profileTypeName.indexOf(jobDataModel!!.profile_type_label)
-                                    if (defaultIndex != -1) {
-                                        binding.spinnerProfileType.setSelection(defaultIndex)
-                                        profileTypeId = if (defaultIndex > 0) {
-                                            allFilterList.data.profileType[defaultIndex - 1].id
-                                        } else {
-                                            null
-                                        }
-                                    }
-                                }
-                            }
-
-                            // Set Experience Type
-                            val experienceName = mutableListOf("Select")
-                            experienceName.addAll(allFilterList.data.experiences.map { it.name.toString() })
-                            val experienceAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                experienceName
-                            )
-                            experienceAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerExperience.adapter = experienceAdapter
-                            binding.spinnerExperience.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        experienceId = if (position > 0) {
-                                            allFilterList.data.experiences[position - 1].id
-                                        } else {
-                                            null
-                                        }
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-                            if (jobDataModel != null) {
-                                if (jobDataModel!!.experience_label != "") {
-                                    val defaultIndex =
-                                        experienceName.indexOf(jobDataModel!!.experience_label)
-                                    if (defaultIndex != -1) {
-                                        binding.spinnerExperience.setSelection(defaultIndex)
-                                        experienceId = if (defaultIndex > 0) {
-                                            allFilterList.data.experiences[defaultIndex - 1].id
-                                        } else {
-                                            null
-                                        }
-                                    }
-                                }
-                            }
-
-                            // Set Job Type
-                            val jobTypeName = mutableListOf("Select")
-                            jobTypeName.addAll(allFilterList.data.jobType.map { it.name.toString() })
-                            val jobTypeAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                jobTypeName
-                            )
-                            jobTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerJobType.adapter = jobTypeAdapter
-                            binding.spinnerJobType.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        jobTypeId = if (position > 0) {
-                                            allFilterList.data.jobType[position - 1].id
-                                        } else {
-                                            null
-                                        }
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-                            if (jobDataModel != null) {
-                                if (jobDataModel!!.type_label != "") {
-                                    val defaultIndex =
-                                        jobTypeName.indexOf(jobDataModel!!.type_label)
-                                    if (defaultIndex != -1) {
-                                        binding.spinnerJobType.setSelection(defaultIndex)
-                                        jobTypeId = if (defaultIndex > 0) {
-                                            allFilterList.data.jobType[defaultIndex - 1].id
-                                        } else {
-                                            null
-                                        }
-                                    }
-                                }
-                            }
-
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
+                        setDropdowns(jsonObjectData)
                     }
                 }
         }
@@ -1297,26 +1013,6 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
             }
         }
         return false
-    }
-
-    @SuppressLint("DefaultLocale")
-    private fun openTimePicker(callback: (String) -> Unit) {
-        val calendar = Calendar.getInstance()
-        val hour = calendar[Calendar.HOUR_OF_DAY]
-        val minute = calendar[Calendar.MINUTE]
-
-        val timePickerDialog = TimePickerDialog(
-            requireContext(),
-            { _: TimePicker?, selectedHour: Int, selectedMinute: Int ->
-                val amPm = if (selectedHour < 12) "AM" else "PM"
-                val hourIn12Format = if (selectedHour % 12 == 0) 12 else selectedHour % 12
-                val formattedTime =
-                    String.format("%02d:%02d %s", hourIn12Format, selectedMinute, amPm)
-                callback(formattedTime)
-            }, hour, minute, false // Set is24HourView to false
-        )
-
-        timePickerDialog.show()
     }
 
 

@@ -192,9 +192,9 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        jobType = if (position > 0) {
+                                        jobType = if (position > 0) ({
                                             allFilterList.data.jobType[position-1].id
-                                        } else {
+                                        }).toString() else {
                                             ""
                                         }
 
@@ -238,9 +238,9 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                     position: Int,
                     id: Long,
                 ) {
-                    companyLookId = if (position > 0) {
+                    companyLookId = if (position > 0) ({
                         allFilterList.data.companyLook[position - 1].id
-                    } else {
+                    }).toString() else {
                         ""
                     }
                 }
@@ -271,9 +271,9 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                     position: Int,
                     id: Long,
                 ) {
-                    businessType = if (position > 0) {
+                    businessType = if (position > 0) ({
                         allFilterList.data.businessType[position - 1].id
-                    } else {
+                    }).toString() else {
                         ""
                     }
 
@@ -306,9 +306,9 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                     position: Int,
                     id: Long,
                 ) {
-                    selectedMaritalStatusId = if (position > 0) {
+                    selectedMaritalStatusId = if (position > 0) ({
                         data[position - 1].id
-                    } else {
+                    }).toString() else {
                         ""
                     }
 
@@ -340,9 +340,9 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                     position: Int,
                     id: Long,
                 ) {
-                    selectedSalaryRange = if (position > 0) {
+                    selectedSalaryRange = if (position > 0) ({
                         allFilterList.data.salaryRange[position - 1].id
-                    } else {
+                    }).toString() else {
                         ""
                     }
 
@@ -374,9 +374,9 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                     position: Int,
                     id: Long,
                 ) {
-                    genderID = if (position > 0) {
+                    genderID = if (position > 0) ({
                         data[position - 1].id
-                    } else {
+                    }).toString() else {
                         ""
                     }
 
