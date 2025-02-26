@@ -309,7 +309,7 @@ class SearchJobFragment : BaseFragment() {
 
                             Toast.makeText(
                                 requireContext(),
-                                jsonObjectData["message"].asJsonArray[0].asString,
+                                jsonObjectData["message"].asString,
                                 Toast.LENGTH_SHORT
                             ).show()
 
@@ -343,7 +343,7 @@ class SearchJobFragment : BaseFragment() {
 
                             Toast.makeText(
                                 requireContext(),
-                                jsonObjectData["message"].asJsonArray[0].asString,
+                                jsonObjectData["message"].asString,
                                 Toast.LENGTH_SHORT
                             ).show()
 

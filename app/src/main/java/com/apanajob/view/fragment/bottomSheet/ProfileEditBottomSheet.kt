@@ -124,31 +124,34 @@ class ProfileEditBottomSheet(
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         dialog?.setCanceledOnTouchOutside(false)
-        sessionManager = SessionManager(requireContext())
-        jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
+       loadData()
+    }
 
-        binding.tvDate.setOnClickListener(this)
-        binding.btnApplyFilter.setOnClickListener(this)
-        binding.btCloseFilter.setOnClickListener(this)
-        binding.btnClose.setOnClickListener(this)
-
-        binding.tvDate.text = dob
-        binding.etSkill.setText(skill)
-        binding.etBio.setText(about)
-        binding.etFullName.setText(name)
-        binding.etAddress.setText(address)
-        binding.etZip.setText(zip)
-        binding.etRole.setText(role)
-        binding.etSubDistrict.setText(subDistrict)
-        binding.etVilage.setText(village)
-        binding.etDetailofDisability.setText(disabilityDetails)
-        binding.etContactNumber.text = phone
-
-        setDisabilitySpinner()
+    private fun loadData(){
 
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
+            sessionManager = SessionManager(requireContext())
+            jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
+
+            binding.tvDate.setOnClickListener(this)
+            binding.btnApplyFilter.setOnClickListener(this)
+            binding.btCloseFilter.setOnClickListener(this)
+            binding.btnClose.setOnClickListener(this)
+            binding.tvDate.text = dob
+            binding.etSkill.setText(skill)
+            binding.etBio.setText(about)
+            binding.etFullName.setText(name)
+            binding.etAddress.setText(address)
+            binding.etZip.setText(zip)
+            binding.etRole.setText(role)
+            binding.etSubDistrict.setText(subDistrict)
+            binding.etVilage.setText(village)
+            binding.etDetailofDisability.setText(disabilityDetails)
+            binding.etContactNumber.text = phone
+
+            setDisabilitySpinner()
             getAllFilterList()
             getStateList()
         }
@@ -698,7 +701,7 @@ class ProfileEditBottomSheet(
 
     private fun setGenderSpinner(allFilterList: AllFilterList) {
         val genderNames = mutableListOf("Select")
-        genderNames.addAll(allFilterList.data.gender.map { it.name.toString() })
+        genderNames.addAll(allFilterList.data.gender.map { it.name })
         val adapter = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_spinner_item,
@@ -729,6 +732,7 @@ class ProfileEditBottomSheet(
 
         if (gender != "") {
             val defaultIndex = genderNames.indexOf(gender)
+
             if (defaultIndex != -1) {
                 binding.spinnerGender.setSelection(defaultIndex)
                 selectedGenderId = if (defaultIndex > 0) ({
@@ -736,7 +740,9 @@ class ProfileEditBottomSheet(
                 }).toString() else {
                     null
                 }
+                selectedGenderId?.let { Log.e("spsoni", it) }
             }
+
         }
 
     }

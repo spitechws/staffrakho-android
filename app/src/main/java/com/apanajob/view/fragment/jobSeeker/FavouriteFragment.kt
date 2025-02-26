@@ -103,13 +103,9 @@ class FavouriteFragment : BaseFragment() {
                             }
 
                             override fun savedJob(item: JobList) {
-                                if (!isNetworkAvailable()) {
-                                    alertErrorDialog(getString(R.string.no_internet))
-                                } else {
-                                    savedTheJob(item)
-                                }
-
+                                TODO("Not yet implemented")
                             }
+
 
                             override fun unSavedJob(item: JobList) {
                                 if (!isNetworkAvailable()) {
@@ -170,36 +166,7 @@ class FavouriteFragment : BaseFragment() {
         findNavController().navigate(R.id.openJobDetailsScreen, bundle)
     }
 
-    private fun savedTheJob(item: JobList) {
-        lifecycleScope.launch {
-            binding.tvProgressBar.visibility = View.VISIBLE
 
-            jobSeekerViewModel.savedTheJob(sessionManager.getBearerToken(), item.id)
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    binding.tvProgressBar.visibility = View.GONE
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-
-                            Toast.makeText(
-                                requireContext(),
-                                jsonObjectData["message"].asJsonArray[0].asString,
-                                Toast.LENGTH_SHORT
-                            ).show()
-
-                            getFavouriteJobs()
-
-
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-
-        }
-
-
-    }
 
     private fun unSavedTheJob(item: JobList) {
         lifecycleScope.launch {
@@ -214,7 +181,7 @@ class FavouriteFragment : BaseFragment() {
 
                             Toast.makeText(
                                 requireContext(),
-                                jsonObjectData["message"].asJsonArray[0].asString,
+                                jsonObjectData["message"].asString,
                                 Toast.LENGTH_SHORT
                             ).show()
 
