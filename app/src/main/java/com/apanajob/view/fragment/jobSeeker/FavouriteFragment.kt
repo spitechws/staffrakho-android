@@ -1,4 +1,4 @@
-package com.apanajob.view.fragment.JobSeeker
+package com.apanajob.view.fragment.jobSeeker
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -19,7 +19,7 @@ import com.apanajob.R
 import com.apanajob.view.adapter.JobsListAdapter
 import com.apanajob.data.models.AppliedJobDataModel
 import com.apanajob.data.models.JobList
-import com.apanajob.databinding.FragmentNewJobsBinding
+import com.apanajob.databinding.FragmentFavouriteBinding
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
@@ -27,11 +27,10 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
 
-class NewJobsFragment : BaseFragment() {
+class FavouriteFragment : BaseFragment() {
 
 
-
-    lateinit var binding: FragmentNewJobsBinding
+    lateinit var binding: FragmentFavouriteBinding
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
 
@@ -42,7 +41,7 @@ class NewJobsFragment : BaseFragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        binding = FragmentNewJobsBinding.inflate(
+        binding = FragmentFavouriteBinding.inflate(
             LayoutInflater.from(requireActivity()),
             container,
             false
@@ -64,7 +63,7 @@ class NewJobsFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        binding.btBack.setOnClickListener(){
+        binding.btBack.setOnClickListener() {
             findNavController().navigate(R.id.openHomeScreen)
         }
 
@@ -72,17 +71,17 @@ class NewJobsFragment : BaseFragment() {
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
-            getNewJobs()
+            getFavouriteJobs()
         }
 
     }
 
 
-    private fun getNewJobs() {
+    private fun getFavouriteJobs() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            jobSeekerViewModel.getNewJobs(
+            jobSeekerViewModel.getFavouriteJobs(
                 sessionManager.getBearerToken(),
             ).observe(viewLifecycleOwner) { jsonObject ->
 
@@ -120,7 +119,6 @@ class NewJobsFragment : BaseFragment() {
                                 }
 
                             }
-
                         })
 
                     } catch (e: Exception) {
@@ -132,7 +130,6 @@ class NewJobsFragment : BaseFragment() {
 
         }
     }
-
     private fun loadInterstitialAd(item: JobList) {
         val adRequest = AdRequest.Builder().build()
 
@@ -167,12 +164,11 @@ class NewJobsFragment : BaseFragment() {
     }
 
     private fun showJobDetailsPage(item: JobList){
-        sessionManager.setSourceFragment(AppConstant.NEW_JOBS)
+        sessionManager.setSourceFragment(AppConstant.FAVORITE_JOBS)
         val bundle = Bundle()
         bundle.putString(AppConstant.JOB_DETAIL, Gson().toJson(item))
         findNavController().navigate(R.id.openJobDetailsScreen, bundle)
     }
-
 
     private fun savedTheJob(item: JobList) {
         lifecycleScope.launch {
@@ -191,7 +187,7 @@ class NewJobsFragment : BaseFragment() {
                                 Toast.LENGTH_SHORT
                             ).show()
 
-                            getNewJobs()
+                            getFavouriteJobs()
 
 
                         } catch (e: Exception) {
@@ -222,7 +218,7 @@ class NewJobsFragment : BaseFragment() {
                                 Toast.LENGTH_SHORT
                             ).show()
 
-                            getNewJobs()
+                            getFavouriteJobs()
 
 
                         } catch (e: Exception) {
@@ -234,7 +230,6 @@ class NewJobsFragment : BaseFragment() {
         }
 
     }
-
 
 
 }

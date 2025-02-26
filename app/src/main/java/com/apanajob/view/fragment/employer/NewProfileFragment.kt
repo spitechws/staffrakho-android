@@ -1,4 +1,4 @@
-package com.apanajob.view.fragment.Employer
+package com.apanajob.view.fragment.employer
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,17 +13,16 @@ import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.adapter.UserProfileAdapter
 import com.apanajob.data.models.UserProfileDataModel
-import com.apanajob.databinding.FragmentApplicantsBinding
+import com.apanajob.databinding.FragmentNewProfileBinding
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
+class NewProfileFragment : BaseFragment() {
 
-class ApplicantsFragment : BaseFragment() {
-
-    lateinit var binding: FragmentApplicantsBinding
+    lateinit var binding: FragmentNewProfileBinding
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
 
@@ -32,7 +31,7 @@ class ApplicantsFragment : BaseFragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        binding = FragmentApplicantsBinding.inflate(
+        binding = FragmentNewProfileBinding.inflate(
             LayoutInflater.from(requireActivity()),
             container,
             false
@@ -47,7 +46,7 @@ class ApplicantsFragment : BaseFragment() {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    findNavController().navigate(R.id.openPostJobsScreen)
+                    findNavController().navigate(R.id.openHomeScreen)
                 }
             }
 
@@ -55,24 +54,24 @@ class ApplicantsFragment : BaseFragment() {
 
 
         binding.btBack.setOnClickListener{
-            findNavController().navigate(R.id.openPostJobsScreen)
+            findNavController().navigate(R.id.openHomeScreen)
         }
 
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
-            getApplicantsList()
+            getNewProfile()
         }
 
     }
 
-    // This Function is used for get applicants list from database
-    private fun getApplicantsList() {
+    private fun getNewProfile() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            employerViewModel.getApplicantsList(
-                sessionManager.getBearerToken(),).observe(viewLifecycleOwner) { jsonObject ->
+            employerViewModel.getNewProfile(
+                sessionManager.getBearerToken(),
+            ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
 
@@ -89,9 +88,9 @@ class ApplicantsFragment : BaseFragment() {
 
                         }
 
-                        binding.applicantsRecycleView.adapter =
-                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.APPLICANTS_SCREEN)
-                        binding.applicantsRecycleView.layoutManager = LinearLayoutManager(requireContext())
+                        binding.newProfileRecycleView.adapter =
+                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.NEW_PROFILE_SCREEN)
+                        binding.newProfileRecycleView.layoutManager = LinearLayoutManager(requireContext())
 
                     } catch (e: Exception) {
                         binding.noRecordDataBox.visibility = View.VISIBLE
@@ -105,6 +104,7 @@ class ApplicantsFragment : BaseFragment() {
 
         }
     }
+
 
 
 }

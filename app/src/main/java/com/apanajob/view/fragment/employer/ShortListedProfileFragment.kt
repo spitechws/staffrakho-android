@@ -1,4 +1,4 @@
-package com.apanajob.view.fragment.Employer
+package com.apanajob.view.fragment.employer
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,17 +13,16 @@ import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.adapter.UserProfileAdapter
 import com.apanajob.data.models.UserProfileDataModel
-import com.apanajob.databinding.FragmentVistedProfileBinding
+import com.apanajob.databinding.FragmentShortListedProfileBinding
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
-class VisitedProfileFragment : BaseFragment() {
+class ShortListedProfileFragment : BaseFragment() {
 
-
-    lateinit var binding: FragmentVistedProfileBinding
+    lateinit var binding: FragmentShortListedProfileBinding
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
 
@@ -32,7 +31,7 @@ class VisitedProfileFragment : BaseFragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        binding = FragmentVistedProfileBinding.inflate(
+        binding = FragmentShortListedProfileBinding.inflate(
             LayoutInflater.from(requireActivity()),
             container,
             false
@@ -61,16 +60,16 @@ class VisitedProfileFragment : BaseFragment() {
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
-            getVisitedProfile()
+            getShortListedProfile()
         }
 
     }
 
-    private fun getVisitedProfile() {
+    private fun getShortListedProfile() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            employerViewModel.getVisitedProfile(
+            employerViewModel.getShortListedProfile(
                 sessionManager.getBearerToken(),
             ).observe(viewLifecycleOwner) { jsonObject ->
 
@@ -89,9 +88,9 @@ class VisitedProfileFragment : BaseFragment() {
 
                         }
 
-                        binding.visitedProfileRecycleView.adapter =
-                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.VISITED_PROFILE_SCREEN)
-                        binding.visitedProfileRecycleView.layoutManager = LinearLayoutManager(requireContext())
+                        binding.shortListedRecyclerView.adapter =
+                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.SHORTLISTED_PROFILE_SCREEN)
+                        binding.shortListedRecyclerView.layoutManager = LinearLayoutManager(requireContext())
 
                     } catch (e: Exception) {
                         binding.noRecordDataBox.visibility = View.VISIBLE

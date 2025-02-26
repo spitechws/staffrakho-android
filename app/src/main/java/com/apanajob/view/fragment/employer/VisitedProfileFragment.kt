@@ -1,4 +1,4 @@
-package com.apanajob.view.fragment.Employer
+package com.apanajob.view.fragment.employer
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,16 +13,17 @@ import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.adapter.UserProfileAdapter
 import com.apanajob.data.models.UserProfileDataModel
-import com.apanajob.databinding.FragmentNewProfileBinding
+import com.apanajob.databinding.FragmentVistedProfileBinding
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
-class NewProfileFragment : BaseFragment() {
+class VisitedProfileFragment : BaseFragment() {
 
-    lateinit var binding: FragmentNewProfileBinding
+
+    lateinit var binding: FragmentVistedProfileBinding
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
 
@@ -31,7 +32,7 @@ class NewProfileFragment : BaseFragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        binding = FragmentNewProfileBinding.inflate(
+        binding = FragmentVistedProfileBinding.inflate(
             LayoutInflater.from(requireActivity()),
             container,
             false
@@ -60,16 +61,16 @@ class NewProfileFragment : BaseFragment() {
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
-            getNewProfile()
+            getVisitedProfile()
         }
 
     }
 
-    private fun getNewProfile() {
+    private fun getVisitedProfile() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            employerViewModel.getNewProfile(
+            employerViewModel.getVisitedProfile(
                 sessionManager.getBearerToken(),
             ).observe(viewLifecycleOwner) { jsonObject ->
 
@@ -88,9 +89,9 @@ class NewProfileFragment : BaseFragment() {
 
                         }
 
-                        binding.newProfileRecycleView.adapter =
-                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.NEW_PROFILE_SCREEN)
-                        binding.newProfileRecycleView.layoutManager = LinearLayoutManager(requireContext())
+                        binding.visitedProfileRecycleView.adapter =
+                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.VISITED_PROFILE_SCREEN)
+                        binding.visitedProfileRecycleView.layoutManager = LinearLayoutManager(requireContext())
 
                     } catch (e: Exception) {
                         binding.noRecordDataBox.visibility = View.VISIBLE
@@ -104,7 +105,6 @@ class NewProfileFragment : BaseFragment() {
 
         }
     }
-
 
 
 }

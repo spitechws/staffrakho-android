@@ -1,4 +1,4 @@
-package com.apanajob.view.fragment.Employer
+package com.apanajob.view.fragment.employer
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,16 +13,17 @@ import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.adapter.UserProfileAdapter
 import com.apanajob.data.models.UserProfileDataModel
-import com.apanajob.databinding.FragmentShortListedProfileBinding
+import com.apanajob.databinding.FragmentApplicantsBinding
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
-class ShortListedProfileFragment : BaseFragment() {
 
-    lateinit var binding: FragmentShortListedProfileBinding
+class ApplicantsFragment : BaseFragment() {
+
+    lateinit var binding: FragmentApplicantsBinding
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
 
@@ -31,7 +32,7 @@ class ShortListedProfileFragment : BaseFragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        binding = FragmentShortListedProfileBinding.inflate(
+        binding = FragmentApplicantsBinding.inflate(
             LayoutInflater.from(requireActivity()),
             container,
             false
@@ -46,7 +47,7 @@ class ShortListedProfileFragment : BaseFragment() {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    findNavController().navigate(R.id.openHomeScreen)
+                    findNavController().navigate(R.id.openPostJobsScreen)
                 }
             }
 
@@ -54,24 +55,24 @@ class ShortListedProfileFragment : BaseFragment() {
 
 
         binding.btBack.setOnClickListener{
-            findNavController().navigate(R.id.openHomeScreen)
+            findNavController().navigate(R.id.openPostJobsScreen)
         }
 
         if (!isNetworkAvailable()) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
-            getShortListedProfile()
+            getApplicantsList()
         }
 
     }
 
-    private fun getShortListedProfile() {
+    // This Function is used for get applicants list from database
+    private fun getApplicantsList() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            employerViewModel.getShortListedProfile(
-                sessionManager.getBearerToken(),
-            ).observe(viewLifecycleOwner) { jsonObject ->
+            employerViewModel.getApplicantsList(
+                sessionManager.getBearerToken(),).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
 
@@ -88,9 +89,9 @@ class ShortListedProfileFragment : BaseFragment() {
 
                         }
 
-                        binding.shortListedRecyclerView.adapter =
-                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.SHORTLISTED_PROFILE_SCREEN)
-                        binding.shortListedRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+                        binding.applicantsRecycleView.adapter =
+                            UserProfileAdapter(jobList.data, requireActivity(), AppConstant.APPLICANTS_SCREEN)
+                        binding.applicantsRecycleView.layoutManager = LinearLayoutManager(requireContext())
 
                     } catch (e: Exception) {
                         binding.noRecordDataBox.visibility = View.VISIBLE

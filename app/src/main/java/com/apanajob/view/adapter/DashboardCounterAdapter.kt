@@ -49,7 +49,7 @@ class DashboardCounterAdapter(
             }
 
             if (notificationList[position].key == "application_received") {
-                Navigation.findNavController(holder.itemView).navigate(R.id.openPostJobScreen)
+                Navigation.findNavController(holder.itemView).navigate(R.id.openApplicantsScreen)
             }
 
             if (notificationList[position].key == "visited_profiles") {

@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/HomeScreen"
-        android:name="com.apanajob.view.fragment.Employer.EmployerHomeFragment"
+        android:name="com.apanajob.view.fragment.employer.EmployerHomeFragment"
         android:label="Home Screen"
         tools:layout="@layout/fragment_employer_home">
         <action
@@ -38,12 +38,17 @@
             android:id="@+id/openShortListedProfileFragment"
             app:destination="@id/shortListedProfileFragment" />
 
+        <action
+            android:id="@+id/openApplicantsScreen"
+            app:destination="@id/applicantsScreen" />
+
+
 
     </fragment>
 
     <fragment
         android:id="@+id/searchEmployeeScreen"
-        android:name="com.apanajob.view.fragment.Employer.SearchEmployeeFragment"
+        android:name="com.apanajob.view.fragment.employer.SearchEmployeeFragment"
         android:label="Search Employee Screen"
         tools:layout="@layout/fragment_search_employee">
 
@@ -65,7 +70,7 @@
 
     <fragment
         android:id="@+id/postJobScreen"
-        android:name="com.apanajob.view.fragment.Employer.PostJobFragment"
+        android:name="com.apanajob.view.fragment.employer.PostJobFragment"
         android:label="Post Job Screen"
         tools:layout="@layout/fragment_post_job">
 
@@ -80,6 +85,7 @@
         <action
             android:id="@+id/openApplicantsScreen"
             app:destination="@id/applicantsScreen" />
+
         <action
             android:id="@+id/openPostJobViewScreen"
             app:destination="@id/postJobViewScreen" />
@@ -93,7 +99,7 @@
 
     <fragment
         android:id="@+id/postJobViewScreen"
-        android:name="com.apanajob.view.fragment.Employer.PostJobViewFragment"
+        android:name="com.apanajob.view.fragment.employer.PostJobViewFragment"
         android:label="Post job View Screen"
         tools:layout="@layout/fragment_post_job_view">
 
@@ -101,12 +107,11 @@
             android:id="@+id/openPostJobsScreen"
             app:destination="@id/postJobScreen" />
 
-
     </fragment>
 
     <fragment
         android:id="@+id/applicantsScreen"
-        android:name="com.apanajob.view.fragment.Employer.ApplicantsFragment"
+        android:name="com.apanajob.view.fragment.employer.ApplicantsFragment"
         android:label="Applicants Screen"
         tools:layout="@layout/fragment_applicants">
 
@@ -123,7 +128,7 @@
 
     <fragment
         android:id="@+id/visitedProfileFragment"
-        android:name="com.apanajob.view.fragment.Employer.VisitedProfileFragment"
+        android:name="com.apanajob.view.fragment.employer.VisitedProfileFragment"
         android:label="VisitedProfileFragment"
         tools:layout="@layout/fragment_visted_profile">
 
@@ -140,7 +145,7 @@
     </fragment>
     <fragment
         android:id="@+id/newProfileFragment"
-        android:name="com.apanajob.view.fragment.Employer.NewProfileFragment"
+        android:name="com.apanajob.view.fragment.employer.NewProfileFragment"
         android:label="NewProfileFragment"
         tools:layout="@layout/fragment_new_profile">
 
@@ -158,7 +163,7 @@
 
     <fragment
         android:id="@+id/shortListedProfileFragment"
-        android:name="com.apanajob.view.fragment.Employer.ShortListedProfileFragment"
+        android:name="com.apanajob.view.fragment.employer.ShortListedProfileFragment"
         android:label="ShortListedProfileFragment"
         tools:layout="@layout/fragment_short_listed_profile">
 
@@ -218,7 +223,7 @@
 
     <fragment
         android:id="@+id/profileScreen"
-        android:name="com.apanajob.view.fragment.Employer.ProfileBusinessFragment"
+        android:name="com.apanajob.view.fragment.employer.ProfileBusinessFragment"
         android:label="Profile  Screen"
         tools:layout="@layout/fragment_profile_business">
         <action
@@ -260,7 +265,7 @@
 
     <fragment
         android:id="@+id/userProfileViewScreen"
-        android:name="com.apanajob.view.fragment.Employer.UserProfileViewFragment"
+        android:name="com.apanajob.view.fragment.employer.UserProfileViewFragment"
         android:label="User Profile Screen"
         tools:layout="@layout/fragment_user_profile_view">
         <action

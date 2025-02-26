@@ -1,4 +1,4 @@
-package com.apanajob.view.fragment.Auth
+package com.apanajob.view.fragment.auth
 
 import android.annotation.SuppressLint
 import android.os.Bundle
