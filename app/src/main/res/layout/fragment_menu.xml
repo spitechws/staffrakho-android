@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
-    tools:context=".fragment.commonScreen.MenuFragment">
+    tools:context=".view.fragment.commonScreen.MenuFragment">
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_15sdp"
-        android:paddingLeft="@dimen/_10sdp"
+        android:paddingStart="@dimen/_10sdp"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView

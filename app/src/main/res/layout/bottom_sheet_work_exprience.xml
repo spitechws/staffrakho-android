@@ -70,7 +70,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
-                android:paddingLeft="@dimen/_10sdp" />
+                android:paddingStart="@dimen/_10sdp" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -96,7 +96,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
-                android:paddingLeft="@dimen/_10sdp" />
+                android:paddingStart="@dimen/_10sdp" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -112,13 +112,13 @@
 
         <EditText
             android:id="@+id/etShopName"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
 
         <TextView
@@ -132,13 +132,13 @@
 
         <EditText
             android:id="@+id/etReasonForLeave"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -151,13 +151,13 @@
 
         <EditText
             android:id="@+id/etRolesResponsibilities"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"

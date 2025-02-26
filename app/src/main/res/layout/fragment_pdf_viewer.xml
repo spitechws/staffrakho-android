@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
     android:orientation="horizontal"
-    tools:context=".fragment.commonScreen.PdfViewerFragment">
+    tools:context=".view.fragment.commonScreen.PdfViewerFragment">
 
 
     <!--on below line we are creating our pdf view-->

@@ -4,14 +4,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".fragment.commonScreen.CMSFragment">
+    tools:context=".view.fragment.commonScreen.CMSFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_15sdp"
-        android:paddingLeft="@dimen/_10sdp"
+        android:paddingStart="@dimen/_10sdp"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
@@ -53,9 +53,13 @@
             android:paddingTop="@dimen/_10sdp">
 
             <ImageView
+                android:contentDescription="@string/about"
+                android:scaleType="fitXY"
+                android:src="@drawable/about_bg"
                 android:id="@+id/tvImage"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_150sdp" />
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/_100sdp" />
 
             <TextView
                 android:id="@+id/tvHead"

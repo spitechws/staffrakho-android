@@ -62,10 +62,10 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -82,11 +82,11 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:gravity="center_vertical"
             android:inputType="phone"
             android:maxLength="10"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -103,11 +103,11 @@
             android:layout_height="wrap_content"
             android:minHeight="@dimen/_50sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:gravity="top"
             android:paddingVertical="@dimen/_2sdp"
             android:background="@drawable/editext_bg"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
 
         <TextView
@@ -130,7 +130,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
-                android:paddingLeft="@dimen/_10sdp" />
+                android:paddingStart="@dimen/_10sdp" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -155,7 +155,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
-                android:paddingLeft="@dimen/_10sdp" />
+                android:paddingStart="@dimen/_10sdp" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -177,9 +177,9 @@
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:inputType="number"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:maxLength="6"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -201,7 +201,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
-                android:paddingLeft="@dimen/_10sdp" />
+                android:paddingStart="@dimen/_10sdp" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -221,11 +221,11 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:gravity="center_vertical"
             android:inputType="number"
             android:maxLength="6"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -247,7 +247,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
-                android:paddingLeft="@dimen/_10sdp" />
+                android:paddingStart="@dimen/_10sdp" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -366,11 +366,11 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -386,11 +386,11 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -416,10 +416,10 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
 
         <TextView
@@ -435,12 +435,12 @@
             android:id="@+id/etToTimeBoys"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -466,11 +466,11 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -487,10 +487,10 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
-            style="@style/editBoxTextSize"
+            style="@style/editText"
             android:gravity="center_vertical"
             android:hint="@string/hh_mm"
-            android:paddingLeft="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp" />
 
         <LinearLayout
             android:layout_width="match_parent"

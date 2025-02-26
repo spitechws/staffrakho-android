@@ -7,7 +7,7 @@
     android:background="@color/screenBackground"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    tools:context=".activity.IdentityActivity">
+    tools:context=".view.activity.IdentityActivity">
 
     <TextView
         android:layout_width="match_parent"

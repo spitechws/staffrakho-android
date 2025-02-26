@@ -171,7 +171,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/_6sdp"
             android:fontFamily="@font/normal_text"
-            android:paddingLeft="@dimen/_7sdp"
+            android:paddingStart="@dimen/_7sdp"
             android:paddingTop="@dimen/_3sdp"
             android:paddingRight="@dimen/_7sdp"
             android:paddingBottom="@dimen/_3sdp"

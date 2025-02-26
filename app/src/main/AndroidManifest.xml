@@ -9,8 +9,7 @@
 
     <application
         android:usesCleartextTraffic="true"
-        android:networkSecurityConfig="@xml/network_security_config"
-        android:name=".BaseApplication"
+        android:name=".view.BaseApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -21,25 +20,25 @@
         android:theme="@style/Theme.StaffRakho"
         tools:targetApi="31">
         <activity
-            android:name=".activity.ChatActivity"
+            android:name=".view.activity.ChatActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.OnBoardingActivity"
+            android:name=".view.activity.OnBoardingActivity"
             android:exported="true" />
         <activity
-            android:name=".activity.IdentityActivity"
+            android:name=".view.activity.IdentityActivity"
             android:exported="true" />
         <activity
-            android:name=".activity.EmployerHomeActivity"
+            android:name=".view.activity.EmployerHomeActivity"
             android:exported="true" />
         <activity
-            android:name=".activity.JobseekerHomeActivity"
+            android:name=".view.activity.JobseekerHomeActivity"
             android:exported="true" />
         <activity
-            android:name=".activity.AuthActivity"
+            android:name=".view.activity.AuthActivity"
             android:exported="true" />
         <activity
-            android:name=".SplashActivity"
+            android:name=".view.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

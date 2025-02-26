@@ -8,7 +8,7 @@
     android:gravity="center"
     android:background="@color/screenBackground"
     android:orientation="vertical"
-    tools:context=".SplashActivity">
+    tools:context=".view.SplashActivity">
 
 
 

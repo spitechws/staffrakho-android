@@ -1,10 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="editBoxTextSize">
+    <style name="editText">
         <item name="android:textSize">@dimen/_12sdp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/_30sdp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:fontFamily">@font/normal_text</item>
+        <item name="android:background">@drawable/editext_bg</item>
+        <item name="android:inputType">text</item>
     </style>
 
+    <style name="editTextMultiline" parent="@style/editText">
+        <item name="android:minHeight">@dimen/_80sdp</item>
+        <item name="android:gravity">top|start</item>
+    </style>
+
+    <style name="textView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/normal_text</item>
+        <item name="android:textSize">@dimen/_12sdp</item>
+        <item name="android:textColor">@color/lightTextColor</item>
+    </style>
+
+    <style name="textViewHeading" parent="textView">
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">@font/subhead_text</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">@dimen/_16ssp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 
 
 </resources>
