@@ -59,13 +59,13 @@
     <string name="your_Skills1">Your Skills</string>
     <string name="skill">Skill<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">Transport Facility<font color="#EE1D1D"> *</font></string>
-    <string name="fitness_level">Fitness Level<font color="#EE1D1D"> *</font></string>
+    <string name="fitness_level">Fitness Level</string>
     <string name="fitness_level1">Fitness Level</string>
     <string name="Transport_Facility_Available_in_your_area">Transport Facility Available in your area<font color="#EE1D1D"> *</font></string>
     <string name="Transport_Facility_Available_in_your_area1">Transport Facility Available in your area</string>
     <string name="write_something_about_yourself">Write something about yourself<font color="#EE1D1D"> *</font></string>
     <string name="write_something_about_yourself1">Write something about yourself</string>
-    <string name="any_disability">Any Disability<font color="#EE1D1D"> *</font></string>
+    <string name="any_disability">Any Disability</string>
     <string name="profile_type">Profile Type<font color="#EE1D1D"> *</font></string>
     <string name="about">About<font color="#EE1D1D"> *</font></string>
     <string name="name">Name<font color="#EE1D1D"> *</font></string>

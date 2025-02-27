@@ -389,14 +389,12 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+             style="@style/textView"
+            app:isMandatory="true"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/fitness_level"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/fitness_level"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -416,13 +414,9 @@
 
         <com.apanajob.view.customView.CustomTextView
             app:isMandatory="true"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/any_disability"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/any_disability"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"

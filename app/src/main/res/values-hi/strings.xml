@@ -60,13 +60,13 @@
     <string name="your_Skills1">आपका कौशल</string>
     <string name="skill">कौशल<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">परिवहन सुविधा<font color="#EE1D1D"> *</font></string>
-    <string name="fitness_level">फिटनेस स्तर<font color="#EE1D1D"> *</font></string>
+    <string name="fitness_level">फिटनेस स्तर</string>
     <string name="fitness_level1">फिटनेस स्तर</string>
     <string name="Transport_Facility_Available_in_your_area">आपके क्षेत्र में परिवहन सुविधा उपलब्ध है<font color="#EE1D1D"> *</font></string>
     <string name="Transport_Facility_Available_in_your_area1">आपके क्षेत्र में परिवहन सुविधा उपलब्ध है</string>
     <string name="write_something_about_yourself">अपने बारे में कुछ लिखें<font color="#EE1D1D"> *</font></string>
     <string name="write_something_about_yourself1">अपने बारे में कुछ लिखें</string>
-    <string name="any_disability">कोई विकलांगता<font color="#EE1D1D"> *</font></string>
+    <string name="any_disability">कोई विकलांगता</string>
     <string name="profile_type">प्रोफ़ाइल प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="about"> बारे में<font color="#EE1D1D"> *</font></string>
     <string name="name">नाम<font color="#EE1D1D"> *</font></string>
