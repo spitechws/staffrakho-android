@@ -24,6 +24,7 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.view.fragment.bottomSheet.EmployeeFilterBottomSheet
 import kotlinx.coroutines.launch
 
 
@@ -47,13 +48,15 @@ class EmployerHomeFragment : BaseFragment() {
 
 
     private  fun findEmployee(){
-        val bundle = Bundle()
-        bundle.putString(AppConstant.CATEGORY_ID, "")
-        bundle.putString(AppConstant.CITY_ID, "")
-        bundle.putString(AppConstant.STATE_ID, "")
-        bundle.putString(AppConstant.JOB_TYPE, "")
-        bundle.putString(AppConstant.SUB_CATEGORY_ID, "")
-        findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
+//        val bundle = Bundle()
+//        bundle.putString(AppConstant.CATEGORY_ID, "")
+//        bundle.putString(AppConstant.CITY_ID, "")
+//        bundle.putString(AppConstant.STATE_ID, "")
+//        bundle.putString(AppConstant.JOB_TYPE, "")
+//        bundle.putString(AppConstant.SUB_CATEGORY_ID, "")
+//        findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
+        val bottomSheetFragment = EmployeeFilterBottomSheet()
+        bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
