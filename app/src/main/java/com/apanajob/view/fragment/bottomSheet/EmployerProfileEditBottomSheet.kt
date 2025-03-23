@@ -484,10 +484,10 @@ class EmployerProfileEditBottomSheet(
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        selectBusinessTypeId = if (position > 0) ({
+                                        selectBusinessTypeId = if (position > 0) {
                                             allFilterList.data.businessType[position - 1].id
-                                        }).toString() else {
-                                            null
+                                        } else {
+                                            ""
                                         }
 
                                     }
@@ -527,10 +527,10 @@ class EmployerProfileEditBottomSheet(
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        companyLookId = if (position > 0) ({
+                                        companyLookId = if (position > 0) {
                                             allFilterList.data.companyLook[position - 1].id
-                                        }).toString() else {
-                                            null
+                                        } else {
+                                            ""
                                         }
                                     }
 

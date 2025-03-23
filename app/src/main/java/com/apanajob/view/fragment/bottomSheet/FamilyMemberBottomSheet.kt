@@ -225,9 +225,9 @@ class FamilyMemberBottomSheet(
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        relationId = if (position > 0) ({
+                                        relationId = if (position > 0) {
                                             allFilterList.data.relations[position - 1].id
-                                        }).toString() else {
+                                        } else {
                                             null // or any other default value
                                         }
                                     }

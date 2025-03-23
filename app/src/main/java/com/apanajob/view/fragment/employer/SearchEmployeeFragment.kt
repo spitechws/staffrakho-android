@@ -1,6 +1,7 @@
 package com.apanajob.view.fragment.employer
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -70,6 +71,7 @@ class SearchEmployeeFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
+        Log.e("spsoni", requireArguments().toString())
 
         pinCode = if (requireArguments().getString(AppConstant.PIN_CODE) != null) {
             requireArguments().getString(AppConstant.PIN_CODE)!!
