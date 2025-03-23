@@ -33,7 +33,7 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
 
-class PostJobFragment : BaseFragment(), View.OnClickListener {
+class MyJobsFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentPostJobBinding
     lateinit var sessionManager: SessionManager
@@ -161,7 +161,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
-    // This Function is used for add new jobs
+
     private fun getPostJobs() {
         binding.recyclerView.visibility = View.GONE
         binding.tvProgressBar.visibility = View.VISIBLE

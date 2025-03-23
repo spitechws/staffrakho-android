@@ -50,8 +50,8 @@
     <string name="date_of_birth">Date of Birth<font color="#EE1D1D"> *</font></string>
     <string name="gender">Gender<font color="#EE1D1D"> *</font></string>
     <string name="job_gender">Preferred Gender for the Job<font color="#EE1D1D"> *</font></string>
-    <string name="state">State<font color="#EE1D1D"> *</font></string>
-    <string name="city">City<font color="#EE1D1D"> *</font></string>
+    <string name="state">State</string>
+    <string name="city">City</string>
     <string name="address">Full Job Location  <font color="#EE1D1D"> *</font></string>
     <string name="full_address">Full Address</string>
     <string name="zip">Pin Code</string>
@@ -94,15 +94,15 @@
     <string name="contact_number1">Contact Number</string>
     <string name="business_type">Business Type<font color="#EE1D1D"> *</font></string>
     <string name="floor">Floor<font color="#EE1D1D"> *</font></string>
-    <string name="company_look">Office / Store Look<font color="#EE1D1D"> *</font></string>
-    <string name="from_time">From Time<font color="#EE1D1D"> *</font></string>
-    <string name="to_time">To Time<font color="#EE1D1D"> *</font></string>
-    <string name="company_store_name">Company / Firm /Personal Name<font color="#EE1D1D"> *</font></string>
-    <string name="type_of_business">Type of Business<font color="#EE1D1D"> *</font></string>
+    <string name="company_look">Office / Store Look</string>
+    <string name="from_time">From Time</string>
+    <string name="to_time">To Time</string>
+    <string name="company_store_name">Company / Firm /Personal Name</string>
+    <string name="type_of_business">Type of Business</string>
     <string name="opening_hours">Opening Hours<font color="#EE1D1D"> *</font></string>
     <string name="contact_no">Contact No<font color="#EE1D1D"> *</font></string>
-    <string name="opening_days">Opening Days<font color="#EE1D1D"> *</font></string>
-    <string name="number_of_floor">Total Number of Floors of your office/ store<font color="#EE1D1D"> *</font></string>
+    <string name="opening_days">Opening Days</string>
+    <string name="number_of_floor">Total Number of Floors of your office/ store</string>
     <string name="working_hours_boys">Working Hours Boys</string>
     <string name="working_hours_girls">Working Hours Girls</string>
     <string name="title">Name of the Job Position<font color="#EE1D1D"> *</font></string>
@@ -132,7 +132,7 @@
     <string name="hh_mm">HH:MM</string>
     <string name="welcome_back">Welcome Back!</string>
     <string name="find_perfect_employee">Search Employee - Click Now</string>
-    <string name="recent_profile">Recent Profile</string>
+    <string name="recent_profile">Profiles matches your preferences</string>
     <string name="find_perfect_job">Find Perfect Job</string>
     <string name="english">English</string>
     <string name="hindi">हिन्‍दी</string>
@@ -216,7 +216,9 @@
     <string name="no_file_choosen">No File Chosen</string>
     <string name="add">+ Add</string>
     <string name="category1">Category</string>
+    <string name="category_filter">Show Jobs of this category</string>
     <string name="sub_category1">Sub Category</string>
+    <string name="sub_category_filter">Show Jobs of this sub-category</string>
     <string name="shop_name1">Shop Name</string>
     <string name="reason_for_leave1">Reason For Leave</string>
     <string name="roles_amp_responsibilities1"><![CDATA[Roles & Responsibilities]]></string>
@@ -251,6 +253,7 @@
     <string name="search_emplyee">Search Employee</string>
     <string name="view_resume">View Resume</string>
     <string name="job_type1">Job Type</string>
+    <string name="job_type_filter">Show Jobs with this job preference</string>
     <string name="opening_hours1">Opening Hours</string>
     <string name="working_hours_boys1">Working Hours Boys</string>
     <string name="working_hours_girls1">Working Hours Girls</string>
@@ -300,7 +303,9 @@
     <string name="roles">Roles</string>
     <string name="company_details">Company Details</string>
     <string name="company_look1">Company Look</string>
+    <string name="company_look_filter">Show Jobs of selected office/Shop’s  Interior</string>
     <string name="business_type1">Business Type</string>
+    <string name="business_type_filter">Show Jobs of selected business type</string>
     <string name="last_date1">Last Date</string>
     <string name="total_applicants">Total Applicants</string>
     <string name="user_profile">User Profile</string>
@@ -363,12 +368,13 @@
     <string name="change_password">Change Password</string>
     <string name="advance_filter">Advance Filter</string>
     <string name="salary_range">Salary Range</string>
+    <string name="salary_range_filter">Show Jobs of selected Salary Range</string>
     <string name="current_password">Current Password</string>
     <string name="please_fill_current_password">PLease fill current password</string>
     <string name="please_fill_new_password">Please fill new password</string>
     <string name="please_fill_confirm_new_password">Please fill confirm new password</string>
     <string name="new_password_and_confirm_new_password_is_not_matched">New password and confirm new password is not matched</string>
     <string name="password_changed_successfully">Password Changed Successfully !!</string>
-    <string name="staffrakho">Staffrakho</string>
+    <string name="staffrakho">Apana Job</string>
 
 </resources>

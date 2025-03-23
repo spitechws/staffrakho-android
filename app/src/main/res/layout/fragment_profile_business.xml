@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
-    tools:context=".view.fragment.employer.ProfileBusinessFragment">
+    tools:context=".view.fragment.employer.EmployerProfileFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
@@ -158,9 +158,9 @@
                 android:visibility="visible">
 
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    app:isMandatory="false"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
                     android:text="@string/company_store_name"

@@ -51,8 +51,8 @@
     <string name="confirmPassword">पासवर्ड की पुष्टि करें<font color="#EE1D1D"> *</font></string>
     <string name="date_of_birth">जन्म की तारीख<font color="#EE1D1D"> *</font></string>
     <string name="gender">लिंग<font color="#EE1D1D"> *</font></string>
-    <string name="state">राज्य<font color="#EE1D1D"> *</font></string>
-    <string name="city">शहर<font color="#EE1D1D"> *</font></string>
+    <string name="state">राज्य</string>
+    <string name="city">शहर</string>
     <string name="address">कार्य स्थान  <font color="#EE1D1D"> *</font></string>
     <string name="full_address">पूरा पता</string>
     <string name="zip">पिन कोड</string>
@@ -95,15 +95,15 @@
     <string name="to">कब तक</string>
     <string name="business_type">व्यापार प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="floor">मंजिल<font color="#EE1D1D"> *</font></string>
-    <string name="company_look">ऑफिस/स्टोर लुक<font color="#EE1D1D"> *</font></string>
-    <string name="from_time">समय से<font color="#EE1D1D"> *</font></string>
-    <string name="to_time">समय तक<font color="#EE1D1D"> *</font></string>
-    <string name="company_store_name">कंपनी/फर्म/व्यक्तिगत नाम<font color="#EE1D1D"> *</font></string>
-    <string name="type_of_business">व्यवसाय का प्रकार<font color="#EE1D1D"> *</font></string>
+    <string name="company_look">ऑफिस/स्टोर लुक</string>
+    <string name="from_time">समय से</string>
+    <string name="to_time">समय तक</string>
+    <string name="company_store_name">कंपनी/फर्म/व्यक्तिगत नाम</string>
+    <string name="type_of_business">व्यवसाय का प्रकार</string>
     <string name="opening_hours">खुलने का समय<font color="#EE1D1D"> *</font></string>
     <string name="contact_no">संपर्क नंबर<font color="#EE1D1D"> *</font></string>
-    <string name="opening_days">खुलने के दिन<font color="#EE1D1D"> *</font></string>
-    <string name="number_of_floor">आपके कार्यालय/स्टोर की मंजिलों की कुल संख्या<font color="#EE1D1D"> *</font></string>
+    <string name="opening_days">खुलने के दिन</string>
+    <string name="number_of_floor">आपके कार्यालय/स्टोर की मंजिलों की कुल संख्या</string>
     <string name="working_hours_boys">लड़को का कार्य समय </string>
     <string name="working_hours_girls">लड़कियों का कार्य समय</string>
     <string name="title">कार्य का नाम पद<font color="#EE1D1D"> *</font></string>
@@ -134,7 +134,7 @@
     <string name="hh_mm">घंटे:मिनट</string>
     <string name="welcome_back">स्वागत है!</string>
     <string name="find_perfect_employee">कर्मचारी खोजें - अभी क्लिक करें</string>
-    <string name="recent_profile">हाल ही की प्रोफ़ाइल</string>
+    <string name="recent_profile">प्रोफाइल जो आपकी प्राथमिकताओं से मेल खाती है</string>
     <string name="find_perfect_job">संपूर्ण नौकरी ढूंढें</string>
     <string name="english" >English</string>
     <string name="hindi">हिन्‍दी</string>
@@ -219,7 +219,9 @@
     <string name="no_file_choosen">कोई फाइल नहीं चुनी गई</string>
     <string name="add">+ जोड़ें</string>
     <string name="category1">श्रेणी</string>
+    <string name="category_filter">इस श्रेणी की जॉबपोस्ट दिखाएं</string>
     <string name="sub_category1">उप श्रेणी</string>
+    <string name="sub_category_filter">इस उप-श्रेणी की नौकरियाँ दिखाएँ</string>
     <string name="shop_name1">दुकान का नाम</string>
     <string name="reason_for_leave1">छुट्टी का कारण</string>
     <string name="roles_amp_responsibilities1"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]></string>
@@ -254,6 +256,7 @@
     <string name="search_emplyee">कर्मचारी खोजें</string>
     <string name="view_resume">रिज्यूमे देखें</string>
     <string name="job_type1">नौकरी का प्रकार</string>
+    <string name="job_type_filter">इस नौकरी वरीयता वाली नौकरियां दिखाएं</string>
     <string name="opening_hours1">खुलने का समय</string>
     <string name="working_hours_boys1">लड़कों के लिए कार्य समय</string>
     <string name="working_hours_girls1">लड़कियों के लिए कार्य समय</string>
@@ -303,7 +306,9 @@
     <string name="roles">भूमिकाएँ</string>
     <string name="company_details">कंपनी विवरण</string>
     <string name="company_look1">कंपनी की झलक</string>
+    <string name="company_look_filter">चयनित कार्यालय/दुकान के इंटीरियर की नौकरियां दिखाएं</string>
     <string name="business_type1">व्यापार प्रकार</string>
+    <string name="business_type_filter">चयनित व्यवसाय प्रकार की नौकरियाँ दिखाएँ</string>
     <string name="last_date1">अंतिम तिथि</string>
     <string name="total_applicants">कुल आवेदक</string>
     <string name="user_profile">उपयोगकर्ता प्रोफ़ाइल</string>
@@ -361,16 +366,17 @@
     <string name="fill_the_sub_district">उप जिला भरें</string>
     <string name="please_select_the_age_range">कृपया आयु सीमा का चयन करें</string>
     <string name="please_select_the_marital_status">कृपया वैवाहिक स्थिति का चयन करें</string>
-    <string name="short_term_work">Select if you need an employee for a short term duration</string>
-    <string name="current_job_status">Current Job Status <font color="#EE1D1D"> *</font></string>
-    <string name="change_password">Change Password</string>
-    <string name="advance_filter">Advance Filter</string>
+    <string name="short_term_work">यदि आपको अल्पावधि के लिए किसी कर्मचारी की आवश्यकता है तो चयन करें</string>
+    <string name="current_job_status">वर्तमान नौकरी की स्थिति <font color="#EE1D1D"> *</font></string>
+    <string name="change_password">पासवर्ड बदलें</string>
+    <string name="advance_filter">नया फ़िल्टर</string>
     <string name="salary_range">Salary Range</string>
-    <string name="current_password">Current Password</string>
-    <string name="please_fill_current_password">PLease fill current password</string>
-    <string name="please_fill_new_password">Please fill new password</string>
-    <string name="please_fill_confirm_new_password">Please fill confirm new password</string>
-    <string name="new_password_and_confirm_new_password_is_not_matched">New password and confirm new password is not matched</string>
-    <string name="password_changed_successfully">Password Changed Successfully !!</string>
-    <string name="staffrakho">Staffrakho</string>
+    <string name="salary_range_filter">चयनित वेतन सीमा की नौकरियाँ दिखाएँ</string>
+    <string name="current_password">वर्तमान पासवर्ड</string>
+    <string name="please_fill_current_password">कृपया वर्तमान पासवर्ड भरें</string>
+    <string name="please_fill_new_password">कृपया नया पासवर्ड भरें</string>
+    <string name="please_fill_confirm_new_password">कृपया नया पासवर्ड भरें</string>
+    <string name="new_password_and_confirm_new_password_is_not_matched">नया पासवर्ड और नए पासवर्ड की पुष्टि मेल नहीं खाती</string>
+    <string name="password_changed_successfully">पासवर्ड सफलतापूर्वक बदला गया !!</string>
+    <string name="staffrakho">Apana Job</string>
 </resources>

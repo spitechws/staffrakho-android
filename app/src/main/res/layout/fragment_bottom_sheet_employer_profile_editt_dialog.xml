@@ -48,9 +48,9 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ViewOrange" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+          style="@style/textView"
+            app:isMandatory="true"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -110,14 +110,12 @@
             android:paddingStart="@dimen/_10sdp" />
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/state"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/state"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -135,14 +133,12 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/city"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/city"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -160,14 +156,12 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/zip"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/zip"/>
 
         <EditText
             android:id="@+id/etZip"
@@ -181,14 +175,12 @@
             android:maxLength="6"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/type_of_business"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/type_of_business"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -206,14 +198,12 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/number_of_floor"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/number_of_floor"/>
 
         <EditText
             android:id="@+id/etFloor"
@@ -227,14 +217,12 @@
             android:maxLength="6"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/company_look"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/company_look"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -251,14 +239,12 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/opening_days"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/opening_days"/>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -343,23 +329,19 @@
 
         </LinearLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/opening_hours1"
-            android:textColor="@color/screenBackground" />
+            android:text="@string/opening_hours1"/>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/from_time"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/from_time"/>
 
         <TextView
             android:id="@+id/etFromTime"
@@ -372,14 +354,12 @@
             android:hint="@string/hh_mm"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/to_time"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/to_time"/>
 
         <TextView
             android:id="@+id/etToTime"
@@ -392,14 +372,12 @@
             android:hint="@string/hh_mm"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/working_hours_boys1"
-            android:textColor="@color/screenBackground" />
+            android:text="@string/working_hours_boys1"/>
 
         <TextView
             android:layout_width="match_parent"
@@ -422,14 +400,12 @@
             android:paddingStart="@dimen/_10sdp" />
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/to_time"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/to_time"/>
 
         <TextView
             android:id="@+id/etToTimeBoys"
@@ -442,14 +418,12 @@
             android:hint="@string/hh_mm"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/working_hours_girls1"
-            android:textColor="@color/screenBackground" />
+            android:text="@string/working_hours_girls1"/>
 
         <TextView
             android:layout_width="match_parent"
@@ -472,14 +446,12 @@
             android:hint="@string/hh_mm"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:isMandatory="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/to_time"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/to_time"/>
 
         <TextView
             android:id="@+id/etToTimeGirls"
@@ -493,13 +465,11 @@
             android:paddingStart="@dimen/_10sdp" />
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+           style="@style/linearLayoutHorizontal"
             android:layout_marginLeft="@dimen/_25sdp"
             android:layout_marginTop="@dimen/_20sdp"
             android:layout_marginRight="@dimen/_25sdp"
             android:layout_marginBottom="@dimen/_20sdp"
-            android:orientation="horizontal"
             android:weightSum="2">
 
             <LinearLayout

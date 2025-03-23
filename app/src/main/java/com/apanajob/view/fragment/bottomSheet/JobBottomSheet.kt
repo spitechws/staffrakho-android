@@ -297,19 +297,13 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
         } else if (jobTypeId == null) {
             alertErrorDialog(getString(R.string.select_the_job_type))
             return false
-        } else if (experienceId == null) {
-            alertErrorDialog(getString(R.string.select_the_minimum_required_experience))
-            return false
         } else if (selectedEducation == null) {
             alertErrorDialog(getString(R.string.select_the_minimum_required_education))
             return false
         } else if (statusId == null) {
             alertErrorDialog(getString(R.string.select_the_job_status))
             return false
-        } else if (binding.etSkillRequired.text.toString().isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_required_skill))
-            return false
-        } else if (binding.etAddress.text.toString().isEmpty()) {
+        }else if (binding.etAddress.text.toString().isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_address))
             return false
         } else if (selectedStateId == null) {

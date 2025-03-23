@@ -275,48 +275,6 @@ class EmployerProfileEditBottomSheet(
         if (binding.etCompanyName.text.isEmpty()) {
             alertErrorDialog(getString(R.string.please_fill_the_company_name))
             return false
-        } else if (binding.etAddress.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_address))
-            return false
-        } else if (selectedStateId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_state))
-            return false
-        } else if (selectCityId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_city))
-            return false
-        } else if (binding.etZip.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_zip_code))
-            return false
-        } else if (selectBusinessTypeId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_business_type))
-            return false
-        } else if (binding.etFloor.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_select_the_floor))
-            return false
-        } else if (companyLookId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_company_look))
-            return false
-        } else if (!binding.btDaySun.isChecked && !binding.btDayMon.isChecked && !binding.btDayTue.isChecked && !binding.btDayWed.isChecked && !binding.btDayThu.isChecked && !binding.btDayFri.isChecked && !binding.btDaySat.isChecked) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_opening_days))
-            return false
-        } else if (binding.etFromTime.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_opening_time))
-            return false
-        } else if (binding.etToTime.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_close_time))
-            return false
-        } else if (binding.etFromTimeBoys.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_opening_time_for_boys))
-            return false
-        } else if (binding.etToTimeBoys.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_close_time_for_boys))
-            return false
-        } else if (binding.etFromTimeGirls.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_opening_time_for_girls))
-            return false
-        } else if (binding.etToTimeGirls.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_close_time_girls))
-            return false
         } else {
             return true
         }

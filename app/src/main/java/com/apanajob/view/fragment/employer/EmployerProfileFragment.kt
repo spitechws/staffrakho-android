@@ -31,7 +31,7 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
 
 
-class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
+class EmployerProfileFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentProfileBusinessBinding
     lateinit var sessionManager: SessionManager
