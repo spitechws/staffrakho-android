@@ -195,9 +195,9 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                     position: Int,
                     id: Long,
                 ) {
-                    selectedMaritalStatusId = if (position > 0) ({
+                    selectedMaritalStatusId = if (position > 0) {
                         data[position - 1].id
-                    }).toString() else {
+                    } else {
                         ""
                     }
 
@@ -230,9 +230,9 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                     position: Int,
                     id: Long,
                 ) {
-                    genderID = if (position > 0) ({
+                    genderID = if (position > 0) {
                         data[position - 1].id
-                    }).toString() else {
+                    } else {
                         ""
                     }
 
