@@ -55,6 +55,7 @@ class EmployerHomeFragment : BaseFragment() {
         bundle.putString(AppConstant.SUB_CATEGORY_ID, "")
         findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
     }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())

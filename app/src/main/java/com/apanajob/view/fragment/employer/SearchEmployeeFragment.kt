@@ -20,6 +20,7 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.view.fragment.bottomSheet.EmployeeFilterBottomSheet
 import kotlinx.coroutines.launch
 
 
@@ -39,11 +40,10 @@ class SearchEmployeeFragment : BaseFragment() {
     private var businessType: String = ""
     private var genderID: String = ""
     private var selectedSalaryRange: String = ""
-    private var companyLookId: String = ""
     private var selectedMaritalStatusId: String = ""
 
     private var jobList = ArrayList<UserData>()
-    private lateinit var jobAdapter: UserProfileAdapter
+    private lateinit var userProfileAdapter: UserProfileAdapter
     private var isLoading = false
     private var currentPage = 1
     private var totPage = 1
@@ -131,12 +131,6 @@ class SearchEmployeeFragment : BaseFragment() {
             ""
         }
 
-        companyLookId = if (requireArguments().getString(AppConstant.COMPANY_LOOK) != null) {
-            requireArguments().getString(AppConstant.COMPANY_LOOK)!!
-        } else {
-            ""
-        }
-
 
         selectedMaritalStatusId = if (requireArguments().getString(AppConstant.MARITAL_STATUS) != null) {
             requireArguments().getString(AppConstant.MARITAL_STATUS)!!
@@ -146,7 +140,7 @@ class SearchEmployeeFragment : BaseFragment() {
 
 
         binding.btFindEmployee.setOnClickListener {
-            val bottomSheetFragment = JobFilterBottomSheet()
+            val bottomSheetFragment = EmployeeFilterBottomSheet()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
@@ -155,11 +149,9 @@ class SearchEmployeeFragment : BaseFragment() {
         }
 
 
-
-
-        jobAdapter =
+        userProfileAdapter =
             UserProfileAdapter(jobList, requireActivity(), AppConstant.SEARCH_EMPLOYEE_SCREEN)
-        binding.searchEmployeeRecycleView.adapter = jobAdapter
+        binding.searchEmployeeRecycleView.adapter = userProfileAdapter
         val layoutManager = LinearLayoutManager(requireContext())
         binding.searchEmployeeRecycleView.layoutManager = layoutManager
 
@@ -215,7 +207,7 @@ class SearchEmployeeFragment : BaseFragment() {
                     try {
 
                         val list = Gson().fromJson(jsonObjectData, UserProfileDataModel::class.java)
-                        jobAdapter.addItems(list.data)
+                        userProfileAdapter.addItems(list.data)
 
                         if (list.data.isEmpty()){
                             binding.noRecordDataBox.visibility = View.VISIBLE
