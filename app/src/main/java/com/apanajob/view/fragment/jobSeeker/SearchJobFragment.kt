@@ -54,7 +54,7 @@ class SearchJobFragment : BaseFragment() {
     private var sortOrder: String = "desc"
     private var sortField: String = "created_at"
 
-    private var interstitialAd: InterstitialAd? = null
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
