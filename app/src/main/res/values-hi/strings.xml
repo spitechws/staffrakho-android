@@ -361,5 +361,16 @@
     <string name="fill_the_sub_district">उप जिला भरें</string>
     <string name="please_select_the_age_range">कृपया आयु सीमा का चयन करें</string>
     <string name="please_select_the_marital_status">कृपया वैवाहिक स्थिति का चयन करें</string>
-
+    <string name="short_term_work">Select if you need an employee for a short term duration</string>
+    <string name="current_job_status">Current Job Status <font color="#EE1D1D"> *</font></string>
+    <string name="change_password">Change Password</string>
+    <string name="advance_filter">Advance Filter</string>
+    <string name="salary_range">Salary Range</string>
+    <string name="current_password">Current Password</string>
+    <string name="please_fill_current_password">PLease fill current password</string>
+    <string name="please_fill_new_password">Please fill new password</string>
+    <string name="please_fill_confirm_new_password">Please fill confirm new password</string>
+    <string name="new_password_and_confirm_new_password_is_not_matched">New password and confirm new password is not matched</string>
+    <string name="password_changed_successfully">Password Changed Successfully !!</string>
+    <string name="staffrakho">Staffrakho</string>
 </resources>

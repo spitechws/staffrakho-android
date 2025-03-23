@@ -358,7 +358,7 @@
     <string name="fill_the_sub_district">Fill the sub district</string>
     <string name="please_select_the_age_range">PLease select the age range</string>
     <string name="please_select_the_marital_status">Please Select The Marital Status</string>
-    <string name="short_term_work">Short term Job</string>
+    <string name="short_term_work">Select if you need an employee for a short term duration</string>
     <string name="current_job_status">Current Job Status <font color="#EE1D1D"> *</font></string>
     <string name="change_password">Change Password</string>
     <string name="advance_filter">Advance Filter</string>

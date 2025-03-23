@@ -170,6 +170,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
             binding.btWhatsApp.isChecked = jobDataModel!!.whatsapp_apply == 1
             binding.btDirectApply.isChecked = jobDataModel!!.direct_apply == 1
             binding.btMessage.isChecked = jobDataModel!!.message_apply == 1
+            binding.btnEmailApply.isChecked = jobDataModel!!.email_apply == 1
             binding.isShotTermJobCheckBox.isChecked = jobDataModel!!.is_short_term_job == "1"
         }
     }
@@ -382,6 +383,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
                 checkISChecked(binding.btCall),
                 checkISChecked(binding.btMessage),
                 checkISChecked(binding.btWhatsApp),
+                checkISChecked(binding.btnEmailApply),
                 binding.etVillage.text.toString(),
                 binding.etSubDistrict.text.toString(),
                 checkISChecked(binding.isShotTermJobCheckBox),
@@ -450,6 +452,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
                 checkISChecked(binding.btCall),
                 checkISChecked(binding.btMessage),
                 checkISChecked(binding.btWhatsApp),
+                checkISChecked(binding.btnEmailApply),
                 binding.etVillage.text.toString(),
                 binding.etSubDistrict.text.toString(),
                 checkISChecked(binding.isShotTermJobCheckBox),

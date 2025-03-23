@@ -8,11 +8,11 @@ object AppConstant {
 //    const val API_BASE_URL = "https://staffrakho.pronerostaging.in/api/"
 //    const val MEDIA_BASE_URL = "https://staffrakho.pronerostaging.in/"
 
-//    const val API_BASE_URL = "https://staffrakho.com/api/"
-//    const val MEDIA_BASE_URL = "https://staffrakho.com/"
+    const val API_BASE_URL = "https://staffrakho.com/api/"
+    const val MEDIA_BASE_URL = "https://staffrakho.com/"
 
-    const val API_BASE_URL = "http://192.168.1.9:8000/api/"
-    const val MEDIA_BASE_URL = "http://192.168.1.9:8000/"
+//    const val API_BASE_URL = "http://192.168.1.9:8000/api/"
+//    const val MEDIA_BASE_URL = "http://192.168.1.9:8000/"
 
 
     const val USER_DETAIL = "userDetails"
