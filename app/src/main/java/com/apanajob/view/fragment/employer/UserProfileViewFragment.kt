@@ -12,10 +12,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.FullScreenContentCallback
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.apanajob.R
@@ -44,7 +40,6 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
     private var userName: String? = ""
     private var userProfielPicture: String? = ""
 
-    private var interstitialAd: InterstitialAd? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -187,39 +182,6 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-    private fun loadInterstitialAd() {
-        val adRequest = AdRequest.Builder().build()
-
-        InterstitialAd.load(requireActivity(), AppConstant.ADD_UNIT_ID, adRequest,
-            object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) {
-                    interstitialAd = ad
-                    interstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
-                        override fun onAdDismissedFullScreenContent() {
-                            interstitialAd = null  // Load a new ad after the old one is dismissed
-                            showJobDetailsPage()
-                        }
-
-                        override fun onAdFailedToShowFullScreenContent(error: com.google.android.gms.ads.AdError) {
-                            interstitialAd = null
-                            showJobDetailsPage()
-                        }
-                    }
-                    showInterstitialAd()
-                }
-
-                override fun onAdFailedToLoad(error: com.google.android.gms.ads.LoadAdError) {
-                    interstitialAd = null
-                }
-            })
-    }
-
-    private fun showInterstitialAd() {
-        interstitialAd?.show(requireActivity()) ?: run {
-            showJobDetailsPage()
-        }
-    }
-
     private fun showJobDetailsPage(){
         createChannelList()
     }
@@ -228,7 +190,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         when (v!!.id) {
 
             R.id.btMessage -> {
-                loadInterstitialAd()
+                showJobDetailsPage()
             }
 
             R.id.btStatus -> {
