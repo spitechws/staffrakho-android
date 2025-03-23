@@ -113,7 +113,6 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             getStateList()
-            getCategoryList()
             getAllFilterList()
         }
 
@@ -126,18 +125,11 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
             R.id.btnApplyFilter -> {
                 dismiss()
                 val bundle = Bundle()
-                bundle.putString(AppConstant.JOB_TYPE, jobType)
-                bundle.putString(AppConstant.CATEGORY_ID, categoryId)
-                bundle.putString(AppConstant.SUB_CATEGORY_ID, subCategoryId)
                 bundle.putString(AppConstant.PIN_CODE, binding.etZip.text.toString())
                 bundle.putString(AppConstant.STATE_ID, stateId)
                 bundle.putString(AppConstant.CITY_ID, cityId)
-
                 bundle.putString(AppConstant.GENDER, genderID)
-                bundle.putString(AppConstant.SALARY_RANGE, selectedSalaryRange)
                 bundle.putString(AppConstant.MARITAL_STATUS, selectedMaritalStatusId)
-                bundle.putString(AppConstant.BUSINESS_TYPE, businessType)
-                bundle.putString(AppConstant.COMPANY_LOOK, companyLookId)
                 findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
             }
 
@@ -172,45 +164,8 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                         try {
                             val allFilterList =
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
-
-
-                            val relationsName = mutableListOf("Select")
-                            relationsName.addAll(allFilterList.data.jobType.map { it.name.toString() })
-
-                            val relationsAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                relationsName
-                            )
-                            relationsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerJobType.adapter = relationsAdapter
-                            binding.spinnerJobType.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        jobType = if (position > 0) ({
-                                            allFilterList.data.jobType[position-1].id
-                                        }).toString() else {
-                                            ""
-                                        }
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-                            setBusinessType(allFilterList)
                             setGenderRange(allFilterList)
-                            setSalaryRange(allFilterList)
                             setMaritalStatus(allFilterList)
-                            setCompanyLook(allFilterList)
-
                         } catch (e: Exception) {
                             alertErrorDialog(e.toString())
                         }
@@ -220,72 +175,6 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
 
     }
 
-    private fun setCompanyLook(allFilterList : AllFilterList) {
-        val companyLookName = mutableListOf("Select")
-        companyLookName.addAll(allFilterList.data.companyLook.map { it.name.toString() })
-        val companyLookAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            companyLookName
-        )
-        companyLookAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerCompanyLook.adapter = companyLookAdapter
-        binding.spinnerCompanyLook.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    companyLookId = if (position > 0) ({
-                        allFilterList.data.companyLook[position - 1].id
-                    }).toString() else {
-                        ""
-                    }
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-    }
-
-    private fun setBusinessType(allFilterList: AllFilterList) {
-        val businessTypeName = mutableListOf("Select")
-        businessTypeName.addAll(allFilterList.data.businessType.map { it.name.toString() })
-
-        val businessTypeAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            businessTypeName
-        )
-        businessTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerBusinessType.adapter = businessTypeAdapter
-        binding.spinnerBusinessType.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    businessType = if (position > 0) ({
-                        allFilterList.data.businessType[position - 1].id
-                    }).toString() else {
-                        ""
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-
-    }
 
     private fun setMaritalStatus(allFilterList: AllFilterList) {
         val data = allFilterList.data.marrital_status
@@ -321,39 +210,6 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
 
     }
 
-    private fun setSalaryRange(allFilterList: AllFilterList){
-        // Set Salary Range
-        val salaryRange = mutableListOf("Select")
-        salaryRange.addAll(allFilterList.data.salaryRange.map { it.name.toString() })
-        val salaryAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            salaryRange
-        )
-        salaryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerSalary.adapter = salaryAdapter
-        binding.spinnerSalary.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    selectedSalaryRange = if (position > 0) ({
-                        allFilterList.data.salaryRange[position - 1].id
-                    }).toString() else {
-                        ""
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-    }
 
     private fun setGenderRange(allFilterList: AllFilterList) {
         val data = allFilterList.data.gender
@@ -389,121 +245,6 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
 
     }
 
-
-
-    // This Function is used for get category List from database
-    private fun getCategoryList() {
-        lifecycleScope.launch {
-
-            employerViewModel.getCategoryList(sessionManager.getBearerToken())
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-
-                            val categoryList =
-                                Gson().fromJson(jsonObjectData, CategoryList::class.java)
-
-
-                            val categoryName = mutableListOf("Select")
-                            categoryName.addAll(categoryList.data.map { it.name })
-
-                            val adapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                categoryName
-                            )
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerCategory.adapter = adapter
-
-                            binding.spinnerCategory.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        if (position > 0) {
-                                            categoryId = categoryList.data[position-1].id
-                                            getSubCategoryList(categoryList.data[position-1].id)
-                                        } else {
-                                            categoryId = ""
-                                        }
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-        }
-
-    }
-
-    // This Function is used for get sub category List from database
-    private fun getSubCategoryList(stateId: String) {
-        lifecycleScope.launch {
-
-            Log.e("State Id", stateId)
-
-            employerViewModel.getSubCategoryList(sessionManager.getBearerToken(), stateId)
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-
-                            val subCategoryList =
-                                Gson().fromJson(jsonObjectData, SubCategoryList::class.java)
-
-
-                            val subCategoryName = mutableListOf("Select")
-                            subCategoryName.addAll(subCategoryList.data.map { it.name })
-                            val adapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                subCategoryName
-                            )
-
-                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerSubCategory.adapter = adapter
-
-                            binding.spinnerSubCategory.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        subCategoryId = if (position > 0) {
-                                            subCategoryList.data[position-1].id
-                                        }else{
-                                            ""
-                                        }
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-        }
-
-    }
 
     // This Function is used for get state List from database
     private fun getStateList() {

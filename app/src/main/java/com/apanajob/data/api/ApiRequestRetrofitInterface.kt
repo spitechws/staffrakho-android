@@ -600,11 +600,11 @@ interface ApiRequestRetrofitInterface {
     @GET("profile/search")
     fun findPerfectEmployee(
         @Header("Authorization") bearerToken: String,
-        @Query("category_id") categoryId: String,
-        @Query("sub_category_id") subCategoryId: String,
-        @Query("type") jobType: String,
         @Query("state_id") stateId: String,
         @Query("city_id") cityId: String,
+        @Query("zip") pinCode: String,
+        @Query("gender") genderID: String,
+        @Query("marrital_status") selectedMaritalStatusId: String,
         @Query("current_page") currentPage: String,
     ): Call<JsonObject?>
 

@@ -77,22 +77,23 @@ class EmployerViewModel : ViewModel() {
         return employerRepository.getNewProfile(bearerToken)
     }
 
+
     fun findPerfectEmployee(
         bearerToken: String,
-        categoryId: String,
-        subCategoryId: String,
-        jobType: String,
         stateId: String,
         cityId: String,
+        pinCode: String,
+        genderID: String,
+        selectedMaritalStatusId: String,
         currentPage: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepository.findPerfectEmployee(
             bearerToken,
-            categoryId,
-            subCategoryId,
-            jobType,
             stateId,
             cityId,
+            pinCode,
+            genderID,
+            selectedMaritalStatusId,
             currentPage
         )
     }

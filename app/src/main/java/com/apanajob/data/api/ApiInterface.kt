@@ -777,15 +777,21 @@ class ApiInterface {
 
     fun findPerfectEmployee(
         bearerToken: String,
-        categoryId: String,
-        subCategoryId: String,
-        jobType: String,
         stateId: String,
         cityId: String,
+        pinCode: String,
+        genderID: String,
+        selectedMaritalStatusId: String,
         currentPage: String,
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.findPerfectEmployee(
-            bearerToken, categoryId, subCategoryId, jobType, stateId, cityId, currentPage
+            bearerToken,
+            stateId,
+            cityId,
+            pinCode,
+            genderID,
+            selectedMaritalStatusId,
+            currentPage
         )
     }
 

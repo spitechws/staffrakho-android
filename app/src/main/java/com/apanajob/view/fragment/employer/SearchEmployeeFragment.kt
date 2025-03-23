@@ -30,19 +30,14 @@ class SearchEmployeeFragment : BaseFragment() {
     private lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
 
-    private var categoryId: String = ""
-    private var subCategoryId: String = ""
-    private var jobType: String = ""
+
     private var stateId: String = ""
     private var cityId: String = ""
     private var pinCode: String = ""
-
-    private var businessType: String = ""
     private var genderID: String = ""
-    private var selectedSalaryRange: String = ""
     private var selectedMaritalStatusId: String = ""
 
-    private var jobList = ArrayList<UserData>()
+    private var userProfileList = ArrayList<UserData>()
     private lateinit var userProfileAdapter: UserProfileAdapter
     private var isLoading = false
     private var currentPage = 1
@@ -76,30 +71,12 @@ class SearchEmployeeFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
 
-        categoryId = if (requireArguments().getString(AppConstant.CATEGORY_ID) != null) {
-            requireArguments().getString(AppConstant.CATEGORY_ID)!!
-        } else {
-            ""
-        }
-
-        subCategoryId = if (requireArguments().getString(AppConstant.SUB_CATEGORY_ID) != null) {
-            requireArguments().getString(AppConstant.SUB_CATEGORY_ID)!!
-        } else {
-            ""
-        }
-
-
         pinCode = if (requireArguments().getString(AppConstant.PIN_CODE) != null) {
             requireArguments().getString(AppConstant.PIN_CODE)!!
         } else {
             ""
         }
 
-        jobType = if (requireArguments().getString(AppConstant.JOB_TYPE) != null) {
-            requireArguments().getString(AppConstant.JOB_TYPE)!!
-        } else {
-            ""
-        }
 
         stateId = if (requireArguments().getString(AppConstant.STATE_ID) != null) {
             requireArguments().getString(AppConstant.STATE_ID)!!
@@ -112,25 +89,11 @@ class SearchEmployeeFragment : BaseFragment() {
             ""
         }
 
-        businessType = if (requireArguments().getString(AppConstant.BUSINESS_TYPE) != null) {
-            requireArguments().getString(AppConstant.BUSINESS_TYPE)!!
-        } else {
-            ""
-        }
-
         genderID = if (requireArguments().getString(AppConstant.GENDER) != null) {
             requireArguments().getString(AppConstant.GENDER)!!
         } else {
             ""
         }
-
-
-        selectedSalaryRange = if (requireArguments().getString(AppConstant.SALARY_RANGE) != null) {
-            requireArguments().getString(AppConstant.SALARY_RANGE)!!
-        } else {
-            ""
-        }
-
 
         selectedMaritalStatusId = if (requireArguments().getString(AppConstant.MARITAL_STATUS) != null) {
             requireArguments().getString(AppConstant.MARITAL_STATUS)!!
@@ -150,7 +113,7 @@ class SearchEmployeeFragment : BaseFragment() {
 
 
         userProfileAdapter =
-            UserProfileAdapter(jobList, requireActivity(), AppConstant.SEARCH_EMPLOYEE_SCREEN)
+            UserProfileAdapter(userProfileList, requireActivity(), AppConstant.SEARCH_EMPLOYEE_SCREEN)
         binding.searchEmployeeRecycleView.adapter = userProfileAdapter
         val layoutManager = LinearLayoutManager(requireContext())
         binding.searchEmployeeRecycleView.layoutManager = layoutManager
@@ -192,12 +155,12 @@ class SearchEmployeeFragment : BaseFragment() {
 
             employerViewModel.findPerfectEmployee(
                 sessionManager.getBearerToken(),
-                categoryId,
-                subCategoryId,
-                jobType,
                 stateId,
                 cityId,
-                currentPage.toString(),
+                pinCode,
+                genderID,
+                selectedMaritalStatusId,
+                currentPage.toString()
             ).observe(viewLifecycleOwner) { jsonObject ->
                 binding.tvProgressBar.visibility = View.GONE
                 isLoading = false
