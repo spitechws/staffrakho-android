@@ -84,6 +84,7 @@
     <string name="age1">Age</string>
     <string name="marital_status">Marital Status<font color="#EE1D1D"> *</font></string>
     <string name="marital_status1">Marital Status</string>
+    <string name="marital_status_filter">Show Profiles of this Marital Status</string>
     <string name="worked">Worked<font color="#EE1D1D"> *</font></string>
     <string name="from">From</string>
     <string name="to">To</string>
@@ -189,8 +190,11 @@
     <string name="position">Position</string>
     <string name="type">Type</string>
     <string name="gender1">Gender</string>
+    <string name="gender_filter">Show Profiles of this Gender</string>
     <string name="state1">State</string>
     <string name="city1">City</string>
+    <string name="state_filter">Show Profiles in this State</string>
+    <string name="city_filter">Show Profiles in this City</string>
     <string name="Applied">Applied</string>
     <string name="Apply">Apply</string>
     <string name="popular_categories">Popular Categories</string>
@@ -328,6 +332,7 @@
     <string name="select_the_city">Select The City</string>
     <string name="select_the_salary">Select The Salary</string>
     <string name="pin_code1">Pin Code</string>
+    <string name="pin_code_filter">Show Profiles in this Pin Code</string>
     <string name="education_required">Required Education</string>
     <string name="contact_details">Contact Details</string>
     <string name="visited_profile">Visited Profile</string>
