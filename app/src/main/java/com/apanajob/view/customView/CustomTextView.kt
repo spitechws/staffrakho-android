@@ -17,10 +17,10 @@ class CustomTextView @JvmOverloads constructor(
 
     init {
         val attributes = context.theme.obtainStyledAttributes(attrs, R.styleable.MandatoryTextView, 0, 0)
-        val isMandatory = attributes.getBoolean(R.styleable.MandatoryTextView_isMandatory, false)
+        val required = attributes.getBoolean(R.styleable.MandatoryTextView_required, false)
         attributes.recycle()
 
-        if (isMandatory) {
+        if (required) {
             addRedAsterisk()
         }
     }

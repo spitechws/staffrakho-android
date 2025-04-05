@@ -51,7 +51,7 @@
 
        <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/job_type_filter"/>
@@ -76,7 +76,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/category_filter"/>
@@ -100,7 +100,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/sub_category_filter"/>
@@ -125,7 +125,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/pin_code_filter"/>
@@ -145,7 +145,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/state_filter"/>
@@ -168,7 +168,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/city_filter"/>
@@ -211,7 +211,7 @@
 
             <com.apanajob.view.customView.CustomTextView
                 style="@style/textView"
-                app:isMandatory="false"
+                app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/gender_filter"/>
 
@@ -233,7 +233,7 @@
 
             <com.apanajob.view.customView.CustomTextView
                 style="@style/textView"
-                app:isMandatory="false"
+                app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/salary_range_filter" />
 
@@ -255,7 +255,7 @@
 
             <com.apanajob.view.customView.CustomTextView
                 style="@style/textView"
-                app:isMandatory="false"
+                app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/marital_status_filter"/>
 
@@ -277,7 +277,7 @@
 
             <com.apanajob.view.customView.CustomTextView
                 style="@style/textView"
-                app:isMandatory="false"
+                app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/business_type_filter"/>
 
@@ -298,7 +298,7 @@
 
             <com.apanajob.view.customView.CustomTextView
                 style="@style/textView"
-                app:isMandatory="false"
+                app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/company_look_filter"/>
 

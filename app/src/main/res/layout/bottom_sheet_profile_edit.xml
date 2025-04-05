@@ -49,7 +49,7 @@
             app:layout_constraintTop_toBottomOf="@+id/ViewOrange" />
 
         <com.apanajob.view.customView.CustomTextView
-            app:isMandatory="true"
+            app:required="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
@@ -391,7 +391,7 @@
 
         <com.apanajob.view.customView.CustomTextView
              style="@style/textView"
-            app:isMandatory="true"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/fitness_level"/>
@@ -414,7 +414,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="true"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/any_disability"/>
@@ -505,7 +505,7 @@
 
 
         <com.apanajob.view.customView.CustomTextView
-            app:isMandatory="true"
+            app:required="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"

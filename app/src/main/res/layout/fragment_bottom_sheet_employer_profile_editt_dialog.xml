@@ -50,7 +50,7 @@
 
         <com.apanajob.view.customView.CustomTextView
           style="@style/textView"
-            app:isMandatory="true"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
             android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -112,7 +112,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/state"/>
@@ -135,7 +135,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/city"/>
@@ -158,7 +158,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/zip"/>
@@ -177,7 +177,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/type_of_business"/>
@@ -200,7 +200,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/number_of_floor"/>
@@ -219,7 +219,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/company_look"/>
@@ -241,7 +241,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/opening_days"/>
@@ -331,14 +331,14 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/opening_hours1"/>
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/from_time"/>
@@ -356,7 +356,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/to_time"/>
@@ -374,7 +374,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/working_hours_boys1"/>
@@ -402,7 +402,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/to_time"/>
@@ -420,7 +420,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/working_hours_girls1"/>
@@ -448,7 +448,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:isMandatory="false"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/to_time"/>

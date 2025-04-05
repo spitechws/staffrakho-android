@@ -160,7 +160,7 @@
 
                 <com.apanajob.view.customView.CustomTextView
                     style="@style/textView"
-                    app:isMandatory="false"
+                    app:required="false"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
                     android:text="@string/company_store_name"

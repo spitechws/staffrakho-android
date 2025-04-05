@@ -370,7 +370,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 binding.dobBox.visibility = View.VISIBLE
                 binding.tvCompanyHead.visibility = View.GONE
                 binding.companyBox.visibility = View.GONE
-                binding.tvGoogleLoginLine.visibility = View.GONE
                 binding.btGmailLogin.visibility = View.GONE
                 binding.tvPageDescription.text = getString(R.string.jobRegisterText)
             }
@@ -382,7 +381,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 binding.dobBox.visibility = View.GONE
                 binding.tvCompanyHead.visibility = View.VISIBLE
                 binding.companyBox.visibility = View.VISIBLE
-                binding.tvGoogleLoginLine.visibility = View.GONE
                 binding.btGmailLogin.visibility = View.GONE
                 binding.tvPageDescription.text = getString(R.string.businessRegisterText)
             }

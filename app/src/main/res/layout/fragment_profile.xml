@@ -153,7 +153,7 @@
                     android:paddingStart="@dimen/_10sdp" />
 
                 <com.apanajob.view.customView.CustomTextView
-                    app:isMandatory="false"
+                    app:required="false"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_5sdp"
