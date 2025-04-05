@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "com.apanajob"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.apanajob"
@@ -42,7 +42,7 @@ android {
         viewBinding = true
         dataBinding =  true
     }
-    buildToolsVersion = "34.0.0"
+
 
 }
 
