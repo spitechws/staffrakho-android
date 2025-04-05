@@ -385,5 +385,6 @@
     <string name="staffrakho" translatable="false">Apana Job</string>
     <string name="help" translatable="false">Help</string>
     <string name="profile_completion_notice">Complete your profile 100% to receive more accurate job matches.</string>
+    <string name="ready_for_short_terms_jobs">Select if you agree for a short term duration jobs</string>
 
 </resources>

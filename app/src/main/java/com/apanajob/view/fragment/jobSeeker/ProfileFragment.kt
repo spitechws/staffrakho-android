@@ -35,7 +35,7 @@ import com.apanajob.data.models.FamilyList
 import com.apanajob.data.models.WorkExperienceDataModel
 import com.apanajob.databinding.FragmentProfileBinding
 import com.apanajob.view.fragment.bottomSheet.FamilyMemberBottomSheet
-import com.apanajob.view.fragment.bottomSheet.ProfileEditBottomSheet
+import com.apanajob.view.fragment.bottomSheet.JobSeekerProfileEditBottomSheet
 import com.apanajob.view.fragment.bottomSheet.WorkExperienceBottomSheet
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
@@ -168,7 +168,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
 
             R.id.btEdit -> {
-                val bottomSheetFragment = ProfileEditBottomSheet(
+                val bottomSheetFragment = JobSeekerProfileEditBottomSheet(
                     binding.tvDate.text.toString(),
                     binding.etGender.text.toString(),
                     binding.etSkill.text.toString(),
@@ -191,6 +191,10 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                     binding.etMaritalStatus.text.toString(),
                     binding.etshortTermWork.text.toString(),
                     binding.etCurrentlyJobStatus.text.toString(),
+                    "",
+                    "",
+                    "",
+                    ""
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }

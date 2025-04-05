@@ -105,6 +105,11 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
 
+        loadScreen()
+
+    }
+
+    private fun loadScreen(){
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
@@ -118,7 +123,6 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
             getCategoryList()
             getAllFilterList()
         }
-
     }
 
 
@@ -176,7 +180,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
 
-                            val relationsName = mutableListOf("Select")
+                            val relationsName = mutableListOf("All Type")
                             relationsName.addAll(allFilterList.data.jobType.map { it.name.toString() })
 
                             val relationsAdapter = ArrayAdapter(
@@ -223,7 +227,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
     }
 
     private fun setCompanyLook(allFilterList : AllFilterList) {
-        val companyLookName = mutableListOf("Select")
+        val companyLookName = mutableListOf("All")
         companyLookName.addAll(allFilterList.data.companyLook.map { it.name.toString() })
         val companyLookAdapter = ArrayAdapter(
             requireContext(),
@@ -255,7 +259,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
     }
 
     private fun setBusinessType(allFilterList: AllFilterList) {
-        val businessTypeName = mutableListOf("Select")
+        val businessTypeName = mutableListOf("All Business Type")
         businessTypeName.addAll(allFilterList.data.businessType.map { it.name.toString() })
 
         val businessTypeAdapter = ArrayAdapter(
@@ -291,8 +295,8 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     private fun setMaritalStatus(allFilterList: AllFilterList) {
         val data = allFilterList.data.marrital_status
-        val list = mutableListOf("Select")
-        list.addAll(data.map { it.name.toString() })
+        val list = mutableListOf("All")
+        list.addAll(data.map { it.name })
         val adapter = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_spinner_item,
@@ -325,7 +329,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     private fun setSalaryRange(allFilterList: AllFilterList){
         // Set Salary Range
-        val salaryRange = mutableListOf("Select")
+        val salaryRange = mutableListOf("All Salary Range")
         salaryRange.addAll(allFilterList.data.salaryRange.map { it.name.toString() })
         val salaryAdapter = ArrayAdapter(
             requireContext(),
@@ -359,8 +363,8 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     private fun setGenderRange(allFilterList: AllFilterList) {
         val data = allFilterList.data.gender
-        val list = mutableListOf("Select")
-        list.addAll(data.map { it.name.toString() })
+        val list = mutableListOf("All Gender")
+        list.addAll(data.map { it.name })
         val adapter = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_spinner_item,
@@ -406,7 +410,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                                 Gson().fromJson(jsonObjectData, CategoryList::class.java)
 
 
-                            val categoryName = mutableListOf("Select")
+                            val categoryName = mutableListOf("All Category")
                             categoryName.addAll(categoryList.data.map { it.name })
 
                             val adapter = ArrayAdapter(
@@ -452,8 +456,6 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
     private fun getSubCategoryList(stateId: String) {
         lifecycleScope.launch {
 
-            Log.e("State Id", stateId)
-
             jobSeekerViewModel.getSubCategoryList(sessionManager.getBearerToken(), stateId)
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
@@ -464,7 +466,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                                 Gson().fromJson(jsonObjectData, SubCategoryList::class.java)
 
 
-                            val subCategoryName = mutableListOf("Select")
+                            val subCategoryName = mutableListOf("All Sub Category")
                             subCategoryName.addAll(subCategoryList.data.map { it.name })
                             val adapter = ArrayAdapter(
                                 requireContext(),
@@ -519,7 +521,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                             val stateList = Gson().fromJson(jsonObjectData, StateList::class.java)
 
 
-                            val stateNames = mutableListOf("select")
+                            val stateNames = mutableListOf("All State")
                             stateNames.addAll(stateList.data.map { it.state_name.toString() })
 
                             val adapter = ArrayAdapter(
@@ -574,7 +576,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                             val cityList = Gson().fromJson(jsonObjectData, CityList::class.java)
 
 
-                            val cityNames = mutableListOf("Select")
+                            val cityNames = mutableListOf("All City")
                             cityNames.addAll(cityList.data.map { it.city_name.toString() })
                             val adapter = ArrayAdapter(
                                 requireContext(),
