@@ -1,14 +1,19 @@
 package com.apanajob.utility
 
+import android.app.Dialog
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.util.Log
 import android.view.View
+import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Spinner
+import android.widget.TextView
 import android.widget.Toast
-import androidx.core.content.ContentProviderCompat
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LiveData
 import com.apanajob.data.models.BaseResponse
@@ -17,8 +22,67 @@ import com.apanajob.view.activity.IdentityActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import androidx.core.content.edit
+import com.apanajob.R
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import androidx.core.graphics.drawable.toDrawable
 
 object AppHelper {
+
+    // This Function is used for show error alert box
+    fun  alertErrorDialog(context: Context,msg:String?){
+        val alertErrorDialog= Dialog(context)
+        alertErrorDialog.setCancelable(false)
+        alertErrorDialog.setContentView(R.layout.alertbox_error)
+
+        val layoutParams = WindowManager.LayoutParams()
+        layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
+
+        Log.e("Error Message",msg.toString())
+        alertErrorDialog.window!!.setLayout(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.WRAP_CONTENT
+        )
+
+        alertErrorDialog.window!!.attributes = layoutParams
+
+        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text=msg
+
+        btnOk.setOnClickListener {
+            alertErrorDialog.dismiss()
+        }
+
+        alertErrorDialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
+        alertErrorDialog.show()
+    }
+
+    inline fun <reified T> getAllDataDropdown(
+        context: Context,
+        lifecycleOwner: LifecycleOwner,
+        scope: CoroutineScope,
+        token: String,
+        crossinline fetcher: suspend (String) -> LiveData<BaseResponse<JsonObject>>,
+        crossinline onSuccess: (T) -> Unit,
+        noinline onError: (String) -> Unit = {}
+    ) {
+        scope.launch {
+            fetcher(token).observe(lifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(context, jsonObject, onError)
+                if (jsonObjectData != null) {
+                    try {
+                        val data = Gson().fromJson(jsonObjectData, T::class.java)
+                        onSuccess(data)
+                    } catch (e: Exception) {
+                        onError(e.toString())
+                    }
+                }
+            }
+        }
+    }
+
+
 
     fun setTextViewHint(
         context: Context,

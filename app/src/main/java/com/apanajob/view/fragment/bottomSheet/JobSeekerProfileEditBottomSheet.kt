@@ -132,7 +132,7 @@ class JobSeekerProfileEditBottomSheet(
     private fun loadScreen() {
 
         if (!isNetworkAvailable()) {
-            alertErrorDialog(getString(R.string.no_internet))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.no_internet))
         } else {
             sessionManager = SessionManager(requireContext())
             jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
@@ -154,10 +154,113 @@ class JobSeekerProfileEditBottomSheet(
             binding.etContactNumber.text = phone
 
             setDisabilitySpinner()
-            getAllFilterList()
+            AppHelper.getAllDataDropdown<AllFilterList>(
+                context = requireContext(),
+                lifecycleOwner = viewLifecycleOwner,
+                scope = lifecycleScope,
+                token = sessionManager.getBearerToken(),
+                fetcher = { token -> jobSeekerViewModel.getAllFilterList(token) },
+                onSuccess = { filterList ->
+                    setDataSpinner(filterList)
+                },
+                onError = {
+                    AppHelper.alertErrorDialog(requireContext(),it)
+                }
+            )
             getStateList()
         }
     }
+
+    private fun setDataSpinner(allFilterList: AllFilterList) {
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerMaritalStatus,
+            dataList = allFilterList.data.marrital_status,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = maritalStatus,
+            onItemSelected = { selectedId ->
+                selectedMaritalStatusId = selectedId?.toString()
+            })
+
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerCurrentJobStatus,
+            dataList = allFilterList.data.job_looking_status,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = currentJobStatus,
+            onItemSelected = { selectedId ->
+                selectedCurrentJobStatusId = selectedId?.toString()
+            })
+
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerAge,
+            dataList = allFilterList.data.age_range,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = age,
+            onItemSelected = { selectedId ->
+                ageRangeID = selectedId?.toString()
+            })
+
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerShortTermJob,
+            dataList = allFilterList.data.ready_for_short_terms_job,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = shortTermJobStatus,
+            onItemSelected = { selectedId ->
+                shortTermJobID = selectedId?.toString()
+            })
+
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerProfileType,
+            dataList = allFilterList.data.profileType,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = profileType,
+            onItemSelected = { selectedId ->
+                profileTypeId = selectedId?.toString()
+            })
+
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerPhysicallyFit,
+            dataList = allFilterList.data.physicalFit,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = physicalFit,
+            onItemSelected = { selectedId ->
+                physicalFitId = selectedId?.toString()
+            })
+
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerTransportFacility,
+            dataList = allFilterList.data.transportFacility,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = transportFacility,
+            onItemSelected = { selectedId ->
+                selectedTransportId = selectedId?.toString()
+            })
+
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerGender,
+            dataList = allFilterList.data.gender,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = gender,
+            onItemSelected = { selectedId ->
+                selectedGenderId = selectedId?.toString()
+            })
+    }
+
 
     private fun setDisabilitySpinner() {
         val disabilityList = ArrayList<String>()
@@ -230,7 +333,7 @@ class JobSeekerProfileEditBottomSheet(
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
                     if (!isNetworkAvailable()) {
-                        alertErrorDialog(getString(R.string.no_internet))
+                        AppHelper.alertErrorDialog(requireContext(),getString(R.string.no_internet))
                     } else {
                         updateProfile()
                     }
@@ -257,49 +360,49 @@ class JobSeekerProfileEditBottomSheet(
     // This Function is used for check validation in all field
     private fun checkValidation(): Boolean {
         if (binding.tvDate.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_date_of_birth))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_the_date_of_birth))
             return false
         } else if (binding.etRole.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_user_role))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_user_role))
             return false
         } else if (selectedGenderId == null) {
-            alertErrorDialog(getString(R.string.select_gender))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.select_gender))
             return false
         } else if (selectedStateId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_state))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_state))
             return false
         } else if (selectCityId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_city))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_city))
             return false
         } else if (binding.etAddress.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_address))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_the_address))
             return false
         } else if (binding.etZip.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_zip_code))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_fill_the_zip_code))
             return false
         } else if (binding.etSkill.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_skills))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_the_skills))
             return false
         } else if (selectedTransportId == null) {
-            alertErrorDialog(getString(R.string.please_select_transport_facility))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_transport_facility))
             return false
         } else if (selectedMaritalStatusId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_marital_status))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_marital_status))
             return false
         } else if (ageRangeID == null) {
-            alertErrorDialog(getString(R.string.please_select_the_age_range))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_age_range))
             return false
         } else if (physicalFitId == null) {
-            alertErrorDialog(getString(R.string.select_the_physically_fit))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.select_the_physically_fit))
             return false
         } else if (selectedDebilityId == null) {
-            alertErrorDialog(getString(R.string.select_the_disability))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.select_the_disability))
             return false
         } else if (profileTypeId == null) {
-            alertErrorDialog(getString(R.string.select_the_profile_type))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.select_the_profile_type))
             return false
         } else if (binding.etBio.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_bio))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_the_bio))
             return false
         } else {
             return true
@@ -339,7 +442,7 @@ class JobSeekerProfileEditBottomSheet(
                 val jsonObjectData = AppHelper.checkResponse(
                     context = requireContext(),
                     jsonObject = jsonObject,
-                    onError = { alertErrorDialog(it) }
+                    onError = { AppHelper.alertErrorDialog(requireContext(),it) }
                 )
                 if (jsonObjectData != null) {
                     try {
@@ -349,7 +452,7 @@ class JobSeekerProfileEditBottomSheet(
                         dismiss()
                         findNavController().navigate(R.id.openProfileScreen)
                     } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
+                        AppHelper.alertErrorDialog(requireContext(),e.toString())
                     }
                 }
             }
@@ -357,120 +460,7 @@ class JobSeekerProfileEditBottomSheet(
 
     }
 
-    // This Function is used for get all filter list from database
-    private fun getAllFilterList() {
-        lifecycleScope.launch {
-            jobSeekerViewModel.getAllFilterList(sessionManager.getBearerToken())
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = AppHelper.checkResponse(
-                        context = requireContext(),
-                        jsonObject = jsonObject,
-                        onError = { alertErrorDialog(it) }
-                    )
-                    if (jsonObjectData != null) {
-                        try {
-                            val allFilterList =
-                                Gson().fromJson(jsonObjectData, AllFilterList::class.java)
-                            setDataSpinner(allFilterList)
 
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-        }
-
-    }
-
-    private fun setDataSpinner(allFilterList: AllFilterList) {
-        AppHelper.setupSpinnerWithData(
-            context = requireContext(),
-            spinner = binding.spinnerMaritalStatus,
-            dataList = allFilterList.data.marrital_status,
-            getDisplayText = { it.name },
-            getId = { it.id },
-            selectedValue = maritalStatus,
-            onItemSelected = { selectedId ->
-                selectedMaritalStatusId = selectedId?.toString()
-            })
-
-        AppHelper.setupSpinnerWithData(
-            context = requireContext(),
-            spinner = binding.spinnerCurrentJobStatus,
-            dataList = allFilterList.data.job_looking_status,
-            getDisplayText = { it.name },
-            getId = { it.id },
-            selectedValue = currentJobStatus,
-            onItemSelected = { selectedId ->
-                selectedCurrentJobStatusId = selectedId?.toString()
-            })
-
-        AppHelper.setupSpinnerWithData(
-            context = requireContext(),
-            spinner = binding.spinnerAge,
-            dataList = allFilterList.data.age_range,
-            getDisplayText = { it.name },
-            getId = { it.id },
-            selectedValue = age,
-            onItemSelected = { selectedId ->
-                ageRangeID = selectedId?.toString()
-            })
-
-        AppHelper.setupSpinnerWithData(
-            context = requireContext(),
-            spinner = binding.spinnerShortTermJob,
-            dataList = allFilterList.data.ready_for_short_terms_job,
-            getDisplayText = { it.name },
-            getId = { it.id },
-            selectedValue = shortTermJobID,
-            onItemSelected = { selectedId ->
-                shortTermJobID = selectedId?.toString()
-            })
-
-        AppHelper.setupSpinnerWithData(
-            context = requireContext(),
-            spinner = binding.spinnerProfileType,
-            dataList = allFilterList.data.profileType,
-            getDisplayText = { it.name },
-            getId = { it.id },
-            selectedValue = profileTypeId,
-            onItemSelected = { selectedId ->
-                profileTypeId = selectedId?.toString()
-            })
-
-        AppHelper.setupSpinnerWithData(
-            context = requireContext(),
-            spinner = binding.spinnerPhysicallyFit,
-            dataList = allFilterList.data.physicalFit,
-            getDisplayText = { it.name },
-            getId = { it.id },
-            selectedValue = profileTypeId,
-            onItemSelected = { selectedId ->
-                profileTypeId = selectedId?.toString()
-            })
-
-        AppHelper.setupSpinnerWithData(
-            context = requireContext(),
-            spinner = binding.spinnerTransportFacility,
-            dataList = allFilterList.data.transportFacility,
-            getDisplayText = { it.name },
-            getId = { it.id },
-            selectedValue = selectedTransportId,
-            onItemSelected = { selectedId ->
-                selectedTransportId = selectedId?.toString()
-            })
-
-        AppHelper.setupSpinnerWithData(
-            context = requireContext(),
-            spinner = binding.spinnerGender,
-            dataList = allFilterList.data.gender,
-            getDisplayText = { it.name },
-            getId = { it.id },
-            selectedValue = selectedGenderId,
-            onItemSelected = { selectedId ->
-                selectedGenderId = selectedId?.toString()
-            })
-    }
 
 
     // This Function is used for get state list from database
@@ -483,7 +473,7 @@ class JobSeekerProfileEditBottomSheet(
                     val jsonObjectData = AppHelper.checkResponse(
                         context = requireContext(),
                         jsonObject = jsonObject,
-                        onError = { alertErrorDialog(it) }
+                        onError = {  AppHelper.alertErrorDialog(requireContext(),it) }
                     )
                     if (jsonObjectData != null) {
                         try {
@@ -537,7 +527,7 @@ class JobSeekerProfileEditBottomSheet(
                                 }
                             }
                         } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
+                            AppHelper.alertErrorDialog(requireContext(),e.toString())
                         }
                     }
                 }
@@ -556,7 +546,7 @@ class JobSeekerProfileEditBottomSheet(
                     val jsonObjectData = AppHelper.checkResponse(
                         context = requireContext(),
                         jsonObject = jsonObject,
-                        onError = { alertErrorDialog(it) }
+                        onError = {  AppHelper.alertErrorDialog(requireContext(),it) }
                     )
                     if (jsonObjectData != null) {
                         try {
@@ -607,7 +597,7 @@ class JobSeekerProfileEditBottomSheet(
                             }
 
                         } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
+                            AppHelper.alertErrorDialog(requireContext(),e.toString())
                         }
                     }
                 }
@@ -635,33 +625,6 @@ class JobSeekerProfileEditBottomSheet(
         datePickerDialog.show()
     }
 
-    // This Function is used for open alert error dialog
-    fun alertErrorDialog(msg: String?) {
-        val alertErrorDialog = Dialog(requireActivity())
-        alertErrorDialog.setCancelable(false)
-        alertErrorDialog.setContentView(R.layout.alertbox_error)
-
-        val layoutParams = WindowManager.LayoutParams()
-        layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
-
-        Log.e("Error Message", msg.toString())
-        alertErrorDialog.window!!.setLayout(
-            WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT
-        )
-
-        alertErrorDialog.window!!.attributes = layoutParams
-
-        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text = msg
-
-        btnOk.setOnClickListener {
-            alertErrorDialog.dismiss()
-        }
-
-        alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertErrorDialog.show()
-    }
 
 
     fun isNetworkAvailable(): Boolean {

@@ -297,6 +297,9 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                             binding.etMaritalStatus.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["marrital_status_label"])
 
+                            binding.etshortTermWork.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["interested_for_short_term_jobs"])
+
                             binding.etCurrentlyJobStatus.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["job_looking_status_label"])
 

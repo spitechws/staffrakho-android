@@ -40,8 +40,11 @@ import com.apanajob.databinding.BottomSheetEmployeeFilterDialogBinding
 import com.apanajob.data.models.BaseResponse
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
+import com.apanajob.utility.AppHelper
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
+import androidx.core.content.edit
+import androidx.core.view.isVisible
 
 class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
@@ -102,7 +105,12 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
+        loadScreen()
 
+    }
+
+
+    private fun loadScreen(){
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
@@ -110,12 +118,25 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
         binding.advanceFilterBox.visibility = View.GONE
 
         if (!isNetworkAvailable()) {
-            alertErrorDialog(getString(R.string.no_internet))
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.no_internet))
         }else{
             getStateList()
-            getAllFilterList()
-        }
 
+            AppHelper.getAllDataDropdown<AllFilterList>(
+                context = requireContext(),
+                lifecycleOwner = viewLifecycleOwner,
+                scope = lifecycleScope,
+                token = sessionManager.getBearerToken(),
+                fetcher = { token -> employerViewModel.getAllFilterList(token) },
+                onSuccess = { filterList ->
+                    setDataSpinner(filterList)
+                },
+                onError = {
+                    AppHelper.alertErrorDialog(requireContext(),it)
+                }
+            )
+
+        }
     }
 
 
@@ -143,106 +164,36 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
 
 
             R.id.btAdvanceFilter ->{
-                if (binding.advanceFilterBox.visibility == View.VISIBLE){
+                if (binding.advanceFilterBox.isVisible){
                     binding.advanceFilterBox.visibility = View.GONE
                 }else{
                     binding.advanceFilterBox.visibility = View.VISIBLE
                 }
             }
-
         }
-
     }
 
-    // This Function is used for get All Filter List from database
-    private fun getAllFilterList() {
-        lifecycleScope.launch {
-            employerViewModel.getAllFilterList(sessionManager.getBearerToken())
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-                            val allFilterList =
-                                Gson().fromJson(jsonObjectData, AllFilterList::class.java)
-                            setGenderRange(allFilterList)
-                            setMaritalStatus(allFilterList)
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-        }
-
-    }
-
-
-    private fun setMaritalStatus(allFilterList: AllFilterList) {
-        val data = allFilterList.data.marrital_status
-        val list = mutableListOf("Select")
-        list.addAll(data.map { it.name.toString() })
-        val adapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            list
-        )
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerMaritalStatus.adapter = adapter
-        binding.spinnerMaritalStatus.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    selectedMaritalStatusId = if (position > 0) {
-                        data[position - 1].id
-                    } else {
-                        ""
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-    }
-
-
-    private fun setGenderRange(allFilterList: AllFilterList) {
-        val data = allFilterList.data.gender
-        val list = mutableListOf("Select")
-        list.addAll(data.map { it.name.toString() })
-        val adapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            list
-        )
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinneGender.adapter = adapter
-        binding.spinneGender.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    genderID = if (position > 0) {
-                        data[position - 1].id
-                    } else {
-                        ""
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
+    private fun setDataSpinner(allFilterList: AllFilterList) {
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerMaritalStatus,
+            dataList = allFilterList.data.marrital_status,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = selectedMaritalStatusId,
+            onItemSelected = { selectedId ->
+                selectedMaritalStatusId = selectedId?.toString().toString()
+            })
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinneGender,
+            dataList = allFilterList.data.gender,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = genderID,
+            onItemSelected = { selectedId ->
+                genderID = selectedId?.toString().toString()
+            })
     }
 
 
@@ -252,7 +203,11 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
 
             employerViewModel.getStateList(sessionManager.getBearerToken())
                 .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
+                    val jsonObjectData = AppHelper.checkResponse(
+                        context = requireContext(),
+                        jsonObject = jsonObject,
+                        onError = { AppHelper.alertErrorDialog(requireContext(), it) }
+                    )
                     if (jsonObjectData != null) {
                         try {
 
@@ -291,7 +246,7 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                                     }
                                 }
                         } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
+                            AppHelper.alertErrorDialog(requireContext(),e.toString())
                         }
                     }
                 }
@@ -307,7 +262,11 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
 
             employerViewModel.getCityList(sessionManager.getBearerToken(), stateId)
                 .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
+                    val jsonObjectData = AppHelper.checkResponse(
+                        context = requireContext(),
+                        jsonObject = jsonObject,
+                        onError = { AppHelper.alertErrorDialog(requireContext(),it) }
+                    )
                     if (jsonObjectData != null) {
                         try {
 
@@ -345,7 +304,7 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                                     }
                                 }
                         } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
+                            AppHelper.alertErrorDialog(requireContext(),e.toString())
                         }
                     }
                 }
@@ -353,69 +312,6 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
 
     }
 
-    // This Function is used for check api response
-    fun checkResponse(jsonObject : BaseResponse<JsonObject>): JsonObject? {
-
-        if (!jsonObject.isIsError) {
-            if (jsonObject.response != null) {
-                try {
-                    val jsonObjectData: JsonObject = jsonObject.response!!
-                    val status = jsonObjectData["success"].asBoolean
-
-                    if (status){
-                        return jsonObjectData
-                    }else{
-                        alertErrorDialog(jsonObjectData["message"].asString)
-                    }
-
-                }catch (e:Exception){
-                    alertErrorDialog("Exception : $e")
-                }
-
-            }
-        } else {
-            Toast.makeText(requireContext(), jsonObject.message, Toast.LENGTH_SHORT).show()
-            val sharedPreferences: SharedPreferences = requireActivity().getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
-            val editor: SharedPreferences.Editor = sharedPreferences.edit()
-
-            editor.clear()
-            editor.apply()
-            val intent = Intent(requireActivity() , IdentityActivity::class.java)
-            startActivity(intent)
-            requireActivity().finish()
-
-        }
-        return null
-    }
-
-    // This Function is used for show error alert box
-    fun  alertErrorDialog(msg:String?){
-        val alertErrorDialog= Dialog(requireActivity())
-        alertErrorDialog.setCancelable(false)
-        alertErrorDialog.setContentView(R.layout.alertbox_error)
-
-        val layoutParams = WindowManager.LayoutParams()
-        layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
-
-        Log.e("Error Message",msg.toString())
-        alertErrorDialog.window!!.setLayout(
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.WRAP_CONTENT
-        )
-
-        alertErrorDialog.window!!.attributes = layoutParams
-
-        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text=msg
-
-        btnOk.setOnClickListener {
-            alertErrorDialog.dismiss()
-        }
-
-        alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertErrorDialog.show()
-    }
 
     fun isNetworkAvailable(): Boolean {
         val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
