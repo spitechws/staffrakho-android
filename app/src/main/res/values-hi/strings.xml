@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <string name="app_name">अपना जॉब</string>
+    <string name="app_name">StaffRakho</string>
     <string name="hello_blank_fragment">हैलो ब्लैंक फ्रेगमेंट</string>
     <string name="register_account">कोई खाता नहीं है? पंजीकरण करें</string>
     <string name="login_account">क्या आपके पास खाता है? लॉग इन करें</string>
