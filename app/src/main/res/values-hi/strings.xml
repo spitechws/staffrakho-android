@@ -89,6 +89,7 @@
     <string name="marital_status">वैवाहिक स्थिति<font color="#EE1D1D"> *</font></string>
     <string name="marital_status1">वैवाहिक स्थिति</string>
     <string name="marital_status_filter">इस वैवाहिक स्थिति की प्रोफाइल दिखाएं</string>
+    <string name="marital_status_filter_job">इस वैवाहिक स्थिति की नौकरियाँ दिखाएं</string>
     <string name="worked">काम किया<font color="#EE1D1D"> *</font></string>
     <string name="from">कब से</string>
     <string name="to">कब तक</string>
@@ -134,8 +135,8 @@
     <string name="welcome_back">स्वागत है!</string>
     <string name="find_perfect_employee">कर्मचारी खोजें - अभी क्लिक करें</string>
     <string name="recent_profile">प्रोफाइल जो आपकी प्राथमिकताओं से मेल खाती है</string>
-    <string name="find_perfect_job">संपूर्ण नौकरी ढूंढें</string>
-    <string name="english" >English</string>
+    <string name="find_perfect_job">अभी नौकरी खोजें - यहाँ क्लिक करें</string>
+    <string name="english" >अंग्रेज़ी</string>
     <string name="hindi">हिन्‍दी</string>
     <string name="my_profile">मेरी प्रोफ़ाइल</string>
     <string name="menu">मेन्यू</string>
@@ -192,9 +193,11 @@
     <string name="type">प्रकार</string>
     <string name="gender1">लिंग</string>
     <string name="gender_filter">इस लिंग की प्रोफ़ाइल दिखाएं</string>
-
+    <string name="gender_filter_job">इस लिंग की नौकरियाँ दिखाएं</string>
     <string name="state1">राज्य</string>
     <string name="city1">शहर</string>
+    <string name="state_filter_job">इस राज्य में नौकरियाँ दिखाएं</string>
+    <string name="city_filter_job">इस शहर में नौकरियाँ दिखाएं</string>
     <string name="state_filter">इस राज्य में प्रोफ़ाइल दिखाएं</string>
     <string name="city_filter">इस शहर में प्रोफ़ाइल दिखाएं</string>
     <string name="Applied">लागू किया गया</string>
@@ -339,6 +342,7 @@
     <string name="select_the_city">शहर </string>
     <string name="select_the_salary">वेतन </string>
     <string name="pin_code1">पिन कोड</string>
+    <string name="pin_code_filter_job">इस पिन कोड में नौकरियाँ दिखाएं</string>
     <string name="pin_code_filter">इस पिन कोड में प्रोफ़ाइल दिखाएं</string>
     <string name="education_required">आवश्यक शिक्षा</string>
     <string name="contact_details">संपर्क विवरण</string>
@@ -377,5 +381,6 @@
     <string name="please_fill_confirm_new_password">कृपया नया पासवर्ड भरें</string>
     <string name="new_password_and_confirm_new_password_is_not_matched">नया पासवर्ड और नए पासवर्ड की पुष्टि मेल नहीं खाती</string>
     <string name="password_changed_successfully">पासवर्ड सफलतापूर्वक बदला गया !!</string>
-    <string name="staffrakho">Apana Job</string>
+    <string name="profile_completion_notice">अधिक सटीक नौकरी प्राप्त करने के लिए अपना प्रोफ़ाइल 100% पूरा करें.</string>
+
 </resources>

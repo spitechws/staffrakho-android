@@ -87,6 +87,7 @@
     <string name="marital_status">Marital Status<font color="#EE1D1D"> *</font></string>
     <string name="marital_status1">Marital Status</string>
     <string name="marital_status_filter">Show Profiles of this Marital Status</string>
+    <string name="marital_status_filter_job">Show Jobs of this Marital Status</string>
     <string name="worked">Worked<font color="#EE1D1D"> *</font></string>
     <string name="from">From</string>
     <string name="to">To</string>
@@ -135,7 +136,7 @@
     <string name="welcome_back">Welcome Back!</string>
     <string name="find_perfect_employee">Search Employee - Click Now</string>
     <string name="recent_profile">Profiles matches your preferences</string>
-    <string name="find_perfect_job">Find Perfect Job</string>
+    <string name="find_perfect_job">Search Job Now - Click Here</string>
     <string name="english">English</string>
     <string name="hindi">हिन्‍दी</string>
     <string name="my_profile">My Profile</string>
@@ -192,9 +193,12 @@
     <string name="position">Position</string>
     <string name="type">Type</string>
     <string name="gender1">Gender</string>
+    <string name="gender_filter_job">Show Jobs of this Gender</string>
     <string name="gender_filter">Show Profiles of this Gender</string>
     <string name="state1">State</string>
     <string name="city1">City</string>
+    <string name="state_filter_job">Show Jobs in this State</string>
+    <string name="city_filter_job">Show Jobs in this City</string>
     <string name="state_filter">Show Profiles in this State</string>
     <string name="city_filter">Show Profiles in this City</string>
     <string name="Applied">Applied</string>
@@ -339,6 +343,7 @@
     <string name="select_the_city">Select The City</string>
     <string name="select_the_salary">Select The Salary</string>
     <string name="pin_code1">Pin Code</string>
+    <string name="pin_code_filter_job">Show Jobs in this Pin Code</string>
     <string name="pin_code_filter">Show Profiles in this Pin Code</string>
     <string name="education_required">Required Education</string>
     <string name="contact_details">Contact Details</string>
@@ -377,7 +382,8 @@
     <string name="please_fill_confirm_new_password">Please fill confirm new password</string>
     <string name="new_password_and_confirm_new_password_is_not_matched">New password and confirm new password is not matched</string>
     <string name="password_changed_successfully">Password Changed Successfully !!</string>
-    <string name="staffrakho">Apana Job</string>
-    <string name="help">Help</string>
+    <string name="staffrakho" translatable="false">Apana Job</string>
+    <string name="help" translatable="false">Help</string>
+    <string name="profile_completion_notice">Complete your profile 100% to receive more accurate job matches.</string>
 
 </resources>

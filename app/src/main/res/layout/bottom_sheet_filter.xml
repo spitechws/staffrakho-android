@@ -128,7 +128,7 @@
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/pin_code_filter"/>
+            android:text="@string/pin_code_filter_job"/>
 
 
         <EditText
@@ -148,7 +148,7 @@
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/state_filter"/>
+            android:text="@string/state_filter_job"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -171,7 +171,7 @@
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/city_filter"/>
+            android:text="@string/city_filter_job"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -213,7 +213,7 @@
                 style="@style/textView"
                 app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
-                android:text="@string/gender_filter"/>
+                android:text="@string/gender_filter_job"/>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -257,7 +257,7 @@
                 style="@style/textView"
                 app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
-                android:text="@string/marital_status_filter"/>
+                android:text="@string/marital_status_filter_job"/>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"

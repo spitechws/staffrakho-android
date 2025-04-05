@@ -152,7 +152,7 @@ class SearchJobFragment : BaseFragment() {
         }
 
 
-        binding.btFindEmployee.setOnClickListener {
+        binding.btFindJob.setOnClickListener {
             val bottomSheetFragment = JobFilterBottomSheet()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }

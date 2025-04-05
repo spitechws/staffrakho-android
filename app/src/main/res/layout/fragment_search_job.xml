@@ -41,7 +41,7 @@
 
 
         <ImageView
-            android:id="@+id/btFindEmployee"
+            android:id="@+id/btFindJob"
             android:layout_width="@dimen/_18sdp"
             android:layout_height="@dimen/_18sdp"
             android:layout_marginRight="@dimen/_15sdp"
