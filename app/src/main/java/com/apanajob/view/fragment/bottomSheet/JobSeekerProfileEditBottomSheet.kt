@@ -25,7 +25,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.apanajob.R
+import com.apanajob.data.api.ApiRequestRetrofitInterface
 import com.apanajob.data.models.AllFilterList
+import com.apanajob.data.models.BaseResponse
 import com.apanajob.data.models.CityList
 import com.apanajob.data.models.StateList
 import com.apanajob.databinding.BottomSheetProfileEditBinding
@@ -36,6 +38,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
+import com.google.gson.JsonObject
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -211,7 +214,7 @@ class JobSeekerProfileEditBottomSheet(
             dataList = allFilterList.data.ready_for_short_terms_job,
             getDisplayText = { it.name },
             getId = { it.id },
-            selectedValue = shortTermJobStatus,
+            selectedValue = readyForShortTerm,
             onItemSelected = { selectedId ->
                 shortTermJobID = selectedId?.toString()
             })
@@ -411,53 +414,45 @@ class JobSeekerProfileEditBottomSheet(
 
     }
 
-    // This Function is used for update user profile
+
     private fun updateProfile() {
-
-        lifecycleScope.launch {
-
-            jobSeekerViewModel.editProfile(
-                sessionManager.getBearerToken(),
-                binding.tvDate.text.toString(),
-                selectedGenderId,
-                selectedStateId,
-                selectCityId,
-                binding.etAddress.text.toString(),
-                binding.etZip.text.toString(),
-                binding.etSkill.text.toString(),
-                selectedTransportId,
-                physicalFitId,
-                selectedDebilityId,
-                profileTypeId,
-                binding.etBio.text.toString(),
-                binding.etRole.text.toString(),
-                binding.etSubDistrict.text.toString(),
-                binding.etDetailofDisability.text.toString(),
-                ageRangeID,
-                binding.etVilage.text.toString(),
-                selectedMaritalStatusId,
-                selectedCurrentJobStatusId,
-                readyForShortTerm
-            ).observe(viewLifecycleOwner) { jsonObject ->
-                val jsonObjectData = AppHelper.checkResponse(
-                    context = requireContext(),
-                    jsonObject = jsonObject,
-                    onError = { AppHelper.alertErrorDialog(requireContext(),it) }
-                )
-                if (jsonObjectData != null) {
-                    try {
-                        Toast.makeText(
-                            requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT
-                        ).show()
-                        dismiss()
-                        findNavController().navigate(R.id.openProfileScreen)
-                    } catch (e: Exception) {
-                        AppHelper.alertErrorDialog(requireContext(),e.toString())
-                    }
-                }
+        jobSeekerViewModel.editProfile(
+            sessionManager.getBearerToken(),
+            binding.etFullName.text.toString(),
+            binding.tvDate.text.toString(),
+            selectedGenderId,
+            selectedStateId,
+            selectCityId,
+            binding.etAddress.text.toString(),
+            binding.etZip.text.toString(),
+            binding.etSkill.text.toString(),
+            selectedTransportId,
+            physicalFitId,
+            selectedDebilityId,
+            profileTypeId,
+            binding.etBio.text.toString(),
+            binding.etRole.text.toString(),
+            binding.etSubDistrict.text.toString(),
+            binding.etDetailofDisability.text.toString(),
+            ageRangeID,
+            binding.etVilage.text.toString(),
+            selectedMaritalStatusId,
+            selectedCurrentJobStatusId,
+            readyForShortTerm
+        )
+        jobSeekerViewModel.userProfile.observe(viewLifecycleOwner) { response ->
+            if (response.success==true) {
+                // Success response
+                val json = response.data
+                val message = json?.get("message")?.asString ?: "Profile updated!"
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                dismiss()
+                findNavController().navigate(R.id.openProfileScreen)
+            } else {
+                // Error case
+                Toast.makeText(requireContext(), response?.message ?: "Something went wrong", Toast.LENGTH_SHORT).show()
             }
         }
-
     }
 
 

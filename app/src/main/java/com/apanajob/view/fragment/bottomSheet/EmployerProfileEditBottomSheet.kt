@@ -42,6 +42,7 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 import java.util.Calendar
+import androidx.core.graphics.drawable.toDrawable
 
 
 class EmployerProfileEditBottomSheet(
@@ -306,7 +307,7 @@ class EmployerProfileEditBottomSheet(
             alertErrorDialog.dismiss()
         }
 
-        alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertErrorDialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         alertErrorDialog.show()
     }
 
