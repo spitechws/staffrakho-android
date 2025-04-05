@@ -413,6 +413,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             app:isMandatory="true"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
