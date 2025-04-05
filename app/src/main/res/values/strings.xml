@@ -26,7 +26,7 @@
     <string name="select_dob">Please select the Date of Birth</string>
     <string name="fill_password">Password field can\'t be empty!</string>
     <string name="password_validation_text">Enter atLeast 1 number, 1 alphabet and 1 special character.</string>
-    <string name="password_validation_hint" translatable="false">1 Number, 1 Alphabet, 1 Special Character</string>
+    <string name="password_validation_hint" translatable="false">Password must have 1 Number, 1 Alphabet, 1 Special Character</string>
     <string name="confirm_password_validation_text">Password and confirm password is not match</string>
     <string name="fill_message">Message field can\'t be empty!</string>
     <string name="accept_term_condition">"Please accept the terms and condition"</string>
@@ -46,8 +46,9 @@
     <string name="fullName">Full Name</string>
     <string name="phone">Phone Number<font color="#EE1D1D"> *</font></string>
     <string name="companyName">Company / firm /personal name<font color="#EE1D1D"> *</font></string>
-    <string name="password">Password<font color="#EE1D1D"> *</font></string>
-    <string name="confirmPassword">Confirm Password<font color="#EE1D1D"> *</font></string>
+    <string name="password">Password</string>
+    <string name="confirmPassword">Confirm Password</string>
+    <string name="dynamicText1" translatable="false">DynamicText!</string>
     <string name="date_of_birth">Date of Birth<font color="#EE1D1D"> *</font></string>
     <string name="gender">Gender</string>
     <string name="job_gender">Preferred Gender for the Job<font color="#EE1D1D"> *</font></string>
@@ -377,5 +378,6 @@
     <string name="new_password_and_confirm_new_password_is_not_matched">New password and confirm new password is not matched</string>
     <string name="password_changed_successfully">Password Changed Successfully !!</string>
     <string name="staffrakho">Apana Job</string>
+    <string name="help">Help</string>
 
 </resources>

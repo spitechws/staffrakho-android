@@ -342,13 +342,12 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_5sdp"
-                android:fontFamily="@font/normal_text"
-                android:text="@string/password"
-                android:textColor="@color/lightTextColor" />
+
+
+            <include
+                android:id="@+id/txtComponentPassword"
+                layout="@layout/component_textview_with_hint" />
+
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -397,12 +396,10 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/normal_text"
-                android:text="@string/confirmPassword"
-                android:textColor="@color/lightTextColor" />
+
+            <include
+                android:id="@+id/txtComponentConfirmPassword"
+                layout="@layout/component_textview_with_hint" />
 
 
             <androidx.constraintlayout.widget.ConstraintLayout

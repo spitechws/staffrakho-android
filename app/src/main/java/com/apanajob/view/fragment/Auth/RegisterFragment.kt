@@ -19,6 +19,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -38,6 +39,7 @@ import com.apanajob.view.activity.JobseekerHomeActivity
 import com.apanajob.databinding.FragmentRegisterBinding
 import com.apanajob.viewModel.AuthViewModel
 import com.apanajob.utility.AppConstant
+import com.apanajob.utility.AppHelper
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
@@ -68,7 +70,10 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         authViewModel = ViewModelProvider(this)[AuthViewModel::class.java]
+        loadScreen()
+    }
 
+    private fun loadScreen() {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
@@ -112,13 +117,30 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             }
 
 
+        //set hint text
+        AppHelper.setTextViewHint(
+            requireContext(),
+            binding.txtComponentConfirmPassword,
+            getString(R.string.confirmPassword),
+            true,
+            getString(R.string.password_validation_hint)
+        )
+
+        AppHelper.setTextViewHint(
+            requireContext(),
+            binding.txtComponentPassword,
+            getString(R.string.password),
+            true,
+            getString(R.string.password_validation_hint)
+        )
+
+
         binding.etDob.setOnClickListener(this)
         binding.btBack.setOnClickListener(this)
         binding.btRegisterAccount.setOnClickListener(this)
         binding.btGmailLogin.setOnClickListener(this)
         binding.confirmEye.setOnClickListener(this)
         binding.Eye.setOnClickListener(this)
-
         screenText()
         logInButtonClickable()
     }
@@ -153,7 +175,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             R.id.btGmailLogin -> {
                 if (!isNetworkAvailable()) {
                     alertErrorDialog(getString(R.string.no_internet))
-                }else{
+                } else {
                     binding.tvProgressBar.visibility = View.VISIBLE
                     val mGoogleSignInClient = GoogleSignIn.getClient(
                         requireActivity(),
@@ -213,7 +235,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             alertErrorDialog(getString(R.string.fill_valid_email))
             binding.etEmail.requestFocus()
             return false
-        }else if (binding.etPhone.text.isEmpty()) {
+        } else if (binding.etPhone.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_phone))
             binding.etEmail.requestFocus()
             return false
@@ -288,7 +310,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-   // This function is used for get otp for register and open verification screeen
+    // This function is used for get otp for register and open verification screeen
     private fun employerRegister() {
 
         lifecycleScope.launch {
