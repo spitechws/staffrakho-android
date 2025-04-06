@@ -4,7 +4,6 @@ import android.util.Log
 import com.apanajob.utility.AppConstant
 import com.google.gson.GsonBuilder
 import okhttp3.*
-import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
