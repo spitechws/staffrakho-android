@@ -45,7 +45,11 @@ class JobSeekerViewModel() : ViewModel() {
         village: String,
         marritalstatus: String?,
         jobLookingStatus: String?,
-        readyForShortTerm: String?
+        readyForShortTerm: String?,
+        workExperienceId: String?,
+        salaryExpectationId: String?,
+        jobPreferenceId: String?,
+        experiencedBusinessTypeId: String?
     ) {
         viewModelScope.launch {
             val response = repository.editProfile(
@@ -70,7 +74,11 @@ class JobSeekerViewModel() : ViewModel() {
                 village,
                 marritalstatus,
                 jobLookingStatus,
-                readyForShortTerm
+                readyForShortTerm,
+                workExperienceId,
+                salaryExpectationId,
+                jobPreferenceId,
+                experiencedBusinessTypeId
             )
             response.enqueue(object : Callback<BaseResponse<JsonObject>> {
                 override fun onResponse(call: Call<BaseResponse<JsonObject>>, response: Response<BaseResponse<JsonObject>>) {

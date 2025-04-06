@@ -40,6 +40,10 @@ class JobSeekerRepository() {
         marritalstatus: String?,
         jobLookingStatus: String?,
         readyForShortTerm: String?,
+        workExperienceId: String?,
+        salaryExpectationId: String?,
+        jobPreferenceId: String?,
+        experiencedBusinessTypeId: String?
     ): Call<BaseResponse<JsonObject>> {
 
         return RetrofitClient.apiService.editProfile(
@@ -65,6 +69,10 @@ class JobSeekerRepository() {
             marritalstatus,
             jobLookingStatus,
             readyForShortTerm,
+            workExperienceId,
+            salaryExpectationId,
+            jobPreferenceId,
+            experiencedBusinessTypeId
         )
     }
 

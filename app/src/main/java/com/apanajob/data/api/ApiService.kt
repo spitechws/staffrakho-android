@@ -37,5 +37,9 @@ interface ApiService {
         @Field("marrital_status") marritalstatus: String?,
         @Field("job_looking_status") jobLookingStatus: String?,
         @Field("interested_for_short_term_jobs") readyForShortTerm: String?,
+        @Field("work_experience") workExperienceId: String?,
+        @Field("salary_expectation") salaryExpectationId: String?,
+        @Field("job_preference") jobPreferenceId: String?,
+        @Field("experienced_business_type") experiencedBusinessTypeId: String?,
     ): Call<BaseResponse<JsonObject>>
 }

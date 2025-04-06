@@ -65,7 +65,7 @@ class JobSeekerProfileEditBottomSheet(
     private val age: String,
     private val disabilityDetails: String,
     private val maritalStatus: String,
-    private val shortTermJobStatus: String,
+    private val readyForShortTerm: String,
     private val currentJobStatus: String,
     private val workExperience: String,
     private val salaryExpectation: String,
@@ -78,7 +78,6 @@ class JobSeekerProfileEditBottomSheet(
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
     var selectedTransportId: String? = null
     var selectedGenderId: String? = null
-    var shortTermJobID: String? = null
     var profileTypeId: String? = null
     var physicalFitId: String? = null
     var selectedStateId: String? = null
@@ -87,7 +86,7 @@ class JobSeekerProfileEditBottomSheet(
     var ageRangeID: String? = null
     var selectedMaritalStatusId: String? = null
     var selectedCurrentJobStatusId: String? = null
-    var readyForShortTerm: String? = null
+    var readyForShortTermId: String? = null
     var workExperienceId: String? = null
     var salaryExpectationId: String? = null
     var jobPreferenceId: String? = null
@@ -156,7 +155,6 @@ class JobSeekerProfileEditBottomSheet(
             binding.etDetailofDisability.setText(disabilityDetails)
             binding.etContactNumber.text = phone
 
-            setDisabilitySpinner()
             AppHelper.getAllDataDropdown<AllFilterList>(
                 context = requireContext(),
                 lifecycleOwner = viewLifecycleOwner,
@@ -188,17 +186,6 @@ class JobSeekerProfileEditBottomSheet(
 
         AppHelper.setupSpinnerWithData(
             context = requireContext(),
-            spinner = binding.spinnerCurrentJobStatus,
-            dataList = allFilterList.data.job_looking_status,
-            getDisplayText = { it.name },
-            getId = { it.id },
-            selectedValue = currentJobStatus,
-            onItemSelected = { selectedId ->
-                selectedCurrentJobStatusId = selectedId?.toString()
-            })
-
-        AppHelper.setupSpinnerWithData(
-            context = requireContext(),
             spinner = binding.spinnerAge,
             dataList = allFilterList.data.age_range,
             getDisplayText = { it.name },
@@ -211,12 +198,12 @@ class JobSeekerProfileEditBottomSheet(
         AppHelper.setupSpinnerWithData(
             context = requireContext(),
             spinner = binding.spinnerShortTermJob,
-            dataList = allFilterList.data.ready_for_short_terms_job,
+            dataList = allFilterList.data.yes_no_array,
             getDisplayText = { it.name },
             getId = { it.id },
             selectedValue = readyForShortTerm,
             onItemSelected = { selectedId ->
-                shortTermJobID = selectedId?.toString()
+                readyForShortTermId = selectedId?.toString()
             })
 
         AppHelper.setupSpinnerWithData(
@@ -262,72 +249,79 @@ class JobSeekerProfileEditBottomSheet(
             onItemSelected = { selectedId ->
                 selectedGenderId = selectedId?.toString()
             })
-    }
 
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerCurrentJobStatus,
+            dataList = allFilterList.data.job_looking_status,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = currentJobStatus,
+            onItemSelected = { selectedId ->
+                selectedCurrentJobStatusId = selectedId?.toString()
+            })
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerWorkExperience,
+            dataList = allFilterList.data.experiences,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = workExperience,
+            onItemSelected = { selectedId ->
+                workExperienceId = selectedId?.toString()
+            })
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerJobPreferences,
+            dataList = allFilterList.data.jobType,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = jobPreference,
+            onItemSelected = { selectedId ->
+                jobPreferenceId = selectedId?.toString()
+            })
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerExpectedBusinessType,
+            dataList = allFilterList.data.businessType,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = experiencedBusinessType,
+            onItemSelected = { selectedId ->
+                experiencedBusinessTypeId = selectedId?.toString()
+            })
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerExpectedSalary,
+            dataList = allFilterList.data.salaryRange,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = salaryExpectation,
+            onItemSelected = { selectedId ->
+                salaryExpectationId = selectedId?.toString()
+            })
 
-    private fun setDisabilitySpinner() {
-        val disabilityList = ArrayList<String>()
-        disabilityList.add("Select")
-        disabilityList.add("Yes")
-        disabilityList.add("No")
-
-        val disabilityListAdapter = ArrayAdapter(
-            requireContext(), android.R.layout.simple_spinner_item, disabilityList
-        )
-        disabilityListAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerDisability.adapter = disabilityListAdapter
-        binding.spinnerDisability.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    selectedDebilityId = if (position > 0) {
-                        disabilityList[position]
-                    } else {
-                        null
-                    }
-
-                    if (position == 1) {
-                        binding.DetailofDisabilityHead.visibility = View.VISIBLE
-                        binding.etDetailofDisability.visibility = View.VISIBLE
-                        binding.etDetailofDisability.text = null
-                    } else {
-                        binding.DetailofDisabilityHead.visibility = View.GONE
-                        binding.etDetailofDisability.visibility = View.GONE
-                        binding.etDetailofDisability.text = null
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-        if (disability != "") {
-            val defaultIndex = disabilityList.indexOf(disability)
-            if (defaultIndex != -1) {
-                binding.spinnerDisability.setSelection(defaultIndex)
-                selectedDebilityId = if (defaultIndex > 0) {
-                    disabilityList[defaultIndex]
-                } else {
-                    null
-                }
-
-                if (defaultIndex == 1) {
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerDisability,
+            dataList = allFilterList.data.yes_no_array,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = disability,
+            onItemSelected = { selectedId ->
+                selectedDebilityId = selectedId?.toString()
+                if (selectedDebilityId == "Yes") {
                     binding.DetailofDisabilityHead.visibility = View.VISIBLE
                     binding.etDetailofDisability.visibility = View.VISIBLE
+                    binding.etDetailofDisability.text = null
                 } else {
                     binding.DetailofDisabilityHead.visibility = View.GONE
                     binding.etDetailofDisability.visibility = View.GONE
+                    binding.etDetailofDisability.text = null
                 }
-            }
-        }
-
+            })
     }
+
 
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -438,7 +432,11 @@ class JobSeekerProfileEditBottomSheet(
             binding.etVilage.text.toString(),
             selectedMaritalStatusId,
             selectedCurrentJobStatusId,
-            readyForShortTerm
+            readyForShortTerm,
+            workExperienceId,
+            salaryExpectationId,
+            jobPreferenceId,
+            experiencedBusinessTypeId
         )
         jobSeekerViewModel.userProfile.observe(viewLifecycleOwner) { response ->
             if (response.success==true) {

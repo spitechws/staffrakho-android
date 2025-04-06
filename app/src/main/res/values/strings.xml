@@ -325,7 +325,7 @@
     <string name="no_record_found">No Record Found</string>
     <string name="figure_out_your_top_five_priorities_whether_it_is_company_culture_salary">Figure out your top five priorities whether it is company culture, salary.</string>
     <string name="search_your_job">Search your job</string>
-    <string name="role">Job Role Looking<font color="#EE1D1D"> *</font></string>
+    <string name="role">Job Role Looking</string>
     <string name="role1">Job Role Looking</string>
     <string name="pin_code">Pin Code<font color="#EE1D1D"> *</font></string>
     <string name="please_fill_the_pin_code">Please fill the pin code</string>
@@ -386,5 +386,9 @@
     <string name="help" translatable="false">Help</string>
     <string name="profile_completion_notice">Complete your profile 100% to receive more accurate job matches.</string>
     <string name="ready_for_short_terms_jobs">Select if you agree for a short term duration jobs</string>
+    <string name="work_experiance">Work Experiance</string>
+    <string name="expected_salary">Expected Salary</string>
+    <string name="experienced_on_business_type">Experienced on Business Type</string>
+    <string name="job_preferences">Job Preferences</string>
 
 </resources>

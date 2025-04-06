@@ -324,7 +324,7 @@
     <string name="no_record_found">कोई रिकॉर्ड नहीं मिला</string>
     <string name="figure_out_your_top_five_priorities_whether_it_is_company_culture_salary">अपनी शीर्ष पाँच प्राथमिकताओं का पता लगाएं, चाहे वह कंपनी संस्कृति हो या वेतन।</string>
     <string name="search_your_job">अपनी नौकरी खोजें</string>
-    <string name="role">उपयोगकर्ता भूमिका<font color="#EE1D1D"> *</font></string>
+    <string name="role">उपयोगकर्ता भूमिका</string>
     <string name="role1">उपयोगकर्ता भूमिका</string>
     <string name="pin_code">पिन कोड<font color="#EE1D1D"> *</font></string>
     <string name="please_fill_the_pin_code"> पिन कोड </string>
@@ -383,5 +383,9 @@
     <string name="password_changed_successfully">पासवर्ड सफलतापूर्वक बदला गया !!</string>
     <string name="profile_completion_notice">अधिक सटीक नौकरी प्राप्त करने के लिए अपना प्रोफ़ाइल 100% पूरा करें.</string>
     <string name="ready_for_short_terms_jobs">यदि आप अल्पावधि अवधि की नौकरियों के लिए सहमत हैं तो चयन करें</string>
+    <string name="work_experiance">Work Experiance</string>
+    <string name="expected_salary">Expected Salary</string>
+    <string name="experienced_on_business_type">Experienced on Business Type</string>
+    <string name="job_preferences">Job Preferences</string>
 
 </resources>

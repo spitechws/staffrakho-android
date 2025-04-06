@@ -20,7 +20,7 @@ data class AllFilterDataModel(
     val jobType: ArrayList<FilterItem>,
     val businessType: ArrayList<FilterItem>,
     val category: ArrayList<Model2>,
-    val ready_for_short_terms_job: ArrayList<FilterItem>,
+    val yes_no_array: ArrayList<FilterItem>,
     val age_range: ArrayList<FilterItem>,
     val marrital_status: ArrayList<FilterItem>,
     val job_looking_status: ArrayList<FilterItem>,
