@@ -178,7 +178,7 @@ open class BaseFragment : Fragment() {
                     }
 
                 } catch (e: Exception) {
-                    alertErrorDialog("Exception : $e")
+                    alertErrorDialog("Exception1 : $e")
                 }
 
             }
