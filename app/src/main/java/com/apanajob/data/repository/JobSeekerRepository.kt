@@ -15,15 +15,9 @@ import retrofit2.Response
 
 class JobSeekerRepository() {
 
-
     private val apiInterface: ApiInterface = ApiInterface()
-    private lateinit var apiRequestRetrofitInterface: ApiRequestRetrofitInterface
 
-//    suspend fun getUserProfile(token: String): Response<UserProfileResponse> {
-//        return apiService.getUserProfile("Bearer $token")
-//    }
-
-     fun editProfile(
+    fun editProfile(
         bearerToken: String,
         name:String,
         dob: String,
