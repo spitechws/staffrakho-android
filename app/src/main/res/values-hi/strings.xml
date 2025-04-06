@@ -370,7 +370,7 @@
     <string name="please_select_the_age_range">कृपया आयु सीमा का चयन करें</string>
     <string name="please_select_the_marital_status">कृपया वैवाहिक स्थिति का चयन करें</string>
     <string name="short_term_work">यदि आपको अल्पावधि के लिए किसी कर्मचारी की आवश्यकता है तो चयन करें</string>
-    <string name="current_job_status">वर्तमान नौकरी की स्थिति <font color="#EE1D1D"> *</font></string>
+    <string name="current_job_status">वर्तमान नौकरी की स्थिति</string>
     <string name="change_password">पासवर्ड बदलें</string>
     <string name="advance_filter">नया फ़िल्टर</string>
     <string name="salary_range">Salary Range</string>

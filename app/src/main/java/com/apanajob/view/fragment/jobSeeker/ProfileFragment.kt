@@ -113,33 +113,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
-
-        val callback: OnBackPressedCallback =
-            object : OnBackPressedCallback(true /* enabled by default */) {
-                override fun handleOnBackPressed() {
-                    if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.HOME_SCREEN) {
-                        findNavController().navigate(R.id.openHomeScreen)
-                    } else if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.MENU_SCREEN) {
-                        findNavController().navigate(R.id.openMenuScreen)
-                    } else {
-                        alertErrorDialog(getString(R.string.path_not_found))
-                    }
-                }
-            }
-
-        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
-
-        binding.btBack.setOnClickListener(this)
-        binding.btDownload.setOnClickListener(this)
-        binding.btEdit.setOnClickListener(this)
-        binding.btProfileUpload.setOnClickListener(this)
-        binding.btUpdateResume.setOnClickListener(this)
-        binding.btAddExpriecne.setOnClickListener(this)
-        binding.btAddFamilyBackground.setOnClickListener(this)
-
-
-
-        getUserProfile()
+        loadScreen()
     }
 
     override fun onClick(v: View?) {
@@ -191,10 +165,10 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                     binding.etMaritalStatus.text.toString(),
                     binding.etshortTermWork.text.toString(),
                     binding.etCurrentlyJobStatus.text.toString(),
-                    "",
-                    "",
-                    "",
-                    ""
+                    binding.txtWorkExperience.text.toString(),
+                    binding.txtExpectedSalary.text.toString(),
+                    binding.txtJobPreference.text.toString(),
+                    binding.txtExperiencedBusinessType.text.toString()
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
@@ -232,7 +206,31 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
     // This Function is used for get user profile from database
     @SuppressLint("SetTextI18n")
-    private fun getUserProfile() { // 1 - personal //2 - Professional
+    private fun loadScreen() { // 1 - personal //2 - Professional
+
+        val callback: OnBackPressedCallback =
+            object : OnBackPressedCallback(true /* enabled by default */) {
+                override fun handleOnBackPressed() {
+                    if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.HOME_SCREEN) {
+                        findNavController().navigate(R.id.openHomeScreen)
+                    } else if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.MENU_SCREEN) {
+                        findNavController().navigate(R.id.openMenuScreen)
+                    } else {
+                        alertErrorDialog(getString(R.string.path_not_found))
+                    }
+                }
+            }
+
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
+
+        binding.btBack.setOnClickListener(this)
+        binding.btDownload.setOnClickListener(this)
+        binding.btEdit.setOnClickListener(this)
+        binding.btProfileUpload.setOnClickListener(this)
+        binding.btUpdateResume.setOnClickListener(this)
+        binding.btAddExpriecne.setOnClickListener(this)
+        binding.btAddFamilyBackground.setOnClickListener(this)
+
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
 
@@ -242,69 +240,73 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                     if (jsonObjectData != null) {
                         binding.tvProgressBar.visibility = View.GONE
                         try {
-                            sessionManager.setUserEmail(checkFieldSting(jsonObjectData["data"].asJsonObject["email"]))
-                            sessionManager.setUserPhone(checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"]))
+                            val data = jsonObjectData["data"]
+                            sessionManager.setUserEmail(checkFieldSting(data.asJsonObject["email"]))
+                            sessionManager.setUserPhone(checkFieldSting(data.asJsonObject["mobile"]))
 
                             binding.etName.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["name"])
+                                checkFieldSting(data.asJsonObject["name"])
                             binding.etEmail.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["email"])
+                                checkFieldSting(data.asJsonObject["email"])
 
 
                             binding.etPhone.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"])
+                                checkFieldSting(data.asJsonObject["mobile"])
                             binding.etGender.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["gender_label"])
+                                checkFieldSting(data.asJsonObject["gender_label"])
                             binding.etRole.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["role"])
+                                checkFieldSting(data.asJsonObject["role"])
 
                             binding.tvDate.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["dob"])
+                                checkFieldSting(data.asJsonObject["dob"])
                             binding.etBio.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["bio"])
+                                checkFieldSting(data.asJsonObject["bio"])
                             binding.etSkill.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["skills"])
+                                checkFieldSting(data.asJsonObject["skills"])
                             binding.etTransport.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["transport_facility"])
+                                checkFieldSting(data.asJsonObject["transport_facility"])
                             binding.etPhysically.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["physically_fit"])
+                                checkFieldSting(data.asJsonObject["physically_fit"])
                             binding.etProfileType.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["profile_type"])
+                                checkFieldSting(data.asJsonObject["profile_type"])
                             binding.etDisability.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["disability"])
+                                checkFieldSting(data.asJsonObject["disability"])
 
                             binding.etAddress.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["address"])
+                                checkFieldSting(data.asJsonObject["address"])
                             binding.etState.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["state_name"])
+                                checkFieldSting(data.asJsonObject["state_name"])
                             binding.etCity.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["city_name"])
+                                checkFieldSting(data.asJsonObject["city_name"])
                             binding.etZip.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["zip"])
+                                checkFieldSting(data.asJsonObject["zip"])
 
                             binding.etSubDistrict.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["sub_district"])
+                                checkFieldSting(data.asJsonObject["sub_district"])
 
                             binding.etVillage.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["village"])
+                                checkFieldSting(data.asJsonObject["village"])
 
                             binding.etAge.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["age_range_label"])
+                                checkFieldSting(data.asJsonObject["age_range_label"])
 
                             binding.etDisabilityDetails.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["disability_details"])
+                                checkFieldSting(data.asJsonObject["disability_details"])
 
-                            binding.etMaritalStatus.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["marrital_status_label"])
+                            binding.etMaritalStatus.text = checkFieldSting(data.asJsonObject["marrital_status_label"])
 
                             binding.etshortTermWork.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["interested_for_short_term_jobs"])
+                                checkFieldSting(data.asJsonObject["interested_for_short_term_jobs"])
 
-                            binding.etCurrentlyJobStatus.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["job_looking_status_label"])
+                            binding.etCurrentlyJobStatus.text =checkFieldSting(data.asJsonObject["job_looking_status"])
 
-                            resumeUrl =
-                                AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["resume"])
+                            binding.txtJobPreference.text = checkFieldSting(data.asJsonObject["work_experience_label"])
+                            binding.txtExpectedSalary.text = checkFieldSting(data.asJsonObject["salary_expectation_label"])
+                            binding.txtJobPreference.text = checkFieldSting(data.asJsonObject["job_preference_label"])
+                            binding.txtExperiencedBusinessType.text = checkFieldSting(data.asJsonObject["experienced_business_type_label"])
+
+
+                            resumeUrl = AppConstant.MEDIA_BASE_URL + checkFieldSting(data.asJsonObject["resume"])
 
                             binding.btDownload.text = getString(R.string.View)
                             binding.btDownload.setTextColor(resources.getColor(R.color.blueTextColor))
@@ -312,11 +314,11 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                                 resumeUrl.substring(resumeUrl.lastIndexOf('/') + 1)
 
                             Glide.with(requireActivity())
-                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(jsonObjectData["data"].asJsonObject["avatar"]))
+                                .load(AppConstant.MEDIA_BASE_URL + checkFieldSting(data.asJsonObject["avatar"]))
                                 .placeholder(R.drawable.demo_user).into(binding.tvProfile)
 
                             val dataList = Gson().fromJson(
-                                checkFieldObject(jsonObjectData["data"].asJsonObject),
+                                checkFieldObject(data.asJsonObject),
                                 FamilyList::class.java
                             )
 
@@ -396,7 +398,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                             "Family Background Deleted Successfully",
                             Toast.LENGTH_SHORT
                         ).show()
-                        getUserProfile()
+                        loadScreen()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -422,7 +424,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                             "Work Experience Deleted Successfully",
                             Toast.LENGTH_SHORT
                         ).show()
-                        getUserProfile()
+                        loadScreen()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
@@ -567,7 +569,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                             checkFieldSting(jsonObjectData["message"]),
                             Toast.LENGTH_SHORT
                         ).show()
-                        getUserProfile()
+                        loadScreen()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }
