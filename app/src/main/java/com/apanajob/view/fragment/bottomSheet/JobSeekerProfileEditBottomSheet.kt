@@ -4,12 +4,7 @@ package com.apanajob.view.fragment.bottomSheet
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
 import android.app.Dialog
-import android.content.Context
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import android.os.Build
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -133,7 +128,7 @@ class JobSeekerProfileEditBottomSheet(
 
     private fun loadScreen() {
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             AppHelper.alertErrorDialog(requireContext(),getString(R.string.no_internet))
         } else {
             sessionManager = SessionManager(requireContext())
@@ -329,7 +324,7 @@ class JobSeekerProfileEditBottomSheet(
         when (view!!.id) {
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         AppHelper.alertErrorDialog(requireContext(),getString(R.string.no_internet))
                     } else {
                         updateProfile()
@@ -356,8 +351,8 @@ class JobSeekerProfileEditBottomSheet(
 
     // This Function is used for check validation in all field
     private fun checkValidation(): Boolean {
-        if (binding.tvDate.text.isEmpty()) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_the_date_of_birth))
+        if (binding.etFullName.text.isEmpty()) {
+            AppHelper.alertErrorDialog(requireContext(),getString(R.string.name_required))
             return false
         } else if (binding.etRole.text.isEmpty()) {
             AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_user_role))
@@ -371,17 +366,11 @@ class JobSeekerProfileEditBottomSheet(
         } else if (selectCityId == null) {
             AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_city))
             return false
-        } else if (binding.etAddress.text.isEmpty()) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_the_address))
-            return false
         } else if (binding.etZip.text.isEmpty()) {
             AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_fill_the_zip_code))
             return false
         } else if (binding.etSkill.text.isEmpty()) {
             AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_the_skills))
-            return false
-        } else if (selectedTransportId == null) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_transport_facility))
             return false
         } else if (selectedMaritalStatusId == null) {
             AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_marital_status))
@@ -389,17 +378,8 @@ class JobSeekerProfileEditBottomSheet(
         } else if (ageRangeID == null) {
             AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_age_range))
             return false
-        } else if (physicalFitId == null) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.select_the_physically_fit))
-            return false
-        } else if (selectedDebilityId == null) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.select_the_disability))
-            return false
         } else if (profileTypeId == null) {
             AppHelper.alertErrorDialog(requireContext(),getString(R.string.select_the_profile_type))
-            return false
-        } else if (binding.etBio.text.isEmpty()) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_the_bio))
             return false
         } else {
             return true
@@ -618,36 +598,5 @@ class JobSeekerProfileEditBottomSheet(
         datePickerDialog.show()
     }
 
-
-
-    fun isNetworkAvailable(): Boolean {
-        val connectivityManager =
-            requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val capabilities =
-                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
-            if (capabilities != null) {
-                when {
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
-                        return true
-                    }
-                }
-            }
-        } else {
-            val activeNetworkInfo = connectivityManager.activeNetworkInfo
-            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
-                return true
-            }
-        }
-        return false
-    }
 
 }

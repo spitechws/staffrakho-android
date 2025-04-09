@@ -24,6 +24,7 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import com.apanajob.view.fragment.bottomSheet.EmployeeFilterBottomSheet
 import kotlinx.coroutines.launch
 
@@ -85,7 +86,7 @@ class EmployerHomeFragment : BaseFragment() {
         }
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             getUserProfile()

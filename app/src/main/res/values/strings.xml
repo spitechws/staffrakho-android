@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">StaffRakho</string>
+    <string name="app_name" translatable="false">Staff Rakho</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="register_account">Haven’t an account? Register</string>
     <string name="login_account">Have an account? Log in</string>
@@ -25,8 +25,7 @@
     <string name="select_gender">Please select the gender</string>
     <string name="select_dob">Please select the Date of Birth</string>
     <string name="fill_password">Password field can\'t be empty!</string>
-    <string name="password_validation_text">Enter atLeast 1 number, 1 alphabet and 1 special character.</string>
-    <string name="password_validation_hint" translatable="false">Password must have 1 Number, 1 Alphabet, 1 Special Character</string>
+    <string name="password_validation_hint">Password must have 1 Number, 1 Capital Letter, 1 Special Character</string>
     <string name="confirm_password_validation_text">Password and confirm password is not match</string>
     <string name="fill_message">Message field can\'t be empty!</string>
     <string name="accept_term_condition">"Please accept the terms and condition"</string>
@@ -287,6 +286,7 @@
     <string name="select_the_sub_category">Select the Sub Category</string>
     <string name="fill_the_address">Fill the Address</string>
     <string name="fill_the_date_of_birth">Fill the date of birth</string>
+    <string name="name_required">Name is Required</string>
     <string name="fill_user_role">Fill the User Role</string>
     <string name="fill_the_skills">Fill the skills</string>
     <string name="please_select_transport_facility">Please Select Transport Facility</string>
@@ -387,7 +387,7 @@
     <string name="profile_completion_notice">Complete your profile 100% to receive more accurate job matches.</string>
     <string name="ready_for_short_terms_jobs">Select if you agree for a short term duration jobs</string>
     <string name="work_experiance">Work Experiance</string>
-    <string name="expected_salary">Expected Salary</string>
+    <string name="expected_salary">Salary Expections</string>
     <string name="experienced_on_business_type">Experienced on Business Type</string>
     <string name="job_preferences">Job Preferences</string>
 

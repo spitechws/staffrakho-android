@@ -22,6 +22,7 @@ import com.apanajob.R
 import com.apanajob.view.activity.IdentityActivity
 import com.apanajob.data.models.BaseResponse
 import java.util.Locale
+import androidx.core.graphics.drawable.toDrawable
 
 open class BaseActivity : AppCompatActivity() {
 
@@ -50,38 +51,10 @@ open class BaseActivity : AppCompatActivity() {
             logOutAccount()
         }
 
-        sessionEndDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        sessionEndDialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
     //    sessionEndDialog.show()
     }
 
-    fun isNetworkAvailable(): Boolean {
-        val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val capabilities =
-                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
-            if (capabilities != null) {
-                when {
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
-                        return true
-                    }
-                }
-            }
-        } else {
-            val activeNetworkInfo = connectivityManager.activeNetworkInfo
-            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
-                return true
-            }
-        }
-        return false
-    }
 
     fun  alertErrorDialog(msg:String?){
         val alertErrorDialog= Dialog(this)

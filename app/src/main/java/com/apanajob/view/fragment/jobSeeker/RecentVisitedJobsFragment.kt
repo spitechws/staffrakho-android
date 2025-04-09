@@ -20,6 +20,7 @@ import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 
@@ -61,7 +62,7 @@ class RecentVisitedJobsFragment : BaseFragment() {
             findNavController().navigate(R.id.openHomeScreen)
         }
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             getRecentVisitedJobs()
@@ -98,7 +99,7 @@ class RecentVisitedJobsFragment : BaseFragment() {
                             }
 
                             override fun savedJob(item: JobList) {
-                                if (!isNetworkAvailable()) {
+                                if (!isNetworkAvailable(requireActivity())) {
                                     alertErrorDialog(getString(R.string.no_internet))
                                 } else {
                                     savedTheJob(item)
@@ -107,7 +108,7 @@ class RecentVisitedJobsFragment : BaseFragment() {
                             }
 
                             override fun unSavedJob(item: JobList) {
-                                if (!isNetworkAvailable()) {
+                                if (!isNetworkAvailable(requireActivity())) {
                                     alertErrorDialog(getString(R.string.no_internet))
                                 } else {
                                     unSavedTheJob(item)

@@ -23,7 +23,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
-
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 class SearchJobFragment : BaseFragment() {
 
@@ -176,7 +176,7 @@ class SearchJobFragment : BaseFragment() {
             }
 
             override fun savedJob(item: JobList) {
-                if (!isNetworkAvailable()) {
+                if (!isNetworkAvailable(requireActivity())) {
                     alertErrorDialog(getString(R.string.no_internet))
                 } else {
                     savedTheJob(item)
@@ -185,7 +185,7 @@ class SearchJobFragment : BaseFragment() {
             }
 
             override fun unSavedJob(item: JobList) {
-                if (!isNetworkAvailable()) {
+                if (!isNetworkAvailable(requireActivity())) {
                     alertErrorDialog(getString(R.string.no_internet))
                 } else {
                     unSavedTheJob(item)
@@ -202,7 +202,7 @@ class SearchJobFragment : BaseFragment() {
             val totalItemCount = layoutManager.itemCount
             val pastVisibleItems = layoutManager.findFirstVisibleItemPosition()
 
-            if (!isNetworkAvailable()) {
+            if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
                 if (!isLoading) {
@@ -219,7 +219,7 @@ class SearchJobFragment : BaseFragment() {
         }
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             findMoreJobs(true)

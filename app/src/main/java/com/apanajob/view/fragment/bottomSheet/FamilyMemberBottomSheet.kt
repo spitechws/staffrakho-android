@@ -8,9 +8,6 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -40,6 +37,7 @@ import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
+import  com.apanajob.utility.ValidationData.isNetworkAvailable
 
 class FamilyMemberBottomSheet(
     val item: FamilyDataModel?,
@@ -128,7 +126,7 @@ class FamilyMemberBottomSheet(
                 }
             }
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             getAllFilterList()
@@ -154,7 +152,7 @@ class FamilyMemberBottomSheet(
         when (view!!.id) {
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     }else{
                         if (item != null) {
@@ -381,33 +379,6 @@ class FamilyMemberBottomSheet(
         }
         return null
     }
-    fun isNetworkAvailable(): Boolean {
-        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val capabilities =
-                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
-            if (capabilities != null) {
-                when {
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
-                        return true
-                    }
 
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
-                        return true
-                    }
-                }
-            }
-        } else {
-            val activeNetworkInfo = connectivityManager.activeNetworkInfo
-            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
-                return true
-            }
-        }
-        return false
-    }
 
 }

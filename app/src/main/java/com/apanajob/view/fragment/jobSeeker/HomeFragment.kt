@@ -28,6 +28,7 @@ import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import com.apanajob.view.fragment.bottomSheet.JobFilterBottomSheet
 import kotlinx.coroutines.launch
 
@@ -76,7 +77,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
         binding.btNewJobs.setOnClickListener(this)
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             getPopularCategory()
@@ -229,7 +230,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
                             }
 
                             override fun savedJob(item: JobList) {
-                                if (!isNetworkAvailable()) {
+                                if (!isNetworkAvailable(requireActivity())) {
                                     alertErrorDialog(getString(R.string.no_internet))
                                 } else {
                                     savedTheJob(item)
@@ -238,7 +239,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
                             }
 
                             override fun unSavedJob(item: JobList) {
-                                if (!isNetworkAvailable()) {
+                                if (!isNetworkAvailable(requireActivity())) {
                                     alertErrorDialog(getString(R.string.no_internet))
                                 } else {
                                     unSavedTheJob(item)

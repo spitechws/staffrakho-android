@@ -45,6 +45,7 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 import androidx.core.content.edit
 import androidx.core.view.isVisible
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
@@ -117,7 +118,7 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
         binding.btAdvanceFilter.setOnClickListener(this)
         binding.advanceFilterBox.visibility = View.GONE
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             AppHelper.alertErrorDialog(requireContext(),getString(R.string.no_internet))
         }else{
             getStateList()
@@ -313,33 +314,6 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
     }
 
 
-    fun isNetworkAvailable(): Boolean {
-        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val capabilities =
-                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
-            if (capabilities != null) {
-                when {
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
-                        return true
-                    }
 
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
-                        return true
-                    }
-                }
-            }
-        } else {
-            val activeNetworkInfo = connectivityManager.activeNetworkInfo
-            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
-                return true
-            }
-        }
-        return false
-    }
 
 }

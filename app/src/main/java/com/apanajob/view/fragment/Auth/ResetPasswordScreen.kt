@@ -21,6 +21,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 
@@ -75,10 +76,10 @@ class ResetPasswordScreen : BaseFragment()  , View.OnClickListener {
                     alertErrorDialog(getString(R.string.fill_password))
                     binding.etPassword.requestFocus()
                 } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
-                    alertErrorDialog(getString(R.string.password_validation_text))
+                    alertErrorDialog(getString(R.string.password_validation_hint))
                 } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
                     alertErrorDialog(getString(R.string.confirm_password_validation_text))
-                } else  if (!isNetworkAvailable()) {
+                } else  if (!isNetworkAvailable(requireActivity())) {
                     alertErrorDialog(getString(R.string.no_internet))
                 }else{
                     resetPassword()

@@ -21,6 +21,7 @@ import com.apanajob.databinding.FragmentOtpVerificationScreenBinding
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 
 class OtpVerificationScreen : BaseFragment(), View.OnClickListener {
@@ -96,7 +97,7 @@ class OtpVerificationScreen : BaseFragment(), View.OnClickListener {
             R.id.btVerify ->{
                 if(checkValidation()){
                     if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.REGISTRATION_SCREEN) {
-                        if (!isNetworkAvailable()) {
+                        if (!isNetworkAvailable(requireActivity())) {
                             alertErrorDialog(getString(R.string.no_internet))
                         } else {
                             userRegisterSuccessFullAlertBox()

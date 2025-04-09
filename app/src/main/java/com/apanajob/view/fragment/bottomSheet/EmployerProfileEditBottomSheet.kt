@@ -43,6 +43,7 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 import java.util.Calendar
 import androidx.core.graphics.drawable.toDrawable
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 
 class EmployerProfileEditBottomSheet(
@@ -139,7 +140,7 @@ class EmployerProfileEditBottomSheet(
         binding.etToTimeGirls.setOnClickListener(this)
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             getAllFilterList()
@@ -194,7 +195,7 @@ class EmployerProfileEditBottomSheet(
         when (p0!!.id) {
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     }else{
                         updateProfile()
@@ -659,33 +660,6 @@ class EmployerProfileEditBottomSheet(
         }
 
     }
-    fun isNetworkAvailable(): Boolean {
-        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val capabilities =
-                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
-            if (capabilities != null) {
-                when {
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
-                        return true
-                    }
 
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
-                        return true
-                    }
-                }
-            }
-        } else {
-            val activeNetworkInfo = connectivityManager.activeNetworkInfo
-            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
-                return true
-            }
-        }
-        return false
-    }
 
 }

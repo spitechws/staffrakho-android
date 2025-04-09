@@ -20,6 +20,7 @@ import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 
@@ -62,7 +63,7 @@ class FavouriteFragment : BaseFragment() {
         }
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             getFavouriteJobs()
@@ -102,7 +103,7 @@ class FavouriteFragment : BaseFragment() {
 
 
                             override fun unSavedJob(item: JobList) {
-                                if (!isNetworkAvailable()) {
+                                if (!isNetworkAvailable(requireActivity())) {
                                     alertErrorDialog(getString(R.string.no_internet))
                                 } else {
                                     unSavedTheJob(item)

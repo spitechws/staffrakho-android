@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StaffRakho</string>
     <string name="hello_blank_fragment">हैलो ब्लैंक फ्रेगमेंट</string>
     <string name="register_account">कोई खाता नहीं है? पंजीकरण करें</string>
     <string name="login_account">क्या आपके पास खाता है? लॉग इन करें</string>
@@ -286,6 +285,7 @@
     <string name="select_the_sub_category">उपश्रेणी चुनें</string>
     <string name="fill_the_address">पता भरें</string>
     <string name="fill_the_date_of_birth">जन्म तिथि </string>
+    <string name="name_required">नाम आवश्यक है</string>
     <string name="fill_user_role">उपयोगकर्ता की भूमिका</string>
     <string name="fill_the_skills">कौशल भरें</string>
     <string name="please_select_transport_facility">कृपया परिवहन सुविधा </string>
@@ -383,9 +383,10 @@
     <string name="password_changed_successfully">पासवर्ड सफलतापूर्वक बदला गया !!</string>
     <string name="profile_completion_notice">अधिक सटीक नौकरी प्राप्त करने के लिए अपना प्रोफ़ाइल 100% पूरा करें.</string>
     <string name="ready_for_short_terms_jobs">यदि आप अल्पावधि अवधि की नौकरियों के लिए सहमत हैं तो चयन करें</string>
-    <string name="work_experiance">Work Experiance</string>
-    <string name="expected_salary">Expected Salary</string>
-    <string name="experienced_on_business_type">Experienced on Business Type</string>
-    <string name="job_preferences">Job Preferences</string>
+    <string name="work_experiance">कार्य अनुभव</string>
+    <string name="expected_salary">वेतन उम्मीदें</string>
+    <string name="experienced_on_business_type">व्यवसाय प्रकार पर अनुभवी</string>
+    <string name="job_preferences">काम प्राथमिकताएं</string>
+    <string name="password_validation_hint">पासवर्ड में 1 अंक, 1 बड़ा अक्षर, 1 विशेष वर्ण होना चाहिए</string>
 
 </resources>

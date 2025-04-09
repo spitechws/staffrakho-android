@@ -21,6 +21,7 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import com.apanajob.view.fragment.bottomSheet.EmployeeFilterBottomSheet
 import kotlinx.coroutines.launch
 
@@ -125,7 +126,7 @@ class SearchEmployeeFragment : BaseFragment() {
             val totalItemCount = layoutManager.itemCount
             val pastVisibleItems = layoutManager.findFirstVisibleItemPosition()
 
-            if (!isNetworkAvailable()) {
+            if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             }else{
                 if (!isLoading) {
@@ -141,7 +142,7 @@ class SearchEmployeeFragment : BaseFragment() {
         }
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             findMoreJobs()

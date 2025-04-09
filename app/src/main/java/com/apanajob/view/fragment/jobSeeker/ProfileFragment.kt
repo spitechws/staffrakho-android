@@ -49,6 +49,8 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
+import com.apanajob.utility.ValidationData.isNetworkAvailable
+import androidx.core.graphics.drawable.toDrawable
 
 
 class ProfileFragment : BaseFragment(), View.OnClickListener {
@@ -70,7 +72,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                     val pdfFile = getFileFromUri(requireContext(), pdfUri)
                     Log.e("Pdf File ", pdfFile!!.name.toString())
                     Log.e("Pdf File Path ", pdfFile.path.toString())
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         updateResume(pdfFile)
@@ -298,9 +300,9 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                             binding.etshortTermWork.text =
                                 checkFieldSting(data.asJsonObject["interested_for_short_term_jobs"])
 
-                            binding.etCurrentlyJobStatus.text =checkFieldSting(data.asJsonObject["job_looking_status"])
+                            binding.etCurrentlyJobStatus.text =checkFieldSting(data.asJsonObject["job_looking_status_label"])
 
-                            binding.txtJobPreference.text = checkFieldSting(data.asJsonObject["work_experience_label"])
+                            binding.txtWorkExperience.text = checkFieldSting(data.asJsonObject["work_experience_label"])
                             binding.txtExpectedSalary.text = checkFieldSting(data.asJsonObject["salary_expectation_label"])
                             binding.txtJobPreference.text = checkFieldSting(data.asJsonObject["job_preference_label"])
                             binding.txtExperiencedBusinessType.text = checkFieldSting(data.asJsonObject["experienced_business_type_label"])
@@ -506,7 +508,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
     // this function is used for to get image from gallery
     private fun onSelectFromGalleryResultant(data: Intent) {
         try {
-            if (!isNetworkAvailable()) {
+            if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
                 updateProfilePicture(File(MediaUtility.getPath(requireContext(), data.data!!)))
@@ -604,7 +606,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
         btYes.setOnClickListener {
             deleteAccountDialog.dismiss()
-            if (!isNetworkAvailable()) {
+            if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
                 if (work == 1) {
@@ -616,7 +618,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
         }
 
-        deleteAccountDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        deleteAccountDialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         deleteAccountDialog.show()
     }
 

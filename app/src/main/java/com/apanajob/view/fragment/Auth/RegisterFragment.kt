@@ -43,6 +43,7 @@ import com.apanajob.utility.AppHelper
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 class RegisterFragment : BaseFragment(), View.OnClickListener {
@@ -95,7 +96,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
 
                             if (account != null) {
-                                if (isNetworkAvailable()) {
+                                if (isNetworkAvailable(requireActivity())) {
                                     Log.e("Google Sign In Email", account.email.toString())
                                     getDeviceToken(account.displayName!!, account.email!!)
                                 } else {
@@ -173,7 +174,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btGmailLogin -> {
-                if (!isNetworkAvailable()) {
+                if (!isNetworkAvailable(requireActivity())) {
                     alertErrorDialog(getString(R.string.no_internet))
                 } else {
                     binding.tvProgressBar.visibility = View.VISIBLE
@@ -250,12 +251,12 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             binding.etPassword.requestFocus()
             return false
         } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
-            alertErrorDialog(getString(R.string.password_validation_text))
+            alertErrorDialog(getString(R.string.password_validation_hint))
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))
             return false
-        } else if (!isNetworkAvailable()) {
+        } else if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
             return false
         } else {
@@ -479,12 +480,12 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             binding.etPassword.requestFocus()
             return false
         } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
-            alertErrorDialog(getString(R.string.password_validation_text))
+            alertErrorDialog(getString(R.string.password_validation_hint))
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))
             return false
-        } else if (!isNetworkAvailable()) {
+        } else if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
             return false
         } else {

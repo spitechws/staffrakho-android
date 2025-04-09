@@ -24,6 +24,7 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 
@@ -105,7 +106,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.btStatus.setOnClickListener(this)
         binding.btMessage.setOnClickListener(this)
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             lifecycleScope.launch {
@@ -195,13 +196,13 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
 
             R.id.btStatus -> {
                 if (isShortListed == 0 && binding.btStatus.text == getString(R.string.shortlist)) {
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         shortListUser()
                     }
                 } else if (isShortListed == 1 && binding.btStatus.text == getString(R.string.already_shortlist)) {
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         deleteShortListUser()

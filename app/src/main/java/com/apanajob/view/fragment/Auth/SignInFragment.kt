@@ -37,6 +37,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 class SignInFragment : BaseFragment(), View.OnClickListener {
@@ -83,7 +84,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
 
 
                             if (account != null) {
-                                if (isNetworkAvailable()) {
+                                if (isNetworkAvailable(requireActivity())) {
                                     Log.e("Google Sign In Email", account.email.toString())
                                     getDeviceToken(account.displayName!!, account.email!!)
                                 } else {
@@ -130,7 +131,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btGmailLogin -> {
-                if (!isNetworkAvailable()) {
+                if (!isNetworkAvailable(requireActivity())) {
                     alertErrorDialog(getString(R.string.no_internet))
                 }else{
                     binding.tvProgressBar.visibility = View.VISIBLE
@@ -288,7 +289,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
             alertErrorDialog(getString(R.string.fill_email))
             binding.etPassword.requestFocus()
             return false
-        } else if (!isNetworkAvailable()) {
+        } else if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
             return false
         } else {
