@@ -59,11 +59,8 @@
     <string name="skill">कौशल<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">परिवहन सुविधा<font color="#EE1D1D"> *</font></string>
     <string name="fitness_level">फिटनेस स्तर</string>
-    <string name="fitness_level1">फिटनेस स्तर</string>
-    <string name="Transport_Facility_Available_in_your_area">आपके क्षेत्र में परिवहन सुविधा उपलब्ध है<font color="#EE1D1D"> *</font></string>
-    <string name="Transport_Facility_Available_in_your_area1">आपके क्षेत्र में परिवहन सुविधा उपलब्ध है</string>
-    <string name="write_something_about_yourself">अपने बारे में कुछ लिखें<font color="#EE1D1D"> *</font></string>
-    <string name="write_something_about_yourself1">अपने बारे में कुछ लिखें</string>
+    <string name="transport_Facility_Available_in_your_area">आपके क्षेत्र में परिवहन सुविधा उपलब्ध है</string>
+    <string name="write_something_about_yourself">अपने बारे में कुछ लिखें</string>
     <string name="any_disability">कोई विकलांगता</string>
     <string name="profile_type">प्रोफ़ाइल प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="about"> बारे में<font color="#EE1D1D"> *</font></string>
@@ -324,8 +321,8 @@
     <string name="no_record_found">कोई रिकॉर्ड नहीं मिला</string>
     <string name="figure_out_your_top_five_priorities_whether_it_is_company_culture_salary">अपनी शीर्ष पाँच प्राथमिकताओं का पता लगाएं, चाहे वह कंपनी संस्कृति हो या वेतन।</string>
     <string name="search_your_job">अपनी नौकरी खोजें</string>
-    <string name="role">उपयोगकर्ता भूमिका</string>
-    <string name="role1">उपयोगकर्ता भूमिका</string>
+    <string name="role">आपको किस प्रकार के काम की आवश्यकता है?</string>
+    <string name="type_of_work">किस प्रकार का काम कर सकते हैं?</string>
     <string name="pin_code">पिन कोड<font color="#EE1D1D"> *</font></string>
     <string name="please_fill_the_pin_code"> पिन कोड </string>
     <string name="select_the_job_type">नौकरी का प्रकार चुनें</string>

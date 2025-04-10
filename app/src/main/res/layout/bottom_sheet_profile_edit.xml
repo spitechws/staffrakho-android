@@ -203,14 +203,11 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+           style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/gender"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/gender"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -320,14 +317,11 @@
             android:maxLength="10"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/write_something_about_yourself"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/write_something_about_yourself"/>
 
         <EditText
             android:id="@+id/etBio"
@@ -361,14 +355,11 @@
             android:gravity="center_vertical"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/Transport_Facility_Available_in_your_area"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/transport_Facility_Available_in_your_area"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -473,7 +464,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
-                android:paddingStart="@dimen/_10sdp" />
+                android:paddingStart="@dimen/_10sdp"
+                tools:ignore="RtlSymmetry" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -499,14 +491,10 @@
 
 
         <com.apanajob.view.customView.CustomTextView
-            app:required="true"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/full_address"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/full_address"/>
 
         <EditText
             android:id="@+id/etAddress"

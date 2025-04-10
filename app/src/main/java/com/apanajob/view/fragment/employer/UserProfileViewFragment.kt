@@ -102,7 +102,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         setProfile(userData)
 
         binding.btBack.setOnClickListener(this)
-         binding.btViewResume.setOnClickListener(this)
+        binding.btViewResume.setOnClickListener(this)
         binding.btStatus.setOnClickListener(this)
         binding.btMessage.setOnClickListener(this)
 
@@ -134,6 +134,10 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.etPhysically.text = userData.physically_fit
         binding.etProfileType.text = userData.profile_type
         binding.etDisability.text = userData.disability
+        binding.txtWorkExperience.text = userData.work_experience_label
+        binding.txtExpectedSalary.text = userData.salary_expectation_label
+        binding.txtJobPreference.text = userData.job_preference_label
+        binding.txtExperiencedBusinessType.text = userData.experienced_business_type_label
 
         resumeUrl = userData.resume
 

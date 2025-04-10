@@ -14,8 +14,8 @@ android {
         applicationId = "com.apanajob"
         minSdk = 24
         targetSdk = 34
-        versionCode = 9
-        versionName = "1.006"
+        versionCode = 10
+        versionName = "1.007"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

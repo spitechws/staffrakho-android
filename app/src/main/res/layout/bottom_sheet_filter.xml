@@ -201,12 +201,10 @@
             android:textSize="@dimen/_12sdp" />
 
         <LinearLayout
+            style="@style/linearLayoutVertical"
             android:id="@+id/advanceFilterBox"
-            android:layout_width="match_parent"
             android:visibility="gone"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_20sdp"
-            android:orientation="vertical">
+            android:layout_marginHorizontal="@dimen/_20sdp">
 
 
             <com.apanajob.view.customView.CustomTextView

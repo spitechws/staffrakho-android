@@ -61,11 +61,8 @@
     <string name="skill">Skill<font color="#EE1D1D"> *</font></string>
     <string name="transport_facility">Transport Facility<font color="#EE1D1D"> *</font></string>
     <string name="fitness_level">Fitness Level</string>
-    <string name="fitness_level1">Fitness Level</string>
-    <string name="Transport_Facility_Available_in_your_area">Transport Facility Available in your area<font color="#EE1D1D"> *</font></string>
-    <string name="Transport_Facility_Available_in_your_area1">Transport Facility Available in your area</string>
-    <string name="write_something_about_yourself">Write something about yourself<font color="#EE1D1D"> *</font></string>
-    <string name="write_something_about_yourself1">Write something about yourself</string>
+    <string name="transport_Facility_Available_in_your_area">Transport Facility Available in your area</string>
+    <string name="write_something_about_yourself">Write something about yourself</string>
     <string name="any_disability">Any Disability</string>
     <string name="profile_type">Profile Type<font color="#EE1D1D"> *</font></string>
     <string name="about">About<font color="#EE1D1D"> *</font></string>
@@ -325,8 +322,8 @@
     <string name="no_record_found">No Record Found</string>
     <string name="figure_out_your_top_five_priorities_whether_it_is_company_culture_salary">Figure out your top five priorities whether it is company culture, salary.</string>
     <string name="search_your_job">Search your job</string>
-    <string name="role">Job Role Looking</string>
-    <string name="role1">Job Role Looking</string>
+    <string name="role">Type of work you need?</string>
+    <string name="type_of_work">Which type of work can do?</string>
     <string name="pin_code">Pin Code<font color="#EE1D1D"> *</font></string>
     <string name="please_fill_the_pin_code">Please fill the pin code</string>
     <string name="select_the_job_type">Select The Job Type</string>

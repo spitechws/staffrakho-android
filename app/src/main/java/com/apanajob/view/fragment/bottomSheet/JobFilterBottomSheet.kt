@@ -210,7 +210,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                                 }
 
                             setBusinessType(allFilterList)
-                            setGenderRange(allFilterList)
+                            setGenderDropdown(allFilterList)
                             setSalaryRange(allFilterList)
                             setMaritalStatus(allFilterList)
                             setCompanyLook(allFilterList)
@@ -359,9 +359,9 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     }
 
-    private fun setGenderRange(allFilterList: AllFilterList) {
+    private fun setGenderDropdown(allFilterList: AllFilterList) {
         val data = allFilterList.data.gender
-        val list = mutableListOf("All Gender")
+        val list = mutableListOf("Select")
         list.addAll(data.map { it.name })
         val adapter = ArrayAdapter(
             requireContext(),

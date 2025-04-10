@@ -394,13 +394,10 @@
                     android:paddingStart="@dimen/_10sdp" />
 
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
                     android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/fitness_level1"
-                    android:textColor="@color/lightTextColor" />
+                    android:text="@string/fitness_level"/>
 
                 <TextView
                     android:id="@+id/etPhysically"

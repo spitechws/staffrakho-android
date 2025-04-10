@@ -29,7 +29,7 @@ import com.apanajob.view.fragment.bottomSheet.EmployeeFilterBottomSheet
 import kotlinx.coroutines.launch
 
 
-class EmployerHomeFragment : BaseFragment() {
+class DashboardFragment : BaseFragment() {
 
     lateinit var binding: FragmentEmployerHomeBinding
     lateinit var sessionManager: SessionManager

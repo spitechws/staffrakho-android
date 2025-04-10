@@ -39,6 +39,10 @@ data class UserData(
     val age_range_label: String?= null,
     val disability_details: String?= null,
     val marrital_status_label: String?= null,
+    val work_experience_label: String?= null,
+    val salary_expectation_label: String?= null,
+    val job_preference_label: String?= null,
+    val experienced_business_type_label: String?= null,
 )
 
 
