@@ -143,7 +143,8 @@ class EmployerProfileFragment : BaseFragment(), View.OnClickListener {
                     toTimeBoys,
                     fromTimeGirls,
                     toTimeGirls,
-                    binding.etOpeningDays.text.toString()
+                    binding.etOpeningDays.text.toString(),
+                    binding.etVillage.text.toString(),
                 )
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
@@ -284,6 +285,8 @@ class EmployerProfileFragment : BaseFragment(), View.OnClickListener {
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["city_name"])
                             binding.etZip.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["zip"])
+                            binding.etVillage.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["village"])
 
                             binding.etOpeningHours.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["from_time"]) + " - " + checkFieldSting(

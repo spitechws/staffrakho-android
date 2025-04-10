@@ -63,6 +63,7 @@ class EmployerProfileEditBottomSheet(
     private var fromTimeGirls: String,
     private var toTimeGirls: String,
     private var openingDays: String,
+    private var village: String,
 ) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentBottomSheetEmployerProfileEdittDialogBinding
@@ -124,6 +125,7 @@ class EmployerProfileEditBottomSheet(
         binding.etToTimeBoys.text = toTimeBoys
         binding.etFromTimeGirls.text = fromTimeGirls
         binding.etToTimeGirls.text = toTimeGirls
+        binding.etVillage.setText(village)
 
         if (openingDays.isNotEmpty() && openingDays != "null") {
             setOpeningDays()
