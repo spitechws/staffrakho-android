@@ -123,17 +123,30 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         userProfielPicture = userData.avatar
 
         binding.etName.text = userData.name
+
+        binding.etGender.text = userData.gender_label
+        binding.txtMaritalStatus.text = userData.marrital_status_label
+        binding.etDob.text = userData.dob
+        binding.txtAge.text = userData.age_range_label
         binding.etEmail.text = userData.email
         binding.etPhone.text = userData.mobile
-        binding.etGender.text = userData.gender_label
-        binding.etRole.text = userData.role
-        binding.etDob.text = userData.dob
+        binding.txtState.text = userData.state_name
+        binding.txtCity.text = userData.city_name
+        binding.txtZip.text = userData.zip
+        binding.txtSubDistrict.text = userData.sub_district
+        binding.txtVillage.text = userData.village
+        binding.txtAddress.text = userData.address
+
         binding.etBio.text = userData.bio
-        binding.etSkill.text = userData.skills
         binding.etTransport.text = userData.transport_facility
+        binding.etSkill.text = userData.skills
         binding.etPhysically.text = userData.physically_fit
-        binding.etProfileType.text = userData.profile_type
         binding.etDisability.text = userData.disability
+        binding.etProfileType.text = userData.profile_type
+        binding.etRole.text = userData.role
+        binding.txtShortTermJob.text = userData.interested_for_short_term_jobs
+        binding.txtCurrentJobStatus.text = userData.job_looking_status_label
+
         binding.txtWorkExperience.text = userData.work_experience_label
         binding.txtExpectedSalary.text = userData.salary_expectation_label
         binding.txtJobPreference.text = userData.job_preference_label

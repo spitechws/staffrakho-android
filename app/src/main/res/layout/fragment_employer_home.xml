@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/whiteScreenBackground"
-    tools:context=".view.fragment.employer.DashboardFragment">
+    tools:context=".view.fragment.employer.DashboardEmployer">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -86,10 +86,24 @@
                 android:id="@+id/imgFindEmployee"
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
-                android:contentDescription="@string/staffrakho"
+                android:contentDescription="@string/app_name"
                 android:src="@drawable/find_employee"
                 android:scaleType="fitXY"/>
 
+            <TextView
+                android:layout_marginTop="30dp"
+                android:id="@+id/marqueeText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/profile_completion_notice_employer"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:scrollHorizontally="true"
+                android:textColor="@android:color/holo_red_dark"
+                android:textSize="16sp" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/dashboardCounterRecycleView"

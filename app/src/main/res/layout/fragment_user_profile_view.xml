@@ -157,37 +157,44 @@
                     android:text="@string/type_of_work" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_50sdp"
-                    android:background="@drawable/etbox_bg">
-
-                    <ImageView
-                        android:id="@+id/role_icon"
-                        android:layout_width="@dimen/_20sdp"
-                        android:layout_height="@dimen/_20sdp"
-                        android:layout_marginLeft="@dimen/_15sdp"
-                        android:layout_marginBottom="@dimen/_5sdp"
-                        android:src="@drawable/role_icon"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                    style="@style/et_box">
 
                     <TextView
+                        style="@style/et_box_text"
                         android:id="@+id/etRole"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="@dimen/_10sdp"
-                        android:layout_marginBottom="@dimen/_5sdp"
-                        android:background="@color/transparent"
-                        android:inputType="textPersonName"
-                        android:singleLine="true"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/_14sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toRightOf="@id/role_icon"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
 
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/ready_for_short_term_job"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/et_box">
+                    <TextView
+                        android:id="@+id/txtShortTermJob"
+                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/current_job_status"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/et_box">
+                    <TextView
+                        android:id="@+id/txtCurrentJobStatus"
+                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -231,47 +238,111 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/normal_text"
+                <com.apanajob.view.customView.CustomTextView
+                  style="@style/textView"
                     android:text="Phone"
                     android:textColor="@color/lightTextColor" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_50sdp"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    android:background="@drawable/etbox_bg">
-
-                    <ImageView
-                        android:id="@+id/phoneIcon"
-                        android:layout_width="@dimen/_20sdp"
-                        android:layout_height="@dimen/_20sdp"
-                        android:layout_marginLeft="@dimen/_15sdp"
-                        android:layout_marginBottom="@dimen/_5sdp"
-                        android:src="@drawable/phone_icon"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                   style="@style/et_box">
 
                     <TextView
+                        style="@style/et_box_text"
                         android:id="@+id/etPhone"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="@dimen/_10sdp"
-                        android:layout_marginBottom="@dimen/_5sdp"
-                        android:background="@color/transparent"
-                        android:inputType="phone"
-                        android:maxLength="10"
-                        android:singleLine="true"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/_14sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toRightOf="@id/phoneIcon"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
 
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/state"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/et_box">
+                    <TextView
+                        android:id="@+id/txtState"
+                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/city"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/et_box">
+                    <TextView
+                        android:id="@+id/txtCity"
+                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/zip"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/et_box">
+                    <TextView
+                        android:id="@+id/txtZip"
+                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/sub_district"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/et_box">
+                    <TextView
+                        android:id="@+id/txtSubDistrict"
+                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/village"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/et_box">
+                    <TextView
+                        android:id="@+id/txtVillage"
+                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/address"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/et_box">
+                    <TextView
+                        android:id="@+id/txtAddress"
+                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -318,57 +389,54 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/date_of_birth1"
-                    android:textColor="@color/lightTextColor" />
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/date_of_birth1"/>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_50sdp"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    android:background="@drawable/etbox_bg">
-
-
-                    <ImageView
-                        android:id="@+id/calenderIcon"
-                        android:layout_width="@dimen/_20sdp"
-                        android:layout_height="@dimen/_20sdp"
-                        android:layout_marginLeft="@dimen/_15sdp"
-                        android:layout_marginBottom="@dimen/_5sdp"
-                        android:src="@drawable/calender_icon"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
+                    style="@style/et_box">
                     <TextView
                         android:id="@+id/etDob"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="@dimen/_10sdp"
-                        android:layout_marginBottom="@dimen/_5sdp"
-                        android:background="@color/transparent"
-                        android:inputType="date"
-                        android:singleLine="true"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/_14sdp"
+                        style="@style/et_box_text"
                         app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toRightOf="@id/calenderIcon"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/age"/>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/skill1"
-                    android:textColor="@color/lightTextColor" />
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/et_box">
+                    <TextView
+                        android:id="@+id/txtAge"
+                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/marital_status"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/et_box">
+                    <TextView
+                        android:id="@+id/txtMaritalStatus"
+                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/skill1"/>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"

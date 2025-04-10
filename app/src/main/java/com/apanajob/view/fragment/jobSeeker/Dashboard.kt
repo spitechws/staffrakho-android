@@ -33,7 +33,7 @@ import com.apanajob.view.fragment.bottomSheet.JobFilterBottomSheet
 import kotlinx.coroutines.launch
 
 
-class HomeFragment : BaseFragment(), View.OnClickListener {
+class Dashboard : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentJobHomeBinding
     private lateinit var sessionManager: SessionManager
@@ -57,7 +57,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun loadScreen() {
-        binding.marqueeText.isSelected = true
+
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
@@ -67,11 +67,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
+        binding.marqueeText.isSelected = true
+        binding.marqueeText.setOnClickListener(this)
 
         binding.btJobs.setOnClickListener(this)
         binding.imgFindJob.setOnClickListener(this)
         binding.profileBox.setOnClickListener(this)
-        binding.marqueeText.setOnClickListener(this)
+
         binding.btRecentlyJobs.setOnClickListener(this)
         binding.btFavouriteJobs.setOnClickListener(this)
         binding.btNewJobs.setOnClickListener(this)

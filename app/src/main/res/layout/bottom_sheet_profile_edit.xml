@@ -377,8 +377,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <com.apanajob.view.customView.CustomTextView
-             style="@style/textView"
-            app:required="true"
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/fitness_level"/>
@@ -401,7 +400,6 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/any_disability"/>
@@ -512,7 +510,7 @@
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/ready_for_short_terms_jobs"/>
+            android:text="@string/ready_for_short_term_job"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
