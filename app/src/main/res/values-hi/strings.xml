@@ -68,6 +68,8 @@
     <string name="relation">संबंध<font color="#EE1D1D"> *</font></string>
     <string name="living_with_you">वर्तमान में आपके साथ रह रहे हैं?<font color="#EE1D1D"> *</font></string>
     <string name="category">श्रेणी<font color="#EE1D1D"> *</font></string>
+    <string name="category_filter">इस श्रेणी के लिए उम्मीदवार दिखाएँ</string>
+    <string name="sub_category_filter">इस उप श्रेणी के लिए उम्मीदवार दिखाएँ</string>
     <string name="sub_category">उप श्रेणी<font color="#EE1D1D"> *</font></string>
     <string name="shop_name">दुकान/कार्यालय/व्यक्ति का नाम<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">छुट्टी का कारण<font color="#EE1D1D"> *</font></string>
@@ -189,6 +191,7 @@
     <string name="type">प्रकार</string>
     <string name="gender1">लिंग</string>
     <string name="gender_filter">इस लिंग की प्रोफ़ाइल दिखाएं</string>
+    <string name="profile_type_filter">इस प्रोफ़ाइल प्रकार की प्रोफ़ाइल दिखाएँ</string>
     <string name="gender_filter_job">इस लिंग की नौकरियाँ दिखाएं</string>
     <string name="state1">राज्य</string>
     <string name="city1">शहर</string>
@@ -217,9 +220,9 @@
     <string name="no_file_choosen">कोई फाइल नहीं चुनी गई</string>
     <string name="add">+ जोड़ें</string>
     <string name="category1">श्रेणी</string>
-    <string name="category_filter">इस श्रेणी की जॉबपोस्ट दिखाएं</string>
+    <string name="category_filter_job">इस श्रेणी की जॉबपोस्ट दिखाएं</string>
     <string name="sub_category1">उप श्रेणी</string>
-    <string name="sub_category_filter">इस उप-श्रेणी की नौकरियाँ दिखाएँ</string>
+    <string name="sub_category_filter_job">इस उप-श्रेणी की नौकरियाँ दिखाएँ</string>
     <string name="shop_name1">दुकान का नाम</string>
     <string name="reason_for_leave1">छुट्टी का कारण</string>
     <string name="roles_amp_responsibilities1"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]></string>

@@ -25,7 +25,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
-import com.apanajob.view.fragment.bottomSheet.EmployeeFilterBottomSheet
+import com.apanajob.view.fragment.bottomSheet.CandidateFilterBottomSheet
 import kotlinx.coroutines.launch
 
 
@@ -49,7 +49,7 @@ class DashboardEmployer : BaseFragment() {
 
 
     private  fun findEmployee(){
-        val bottomSheetFragment = EmployeeFilterBottomSheet()
+        val bottomSheetFragment = CandidateFilterBottomSheet()
         bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
     }
 

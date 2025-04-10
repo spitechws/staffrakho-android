@@ -40,6 +40,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 import androidx.core.graphics.drawable.toDrawable
+import androidx.core.view.isVisible
 
 class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
@@ -155,7 +156,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
             }
 
             R.id.btAdvanceFilter ->{
-                if (binding.advanceFilterBox.visibility == View.VISIBLE){
+                if (binding.advanceFilterBox.isVisible){
                     binding.advanceFilterBox.visibility = View.GONE
                 }else{
                     binding.advanceFilterBox.visibility = View.VISIBLE

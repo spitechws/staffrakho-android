@@ -335,7 +335,8 @@ class EmployerProfileEditBottomSheet(
                 binding.etToTimeGirls.text.toString(),
                 binding.etContactNumber.text.toString(),
                 companyLookId,
-                getOpeningDays()
+                getOpeningDays(),
+                binding.etVillage.text.toString()
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)

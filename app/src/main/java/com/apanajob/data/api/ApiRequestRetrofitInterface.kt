@@ -145,6 +145,7 @@ interface ApiRequestRetrofitInterface {
         @Field("contact_no") contactNo: String,
         @Field("company_look") companyLook: String?,
         @Field("opening_days[]") openingDays: List<String>,
+        @Field("village") village: String?,
     ): Call<JsonObject?>
 
 
@@ -608,6 +609,9 @@ interface ApiRequestRetrofitInterface {
         @Query("gender") genderID: String,
         @Query("marrital_status") selectedMaritalStatusId: String,
         @Query("current_page") currentPage: String,
+        @Query("profile_type") profileTypeId: String,
+        @Query("category_id") categoryId: String,
+        @Query("sub_category_id") subCategoryId: String,
     ): Call<JsonObject?>
 
 

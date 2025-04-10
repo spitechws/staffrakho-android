@@ -49,8 +49,6 @@
             app:layout_constraintTop_toBottomOf="@+id/ViewOrange" />
 
 
-
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -76,30 +74,55 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/city_filter"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/city_filter"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
+           style="@style/et_box"
             android:layout_height="@dimen/_30sdp"
-            android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg">
-
+            android:layout_marginHorizontal="@dimen/_20sdp">
             <Spinner
+                style="@style/spinner"
                 android:id="@+id/spinnerCity"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:paddingStart="@dimen/_10sdp" />
-
-
+                tools:ignore="MissingConstraints" />
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/category_filter"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp">
+            <Spinner
+                style="@style/spinner"
+                android:id="@+id/spinnerCategory"
+                tools:ignore="MissingConstraints" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/sub_category_filter"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp">
+            <Spinner
+                style="@style/spinner"
+                android:id="@+id/spinnerSubCategory"
+                tools:ignore="MissingConstraints" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         <TextView
             android:layout_width="match_parent"
@@ -123,6 +146,26 @@
             android:maxLength="6"
             android:paddingStart="@dimen/_10sdp" />
 
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/profile_type_filter" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginHorizontal="@dimen/_18sdp">
+
+            <Spinner
+                android:id="@+id/spinnerProfileType"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_10sdp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
         <TextView
             android:id="@+id/btAdvanceFilter"
             android:layout_width="match_parent"
@@ -136,37 +179,27 @@
 
         <LinearLayout
             android:id="@+id/advanceFilterBox"
-            android:layout_width="match_parent"
-            android:visibility="gone"
-            android:layout_height="wrap_content"
+            style="@style/linearLayoutVertical"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:orientation="vertical">
+            android:visibility="gone">
 
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+            <com.apanajob.view.customView.CustomTextView
+                style="@style/textView"
                 android:layout_marginTop="@dimen/_5sdp"
-                android:fontFamily="@font/normal_text"
-                android:text="@string/gender_filter"
-                android:textColor="@color/lightTextColor" />
+                android:text="@string/gender_filter" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_30sdp"
-                android:background="@drawable/editext_bg">
-
-
+                style="@style/et_box"
+                android:layout_height="@dimen/_35sdp"
+                android:layout_marginHorizontal="@dimen/_18sdp">
                 <Spinner
                     android:id="@+id/spinneGender"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
                     android:paddingStart="@dimen/_10sdp" />
-
-
             </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 
             <TextView

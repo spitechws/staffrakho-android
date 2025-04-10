@@ -48,7 +48,7 @@
 
     <fragment
         android:id="@+id/searchEmployeeScreen"
-        android:name="com.apanajob.view.fragment.employer.SearchEmployeeFragment"
+        android:name="com.apanajob.view.fragment.employer.SearchCandidateFragment"
         android:label="Search Employee Screen"
         tools:layout="@layout/fragment_search_employee">
 

@@ -71,6 +71,7 @@ object AppConstant {
     const val PDF_URL = "pdfUrl"
     const val ABOUT_US = "aboutUs"
     const val CONTACT_US = "contactUS"
+    const val PROFILE_TYPE = "profileType"
 
 
 

@@ -1,7 +1,6 @@
 package com.apanajob.view.fragment.employer
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,17 +15,16 @@ import com.apanajob.view.adapter.UserProfileAdapter
 import com.apanajob.data.models.UserData
 import com.apanajob.data.models.UserProfileDataModel
 import com.apanajob.databinding.FragmentSearchEmployeeBinding
-import com.apanajob.view.fragment.bottomSheet.JobFilterBottomSheet
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
-import com.apanajob.view.fragment.bottomSheet.EmployeeFilterBottomSheet
+import com.apanajob.view.fragment.bottomSheet.CandidateFilterBottomSheet
 import kotlinx.coroutines.launch
 
 
-class SearchEmployeeFragment : BaseFragment() {
+class SearchCandidateFragment : BaseFragment() {
 
     lateinit var binding: FragmentSearchEmployeeBinding
     private lateinit var sessionManager: SessionManager
@@ -37,6 +35,9 @@ class SearchEmployeeFragment : BaseFragment() {
     private var cityId: String = ""
     private var pinCode: String = ""
     private var genderID: String = ""
+    private var profileTypeId: String = ""
+    private var categoryId:String =""
+    private var subCategoryId:String =""
     private var selectedMaritalStatusId: String = ""
 
     private var userProfileList = ArrayList<UserData>()
@@ -72,8 +73,6 @@ class SearchEmployeeFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        Log.e("spsoni", requireArguments().toString())
-
         pinCode = if (requireArguments().getString(AppConstant.PIN_CODE) != null) {
             requireArguments().getString(AppConstant.PIN_CODE)!!
         } else {
@@ -98,6 +97,24 @@ class SearchEmployeeFragment : BaseFragment() {
             ""
         }
 
+        profileTypeId= if (requireArguments().getString(AppConstant.PROFILE_TYPE) != null) {
+            requireArguments().getString(AppConstant.PROFILE_TYPE)!!
+        } else {
+            ""
+        }
+
+        categoryId= if (requireArguments().getString(AppConstant.CATEGORY_ID) != null) {
+            requireArguments().getString(AppConstant.CATEGORY_ID)!!
+        } else {
+            ""
+        }
+
+        subCategoryId= if (requireArguments().getString(AppConstant.SUB_CATEGORY_ID) != null) {
+            requireArguments().getString(AppConstant.SUB_CATEGORY_ID)!!
+        } else {
+            ""
+        }
+
         selectedMaritalStatusId = if (requireArguments().getString(AppConstant.MARITAL_STATUS) != null) {
             requireArguments().getString(AppConstant.MARITAL_STATUS)!!
         } else {
@@ -106,7 +123,7 @@ class SearchEmployeeFragment : BaseFragment() {
 
 
         binding.btFindEmployee.setOnClickListener {
-            val bottomSheetFragment = EmployeeFilterBottomSheet()
+            val bottomSheetFragment = CandidateFilterBottomSheet()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
@@ -163,7 +180,10 @@ class SearchEmployeeFragment : BaseFragment() {
                 pinCode,
                 genderID,
                 selectedMaritalStatusId,
-                currentPage.toString()
+                currentPage.toString(),
+                profileTypeId,
+                categoryId,
+                subCategoryId
             ).observe(viewLifecycleOwner) { jsonObject ->
                 binding.tvProgressBar.visibility = View.GONE
                 isLoading = false

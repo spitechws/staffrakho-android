@@ -86,6 +86,9 @@ class EmployerViewModel : ViewModel() {
         genderID: String,
         selectedMaritalStatusId: String,
         currentPage: String,
+        profileTypeId:String,
+        categoryId: String,
+        subCategoryId: String
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepository.findPerfectEmployee(
             bearerToken,
@@ -94,7 +97,10 @@ class EmployerViewModel : ViewModel() {
             pinCode,
             genderID,
             selectedMaritalStatusId,
-            currentPage
+            currentPage,
+            profileTypeId,
+            categoryId,
+            subCategoryId
         )
     }
 
@@ -266,6 +272,7 @@ class EmployerViewModel : ViewModel() {
         contactNo: String,
         companyLook: String?,
         openingDays: List<String>,
+        village: String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepository.editEmployerProfile(
             bearerToken,
@@ -284,7 +291,8 @@ class EmployerViewModel : ViewModel() {
             girlsToTime,
             contactNo,
             companyLook,
-            openingDays
+            openingDays,
+            village
         )
     }
 
