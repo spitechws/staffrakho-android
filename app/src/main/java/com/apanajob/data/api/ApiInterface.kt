@@ -286,6 +286,7 @@ class ApiInterface {
         contactNo: String,
         companyLook: String?,
         openingDays: List<String>,
+        village: String?,
     ): Call<JsonObject?> {
 
         return apiRequestRetrofitInterface.editEmployerProfile(
@@ -305,7 +306,8 @@ class ApiInterface {
             girlsToTime,
             contactNo,
             companyLook,
-            openingDays
+            openingDays,
+            village
         )
     }
 
@@ -786,6 +788,9 @@ class ApiInterface {
         genderID: String,
         selectedMaritalStatusId: String,
         currentPage: String,
+        profileTypeId:String,
+        categoryId: String,
+        subCategoryId: String
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.findPerfectEmployee(
             bearerToken,
@@ -794,7 +799,10 @@ class ApiInterface {
             pinCode,
             genderID,
             selectedMaritalStatusId,
-            currentPage
+            currentPage,
+            profileTypeId,
+            categoryId,
+            subCategoryId
         )
     }
 

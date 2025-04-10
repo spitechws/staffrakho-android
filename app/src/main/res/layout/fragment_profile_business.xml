@@ -47,9 +47,7 @@
         app:layout_constraintTop_toBottomOf="@id/header">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
+            style="@style/linearLayoutVertical"
             android:paddingHorizontal="@dimen/_30sdp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -174,13 +172,10 @@
                     android:gravity="center_vertical"
                     android:paddingStart="@dimen/_10sdp" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
                     android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/full_address"
-                    android:textColor="@color/lightTextColor" />
+                    android:text="@string/full_address" />
 
                 <TextView
                     android:id="@+id/etAddress"
@@ -223,16 +218,26 @@
                     android:gravity="center_vertical"
                     android:paddingStart="@dimen/_10sdp" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <com.apanajob.view.customView.CustomTextView
+                 style="@style/textView"
                     android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/zip"
-                    android:textColor="@color/lightTextColor" />
+                    android:text="@string/zip"/>
 
                 <TextView
                     android:id="@+id/etZip"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/_10sdp" />
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:text="@string/village" />
+
+                <TextView
+                    android:id="@+id/etVillage"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_30sdp"
                     android:background="@drawable/editext_bg"

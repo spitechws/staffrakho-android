@@ -1056,6 +1056,9 @@ class EmployerRepository {
         genderID: String,
         selectedMaritalStatusId: String,
         currentPage: String,
+        profileTypeId:String,
+        categoryId: String,
+        subCategoryId: String
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -1069,7 +1072,10 @@ class EmployerRepository {
             pinCode,
             genderID,
             selectedMaritalStatusId,
-            currentPage
+            currentPage,
+            profileTypeId,
+            categoryId,
+            subCategoryId
         )
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(
@@ -1306,6 +1312,7 @@ class EmployerRepository {
         contactNo: String,
         companyLook: String?,
         openingDays: List<String>,
+        village: String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -1329,7 +1336,8 @@ class EmployerRepository {
             girlsToTime,
             contactNo,
             companyLook,
-            openingDays
+            openingDays,
+            village
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,

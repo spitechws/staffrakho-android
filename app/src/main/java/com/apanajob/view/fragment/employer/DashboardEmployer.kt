@@ -25,11 +25,11 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
-import com.apanajob.view.fragment.bottomSheet.EmployeeFilterBottomSheet
+import com.apanajob.view.fragment.bottomSheet.CandidateFilterBottomSheet
 import kotlinx.coroutines.launch
 
 
-class DashboardFragment : BaseFragment() {
+class DashboardEmployer : BaseFragment() {
 
     lateinit var binding: FragmentEmployerHomeBinding
     lateinit var sessionManager: SessionManager
@@ -49,14 +49,7 @@ class DashboardFragment : BaseFragment() {
 
 
     private  fun findEmployee(){
-//        val bundle = Bundle()
-//        bundle.putString(AppConstant.CATEGORY_ID, "")
-//        bundle.putString(AppConstant.CITY_ID, "")
-//        bundle.putString(AppConstant.STATE_ID, "")
-//        bundle.putString(AppConstant.JOB_TYPE, "")
-//        bundle.putString(AppConstant.SUB_CATEGORY_ID, "")
-//        findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
-        val bottomSheetFragment = EmployeeFilterBottomSheet()
+        val bottomSheetFragment = CandidateFilterBottomSheet()
         bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
     }
 
@@ -72,6 +65,12 @@ class DashboardFragment : BaseFragment() {
             }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
+
+        binding.marqueeText.isSelected = true
+        binding.marqueeText.setOnClickListener{
+            sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
+            findNavController().navigate(R.id.openProfileScreen)
+        }
 
         binding.btFindEmployee.setOnClickListener {
             findEmployee()

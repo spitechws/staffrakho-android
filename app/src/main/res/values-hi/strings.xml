@@ -68,6 +68,8 @@
     <string name="relation">संबंध<font color="#EE1D1D"> *</font></string>
     <string name="living_with_you">वर्तमान में आपके साथ रह रहे हैं?<font color="#EE1D1D"> *</font></string>
     <string name="category">श्रेणी<font color="#EE1D1D"> *</font></string>
+    <string name="category_filter">इस श्रेणी के लिए उम्मीदवार दिखाएँ</string>
+    <string name="sub_category_filter">इस उप श्रेणी के लिए उम्मीदवार दिखाएँ</string>
     <string name="sub_category">उप श्रेणी<font color="#EE1D1D"> *</font></string>
     <string name="shop_name">दुकान/कार्यालय/व्यक्ति का नाम<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">छुट्टी का कारण<font color="#EE1D1D"> *</font></string>
@@ -189,6 +191,7 @@
     <string name="type">प्रकार</string>
     <string name="gender1">लिंग</string>
     <string name="gender_filter">इस लिंग की प्रोफ़ाइल दिखाएं</string>
+    <string name="profile_type_filter">इस प्रोफ़ाइल प्रकार की प्रोफ़ाइल दिखाएँ</string>
     <string name="gender_filter_job">इस लिंग की नौकरियाँ दिखाएं</string>
     <string name="state1">राज्य</string>
     <string name="city1">शहर</string>
@@ -217,9 +220,9 @@
     <string name="no_file_choosen">कोई फाइल नहीं चुनी गई</string>
     <string name="add">+ जोड़ें</string>
     <string name="category1">श्रेणी</string>
-    <string name="category_filter">इस श्रेणी की जॉबपोस्ट दिखाएं</string>
+    <string name="category_filter_job">इस श्रेणी की जॉबपोस्ट दिखाएं</string>
     <string name="sub_category1">उप श्रेणी</string>
-    <string name="sub_category_filter">इस उप-श्रेणी की नौकरियाँ दिखाएँ</string>
+    <string name="sub_category_filter_job">इस उप-श्रेणी की नौकरियाँ दिखाएँ</string>
     <string name="shop_name1">दुकान का नाम</string>
     <string name="reason_for_leave1">छुट्टी का कारण</string>
     <string name="roles_amp_responsibilities1"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]></string>
@@ -367,6 +370,7 @@
     <string name="please_select_the_age_range">कृपया आयु सीमा का चयन करें</string>
     <string name="please_select_the_marital_status">कृपया वैवाहिक स्थिति का चयन करें</string>
     <string name="short_term_work">यदि आपको अल्पावधि के लिए किसी कर्मचारी की आवश्यकता है तो चयन करें</string>
+    <string name="ready_for_short_term_job">अल्पकालिक नौकरी के लिए तैयार</string>
     <string name="current_job_status">वर्तमान नौकरी की स्थिति</string>
     <string name="change_password">पासवर्ड बदलें</string>
     <string name="advance_filter">नया फ़िल्टर</string>
@@ -379,7 +383,7 @@
     <string name="new_password_and_confirm_new_password_is_not_matched">नया पासवर्ड और नए पासवर्ड की पुष्टि मेल नहीं खाती</string>
     <string name="password_changed_successfully">पासवर्ड सफलतापूर्वक बदला गया !!</string>
     <string name="profile_completion_notice">अधिक सटीक नौकरी प्राप्त करने के लिए अपना प्रोफ़ाइल 100% पूरा करें.</string>
-    <string name="ready_for_short_terms_jobs">यदि आप अल्पावधि अवधि की नौकरियों के लिए सहमत हैं तो चयन करें</string>
+    <string name="profile_completion_notice_employer">अधिक सटीक नौकरी आवेदन प्राप्त करने के लिए अपना प्रोफ़ाइल 100% पूरा करें।.</string>
     <string name="work_experiance">कार्य अनुभव</string>
     <string name="expected_salary">वेतन उम्मीदें</string>
     <string name="experienced_on_business_type">व्यवसाय प्रकार पर अनुभवी</string>

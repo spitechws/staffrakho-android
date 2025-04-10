@@ -25,6 +25,13 @@
         <item name="android:textColor">@color/lightTextColor</item>
     </style>
 
+    <style name="spinner">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/_10sdp</item>
+    </style>
+
     <style name="textViewHeading" parent="textView">
         <item name="android:gravity">center</item>
         <item name="android:fontFamily">@font/subhead_text</item>

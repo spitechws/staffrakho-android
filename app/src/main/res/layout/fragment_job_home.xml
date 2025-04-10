@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
-    tools:context=".view.fragment.jobSeeker.HomeFragment">
+    tools:context=".view.fragment.jobSeeker.Dashboard">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -92,7 +92,7 @@
                 android:id="@+id/imgFindJob"
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
-                android:contentDescription="@string/staffrakho"
+                android:contentDescription="@string/app_name"
                 android:src="@drawable/find_job"
                 android:scaleType="fitXY"/>
             <androidx.recyclerview.widget.RecyclerView

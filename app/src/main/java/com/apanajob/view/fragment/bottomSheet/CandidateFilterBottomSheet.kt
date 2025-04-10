@@ -2,25 +2,14 @@ package com.apanajob.view.fragment.bottomSheet
 
 import android.annotation.SuppressLint
 import android.app.Dialog
-import android.content.Context
-import android.content.Intent
-import android.content.SharedPreferences
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.FrameLayout
-import android.widget.TextView
-import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -28,42 +17,36 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
-import com.google.gson.JsonObject
 import com.apanajob.R
-import com.apanajob.view.activity.IdentityActivity
 import com.apanajob.data.models.AllFilterList
-import com.apanajob.data.models.CategoryList
 import com.apanajob.data.models.CityList
 import com.apanajob.data.models.StateList
-import com.apanajob.data.models.SubCategoryList
 import com.apanajob.databinding.BottomSheetEmployeeFilterDialogBinding
-import com.apanajob.data.models.BaseResponse
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.AppHelper
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
-import androidx.core.content.edit
 import androidx.core.view.isVisible
+import com.apanajob.data.models.CategoryList
+import com.apanajob.data.models.SubCategoryList
+import com.apanajob.utility.AppHelper.alertErrorDialog
+import com.apanajob.utility.AppHelper.checkResponse
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 
-class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
+class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: BottomSheetEmployeeFilterDialogBinding
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
 
-    private var categoryId: String = ""
-    private var subCategoryId: String = ""
-    private var pinCode: String = ""
-    private var jobType: String = ""
+
     private var stateId: String = ""
     private var cityId: String = ""
-
-    private var businessType: String = ""
+    private var profileTypeId: String = ""
+    private var categoryId:String =""
+    private var subCategoryId:String =""
     private var genderID: String = ""
-    private var selectedSalaryRange: String = ""
-    private var companyLookId: String = ""
     private var selectedMaritalStatusId: String = ""
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -152,6 +135,9 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
                 bundle.putString(AppConstant.CITY_ID, cityId)
                 bundle.putString(AppConstant.GENDER, genderID)
                 bundle.putString(AppConstant.MARITAL_STATUS, selectedMaritalStatusId)
+                bundle.putString(AppConstant.PROFILE_TYPE, profileTypeId)
+                bundle.putString(AppConstant.CATEGORY_ID, categoryId)
+                bundle.putString(AppConstant.SUB_CATEGORY_ID, subCategoryId)
                 findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
             }
 
@@ -195,8 +181,80 @@ class EmployeeFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListe
             onItemSelected = { selectedId ->
                 genderID = selectedId?.toString().toString()
             })
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerProfileType,
+            dataList = allFilterList.data.profileType,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = profileTypeId,
+            onItemSelected = { selectedId ->
+                profileTypeId = selectedId?.toString().toString()
+            })
     }
 
+
+    // This Function is used for get category list form database
+    private fun getCategoryList() {
+        lifecycleScope.launch {
+            employerViewModel.getCategoryList(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(requireContext(), jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            val categoryList =
+                                Gson().fromJson(jsonObjectData, CategoryList::class.java)
+
+                            AppHelper.setupSpinnerWithData(
+                                context = requireContext(),
+                                spinner = binding.spinnerCategory,
+                                dataList = categoryList.data,
+                                getDisplayText = { it.name },
+                                getId = { it.id },
+                                selectedValue = null,
+                                onItemSelected = { selectedId ->
+                                    categoryId = selectedId.toString()
+                                    getSubCategoryList(categoryId)
+                                })
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(requireContext(),e.toString())
+                        }
+                    }
+                }
+        }
+
+    }
+
+    // This Function is used for get sub category list form database
+    private fun getSubCategoryList(categoryId: String) {
+        lifecycleScope.launch {
+            employerViewModel.getSubCategoryList(sessionManager.getBearerToken(), categoryId)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(requireContext(),jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            val subCategoryList =
+                                Gson().fromJson(jsonObjectData, SubCategoryList::class.java)
+
+                            AppHelper.setupSpinnerWithData(
+                                context = requireContext(),
+                                spinner = binding.spinnerSubCategory,
+                                dataList = subCategoryList.data,
+                                getDisplayText = { it.name },
+                                getId = { it.id },
+                                selectedValue = null,
+                                onItemSelected = { selectedId ->
+                                    subCategoryId = selectedId.toString()
+                                })
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(requireContext(),e.toString())
+                        }
+                    }
+                }
+        }
+    }
 
     // This Function is used for get state List from database
     private fun getStateList() {

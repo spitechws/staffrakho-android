@@ -158,7 +158,6 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/zip"/>
@@ -177,7 +176,22 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:required="false"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/village"/>
+
+        <EditText
+            android:id="@+id/etVillage"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:gravity="center_vertical"
+            android:inputType="text"
+            style="@style/editText"
+            android:paddingStart="@dimen/_10sdp" />
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/type_of_business"/>

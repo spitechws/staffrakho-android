@@ -43,6 +43,8 @@ data class UserData(
     val salary_expectation_label: String?= null,
     val job_preference_label: String?= null,
     val experienced_business_type_label: String?= null,
+    val interested_for_short_term_jobs : String?= null,
+    val job_looking_status_label: String?= null,
 )
 
 

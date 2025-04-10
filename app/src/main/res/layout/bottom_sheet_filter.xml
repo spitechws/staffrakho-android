@@ -79,7 +79,7 @@
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/category_filter"/>
+            android:text="@string/category_filter_job"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -103,7 +103,7 @@
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/sub_category_filter"/>
+            android:text="@string/sub_category_filter_job"/>
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
