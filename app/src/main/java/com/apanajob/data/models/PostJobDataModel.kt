@@ -60,4 +60,5 @@ data class MyJobs(
     val gender_label: String,
     val is_short_term_job:String,
     val required_education_label: String,
+    val email_apply: Int,
 )

@@ -726,7 +726,8 @@ class EmployerRepository {
         directApply: Int?,
         callApply: Int?,
         messageApply: Int?,
-        whatsappApply: Int,
+        whatsappApply: Int?,
+        emailApply:Int?,
         village: String,
         subDistrict: String,
         isShortTermJob:Int?,
@@ -769,6 +770,7 @@ class EmployerRepository {
             callApply,
             messageApply,
             whatsappApply,
+            emailApply,
             village,
             subDistrict,
             isShortTermJob,
@@ -1048,11 +1050,11 @@ class EmployerRepository {
 
     fun findPerfectEmployee(
         bearerToken: String,
-        categoryId: String,
-        subCategoryId: String,
-        jobType: String,
         stateId: String,
         cityId: String,
+        pinCode: String,
+        genderID: String,
+        selectedMaritalStatusId: String,
         currentPage: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
@@ -1062,11 +1064,11 @@ class EmployerRepository {
 
         apiInterface.findPerfectEmployee(
             bearerToken,
-            categoryId,
-            subCategoryId,
-            jobType,
             stateId,
             cityId,
+            pinCode,
+            genderID,
+            selectedMaritalStatusId,
             currentPage
         )
             .enqueue(object : Callback<JsonObject?> {

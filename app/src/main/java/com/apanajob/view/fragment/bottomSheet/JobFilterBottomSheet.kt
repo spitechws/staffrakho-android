@@ -6,10 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import android.os.Build
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -42,6 +39,7 @@ import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
+import androidx.core.graphics.drawable.toDrawable
 
 class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
@@ -105,20 +103,24 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
 
+        loadScreen()
+
+    }
+
+    private fun loadScreen(){
         binding.btnApplyFilter.setOnClickListener(this)
         binding.btCloseFilter.setOnClickListener(this)
         binding.btnClose.setOnClickListener(this)
         binding.btAdvanceFilter.setOnClickListener(this)
         binding.advanceFilterBox.visibility = View.GONE
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             getStateList()
             getCategoryList()
             getAllFilterList()
         }
-
     }
 
 
@@ -176,7 +178,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                                 Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
 
-                            val relationsName = mutableListOf("Select")
+                            val relationsName = mutableListOf("All Type")
                             relationsName.addAll(allFilterList.data.jobType.map { it.name.toString() })
 
                             val relationsAdapter = ArrayAdapter(
@@ -194,9 +196,9 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        jobType = if (position > 0) ({
+                                        jobType = if (position > 0) (
                                             allFilterList.data.jobType[position - 1].id
-                                        }).toString() else {
+                                        )else {
                                             ""
                                         }
 
@@ -208,7 +210,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                                 }
 
                             setBusinessType(allFilterList)
-                            setGenderRange(allFilterList)
+                            setGenderDropdown(allFilterList)
                             setSalaryRange(allFilterList)
                             setMaritalStatus(allFilterList)
                             setCompanyLook(allFilterList)
@@ -223,7 +225,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
     }
 
     private fun setCompanyLook(allFilterList : AllFilterList) {
-        val companyLookName = mutableListOf("Select")
+        val companyLookName = mutableListOf("All")
         companyLookName.addAll(allFilterList.data.companyLook.map { it.name.toString() })
         val companyLookAdapter = ArrayAdapter(
             requireContext(),
@@ -240,9 +242,9 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                     position: Int,
                     id: Long,
                 ) {
-                    companyLookId = if (position > 0) ({
+                    companyLookId = if (position > 0) {
                         allFilterList.data.companyLook[position - 1].id
-                    }).toString() else {
+                    } else {
                         ""
                     }
                 }
@@ -255,7 +257,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
     }
 
     private fun setBusinessType(allFilterList: AllFilterList) {
-        val businessTypeName = mutableListOf("Select")
+        val businessTypeName = mutableListOf("All Business Type")
         businessTypeName.addAll(allFilterList.data.businessType.map { it.name.toString() })
 
         val businessTypeAdapter = ArrayAdapter(
@@ -273,9 +275,9 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                     position: Int,
                     id: Long,
                 ) {
-                    businessType = if (position > 0) ({
+                    businessType = if (position > 0) {
                         allFilterList.data.businessType[position - 1].id
-                    }).toString() else {
+                    } else {
                         ""
                     }
 
@@ -291,8 +293,8 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     private fun setMaritalStatus(allFilterList: AllFilterList) {
         val data = allFilterList.data.marrital_status
-        val list = mutableListOf("Select")
-        list.addAll(data.map { it.name.toString() })
+        val list = mutableListOf("All")
+        list.addAll(data.map { it.name })
         val adapter = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_spinner_item,
@@ -308,9 +310,9 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                     position: Int,
                     id: Long,
                 ) {
-                    selectedMaritalStatusId = if (position > 0) ({
+                    selectedMaritalStatusId = if (position > 0) {
                         data[position - 1].id
-                    }).toString() else {
+                    }else {
                         ""
                     }
 
@@ -325,7 +327,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     private fun setSalaryRange(allFilterList: AllFilterList){
         // Set Salary Range
-        val salaryRange = mutableListOf("Select")
+        val salaryRange = mutableListOf("All Salary Range")
         salaryRange.addAll(allFilterList.data.salaryRange.map { it.name.toString() })
         val salaryAdapter = ArrayAdapter(
             requireContext(),
@@ -342,9 +344,9 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                     position: Int,
                     id: Long,
                 ) {
-                    selectedSalaryRange = if (position > 0) ({
+                    selectedSalaryRange = if (position > 0) {
                         allFilterList.data.salaryRange[position - 1].id
-                    }).toString() else {
+                    } else {
                         ""
                     }
 
@@ -357,10 +359,10 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     }
 
-    private fun setGenderRange(allFilterList: AllFilterList) {
+    private fun setGenderDropdown(allFilterList: AllFilterList) {
         val data = allFilterList.data.gender
         val list = mutableListOf("Select")
-        list.addAll(data.map { it.name.toString() })
+        list.addAll(data.map { it.name })
         val adapter = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_spinner_item,
@@ -376,9 +378,9 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                     position: Int,
                     id: Long,
                 ) {
-                    genderID = if (position > 0) ({
+                    genderID = if (position > 0) {
                         data[position - 1].id
-                    }).toString() else {
+                    }else {
                         ""
                     }
 
@@ -406,7 +408,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                                 Gson().fromJson(jsonObjectData, CategoryList::class.java)
 
 
-                            val categoryName = mutableListOf("Select")
+                            val categoryName = mutableListOf("All Category")
                             categoryName.addAll(categoryList.data.map { it.name })
 
                             val adapter = ArrayAdapter(
@@ -452,8 +454,6 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
     private fun getSubCategoryList(stateId: String) {
         lifecycleScope.launch {
 
-            Log.e("State Id", stateId)
-
             jobSeekerViewModel.getSubCategoryList(sessionManager.getBearerToken(), stateId)
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
@@ -464,7 +464,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                                 Gson().fromJson(jsonObjectData, SubCategoryList::class.java)
 
 
-                            val subCategoryName = mutableListOf("Select")
+                            val subCategoryName = mutableListOf("All Sub Category")
                             subCategoryName.addAll(subCategoryList.data.map { it.name })
                             val adapter = ArrayAdapter(
                                 requireContext(),
@@ -519,7 +519,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                             val stateList = Gson().fromJson(jsonObjectData, StateList::class.java)
 
 
-                            val stateNames = mutableListOf("select")
+                            val stateNames = mutableListOf("All State")
                             stateNames.addAll(stateList.data.map { it.state_name.toString() })
 
                             val adapter = ArrayAdapter(
@@ -574,7 +574,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                             val cityList = Gson().fromJson(jsonObjectData, CityList::class.java)
 
 
-                            val cityNames = mutableListOf("Select")
+                            val cityNames = mutableListOf("All City")
                             cityNames.addAll(cityList.data.map { it.city_name.toString() })
                             val adapter = ArrayAdapter(
                                 requireContext(),
@@ -673,38 +673,8 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
             alertErrorDialog.dismiss()
         }
 
-        alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertErrorDialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         alertErrorDialog.show()
-    }
-
-    fun isNetworkAvailable(): Boolean {
-        val connectivityManager =
-            requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val capabilities =
-                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
-            if (capabilities != null) {
-                when {
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
-                        return true
-                    }
-                }
-            }
-        } else {
-            val activeNetworkInfo = connectivityManager.activeNetworkInfo
-            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
-                return true
-            }
-        }
-        return false
     }
 
 }

@@ -18,6 +18,7 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 class ShortListedProfileFragment : BaseFragment() {
@@ -57,7 +58,7 @@ class ShortListedProfileFragment : BaseFragment() {
             findNavController().navigate(R.id.openHomeScreen)
         }
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             getShortListedProfile()

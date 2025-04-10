@@ -12,6 +12,7 @@ import com.apanajob.R
 import com.apanajob.databinding.FragmentPdfViewerBinding
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 
 class PdfViewerFragment : BaseFragment() {
@@ -54,7 +55,7 @@ class PdfViewerFragment : BaseFragment() {
         currentUrl = requireArguments().getString(AppConstant.PDF_URL)!!
         Log.e("PDF URL", currentUrl)
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             //RetrievePDFFromURL(binding.idPDFView).execute(currentUrl)

@@ -24,7 +24,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
-
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 class AppliedJobFragment : BaseFragment() {
 
@@ -64,7 +64,7 @@ class AppliedJobFragment : BaseFragment() {
         sessionManager.setSourceFragment(AppConstant.JOB_APPLIED_SCREEN)
 
         binding.appliedJobRefresh.setOnRefreshListener {
-            if (!isNetworkAvailable()) {
+            if (!isNetworkAvailable(requireActivity())) {
                 binding.appliedJobRefresh.isRefreshing = false
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
@@ -81,7 +81,7 @@ class AppliedJobFragment : BaseFragment() {
             openMenu()
         }
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             getAppliedJob()
@@ -99,7 +99,7 @@ class AppliedJobFragment : BaseFragment() {
                 R.id.btDateAcc -> {
                     sortOrder = "asc"
                     sortField = "created_at"
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         getAppliedJob()
@@ -109,7 +109,7 @@ class AppliedJobFragment : BaseFragment() {
                 R.id.btDateDesc -> {
                     sortOrder = "desc"
                     sortField = "created_at"
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         getAppliedJob()
@@ -119,7 +119,7 @@ class AppliedJobFragment : BaseFragment() {
                 R.id.btSalaryAcc -> {
                     sortOrder = "asc"
                     sortField = "salary"
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         getAppliedJob()
@@ -129,7 +129,7 @@ class AppliedJobFragment : BaseFragment() {
                 R.id.btSalaryDesc -> {
                     sortOrder = "desc"
                     sortField = "salary"
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         getAppliedJob()
@@ -187,7 +187,7 @@ class AppliedJobFragment : BaseFragment() {
                                 }
 
                                 override fun savedJob(item: JobList) {
-                                    if (!isNetworkAvailable()) {
+                                    if (!isNetworkAvailable(requireActivity())) {
                                         alertErrorDialog(getString(R.string.no_internet))
                                     } else {
                                         savedTheJob(item)
@@ -196,7 +196,7 @@ class AppliedJobFragment : BaseFragment() {
                                 }
 
                                 override fun unSavedJob(item: JobList) {
-                                    if (!isNetworkAvailable()) {
+                                    if (!isNetworkAvailable(requireActivity())) {
                                         alertErrorDialog(getString(R.string.no_internet))
                                     } else {
                                         unSavedTheJob(item)
@@ -231,7 +231,7 @@ class AppliedJobFragment : BaseFragment() {
 
                             Toast.makeText(
                                 requireContext(),
-                                jsonObjectData["message"].asJsonArray[0].asString,
+                                jsonObjectData["message"].asString,
                                 Toast.LENGTH_SHORT
                             ).show()
 
@@ -262,7 +262,7 @@ class AppliedJobFragment : BaseFragment() {
 
                             Toast.makeText(
                                 requireContext(),
-                                jsonObjectData["message"].asJsonArray[0].asString,
+                                jsonObjectData["message"].asString,
                                 Toast.LENGTH_SHORT
                             ).show()
 

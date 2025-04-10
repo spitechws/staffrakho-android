@@ -1,58 +1,31 @@
 package com.apanajob.viewModel
 
+import android.util.Log
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.apanajob.data.api.ApiRequestRetrofitInterface
 import com.google.gson.JsonObject
 import com.apanajob.data.models.BaseResponse
 import com.apanajob.data.models.SingleLiveEvent
 import com.apanajob.data.repository.JobSeekerRepository
+import kotlinx.coroutines.launch
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
+class JobSeekerViewModel() : ViewModel() {
 
-class JobSeekerViewModel : ViewModel() {
-
-    private val jobSeekerRepository = JobSeekerRepository()
-
-
-    fun getUserProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getUserProfile(bearerToken)
-    }
-
-    fun savedTheJob(
-        bearerToken: String,
-        jobID: Int,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.savedTheJob(bearerToken, jobID)
-    }
-
-
-    fun unSavedJob(
-        bearerToken: String,
-        jobID: Int,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.unSavedJob(bearerToken, jobID)
-    }
-
-
-    fun visitedJob(
-        bearerToken: String,
-        jobID: Int,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.visitedJob(bearerToken, jobID)
-    }
-
-    fun getUserEmployerProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getUserEmployerProfile(bearerToken)
-    }
-
-
-    fun getPopularCategory(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getPopularCategory(bearerToken)
-    }
-
+    private val repository: JobSeekerRepository = JobSeekerRepository()
+    private val _userProfile = MutableLiveData<BaseResponse<JsonObject>>()
+    val userProfile: LiveData<BaseResponse<JsonObject>> = _userProfile
 
     fun editProfile(
         bearerToken: String,
+        name: String,
         dob: String,
         gender: String?,
         stateId: String?,
@@ -73,31 +46,95 @@ class JobSeekerViewModel : ViewModel() {
         marritalstatus: String?,
         jobLookingStatus: String?,
         readyForShortTerm: String?,
-    ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.editProfile(
-            bearerToken,
-            dob,
-            gender,
-            stateId,
-            cityId,
-            address,
-            zip,
-            skills,
-            transportFacility,
-            physicallyFit,
-            disability,
-            profileType,
-            bio,
-            role,
-            subDistrict,
-            disabilityDetails,
-            ageRange,
-            village,
-            marritalstatus,
-            jobLookingStatus,
-            readyForShortTerm
-        )
+        workExperienceId: String?,
+        salaryExpectationId: String?,
+        jobPreferenceId: String?,
+        experiencedBusinessTypeId: String?
+    ) {
+        viewModelScope.launch {
+            val response = repository.editProfile(
+                bearerToken,
+                name,
+                dob,
+                gender,
+                stateId,
+                cityId,
+                address,
+                zip,
+                skills,
+                transportFacility,
+                physicallyFit,
+                disability,
+                profileType,
+                bio,
+                role,
+                subDistrict,
+                disabilityDetails,
+                ageRange,
+                village,
+                marritalstatus,
+                jobLookingStatus,
+                readyForShortTerm,
+                workExperienceId,
+                salaryExpectationId,
+                jobPreferenceId,
+                experiencedBusinessTypeId
+            )
+            response.enqueue(object : Callback<BaseResponse<JsonObject>> {
+                override fun onResponse(call: Call<BaseResponse<JsonObject>>, response: Response<BaseResponse<JsonObject>>) {
+                    if (response.isSuccessful) {
+                        _userProfile.value = response.body()
+                    } else {
+                        // Handle error
+                        Log.d("spsoni", response.body().toString())
+                    }
+                }
+
+                override fun onFailure(call: Call<BaseResponse<JsonObject>>, t: Throwable) {
+                    Log.d("spsoni_error", t.toString())
+                }
+            })
+        }
     }
+
+
+
+    fun getUserProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return repository.getUserProfile(bearerToken)
+    }
+
+    fun savedTheJob(
+        bearerToken: String,
+        jobID: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return repository.savedTheJob(bearerToken, jobID)
+    }
+
+
+    fun unSavedJob(
+        bearerToken: String,
+        jobID: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return repository.unSavedJob(bearerToken, jobID)
+    }
+
+
+    fun visitedJob(
+        bearerToken: String,
+        jobID: Int,
+    ): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return repository.visitedJob(bearerToken, jobID)
+    }
+
+    fun getUserEmployerProfile(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return repository.getUserEmployerProfile(bearerToken)
+    }
+
+
+    fun getPopularCategory(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return repository.getPopularCategory(bearerToken)
+    }
+
 
 
     fun addWorkExperience(
@@ -110,7 +147,7 @@ class JobSeekerViewModel : ViewModel() {
         shopName: String,
         role: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.addWorkExperience(
+        return repository.addWorkExperience(
             bearerToken,
             categoryId,
             subCategoryId,
@@ -133,7 +170,7 @@ class JobSeekerViewModel : ViewModel() {
         shopName: String,
         role: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.updateWorkExperience(
+        return repository.updateWorkExperience(
             bearerToken,
             id,
             categoryId,
@@ -150,7 +187,7 @@ class JobSeekerViewModel : ViewModel() {
         bearerToken: String,
         id: Int,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.deleteWorkExperience(
+        return repository.deleteWorkExperience(
             bearerToken,
             id,
         )
@@ -163,7 +200,7 @@ class JobSeekerViewModel : ViewModel() {
         relation: String,
         livingWithYou: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.addFamilyMember(
+        return repository.addFamilyMember(
             bearerToken,
             name,
             relation,
@@ -178,7 +215,7 @@ class JobSeekerViewModel : ViewModel() {
         relation: String,
         livingWithYou: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.updateFamilyMember(
+        return repository.updateFamilyMember(
             bearerToken,
             id,
             name,
@@ -191,18 +228,18 @@ class JobSeekerViewModel : ViewModel() {
         bearerToken: String,
         id: Int,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.deleteFamilyMember(
+        return repository.deleteFamilyMember(
             bearerToken,
             id,
         )
     }
 
     fun getAllFilterList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getAllFilterList(bearerToken)
+        return repository.getAllFilterList(bearerToken)
     }
 
     fun getStateList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getStateList(bearerToken)
+        return repository.getStateList(bearerToken)
     }
 
 
@@ -210,29 +247,29 @@ class JobSeekerViewModel : ViewModel() {
         bearerToken: String,
         stateId: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getCityList(bearerToken, stateId)
+        return repository.getCityList(bearerToken, stateId)
     }
 
 
     fun getCategoryList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getCategoryList(bearerToken)
+        return repository.getCategoryList(bearerToken)
     }
 
 
     fun getRecentVisitedJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getRecentVisitedJobs(bearerToken)
+        return repository.getRecentVisitedJobs(bearerToken)
     }
 
     fun getNewJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getNewJobs(bearerToken)
+        return repository.getNewJobs(bearerToken)
     }
 
     fun getFavouriteJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getFavouriteJobs(bearerToken)
+        return repository.getFavouriteJobs(bearerToken)
     }
 
     fun getProfileMatchingJobs(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getProfileMatchingJobs(bearerToken)
+        return repository.getProfileMatchingJobs(bearerToken)
     }
 
 
@@ -240,20 +277,20 @@ class JobSeekerViewModel : ViewModel() {
         bearerToken: String,
         categoryId: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getSubCategoryList(bearerToken, categoryId)
+        return repository.getSubCategoryList(bearerToken, categoryId)
     }
 
     fun updateProfilePicture(
         bearerToken: String,
         profilePicture: MultipartBody.Part?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.updateProfilePicture(bearerToken, profilePicture)
+        return repository.updateProfilePicture(bearerToken, profilePicture)
     }
 
     fun updateResume(
         bearerToken: String, pdfPart: MultipartBody.Part?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.updateResume(bearerToken, pdfPart)
+        return repository.updateResume(bearerToken, pdfPart)
     }
 
     fun sendMessage(
@@ -262,21 +299,21 @@ class JobSeekerViewModel : ViewModel() {
         message: RequestBody?,
         attachment: MultipartBody.Part?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.sendMessage(bearerToken, id, message, attachment)
+        return repository.sendMessage(bearerToken, id, message, attachment)
     }
 
     fun deleteChannel(
         bearerToken: String,
         id: Int,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.deleteChannel(bearerToken, id)
+        return repository.deleteChannel(bearerToken, id)
     }
 
     fun deleteParticularMessage(
         bearerToken: String,
         id: Int,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.deleteParticularMessage(bearerToken, id)
+        return repository.deleteParticularMessage(bearerToken, id)
     }
 
     fun clearAllChat(
@@ -284,7 +321,7 @@ class JobSeekerViewModel : ViewModel() {
         id: Int,
         toId: Int,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.clearAllChat(bearerToken, id, toId)
+        return repository.clearAllChat(bearerToken, id, toId)
     }
 
     fun findJobList(
@@ -304,7 +341,7 @@ class JobSeekerViewModel : ViewModel() {
         sortField: String,
 
         ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.findJobList(
+        return repository.findJobList(
             bearerToken,
             categoryId,
             subCategoryId,
@@ -323,13 +360,13 @@ class JobSeekerViewModel : ViewModel() {
     }
 
     fun deleteAccount(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.deleteAccount(
+        return repository.deleteAccount(
             bearerToken,
         )
     }
 
     fun getCMS(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getCMS(
+        return repository.getCMS(
             bearerToken,
         )
     }
@@ -339,30 +376,30 @@ class JobSeekerViewModel : ViewModel() {
         sortOrder: String,
         sortField: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getAppliedJob(bearerToken, sortOrder, sortField)
+        return repository.getAppliedJob(bearerToken, sortOrder, sortField)
     }
 
     fun getChannelList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getChannelList(bearerToken)
+        return repository.getChannelList(bearerToken)
     }
 
     fun getChatHistory(bearerToken: String, id: Int): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getChatHistory(bearerToken, id)
+        return repository.getChatHistory(bearerToken, id)
     }
 
     fun getDashboardCounter(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getDashboardCounter(bearerToken)
+        return repository.getDashboardCounter(bearerToken)
     }
 
     fun applyTheJob(bearerToken: String, jobId: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.applyTheJob(bearerToken, jobId)
+        return repository.applyTheJob(bearerToken, jobId)
     }
 
     fun getCompanyDetails(
         bearerToken: String,
         companyId: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.getCompanyDetails(bearerToken, companyId)
+        return repository.getCompanyDetails(bearerToken, companyId)
     }
 
 
@@ -371,7 +408,7 @@ class JobSeekerViewModel : ViewModel() {
         email: String,
         userType: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.emailUpdateRequest(bearerToken, email, userType)
+        return repository.emailUpdateRequest(bearerToken, email, userType)
     }
 
     fun changePassword(
@@ -380,11 +417,8 @@ class JobSeekerViewModel : ViewModel() {
         password: String,
         passwordConfirmation: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.changePassword(
-            bearerToken,
-            currentPassword,
-            password,
-            passwordConfirmation
+        return repository.changePassword(
+            bearerToken, currentPassword, password, passwordConfirmation
         )
     }
 
@@ -394,7 +428,7 @@ class JobSeekerViewModel : ViewModel() {
         otp: String,
         userType: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.emailUpdate(bearerToken, email, otp, userType)
+        return repository.emailUpdate(bearerToken, email, otp, userType)
     }
 
     fun mobileUpdateRequest(
@@ -402,7 +436,7 @@ class JobSeekerViewModel : ViewModel() {
         mobile: String,
         userType: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.mobileUpdateRequest(bearerToken, mobile, userType)
+        return repository.mobileUpdateRequest(bearerToken, mobile, userType)
     }
 
     fun mobileUpdate(
@@ -411,7 +445,7 @@ class JobSeekerViewModel : ViewModel() {
         otp: String,
         userType: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return jobSeekerRepository.mobileUpdate(bearerToken, mobile, otp, userType)
+        return repository.mobileUpdate(bearerToken, mobile, otp, userType)
     }
 
 

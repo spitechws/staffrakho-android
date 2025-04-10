@@ -17,7 +17,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager
 import kotlin.random.Random
 
-class PostJobViewFragment : Fragment() {
+class JobViewFragment : Fragment() {
 
     lateinit var binding: FragmentPostJobViewBinding
     lateinit var sessionManager: SessionManager

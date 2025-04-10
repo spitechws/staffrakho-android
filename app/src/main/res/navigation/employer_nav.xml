@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/HomeScreen"
-        android:name="com.apanajob.view.fragment.employer.EmployerHomeFragment"
+        android:name="com.apanajob.view.fragment.employer.DashboardFragment"
         android:label="Home Screen"
         tools:layout="@layout/fragment_employer_home">
         <action
@@ -70,7 +70,7 @@
 
     <fragment
         android:id="@+id/postJobScreen"
-        android:name="com.apanajob.view.fragment.employer.PostJobFragment"
+        android:name="com.apanajob.view.fragment.employer.MyJobsFragment"
         android:label="Post Job Screen"
         tools:layout="@layout/fragment_post_job">
 
@@ -99,7 +99,7 @@
 
     <fragment
         android:id="@+id/postJobViewScreen"
-        android:name="com.apanajob.view.fragment.employer.PostJobViewFragment"
+        android:name="com.apanajob.view.fragment.employer.JobViewFragment"
         android:label="Post job View Screen"
         tools:layout="@layout/fragment_post_job_view">
 
@@ -223,7 +223,7 @@
 
     <fragment
         android:id="@+id/profileScreen"
-        android:name="com.apanajob.view.fragment.employer.ProfileBusinessFragment"
+        android:name="com.apanajob.view.fragment.employer.EmployerProfileFragment"
         android:label="Profile  Screen"
         tools:layout="@layout/fragment_profile_business">
         <action

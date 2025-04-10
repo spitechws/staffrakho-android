@@ -12,10 +12,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.FullScreenContentCallback
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.apanajob.R
@@ -28,6 +24,7 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 
@@ -44,7 +41,6 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
     private var userName: String? = ""
     private var userProfielPicture: String? = ""
 
-    private var interstitialAd: InterstitialAd? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -106,11 +102,11 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         setProfile(userData)
 
         binding.btBack.setOnClickListener(this)
-         binding.btViewResume.setOnClickListener(this)
+        binding.btViewResume.setOnClickListener(this)
         binding.btStatus.setOnClickListener(this)
         binding.btMessage.setOnClickListener(this)
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             lifecycleScope.launch {
@@ -138,6 +134,10 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.etPhysically.text = userData.physically_fit
         binding.etProfileType.text = userData.profile_type
         binding.etDisability.text = userData.disability
+        binding.txtWorkExperience.text = userData.work_experience_label
+        binding.txtExpectedSalary.text = userData.salary_expectation_label
+        binding.txtJobPreference.text = userData.job_preference_label
+        binding.txtExperiencedBusinessType.text = userData.experienced_business_type_label
 
         resumeUrl = userData.resume
 
@@ -187,39 +187,6 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-    private fun loadInterstitialAd() {
-        val adRequest = AdRequest.Builder().build()
-
-        InterstitialAd.load(requireActivity(), AppConstant.ADD_UNIT_ID, adRequest,
-            object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) {
-                    interstitialAd = ad
-                    interstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
-                        override fun onAdDismissedFullScreenContent() {
-                            interstitialAd = null  // Load a new ad after the old one is dismissed
-                            showJobDetailsPage()
-                        }
-
-                        override fun onAdFailedToShowFullScreenContent(error: com.google.android.gms.ads.AdError) {
-                            interstitialAd = null
-                            showJobDetailsPage()
-                        }
-                    }
-                    showInterstitialAd()
-                }
-
-                override fun onAdFailedToLoad(error: com.google.android.gms.ads.LoadAdError) {
-                    interstitialAd = null
-                }
-            })
-    }
-
-    private fun showInterstitialAd() {
-        interstitialAd?.show(requireActivity()) ?: run {
-            showJobDetailsPage()
-        }
-    }
-
     private fun showJobDetailsPage(){
         createChannelList()
     }
@@ -228,18 +195,18 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         when (v!!.id) {
 
             R.id.btMessage -> {
-                loadInterstitialAd()
+                showJobDetailsPage()
             }
 
             R.id.btStatus -> {
                 if (isShortListed == 0 && binding.btStatus.text == getString(R.string.shortlist)) {
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         shortListUser()
                     }
                 } else if (isShortListed == 1 && binding.btStatus.text == getString(R.string.already_shortlist)) {
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         deleteShortListUser()

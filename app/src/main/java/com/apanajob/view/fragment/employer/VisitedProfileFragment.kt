@@ -19,6 +19,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 class VisitedProfileFragment : BaseFragment() {
 
@@ -58,7 +59,7 @@ class VisitedProfileFragment : BaseFragment() {
             findNavController().navigate(R.id.openHomeScreen)
         }
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             getVisitedProfile()

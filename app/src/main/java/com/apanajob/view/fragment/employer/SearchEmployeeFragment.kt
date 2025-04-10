@@ -1,6 +1,7 @@
 package com.apanajob.view.fragment.employer
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,6 +21,8 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
+import com.apanajob.view.fragment.bottomSheet.EmployeeFilterBottomSheet
 import kotlinx.coroutines.launch
 
 
@@ -29,21 +32,15 @@ class SearchEmployeeFragment : BaseFragment() {
     private lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
 
-    private var categoryId: String = ""
-    private var subCategoryId: String = ""
-    private var jobType: String = ""
+
     private var stateId: String = ""
     private var cityId: String = ""
     private var pinCode: String = ""
-
-    private var businessType: String = ""
     private var genderID: String = ""
-    private var selectedSalaryRange: String = ""
-    private var companyLookId: String = ""
     private var selectedMaritalStatusId: String = ""
 
-    private var jobList = ArrayList<UserData>()
-    private lateinit var jobAdapter: UserProfileAdapter
+    private var userProfileList = ArrayList<UserData>()
+    private lateinit var userProfileAdapter: UserProfileAdapter
     private var isLoading = false
     private var currentPage = 1
     private var totPage = 1
@@ -75,19 +72,7 @@ class SearchEmployeeFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-
-        categoryId = if (requireArguments().getString(AppConstant.CATEGORY_ID) != null) {
-            requireArguments().getString(AppConstant.CATEGORY_ID)!!
-        } else {
-            ""
-        }
-
-        subCategoryId = if (requireArguments().getString(AppConstant.SUB_CATEGORY_ID) != null) {
-            requireArguments().getString(AppConstant.SUB_CATEGORY_ID)!!
-        } else {
-            ""
-        }
-
+        Log.e("spsoni", requireArguments().toString())
 
         pinCode = if (requireArguments().getString(AppConstant.PIN_CODE) != null) {
             requireArguments().getString(AppConstant.PIN_CODE)!!
@@ -95,11 +80,6 @@ class SearchEmployeeFragment : BaseFragment() {
             ""
         }
 
-        jobType = if (requireArguments().getString(AppConstant.JOB_TYPE) != null) {
-            requireArguments().getString(AppConstant.JOB_TYPE)!!
-        } else {
-            ""
-        }
 
         stateId = if (requireArguments().getString(AppConstant.STATE_ID) != null) {
             requireArguments().getString(AppConstant.STATE_ID)!!
@@ -112,31 +92,11 @@ class SearchEmployeeFragment : BaseFragment() {
             ""
         }
 
-        businessType = if (requireArguments().getString(AppConstant.BUSINESS_TYPE) != null) {
-            requireArguments().getString(AppConstant.BUSINESS_TYPE)!!
-        } else {
-            ""
-        }
-
         genderID = if (requireArguments().getString(AppConstant.GENDER) != null) {
             requireArguments().getString(AppConstant.GENDER)!!
         } else {
             ""
         }
-
-
-        selectedSalaryRange = if (requireArguments().getString(AppConstant.SALARY_RANGE) != null) {
-            requireArguments().getString(AppConstant.SALARY_RANGE)!!
-        } else {
-            ""
-        }
-
-        companyLookId = if (requireArguments().getString(AppConstant.COMPANY_LOOK) != null) {
-            requireArguments().getString(AppConstant.COMPANY_LOOK)!!
-        } else {
-            ""
-        }
-
 
         selectedMaritalStatusId = if (requireArguments().getString(AppConstant.MARITAL_STATUS) != null) {
             requireArguments().getString(AppConstant.MARITAL_STATUS)!!
@@ -146,7 +106,7 @@ class SearchEmployeeFragment : BaseFragment() {
 
 
         binding.btFindEmployee.setOnClickListener {
-            val bottomSheetFragment = JobFilterBottomSheet()
+            val bottomSheetFragment = EmployeeFilterBottomSheet()
             bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
         }
 
@@ -155,11 +115,9 @@ class SearchEmployeeFragment : BaseFragment() {
         }
 
 
-
-
-        jobAdapter =
-            UserProfileAdapter(jobList, requireActivity(), AppConstant.SEARCH_EMPLOYEE_SCREEN)
-        binding.searchEmployeeRecycleView.adapter = jobAdapter
+        userProfileAdapter =
+            UserProfileAdapter(userProfileList, requireActivity(), AppConstant.SEARCH_EMPLOYEE_SCREEN)
+        binding.searchEmployeeRecycleView.adapter = userProfileAdapter
         val layoutManager = LinearLayoutManager(requireContext())
         binding.searchEmployeeRecycleView.layoutManager = layoutManager
 
@@ -168,7 +126,7 @@ class SearchEmployeeFragment : BaseFragment() {
             val totalItemCount = layoutManager.itemCount
             val pastVisibleItems = layoutManager.findFirstVisibleItemPosition()
 
-            if (!isNetworkAvailable()) {
+            if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             }else{
                 if (!isLoading) {
@@ -184,7 +142,7 @@ class SearchEmployeeFragment : BaseFragment() {
         }
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             findMoreJobs()
@@ -200,12 +158,12 @@ class SearchEmployeeFragment : BaseFragment() {
 
             employerViewModel.findPerfectEmployee(
                 sessionManager.getBearerToken(),
-                categoryId,
-                subCategoryId,
-                jobType,
                 stateId,
                 cityId,
-                currentPage.toString(),
+                pinCode,
+                genderID,
+                selectedMaritalStatusId,
+                currentPage.toString()
             ).observe(viewLifecycleOwner) { jsonObject ->
                 binding.tvProgressBar.visibility = View.GONE
                 isLoading = false
@@ -215,7 +173,7 @@ class SearchEmployeeFragment : BaseFragment() {
                     try {
 
                         val list = Gson().fromJson(jsonObjectData, UserProfileDataModel::class.java)
-                        jobAdapter.addItems(list.data)
+                        userProfileAdapter.addItems(list.data)
 
                         if (list.data.isEmpty()){
                             binding.noRecordDataBox.visibility = View.VISIBLE

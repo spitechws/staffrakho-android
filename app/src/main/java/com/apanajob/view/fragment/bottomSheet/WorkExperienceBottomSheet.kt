@@ -41,6 +41,7 @@ import com.apanajob.data.models.BaseResponse
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -113,7 +114,7 @@ class WorkExperienceBottomSheet(private var workExperienceDataModel: WorkExperie
             binding.btnApplyFilter.text = getString(R.string.update)
         }
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             getCategoryList()
@@ -126,7 +127,7 @@ class WorkExperienceBottomSheet(private var workExperienceDataModel: WorkExperie
         when (view!!.id) {
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     }else{
                         if (workExperienceDataModel != null) {
@@ -490,34 +491,6 @@ class WorkExperienceBottomSheet(private var workExperienceDataModel: WorkExperie
         return null
     }
 
-    fun isNetworkAvailable(): Boolean {
-        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val capabilities =
-                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
-            if (capabilities != null) {
-                when {
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
-                        return true
-                    }
-                }
-            }
-        } else {
-            val activeNetworkInfo = connectivityManager.activeNetworkInfo
-            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
-                return true
-            }
-        }
-        return false
-    }
 
 
 }

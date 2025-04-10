@@ -1,4 +1,4 @@
-package com.apanajob.view.fragment.auth
+package com.apanajob.view.fragment.Auth
 
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -17,6 +17,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 
@@ -67,7 +68,7 @@ class ForgetPasswordFragment : BaseFragment(), View.OnClickListener {
                     alertErrorDialog(getString(R.string.fill_email))
                 } else if (!ValidationData.isPhoneNumber(binding.etEmail.text.toString())) {
                     alertErrorDialog(getString(R.string.fill_valid_phone))
-                } else if (!isNetworkAvailable()) {
+                } else if (!isNetworkAvailable(requireActivity())) {
                     alertErrorDialog(getString(R.string.no_internet))
                 }else{
                     forgetPassword()

@@ -29,6 +29,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseActivity
 import com.apanajob.utility.MediaUtility
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -67,7 +68,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
                     val pdfFile = getFileFromUri(this, pdfUri)
                     Log.e("Pdf File ", pdfFile!!.name.toString())
                     Log.e("Pdf File Path ", pdfFile.path.toString())
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(this)) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         binding.fileSelectBox.visibility = View.VISIBLE
@@ -427,7 +428,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
     // this function is used for to get image from gallery
     private fun onSelectFromGalleryResultant(data: Intent) {
         try {
-            if (!isNetworkAvailable()) {
+            if (!isNetworkAvailable(this)) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
                 selectfile = File(MediaUtility.getPath(this, data.data!!))

@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
-    tools:context=".view.fragment.auth.RegisterFragment">
+    tools:context=".view.fragment.Auth.RegisterFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
@@ -69,7 +69,7 @@
                 android:textSize="@dimen/_12sdp" />
 
             <com.apanajob.view.customView.CustomTextView
-                app:isMandatory="true"
+                app:required="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_40sdp"
@@ -248,7 +248,8 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
+            <com.apanajob.view.customView.CustomTextView
+                app:required="true"
                 android:id="@+id/genderLable"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -341,13 +342,12 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_5sdp"
-                android:fontFamily="@font/normal_text"
-                android:text="@string/password"
-                android:textColor="@color/lightTextColor" />
+
+
+            <include
+                android:id="@+id/txtComponentPassword"
+                layout="@layout/component_textview_with_hint" />
+
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -372,7 +372,7 @@
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginBottom="@dimen/_5sdp"
                     android:background="@color/transparent"
-                    android:hint="@string/password1"
+                    android:hint="@string/password"
                     android:inputType="textPassword"
                     android:singleLine="true"
                     android:textColor="@color/black"
@@ -396,12 +396,10 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/normal_text"
-                android:text="@string/confirmPassword"
-                android:textColor="@color/lightTextColor" />
+
+            <include
+                android:id="@+id/txtComponentConfirmPassword"
+                layout="@layout/component_textview_with_hint" />
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -465,39 +463,7 @@
                 android:textColor="@color/white"
                 android:textSize="@dimen/_15sdp" />
 
-            <LinearLayout
-                android:id="@+id/tvGoogleLoginLine"
-                android:layout_width="@dimen/_250sdp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:gravity="center"
-                android:weightSum="4"
-                android:orientation="horizontal">
 
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_1sdp"
-                    android:layout_weight="1"
-                    android:background="@color/lightTextColor" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_10sdp"
-                    android:text="@string/or_continue_with"
-                    android:gravity="center"
-                    android:layout_weight="2"
-                    android:textColor="@color/lightTextColor"
-                    android:textSize="@dimen/_11sdp" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_1sdp"
-                    android:layout_weight="1"
-                    android:background="@color/lightTextColor" />
-
-            </LinearLayout>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/btGmailLogin"

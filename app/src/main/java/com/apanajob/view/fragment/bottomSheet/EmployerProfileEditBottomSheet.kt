@@ -42,6 +42,8 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 import java.util.Calendar
+import androidx.core.graphics.drawable.toDrawable
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 
 class EmployerProfileEditBottomSheet(
@@ -138,7 +140,7 @@ class EmployerProfileEditBottomSheet(
         binding.etToTimeGirls.setOnClickListener(this)
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             getAllFilterList()
@@ -193,7 +195,7 @@ class EmployerProfileEditBottomSheet(
         when (p0!!.id) {
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     }else{
                         updateProfile()
@@ -275,48 +277,6 @@ class EmployerProfileEditBottomSheet(
         if (binding.etCompanyName.text.isEmpty()) {
             alertErrorDialog(getString(R.string.please_fill_the_company_name))
             return false
-        } else if (binding.etAddress.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_address))
-            return false
-        } else if (selectedStateId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_state))
-            return false
-        } else if (selectCityId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_city))
-            return false
-        } else if (binding.etZip.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_zip_code))
-            return false
-        } else if (selectBusinessTypeId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_business_type))
-            return false
-        } else if (binding.etFloor.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_select_the_floor))
-            return false
-        } else if (companyLookId == null) {
-            alertErrorDialog(getString(R.string.please_select_the_company_look))
-            return false
-        } else if (!binding.btDaySun.isChecked && !binding.btDayMon.isChecked && !binding.btDayTue.isChecked && !binding.btDayWed.isChecked && !binding.btDayThu.isChecked && !binding.btDayFri.isChecked && !binding.btDaySat.isChecked) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_opening_days))
-            return false
-        } else if (binding.etFromTime.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_opening_time))
-            return false
-        } else if (binding.etToTime.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_close_time))
-            return false
-        } else if (binding.etFromTimeBoys.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_opening_time_for_boys))
-            return false
-        } else if (binding.etToTimeBoys.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_close_time_for_boys))
-            return false
-        } else if (binding.etFromTimeGirls.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_opening_time_for_girls))
-            return false
-        } else if (binding.etToTimeGirls.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_office_close_time_girls))
-            return false
         } else {
             return true
         }
@@ -348,7 +308,7 @@ class EmployerProfileEditBottomSheet(
             alertErrorDialog.dismiss()
         }
 
-        alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertErrorDialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         alertErrorDialog.show()
     }
 
@@ -484,10 +444,10 @@ class EmployerProfileEditBottomSheet(
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        selectBusinessTypeId = if (position > 0) ({
+                                        selectBusinessTypeId = if (position > 0) {
                                             allFilterList.data.businessType[position - 1].id
-                                        }).toString() else {
-                                            null
+                                        } else {
+                                            ""
                                         }
 
                                     }
@@ -527,10 +487,10 @@ class EmployerProfileEditBottomSheet(
                                         position: Int,
                                         id: Long,
                                     ) {
-                                        companyLookId = if (position > 0) ({
+                                        companyLookId = if (position > 0) {
                                             allFilterList.data.companyLook[position - 1].id
-                                        }).toString() else {
-                                            null
+                                        } else {
+                                            ""
                                         }
                                     }
 
@@ -700,33 +660,6 @@ class EmployerProfileEditBottomSheet(
         }
 
     }
-    fun isNetworkAvailable(): Boolean {
-        val connectivityManager = requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val capabilities =
-                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
-            if (capabilities != null) {
-                when {
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
-                        return true
-                    }
 
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
-                        return true
-                    }
-                }
-            }
-        } else {
-            val activeNetworkInfo = connectivityManager.activeNetworkInfo
-            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
-                return true
-            }
-        }
-        return false
-    }
 
 }

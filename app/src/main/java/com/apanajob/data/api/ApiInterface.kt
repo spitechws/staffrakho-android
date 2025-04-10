@@ -364,7 +364,8 @@ class ApiInterface {
         directApply: Int?,
         callApply: Int?,
         messageApply: Int?,
-        whatsappApply: Int,
+        whatsappApply: Int?,
+        emailApply:Int?,
         village: String,
         subDistrict: String,
         isShortTermJob:Int?,
@@ -402,6 +403,7 @@ class ApiInterface {
                 callApply,
                 messageApply,
                 whatsappApply,
+                emailApply,
                 village,
                 subDistrict,
                 isShortTermJob,
@@ -438,6 +440,7 @@ class ApiInterface {
                 callApply,
                 messageApply,
                 whatsappApply,
+                emailApply,
                 village,
                 subDistrict,
                 isShortTermJob,
@@ -777,15 +780,21 @@ class ApiInterface {
 
     fun findPerfectEmployee(
         bearerToken: String,
-        categoryId: String,
-        subCategoryId: String,
-        jobType: String,
         stateId: String,
         cityId: String,
+        pinCode: String,
+        genderID: String,
+        selectedMaritalStatusId: String,
         currentPage: String,
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.findPerfectEmployee(
-            bearerToken, categoryId, subCategoryId, jobType, stateId, cityId, currentPage
+            bearerToken,
+            stateId,
+            cityId,
+            pinCode,
+            genderID,
+            selectedMaritalStatusId,
+            currentPage
         )
     }
 

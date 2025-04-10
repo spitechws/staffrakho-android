@@ -10,10 +10,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.FullScreenContentCallback
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.adapter.JobsListAdapter
@@ -25,7 +21,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
-
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 class NewJobsFragment : BaseFragment() {
 
@@ -35,7 +31,7 @@ class NewJobsFragment : BaseFragment() {
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
 
-    private var interstitialAd: InterstitialAd? = null
+
 
 
     override fun onCreateView(
@@ -69,7 +65,7 @@ class NewJobsFragment : BaseFragment() {
         }
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             getNewJobs()
@@ -100,11 +96,10 @@ class NewJobsFragment : BaseFragment() {
                         binding.recycleView.adapter = jobAdapter
                         jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
                             override fun viewJobs(item: JobList) {
-                                loadInterstitialAd(item)
                             }
 
                             override fun savedJob(item: JobList) {
-                                if (!isNetworkAvailable()) {
+                                if (!isNetworkAvailable(requireActivity())) {
                                     alertErrorDialog(getString(R.string.no_internet))
                                 } else {
                                     savedTheJob(item)
@@ -113,7 +108,7 @@ class NewJobsFragment : BaseFragment() {
                             }
 
                             override fun unSavedJob(item: JobList) {
-                                if (!isNetworkAvailable()) {
+                                if (!isNetworkAvailable(requireActivity())) {
                                     alertErrorDialog(getString(R.string.no_internet))
                                 } else {
                                     unSavedTheJob(item)
@@ -133,38 +128,9 @@ class NewJobsFragment : BaseFragment() {
         }
     }
 
-    private fun loadInterstitialAd(item: JobList) {
-        val adRequest = AdRequest.Builder().build()
 
-        InterstitialAd.load(requireActivity(), AppConstant.ADD_UNIT_ID, adRequest,
-            object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) {
-                    interstitialAd = ad
-                    interstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
-                        override fun onAdDismissedFullScreenContent() {
-                            interstitialAd = null  // Load a new ad after the old one is dismissed
-                            showJobDetailsPage(item)
-                        }
 
-                        override fun onAdFailedToShowFullScreenContent(error: com.google.android.gms.ads.AdError) {
-                            interstitialAd = null
-                            showJobDetailsPage(item)
-                        }
-                    }
-                    showInterstitialAd(item)
-                }
 
-                override fun onAdFailedToLoad(error: com.google.android.gms.ads.LoadAdError) {
-                    interstitialAd = null
-                }
-            })
-    }
-
-    private fun showInterstitialAd(item: JobList) {
-        interstitialAd?.show(requireActivity()) ?: run {
-            showJobDetailsPage(item)
-        }
-    }
 
     private fun showJobDetailsPage(item: JobList){
         sessionManager.setSourceFragment(AppConstant.NEW_JOBS)
@@ -187,7 +153,7 @@ class NewJobsFragment : BaseFragment() {
 
                             Toast.makeText(
                                 requireContext(),
-                                jsonObjectData["message"].asJsonArray[0].asString,
+                                jsonObjectData["message"].asString,
                                 Toast.LENGTH_SHORT
                             ).show()
 
@@ -218,7 +184,7 @@ class NewJobsFragment : BaseFragment() {
 
                             Toast.makeText(
                                 requireContext(),
-                                jsonObjectData["message"].asJsonArray[0].asString,
+                                jsonObjectData["message"].asString,
                                 Toast.LENGTH_SHORT
                             ).show()
 

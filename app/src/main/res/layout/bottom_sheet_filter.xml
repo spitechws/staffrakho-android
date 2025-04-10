@@ -49,14 +49,12 @@
             app:layout_constraintTop_toBottomOf="@+id/ViewOrange" />
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+       <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/job_type1"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/job_type_filter"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -76,14 +74,12 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/category1"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/category_filter"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -102,14 +98,12 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/sub_category1"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/sub_category_filter"/>
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -129,14 +123,12 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/pin_code1"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/pin_code_filter_job"/>
 
 
         <EditText
@@ -151,14 +143,12 @@
             android:maxLength="6"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/state1"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/state_filter_job"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -176,14 +166,12 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/city1"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/city_filter_job"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -203,9 +191,8 @@
 
 
         <TextView
+            style="@style/textView"
             android:id="@+id/btAdvanceFilter"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:layout_marginTop="@dimen/_10sdp"
             android:fontFamily="@font/subhead_text"
@@ -214,21 +201,17 @@
             android:textSize="@dimen/_12sdp" />
 
         <LinearLayout
+            style="@style/linearLayoutVertical"
             android:id="@+id/advanceFilterBox"
-            android:layout_width="match_parent"
             android:visibility="gone"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_20sdp"
-            android:orientation="vertical">
+            android:layout_marginHorizontal="@dimen/_20sdp">
 
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+            <com.apanajob.view.customView.CustomTextView
+                style="@style/textView"
+                app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
-                android:fontFamily="@font/normal_text"
-                android:text="@string/gender1"
-                android:textColor="@color/lightTextColor" />
+                android:text="@string/gender_filter_job"/>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -246,13 +229,11 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+            <com.apanajob.view.customView.CustomTextView
+                style="@style/textView"
+                app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
-                android:fontFamily="@font/normal_text"
-                android:text="@string/salary_range"
-                android:textColor="@color/lightTextColor" />
+                android:text="@string/salary_range_filter" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -270,13 +251,11 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+            <com.apanajob.view.customView.CustomTextView
+                style="@style/textView"
+                app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
-                android:fontFamily="@font/normal_text"
-                android:text="@string/marital_status1"
-                android:textColor="@color/lightTextColor" />
+                android:text="@string/marital_status_filter_job"/>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -294,13 +273,11 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+            <com.apanajob.view.customView.CustomTextView
+                style="@style/textView"
+                app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
-                android:fontFamily="@font/normal_text"
-                android:text="@string/business_type1"
-                android:textColor="@color/lightTextColor" />
+                android:text="@string/business_type_filter"/>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -317,13 +294,11 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+            <com.apanajob.view.customView.CustomTextView
+                style="@style/textView"
+                app:required="false"
                 android:layout_marginTop="@dimen/_5sdp"
-                android:fontFamily="@font/normal_text"
-                android:text="@string/company_look1"
-                android:textColor="@color/lightTextColor" />
+                android:text="@string/company_look_filter"/>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -343,13 +318,11 @@
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/linearLayoutHorizontal"
             android:layout_marginLeft="@dimen/_25sdp"
             android:layout_marginTop="@dimen/_20sdp"
             android:layout_marginRight="@dimen/_25sdp"
             android:layout_marginBottom="@dimen/_20sdp"
-            android:orientation="horizontal"
             android:weightSum="2">
 
             <LinearLayout

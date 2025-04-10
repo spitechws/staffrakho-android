@@ -24,6 +24,7 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.MediaUtility
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
@@ -31,7 +32,7 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
 
 
-class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
+class EmployerProfileFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentProfileBusinessBinding
     lateinit var sessionManager: SessionManager
@@ -392,7 +393,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
         try {
             when (btActionUpload) {
                 1 -> { // Logo Upload
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         updateEmployerLogo(
@@ -408,7 +409,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 }
 
                 2 -> { // Upload Banner
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         updateEmployerBanner(
@@ -425,7 +426,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
 
                 3 -> { // Upload Interior Photo 1
 
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         updateEmployerInteriorPhoto(
@@ -441,7 +442,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 }
 
                 4 -> {// Upload Interior Photo 2
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         updateEmployerInteriorPhoto(
@@ -458,7 +459,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 }
 
                 5 -> {// Upload Interior Photo 3
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         updateEmployerInteriorPhoto(
@@ -474,7 +475,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 }
 
                 6 -> { // Upload Exterior Photo 1
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         updateEmployerExteriorPhoto(
@@ -491,7 +492,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 }
 
                 7 -> {// Upload Exterior Photo 2
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         updateEmployerExteriorPhoto(
@@ -507,7 +508,7 @@ class ProfileBusinessFragment : BaseFragment(), View.OnClickListener {
                 }
 
                 8 -> {// Upload Exterior Photo 3
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         updateEmployerExteriorPhoto(

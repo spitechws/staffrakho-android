@@ -8,14 +8,14 @@ plugins {
 
 android {
     namespace = "com.apanajob"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.apanajob"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "2"
+        versionCode = 10
+        versionName = "1.007"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -42,7 +42,7 @@ android {
         viewBinding = true
         dataBinding =  true
     }
-    buildToolsVersion = "34.0.0"
+
 
 }
 
@@ -96,11 +96,6 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.play.services.auth)
     implementation (libs.firebase.messaging.ktx)
-
-    // Google Add
-    implementation (libs.play.services.ads)
-
-//    implementation (libs.android.pdf.viewer)
 
 
 }

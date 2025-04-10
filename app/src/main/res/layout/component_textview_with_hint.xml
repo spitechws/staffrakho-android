@@ -1,0 +1,26 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.apanajob.view.customView.CustomTextView
+        style="@style/textView"
+        app:required="true"
+        android:id="@+id/componentText1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/dynamicText1" />
+
+    <ImageView
+        android:id="@+id/iconHelp"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="10dp"
+        android:src="@drawable/help_24dp"
+        android:contentDescription="@string/help"
+        android:clickable="true"
+        android:focusable="true" />
+</LinearLayout>

@@ -22,6 +22,8 @@ import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
+import androidx.core.graphics.drawable.toDrawable
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 
 class MenuFragment : BaseFragment(), View.OnClickListener {
@@ -158,7 +160,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
         btYes.setOnClickListener {
             deleteAccountDialog.dismiss()
-            if (!isNetworkAvailable()) {
+            if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
                 deleteUser()
@@ -166,7 +168,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
         }
 
-        deleteAccountDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        deleteAccountDialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         deleteAccountDialog.show()
     }
 
@@ -185,7 +187,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
         yes.setOnClickListener {
             logOutAlertDialog.dismiss()
-            if (!isNetworkAvailable()) {
+            if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
                 logOutAccount()

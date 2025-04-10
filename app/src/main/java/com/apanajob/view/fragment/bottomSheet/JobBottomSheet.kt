@@ -9,9 +9,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import android.os.Build
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -134,7 +132,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
             }
         }
 
-        if (isNetworkAvailable()) {
+        if (isNetworkAvailable(requireActivity())) {
             loadData()
         } else {
             alertErrorDialog(getString(R.string.no_internet))
@@ -170,6 +168,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
             binding.btWhatsApp.isChecked = jobDataModel!!.whatsapp_apply == 1
             binding.btDirectApply.isChecked = jobDataModel!!.direct_apply == 1
             binding.btMessage.isChecked = jobDataModel!!.message_apply == 1
+            binding.btnEmailApply.isChecked = jobDataModel!!.email_apply == 1
             binding.isShotTermJobCheckBox.isChecked = jobDataModel!!.is_short_term_job == "1"
         }
     }
@@ -249,7 +248,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
         when (view!!.id) {
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
-                    if (!isNetworkAvailable()) {
+                    if (!isNetworkAvailable(requireActivity())) {
                         alertErrorDialog(getString(R.string.no_internet))
                     } else {
                         if (jobDataModel != null) {
@@ -296,19 +295,13 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
         } else if (jobTypeId == null) {
             alertErrorDialog(getString(R.string.select_the_job_type))
             return false
-        } else if (experienceId == null) {
-            alertErrorDialog(getString(R.string.select_the_minimum_required_experience))
-            return false
         } else if (selectedEducation == null) {
             alertErrorDialog(getString(R.string.select_the_minimum_required_education))
             return false
         } else if (statusId == null) {
             alertErrorDialog(getString(R.string.select_the_job_status))
             return false
-        } else if (binding.etSkillRequired.text.toString().isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_required_skill))
-            return false
-        } else if (binding.etAddress.text.toString().isEmpty()) {
+        }else if (binding.etAddress.text.toString().isEmpty()) {
             alertErrorDialog(getString(R.string.fill_the_address))
             return false
         } else if (selectedStateId == null) {
@@ -382,6 +375,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
                 checkISChecked(binding.btCall),
                 checkISChecked(binding.btMessage),
                 checkISChecked(binding.btWhatsApp),
+                checkISChecked(binding.btnEmailApply),
                 binding.etVillage.text.toString(),
                 binding.etSubDistrict.text.toString(),
                 checkISChecked(binding.isShotTermJobCheckBox),
@@ -450,6 +444,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
                 checkISChecked(binding.btCall),
                 checkISChecked(binding.btMessage),
                 checkISChecked(binding.btWhatsApp),
+                checkISChecked(binding.btnEmailApply),
                 binding.etVillage.text.toString(),
                 binding.etSubDistrict.text.toString(),
                 checkISChecked(binding.isShotTermJobCheckBox),
@@ -990,35 +985,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) :
     }
 
 
-    fun isNetworkAvailable(): Boolean {
-        val connectivityManager =
-            requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val capabilities =
-                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
-            if (capabilities != null) {
-                when {
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> {
-                        return true
-                    }
 
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> {
-                        return true
-                    }
-
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
-                        return true
-                    }
-                }
-            }
-        } else {
-            val activeNetworkInfo = connectivityManager.activeNetworkInfo
-            if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
-                return true
-            }
-        }
-        return false
-    }
 
 
 }

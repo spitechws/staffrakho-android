@@ -28,6 +28,8 @@ import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
+import com.apanajob.view.fragment.bottomSheet.JobFilterBottomSheet
 import kotlinx.coroutines.launch
 
 
@@ -50,7 +52,12 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
+        loadScreen()
 
+    }
+
+    private fun loadScreen() {
+        binding.marqueeText.isSelected = true
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
@@ -64,12 +71,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
         binding.btJobs.setOnClickListener(this)
         binding.imgFindJob.setOnClickListener(this)
         binding.profileBox.setOnClickListener(this)
+        binding.marqueeText.setOnClickListener(this)
         binding.btRecentlyJobs.setOnClickListener(this)
         binding.btFavouriteJobs.setOnClickListener(this)
         binding.btNewJobs.setOnClickListener(this)
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             getPopularCategory()
@@ -77,29 +85,29 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
             getProfileMatchingJobs()
             dashboardCounter()
         }
-
     }
 
-    private fun findNewJob(){
-        val bundle = Bundle()
-        bundle.putString(AppConstant.CATEGORY_ID, "")
-        bundle.putString(AppConstant.CITY_ID, "")
-        bundle.putString(AppConstant.STATE_ID, "")
-        bundle.putString(AppConstant.JOB_TYPE, "")
-        bundle.putString(AppConstant.SUB_CATEGORY_ID, "")
-        findNavController().navigate(R.id.openSearchJobScreen, bundle)
+    private fun findNewJob() {
+        val bottomSheetFragment = JobFilterBottomSheet()
+        bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
     }
+
     override fun onClick(v: View?) {
         when (v!!.id) {
 
             R.id.btJobs -> {
                 findNewJob()
             }
+
             R.id.imgFindJob -> {
                 findNewJob()
             }
 
             R.id.profileBox -> {
+                sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
+                findNavController().navigate(R.id.openProfileScreen)
+            }
+            R.id.marqueeText -> {
                 sessionManager.setSourceFragment(AppConstant.HOME_SCREEN)
                 findNavController().navigate(R.id.openProfileScreen)
             }
@@ -222,7 +230,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
                             }
 
                             override fun savedJob(item: JobList) {
-                                if (!isNetworkAvailable()) {
+                                if (!isNetworkAvailable(requireActivity())) {
                                     alertErrorDialog(getString(R.string.no_internet))
                                 } else {
                                     savedTheJob(item)
@@ -231,7 +239,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
                             }
 
                             override fun unSavedJob(item: JobList) {
-                                if (!isNetworkAvailable()) {
+                                if (!isNetworkAvailable(requireActivity())) {
                                     alertErrorDialog(getString(R.string.no_internet))
                                 } else {
                                     unSavedTheJob(item)
@@ -264,7 +272,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
 
                             Toast.makeText(
                                 requireContext(),
-                                jsonObjectData["message"].asJsonArray[0].asString,
+                                jsonObjectData["message"].asString,
                                 Toast.LENGTH_SHORT
                             ).show()
 
@@ -295,7 +303,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener {
 
                             Toast.makeText(
                                 requireContext(),
-                                jsonObjectData["message"].asJsonArray[0].asString,
+                                jsonObjectData["message"].asString,
                                 Toast.LENGTH_SHORT
                             ).show()
 

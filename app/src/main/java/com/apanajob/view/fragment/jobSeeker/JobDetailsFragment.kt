@@ -23,6 +23,7 @@ import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
@@ -194,7 +195,7 @@ class JobDetailsFragment : BaseFragment() {
         }
 
 
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             lifecycleScope.launch {
@@ -332,7 +333,7 @@ class JobDetailsFragment : BaseFragment() {
 
         binding.btStatus.setOnClickListener {
             if (dataItem.already_applied == "0" && binding.btStatus.text == getString(R.string.Apply)) {
-                if (!isNetworkAvailable()) {
+                if (!isNetworkAvailable(requireActivity())) {
                     alertErrorDialog(getString(R.string.no_internet))
                 } else {
                     applyOnThisJob(dataItem.id)

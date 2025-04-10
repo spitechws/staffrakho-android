@@ -30,10 +30,11 @@ import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
+import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 
-class PostJobFragment : BaseFragment(), View.OnClickListener {
+class MyJobsFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentPostJobBinding
     lateinit var sessionManager: SessionManager
@@ -95,7 +96,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
 
 
     private fun openPostJob(){
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             getPostJobs()
@@ -106,7 +107,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun openApplicantList(){
-        if (!isNetworkAvailable()) {
+        if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
             getApplicantsList()
@@ -161,7 +162,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
-    // This Function is used for add new jobs
+
     private fun getPostJobs() {
         binding.recyclerView.visibility = View.GONE
         binding.tvProgressBar.visibility = View.VISIBLE
@@ -196,7 +197,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                                 }
 
                                 override fun deleteItem(item: MyJobs) {
-                                    if (!isNetworkAvailable()) {
+                                    if (!isNetworkAvailable(requireActivity())) {
                                         alertErrorDialog(getString(R.string.no_internet))
                                     } else {
                                         deleteAccountAlertBox(item)
@@ -254,10 +255,10 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
 
         btYes.setOnClickListener {
             deleteAccountDialog.dismiss()
-            if (!isNetworkAvailable()) {
+            if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
-                if (!isNetworkAvailable()) {
+                if (!isNetworkAvailable(requireActivity())) {
                     alertErrorDialog(getString(R.string.no_internet))
                 } else {
                     deleteJobs(item)
@@ -293,7 +294,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                             getString(R.string.job_deleted_successfully),
                             Toast.LENGTH_SHORT
                         ).show()
-                        if (!isNetworkAvailable()) {
+                        if (!isNetworkAvailable(requireActivity())) {
                             alertErrorDialog(getString(R.string.no_internet))
                         } else {
                             getPostJobs()
@@ -318,7 +319,7 @@ class PostJobFragment : BaseFragment(), View.OnClickListener {
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        if (!isNetworkAvailable()) {
+                        if (!isNetworkAvailable(requireActivity())) {
                             alertErrorDialog(getString(R.string.no_internet))
                         } else {
                             getPostJobs()
