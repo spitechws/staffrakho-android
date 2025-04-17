@@ -102,10 +102,10 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
         binding.advanceFilterBox.visibility = View.GONE
 
         if (!isNetworkAvailable(requireActivity())) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.no_internet))
+            alertErrorDialog(requireContext(),getString(R.string.no_internet))
         }else{
             getStateList()
-
+            getCategoryList()
             AppHelper.getAllDataDropdown<AllFilterList>(
                 context = requireContext(),
                 lifecycleOwner = viewLifecycleOwner,
@@ -116,7 +116,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                     setDataSpinner(filterList)
                 },
                 onError = {
-                    AppHelper.alertErrorDialog(requireContext(),it)
+                    alertErrorDialog(requireContext(),it)
                 }
             )
 
@@ -181,6 +181,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
             onItemSelected = { selectedId ->
                 genderID = selectedId?.toString().toString()
             })
+
         AppHelper.setupSpinnerWithData(
             context = requireContext(),
             spinner = binding.spinnerProfileType,
@@ -265,7 +266,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                     val jsonObjectData = AppHelper.checkResponse(
                         context = requireContext(),
                         jsonObject = jsonObject,
-                        onError = { AppHelper.alertErrorDialog(requireContext(), it) }
+                        onError = { alertErrorDialog(requireContext(), it) }
                     )
                     if (jsonObjectData != null) {
                         try {

@@ -191,8 +191,7 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 style="@style/et_box"
-                android:layout_height="@dimen/_35sdp"
-                android:layout_marginHorizontal="@dimen/_18sdp">
+                android:layout_height="@dimen/_35sdp">
                 <Spinner
                     android:id="@+id/spinneGender"
                     android:layout_width="match_parent"
