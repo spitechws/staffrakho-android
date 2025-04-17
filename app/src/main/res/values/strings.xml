@@ -25,7 +25,7 @@
     <string name="select_gender">Please select the gender</string>
     <string name="select_dob">Please select the Date of Birth</string>
     <string name="fill_password">Password field can\'t be empty!</string>
-    <string name="password_validation_hint">Password must have 1 Number, 1 Capital Letter, 1 Special Character</string>
+    <string name="password_validation_text">Password must have 1 Number, 1 Capital Letter, 1 Special Character</string>
     <string name="confirm_password_validation_text">Password and confirm password is not match</string>
     <string name="fill_message">Message field can\'t be empty!</string>
     <string name="accept_term_condition">"Please accept the terms and condition"</string>
@@ -71,11 +71,10 @@
     <string name="living_with_you">Currently Living with You?”<font color="#EE1D1D"> *</font></string>
     <string name="category">Category<font color="#EE1D1D"> *</font></string>
     <string name="sub_category">Sub Category<font color="#EE1D1D"> *</font></string>
-    <string name="category_filter">Show Candidate for this category</string>
-    <string name="sub_category_filter">Show Candidate for this sub category</string>
+    <string name="category_filter">Show profiles experienced in this category</string>
+    <string name="sub_category_filter">Show profiles experienced in this sub category</string>
     <string name="shop_name">Shop/Office/Person Name<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">Reason For Leave<font color="#EE1D1D"> *</font></string>
-    <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">From Date<font color="#EE1D1D"> *</font></string>
     <string name="sub_district">Sub District</string>
     <string name="details_of_disability">Details of Disability</string>
@@ -107,7 +106,7 @@
     <string name="working_hours_boys">Working Hours Boys</string>
     <string name="working_hours_girls">Working Hours Girls</string>
     <string name="title">Name of the Job Position<font color="#EE1D1D"> *</font></string>
-    <string name="description">Job Description</string>
+    <string name="description">Job Description/Roles/Responsibilities</string>
     <string name="job_type">Job Type<font color="#EE1D1D"> *</font></string>
     <string name="experience"> Minimum Required Experience<font color="#EE1D1D"> *</font></string>
     <string name="number_of_vacancy">Number of Vacancy<font color="#EE1D1D"> *</font></string>
@@ -194,6 +193,9 @@
     <string name="gender_filter_job">Show Jobs of this Gender</string>
     <string name="gender_filter">Show Profiles of this Gender</string>
     <string name="profile_type_filter">Show Profiles of this Profile Type</string>
+    <string name="job_preference_profile_filter">Show Profiles with this job preference</string>
+    <string name="experienced_business_type_profile_filter">Show Profiles experienced in this business type</string>
+    <string name="salary_range_profile_filter">Show profiles willing to work in this salary range</string>
     <string name="state1">State</string>
     <string name="city1">City</string>
     <string name="state_filter_job">Show Jobs in this State</string>
@@ -226,7 +228,7 @@
     <string name="sub_category_filter_job">Show Jobs of this Sub Category</string>
     <string name="shop_name1">Shop Name</string>
     <string name="reason_for_leave1">Reason For Leave</string>
-    <string name="roles_amp_responsibilities1"><![CDATA[Roles & Responsibilities]]></string>
+    <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]></string>
     <string name="duration">Duration</string>
     <string name="family_background">Family Background</string>
     <string name="name1">Name</string>

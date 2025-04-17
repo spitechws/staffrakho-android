@@ -45,6 +45,8 @@ import com.apanajob.data.models.BaseResponse
 import com.apanajob.data.models.DropdownConfig
 import com.apanajob.data.models.HasNameAndId
 import com.apanajob.utility.AppHelper
+import com.apanajob.utility.AppHelper.alertErrorDialog
+import com.apanajob.utility.AppHelper.setupSpinner
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
@@ -119,7 +121,6 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
         binding.btnClose.setOnClickListener(this)
         binding.tvLastDate.setOnClickListener(this)
 
-
         binding.isShotTermJobCheckBox.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
                 binding.durationHead.visibility = View.VISIBLE
@@ -133,7 +134,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
         if (isNetworkAvailable(requireActivity())) {
             loadData()
         } else {
-            alertErrorDialog(getString(R.string.no_internet))
+            alertErrorDialog(requireContext(),getString(R.string.no_internet))
         }
 
     }
@@ -143,13 +144,10 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
         getCategoryList()
         getAllFilterList()
         getStateList()
-        getEducationList()
-        selectStatusSpinner()
 
         if (jobDataModel != null) {
             binding.etTitle.setText(jobDataModel!!.title)
             binding.etDescription.setText(jobDataModel!!.description)
-            binding.etRolesResponsibilities.setText(jobDataModel!!.roles)
             binding.etAddress.setText(jobDataModel!!.address)
             binding.etNumberOfVacancy.setText(jobDataModel!!.number_of_vacancy)
             binding.tvLastDate.text = jobDataModel!!.last_date
@@ -172,400 +170,24 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
     }
 
 
-    private fun selectStatusSpinner() {
-        val status = ArrayList<String>()
-        status.add("Select")
-        status.add("InActive")
-        status.add("Active")
-
-        val statusAdapter = ArrayAdapter(
-            requireContext(), android.R.layout.simple_spinner_item, status
-        )
-        statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerStatus.adapter = statusAdapter
-        binding.spinnerStatus.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>,
-                view: View?,
-                position: Int,
-                id: Long,
-            ) {
-                statusId = if (status[position] == "Active") {
-                    "1"
-                } else if (status[position] == "InActive") {
-                    "0"
-                } else {
-                    null
-                }
-
-
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>) {
-                // Do nothing
-            }
-        }
-
-        if (jobDataModel != null) {
-            if (jobDataModel!!.status != "") {
-                val value = when (jobDataModel!!.status) {
-                    "0" -> {
-                        "InActive"
-                    }
-
-                    "1" -> {
-                        "Active"
-                    }
-
-                    else -> {
-                        "Select"
-                    }
-                }
-
-                val defaultIndex = status.indexOf(value)
-                if (defaultIndex != -1) {
-                    binding.spinnerStatus.setSelection(defaultIndex)
-                    statusId = if (status[defaultIndex] == "Active") {
-                        "1"
-                    } else if (status[defaultIndex] == "InActive") {
-                        "0"
-                    } else {
-                        null
-                    }
-                }
-            }
-        }
-
-
-    }
-
-
-    @SuppressLint("UseRequireInsteadOfGet")
-    override fun onClick(view: View?) {
-        when (view!!.id) {
-            R.id.btnApplyFilter -> {
-                if (checkValidation()) {
-                    if (!isNetworkAvailable(requireActivity())) {
-                        alertErrorDialog(getString(R.string.no_internet))
-                    } else {
-                        if (jobDataModel != null) {
-                            updateJobs()
-                        } else {
-                            addJobs()
-                        }
-                    }
-
-                }
-
-            }
-
-            R.id.btCloseFilter -> {
-                dismiss()
-            }
-
-            R.id.btnClose -> {
-                dismiss()
-            }
-
-            R.id.tvLastDate -> {
-                openDatePicker { selectedDate ->
-                    binding.tvLastDate.text = selectedDate
-                }
-            }
-
-        }
-
-    }
-
-
-    // This Function is used for  check all validation in all field
-    private fun checkValidation(): Boolean {
-        if (binding.etTitle.text.toString().isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_title))
-            return false
-        } else if (selectedCategoryId == null) {
-            alertErrorDialog(getString(R.string.select_the_category))
-            return false
-        } else if (selectedSubCategoryId == null) {
-            alertErrorDialog(getString(R.string.select_the_sub_category))
-            return false
-        } else if (jobTypeId == null) {
-            alertErrorDialog(getString(R.string.select_the_job_type))
-            return false
-        } else if (selectedEducation == null) {
-            alertErrorDialog(getString(R.string.select_the_minimum_required_education))
-            return false
-        } else if (statusId == null) {
-            alertErrorDialog(getString(R.string.select_the_job_status))
-            return false
-        } else if (binding.etAddress.text.toString().isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_the_address))
-            return false
-        } else if (selectedStateId == null) {
-            alertErrorDialog(getString(R.string.select_the_state))
-            return false
-        } else if (selectCityId == null) {
-            alertErrorDialog(getString(R.string.select_the_city))
-            return false
-        } else if (binding.etPinCode.text.toString().isEmpty()) {
-            alertErrorDialog(getString(R.string.please_fill_the_pin_code))
-            return false
-        } else if (profileTypeId == null) {
-            alertErrorDialog(getString(R.string.select_the_profile_type))
-            return false
-        } else if (selectedSalaryRange == null) {
-            alertErrorDialog(getString(R.string.select_the_salary))
-            return false
-        } else if (binding.etPhone.text.toString().isNotEmpty() && !ValidationData.isPhoneNumber(
-                binding.etPhone.text.toString()
-            )
-        ) {
-            alertErrorDialog(getString(R.string.fill_valid_phone))
-            return false
-        } else if (binding.etWhatsAppNumber.text.toString()
-                .isNotEmpty() && !ValidationData.isPhoneNumber(binding.etWhatsAppNumber.text.toString())
-        ) {
-            alertErrorDialog(getString(R.string.fill_valid_whatsup_phone))
-            return false
-        } else if (binding.etEmail.text.toString()
-                .isNotEmpty() && !ValidationData.isEmail(binding.etEmail.text.toString())
-        ) {
-            alertErrorDialog(getString(R.string.fill_valid_email))
-            return false
-        } else {
-            return true
-        }
-
-    }
-
-    // This Function is used for add job data
-    private fun addJobs() {
-        lifecycleScope.launch {
-            employerViewModel.saveJobs(
-                null,
-                sessionManager.getBearerToken(),
-                binding.etTitle.text.toString(),
-                binding.etDescription.text.toString(),
-                binding.etRolesResponsibilities.text.toString(),
-                selectedCategoryId.toString(),
-                selectedSubCategoryId.toString(),
-                binding.etRolesResponsibilities.text.toString(),
-                binding.etAddress.text.toString(),
-                jobTypeId.toString(),
-                experienceId.toString(),
-                binding.etNumberOfVacancy.text.toString(),
-                selectedGenderId.toString(),
-                statusId.toString(),
-                binding.tvLastDate.text.toString(),
-                selectedStateId.toString(),
-                selectCityId.toString(),
-                profileTypeId.toString(),
-                selectedSalaryRange.toString(),
-                binding.etPinCode.text.toString(),
-                selectedEducation,
-                binding.etSkillRequired.text.toString(),
-                binding.etPreferTime.text.toString(),
-                binding.etPhone.text.toString(),
-                binding.etEmail.text.toString(),
-                binding.etWhatsAppNumber.text.toString(),
-                checkISChecked(binding.btDirectApply),
-                checkISChecked(binding.btCall),
-                checkISChecked(binding.btMessage),
-                checkISChecked(binding.btWhatsApp),
-                checkISChecked(binding.btnEmailApply),
-                binding.etVillage.text.toString(),
-                binding.etSubDistrict.text.toString(),
-                checkISChecked(binding.isShotTermJobCheckBox),
-                selectedDuration
-            ).observe(viewLifecycleOwner) { jsonObject ->
-                val jsonObjectData = checkResponse(jsonObject)
-                if (jsonObjectData != null) {
-                    try {
-                        Toast.makeText(
-                            requireContext(),
-                            jsonObjectData["message"].asString,
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        dismiss()
-                        findNavController().navigate(R.id.openPostJobsScreen)
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
-                    }
-                }
-            }
-        }
-
-    }
-
-    private fun checkISChecked(button: CheckBox): Int {
-        return if (button.isChecked) {
-            1
-        } else {
-            0
-        }
-    }
-
-    // This Function is used for Update job data
-    private fun updateJobs() {
-        lifecycleScope.launch {
-
-            employerViewModel.saveJobs(
-                jobDataModel!!.id,
-                sessionManager.getBearerToken(),
-                binding.etTitle.text.toString(),
-                binding.etDescription.text.toString(),
-                binding.etRolesResponsibilities.text.toString(),
-                selectedCategoryId.toString(),
-                selectedSubCategoryId.toString(),
-                binding.etRolesResponsibilities.text.toString(),
-                binding.etAddress.text.toString(),
-                jobTypeId.toString(),
-                experienceId.toString(),
-                binding.etNumberOfVacancy.text.toString(),
-                selectedGenderId.toString(),
-                statusId.toString(),
-                binding.tvLastDate.text.toString(),
-                selectedStateId.toString(),
-                selectCityId.toString(),
-                profileTypeId.toString(),
-                selectedSalaryRange.toString(),
-                binding.etPinCode.text.toString(),
-                selectedEducation,
-                binding.etSkillRequired.text.toString(),
-                binding.etPreferTime.text.toString(),
-                binding.etPhone.text.toString(),
-                binding.etEmail.text.toString(),
-                binding.etWhatsAppNumber.text.toString(),
-                checkISChecked(binding.btDirectApply),
-                checkISChecked(binding.btCall),
-                checkISChecked(binding.btMessage),
-                checkISChecked(binding.btWhatsApp),
-                checkISChecked(binding.btnEmailApply),
-                binding.etVillage.text.toString(),
-                binding.etSubDistrict.text.toString(),
-                checkISChecked(binding.isShotTermJobCheckBox),
-                selectedDuration
-            ).observe(viewLifecycleOwner) { jsonObject ->
-                val jsonObjectData = checkResponse(jsonObject)
-                if (jsonObjectData != null) {
-                    try {
-                        Toast.makeText(
-                            requireContext(),
-                            jsonObjectData["message"].asString,
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        dismiss()
-                        findNavController().navigate(R.id.openPostJobsScreen)
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
-                    }
-                }
-            }
-        }
-
-    }
-
-    // This Function is used for get category list form database
-    private fun getCategoryList() {
-        lifecycleScope.launch {
-            employerViewModel.getCategoryList(sessionManager.getBearerToken())
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-                            val categoryList =
-                                Gson().fromJson(jsonObjectData, CategoryList::class.java)
-
-                            AppHelper.setupSpinnerWithData(
-                                context = requireContext(),
-                                spinner = binding.spinnerCategory,
-                                dataList = categoryList.data,
-                                getDisplayText = { it.name },
-                                getId = { it.id },
-                                selectedValue = jobDataModel!!.category_name,
-                                onItemSelected = { selectedId ->
-                                    selectedCategoryId = selectedId?.toString()
-                                    selectedCategoryId?.let {
-                                        getSubCategoryList(
-                                            it
-                                        )
-                                    }
-                                })
-
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-        }
-
-    }
-
-    // This Function is used for get sub category list form database
-    private fun getSubCategoryList(categoryId: String) {
-        lifecycleScope.launch {
-            employerViewModel.getSubCategoryList(sessionManager.getBearerToken(), categoryId)
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-                            val subCategoryList =
-                                Gson().fromJson(jsonObjectData, SubCategoryList::class.java)
-
-                            AppHelper.setupSpinnerWithData(
-                                context = requireContext(),
-                                spinner = binding.spinnerSubCategory,
-                                dataList = subCategoryList.data,
-                                getDisplayText = { it.name },
-                                getId = { it.id },
-                                selectedValue = jobDataModel!!.sub_category_name,
-                                onItemSelected = { selectedId ->
-                                    selectedSubCategoryId = selectedId?.toString()
-                                })
-
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-        }
-    }
-
-    // This Function is used for get all filter list form database
-    private fun getEducationList() {
-        lifecycleScope.launch {
-            employerViewModel.getEducation(sessionManager.getBearerToken())
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-                            val allFilterList =
-                                Gson().fromJson(jsonObjectData, EducationList::class.java)
-                            AppHelper.setupSpinnerWithData(
-                                context = requireContext(),
-                                spinner = binding.spinnerEducation,
-                                dataList = allFilterList.data,
-                                getDisplayText = { it.name },
-                                getId = { it.id },
-                                selectedValue = jobDataModel!!.required_education_label,
-                                onItemSelected = { selectedId ->
-                                    selectedEducation = selectedId?.toString()
-                                })
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
-                    }
-                }
-        }
-
-    }
-
     private fun setDropdowns(jsonObjectData: JsonObject) {
         try {
             val allFilterList = Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
             // Define dropdown data mapping
             val dropdownConfigs = listOf(
+                DropdownConfig(
+                    binding.spinnerStatus,
+                    allFilterList.data.active_inactive,
+                    jobDataModel?.status ?: "",
+                    ::statusId
+                ),
+                DropdownConfig(
+                    binding.spinnerEducation,
+                    allFilterList.data.education,
+                    jobDataModel?.required_education_label ?: "",
+                    ::selectedEducation
+                ),
                 DropdownConfig(
                     binding.spinnerDuration,
                     allFilterList.data.short_term_job_duration,
@@ -601,50 +223,307 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
 
             // Set up all spinners dynamically
             dropdownConfigs.forEach { (spinner, dataList, defaultLabel, selectedIdRef) ->
-                setupSpinner(spinner, dataList, defaultLabel, selectedIdRef)
+                setupSpinner(requireContext(),spinner, dataList, defaultLabel, selectedIdRef)
             }
         } catch (e: Exception) {
-            alertErrorDialog(e.toString())
+            alertErrorDialog(requireContext(),e.toString())
         }
     }
 
+    @SuppressLint("UseRequireInsteadOfGet")
+    override fun onClick(view: View?) {
+        when (view!!.id) {
+            R.id.btnApplyFilter -> {
+                if (checkValidation()) {
+                    if (!isNetworkAvailable(requireActivity())) {
+                        alertErrorDialog(requireContext(),getString(R.string.no_internet))
+                    } else {
+                        if (jobDataModel != null) {
+                            updateJobs()
+                        } else {
+                            addJobs()
+                        }
+                    }
 
-    // Helper function to set up a spinner
-    private fun <T> setupSpinner(
-        spinner: Spinner,
-        dataList: List<T>,
-        defaultLabel: String,
-        selectedIdRef: KMutableProperty0<String?>
-    ) where T : HasNameAndId {
-        val items = mutableListOf("Select").apply { addAll(dataList.map { it.name }) }
+                }
 
-        val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, items)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spinner.adapter = adapter
-
-        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>, view: View?, position: Int, id: Long
-            ) {
-                selectedIdRef.set((if (position > 0) dataList[position - 1].id else null).toString())
             }
 
-            override fun onNothingSelected(parent: AdapterView<*>) {}
+            R.id.btCloseFilter -> {
+                dismiss()
+            }
+
+            R.id.btnClose -> {
+                dismiss()
+            }
+
+            R.id.tvLastDate -> {
+                openDatePicker { selectedDate ->
+                    binding.tvLastDate.text = selectedDate
+                }
+            }
+
         }
 
-        // Set default selection
-        val defaultIndex = items.indexOf(defaultLabel)
-        if (defaultIndex != -1) {
-            spinner.setSelection(defaultIndex)
-            selectedIdRef.set((if (defaultIndex > 0) dataList[defaultIndex - 1].id else null).toString())
+    }
+
+
+    // This Function is used for  check all validation in all field
+    private fun checkValidation(): Boolean {
+        if (binding.etTitle.text.toString().isEmpty()) {
+            alertErrorDialog(requireContext(),getString(R.string.fill_the_title))
+            return false
+        } else if (selectedCategoryId == null) {
+            alertErrorDialog(requireContext(),getString(R.string.select_the_category))
+            return false
+        } else if (selectedSubCategoryId == null) {
+            alertErrorDialog(requireContext(),getString(R.string.select_the_sub_category))
+            return false
+        } else if (jobTypeId == null) {
+            alertErrorDialog(requireContext(),getString(R.string.select_the_job_type))
+            return false
+        } else if (selectedEducation == null) {
+            alertErrorDialog(requireContext(),getString(R.string.select_the_minimum_required_education))
+            return false
+        } else if (statusId == null) {
+            alertErrorDialog(requireContext(),getString(R.string.select_the_job_status))
+            return false
+        } else if (binding.etAddress.text.toString().isEmpty()) {
+            alertErrorDialog(requireContext(),getString(R.string.fill_the_address))
+            return false
+        } else if (selectedStateId == null) {
+            alertErrorDialog(requireContext(),getString(R.string.select_the_state))
+            return false
+        } else if (selectCityId == null) {
+            alertErrorDialog(requireContext(),getString(R.string.select_the_city))
+            return false
+        } else if (binding.etPinCode.text.toString().isEmpty()) {
+            alertErrorDialog(requireContext(),getString(R.string.please_fill_the_pin_code))
+            return false
+        } else if (profileTypeId == null) {
+            alertErrorDialog(requireContext(),getString(R.string.select_the_profile_type))
+            return false
+        } else if (selectedSalaryRange == null) {
+            alertErrorDialog(requireContext(),getString(R.string.select_the_salary))
+            return false
+        } else if (binding.etPhone.text.toString().isNotEmpty() && !ValidationData.isPhoneNumber(
+                binding.etPhone.text.toString()
+            )
+        ) {
+            alertErrorDialog(requireContext(),getString(R.string.fill_valid_phone))
+            return false
+        } else if (binding.etWhatsAppNumber.text.toString()
+                .isNotEmpty() && !ValidationData.isPhoneNumber(binding.etWhatsAppNumber.text.toString())
+        ) {
+            alertErrorDialog(requireContext(),getString(R.string.fill_valid_whatsup_phone))
+            return false
+        } else if (binding.etEmail.text.toString()
+                .isNotEmpty() && !ValidationData.isEmail(binding.etEmail.text.toString())
+        ) {
+            alertErrorDialog(requireContext(),getString(R.string.fill_valid_email))
+            return false
+        } else {
+            return true
+        }
+
+    }
+
+    // This Function is used for add job data
+    private fun addJobs() {
+        lifecycleScope.launch {
+            employerViewModel.saveJobs(
+                null,
+                sessionManager.getBearerToken(),
+                binding.etTitle.text.toString(),
+                binding.etDescription.text.toString(),
+                selectedCategoryId.toString(),
+                selectedSubCategoryId.toString(),
+                binding.etAddress.text.toString(),
+                jobTypeId.toString(),
+                experienceId.toString(),
+                binding.etNumberOfVacancy.text.toString(),
+                selectedGenderId.toString(),
+                statusId.toString(),
+                binding.tvLastDate.text.toString(),
+                selectedStateId.toString(),
+                selectCityId.toString(),
+                profileTypeId.toString(),
+                selectedSalaryRange.toString(),
+                binding.etPinCode.text.toString(),
+                selectedEducation,
+                binding.etSkillRequired.text.toString(),
+                binding.etPreferTime.text.toString(),
+                binding.etPhone.text.toString(),
+                binding.etEmail.text.toString(),
+                binding.etWhatsAppNumber.text.toString(),
+                checkISChecked(binding.btDirectApply),
+                checkISChecked(binding.btCall),
+                checkISChecked(binding.btMessage),
+                checkISChecked(binding.btWhatsApp),
+                checkISChecked(binding.btnEmailApply),
+                binding.etVillage.text.toString(),
+                binding.etSubDistrict.text.toString(),
+                checkISChecked(binding.isShotTermJobCheckBox),
+                selectedDuration
+            ).observe(viewLifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(jsonObject)
+                if (jsonObjectData != null) {
+                    try {
+                        Toast.makeText(
+                            requireContext(),
+                            jsonObjectData["message"].asString,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        dismiss()
+                        findNavController().navigate(R.id.openPostJobsScreen)
+                    } catch (e: Exception) {
+                        alertErrorDialog(requireContext(),e.toString())
+                    }
+                }
+            }
+        }
+
+    }
+
+    private fun checkISChecked(button: CheckBox): Int {
+        return if (button.isChecked) {
+            1
+        } else {
+            0
         }
     }
+
+    // This Function is used for Update job data
+    private fun updateJobs() {
+        lifecycleScope.launch {
+
+            employerViewModel.saveJobs(
+                jobDataModel!!.id,
+                sessionManager.getBearerToken(),
+                binding.etTitle.text.toString(),
+                binding.etDescription.text.toString(),
+                selectedCategoryId.toString(),
+                selectedSubCategoryId.toString(),
+                binding.etAddress.text.toString(),
+                jobTypeId.toString(),
+                experienceId.toString(),
+                binding.etNumberOfVacancy.text.toString(),
+                selectedGenderId.toString(),
+                statusId.toString(),
+                binding.tvLastDate.text.toString(),
+                selectedStateId.toString(),
+                selectCityId.toString(),
+                profileTypeId.toString(),
+                selectedSalaryRange.toString(),
+                binding.etPinCode.text.toString(),
+                selectedEducation,
+                binding.etSkillRequired.text.toString(),
+                binding.etPreferTime.text.toString(),
+                binding.etPhone.text.toString(),
+                binding.etEmail.text.toString(),
+                binding.etWhatsAppNumber.text.toString(),
+                checkISChecked(binding.btDirectApply),
+                checkISChecked(binding.btCall),
+                checkISChecked(binding.btMessage),
+                checkISChecked(binding.btWhatsApp),
+                checkISChecked(binding.btnEmailApply),
+                binding.etVillage.text.toString(),
+                binding.etSubDistrict.text.toString(),
+                checkISChecked(binding.isShotTermJobCheckBox),
+                selectedDuration
+            ).observe(viewLifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(jsonObject)
+                if (jsonObjectData != null) {
+                    try {
+                        Toast.makeText(
+                            requireContext(),
+                            jsonObjectData["message"].asString,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        dismiss()
+                        findNavController().navigate(R.id.openPostJobsScreen)
+                    } catch (e: Exception) {
+                        alertErrorDialog(requireContext(),e.toString())
+                    }
+                }
+            }
+        }
+
+    }
+
+    // This Function is used for get category list form database
+    private fun getCategoryList() {
+        lifecycleScope.launch {
+            employerViewModel.getCategoryList(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            val categoryList =
+                                Gson().fromJson(jsonObjectData, CategoryList::class.java)
+
+                            AppHelper.setupSpinnerWithData(
+                                context = requireContext(),
+                                spinner = binding.spinnerCategory,
+                                dataList = categoryList.data,
+                                getDisplayText = { it.name },
+                                getId = { it.id },
+                                selectedValue = jobDataModel!!.category_name,
+                                onItemSelected = { selectedId ->
+                                    selectedCategoryId = selectedId?.toString()
+                                    selectedCategoryId?.let {
+                                        getSubCategoryList(
+                                            it
+                                        )
+                                    }
+                                })
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(requireContext(),e.toString())
+                        }
+                    }
+                }
+        }
+
+    }
+
+    // This Function is used for get sub category list form database
+    private fun getSubCategoryList(categoryId: String) {
+        lifecycleScope.launch {
+            employerViewModel.getSubCategoryList(sessionManager.getBearerToken(), categoryId)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            val subCategoryList =
+                                Gson().fromJson(jsonObjectData, SubCategoryList::class.java)
+
+                            AppHelper.setupSpinnerWithData(
+                                context = requireContext(),
+                                spinner = binding.spinnerSubCategory,
+                                dataList = subCategoryList.data,
+                                getDisplayText = { it.name },
+                                getId = { it.id },
+                                selectedValue = jobDataModel!!.sub_category_name,
+                                onItemSelected = { selectedId ->
+                                    selectedSubCategoryId = selectedId?.toString()
+                                })
+
+                        } catch (e: Exception) {
+                            alertErrorDialog(requireContext(),e.toString())
+                        }
+                    }
+                }
+        }
+    }
+
+
 
     // This Function is used for get all filter list form database
     private fun getAllFilterList() {
         lifecycleScope.launch {
 
-            employerViewModel.getAllFilterList(sessionManager.getBearerToken())
+            employerViewModel.getAllFilterList()
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
@@ -718,7 +597,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                             }
 
                         } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
+                            alertErrorDialog(requireContext(),e.toString())
                         }
                     }
                 }
@@ -787,7 +666,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                                 }
                             }
                         } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
+                            alertErrorDialog(requireContext(),e.toString())
                         }
                     }
                 }
@@ -815,33 +694,6 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
         datePickerDialog.show()
     }
 
-    // This Function is used for open alert error dialog box
-    private fun alertErrorDialog(msg: String?) {
-        val alertErrorDialog = Dialog(requireActivity())
-        alertErrorDialog.setCancelable(false)
-        alertErrorDialog.setContentView(R.layout.alertbox_error)
-
-        val layoutParams = WindowManager.LayoutParams()
-        layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
-
-        Log.e("Error Message", msg.toString())
-        alertErrorDialog.window!!.setLayout(
-            WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT
-        )
-
-        alertErrorDialog.window!!.attributes = layoutParams
-
-        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text = msg
-
-        btnOk.setOnClickListener {
-            alertErrorDialog.dismiss()
-        }
-
-        alertErrorDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertErrorDialog.show()
-    }
 
     // This Function is used for check response of api
     fun checkResponse(jsonObject: BaseResponse<JsonObject>): JsonObject? {
@@ -855,11 +707,11 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                     if (status) {
                         return jsonObjectData
                     } else {
-                        alertErrorDialog(jsonObjectData["message"].asString)
+                        alertErrorDialog(requireContext(),jsonObjectData["message"].asString)
                     }
 
                 } catch (e: Exception) {
-                    alertErrorDialog("Exception : $e")
+                    alertErrorDialog(requireContext(),"Exception : $e")
                 }
 
             }

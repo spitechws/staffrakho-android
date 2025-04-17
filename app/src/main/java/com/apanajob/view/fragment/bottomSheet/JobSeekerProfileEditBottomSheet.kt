@@ -155,7 +155,7 @@ class JobSeekerProfileEditBottomSheet(
                 lifecycleOwner = viewLifecycleOwner,
                 scope = lifecycleScope,
                 token = sessionManager.getBearerToken(),
-                fetcher = { token -> jobSeekerViewModel.getAllFilterList(token) },
+                fetcher = { jobSeekerViewModel.getAllFilterList() },
                 onSuccess = { filterList ->
                     setDataSpinner(filterList)
                 },

@@ -26,8 +26,42 @@ import com.apanajob.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import androidx.core.graphics.drawable.toDrawable
+import com.apanajob.data.models.HasNameAndId
+import kotlin.reflect.KMutableProperty0
 
 object AppHelper {
+
+    // Helper function to set up a spinner
+    fun <T> setupSpinner(
+        context: Context,
+        spinner: Spinner,
+        dataList: List<T>,
+        defaultLabel: String,
+        selectedIdRef: KMutableProperty0<String?>
+    ) where T : HasNameAndId {
+        val items = mutableListOf("Select").apply { addAll(dataList.map { it.name }) }
+
+        val adapter = ArrayAdapter(context, android.R.layout.simple_spinner_item, items)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinner.adapter = adapter
+
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(
+                parent: AdapterView<*>, view: View?, position: Int, id: Long
+            ) {
+                selectedIdRef.set((if (position > 0) dataList[position - 1].id else null).toString())
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) {}
+        }
+
+        // Set default selection
+        val defaultIndex = items.indexOf(defaultLabel)
+        if (defaultIndex != -1) {
+            spinner.setSelection(defaultIndex)
+            selectedIdRef.set((if (defaultIndex > 0) dataList[defaultIndex - 1].id else null).toString())
+        }
+    }
 
     // This Function is used for show error alert box
     fun  alertErrorDialog(context: Context,msg:String?){

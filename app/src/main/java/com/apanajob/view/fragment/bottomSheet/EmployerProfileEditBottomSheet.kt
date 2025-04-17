@@ -421,7 +421,7 @@ class EmployerProfileEditBottomSheet(
     private fun getAllFilterList() {
         lifecycleScope.launch {
 
-            employerViewModel.getAllFilterList(sessionManager.getBearerToken())
+            employerViewModel.getAllFilterList()
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {

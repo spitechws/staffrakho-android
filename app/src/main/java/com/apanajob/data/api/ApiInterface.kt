@@ -341,10 +341,8 @@ class ApiInterface {
         bearerToken: String,
         title: String,
         description: String,
-        roles: String,
         categoryId: String,
         subCategoryId: String,
-        position: String,
         address: String,
         type: String,
         experience: String,
@@ -379,10 +377,8 @@ class ApiInterface {
                 id,
                 title,
                 description,
-                roles,
                 categoryId,
                 subCategoryId,
-                position,
                 address,
                 type,
                 experience,
@@ -416,10 +412,8 @@ class ApiInterface {
                 bearerToken,
                 title,
                 description,
-                roles,
                 categoryId,
                 subCategoryId,
-                position,
                 address,
                 type,
                 experience,
@@ -620,8 +614,8 @@ class ApiInterface {
     }
 
 
-    fun getAllFilterList(bearerToken: String): Call<JsonObject?> {
-        return apiRequestRetrofitInterface.getAllFilterList(bearerToken)
+    fun getAllFilterList(): Call<JsonObject?> {
+        return apiRequestRetrofitInterface.getAllFilterList()
     }
 
     fun getEducation(bearerToken: String): Call<JsonObject?> {
@@ -790,7 +784,10 @@ class ApiInterface {
         currentPage: String,
         profileTypeId:String,
         categoryId: String,
-        subCategoryId: String
+        subCategoryId: String,
+        selectedBusinessTypeId: String,
+        selectedJobPreferenceId: String,
+        selectedSalaryRangeId: String
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.findPerfectEmployee(
             bearerToken,
@@ -802,7 +799,10 @@ class ApiInterface {
             currentPage,
             profileTypeId,
             categoryId,
-            subCategoryId
+            subCategoryId,
+            selectedBusinessTypeId,
+            selectedJobPreferenceId,
+            selectedSalaryRangeId
         )
     }
 

@@ -72,21 +72,6 @@
             android:paddingVertical="@dimen/_3sdp"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            style="@style/textView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
-            android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/roles_amp_responsibilities"
-            android:textColor="@color/lightTextColor" />
-
-        <EditText
-            android:id="@+id/etRolesResponsibilities"
-            style="@style/editTextMultiline"
-            android:layout_marginHorizontal="@dimen/_20sdp"
-            android:paddingStart="@dimen/_10sdp" />
 
         <TextView
             style="@style/textView"

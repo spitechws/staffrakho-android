@@ -234,8 +234,8 @@ class JobSeekerViewModel() : ViewModel() {
         )
     }
 
-    fun getAllFilterList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return repository.getAllFilterList(bearerToken)
+    fun getAllFilterList(): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return repository.getAllFilterList()
     }
 
     fun getStateList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {

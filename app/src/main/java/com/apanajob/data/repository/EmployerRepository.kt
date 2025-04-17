@@ -340,13 +340,13 @@ class EmployerRepository {
 
     }
 
-    fun getAllFilterList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+    fun getAllFilterList(): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
         val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-        apiInterface.getAllFilterList(bearerToken).enqueue(object : Callback<JsonObject?> {
+        apiInterface.getAllFilterList().enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
                 response: Response<JsonObject?>,
@@ -701,10 +701,8 @@ class EmployerRepository {
         bearerToken: String,
         title: String,
         description: String,
-        roles: String,
         categoryId: String,
         subCategoryId: String,
-        position: String,
         address: String,
         type: String,
         experience: String,
@@ -744,10 +742,8 @@ class EmployerRepository {
             bearerToken,
             title,
             description,
-            roles,
             categoryId,
             subCategoryId,
-            position,
             address,
             type,
             experience,
@@ -1058,7 +1054,10 @@ class EmployerRepository {
         currentPage: String,
         profileTypeId:String,
         categoryId: String,
-        subCategoryId: String
+        subCategoryId: String,
+        selectedBusinessTypeId: String,
+        selectedJobPreferenceId: String,
+        selectedSalaryRangeId: String
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -1075,7 +1074,10 @@ class EmployerRepository {
             currentPage,
             profileTypeId,
             categoryId,
-            subCategoryId
+            subCategoryId,
+            selectedBusinessTypeId,
+            selectedJobPreferenceId,
+            selectedSalaryRangeId
         )
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(

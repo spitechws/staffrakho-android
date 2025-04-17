@@ -25,8 +25,8 @@ class EmployerViewModel : ViewModel() {
         return employerRepository.getAllMyJobs(bearerToken)
     }
 
-    fun getAllFilterList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return employerRepository.getAllFilterList(bearerToken)
+    fun getAllFilterList(): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepository.getAllFilterList()
     }
 
     fun getEducation(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
@@ -88,7 +88,10 @@ class EmployerViewModel : ViewModel() {
         currentPage: String,
         profileTypeId:String,
         categoryId: String,
-        subCategoryId: String
+        subCategoryId: String,
+        selectedBusinessTypeId: String,
+        selectedJobPreferenceId: String,
+        selectedSalaryRangeId: String
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepository.findPerfectEmployee(
             bearerToken,
@@ -100,7 +103,10 @@ class EmployerViewModel : ViewModel() {
             currentPage,
             profileTypeId,
             categoryId,
-            subCategoryId
+            subCategoryId,
+            selectedBusinessTypeId,
+            selectedJobPreferenceId,
+            selectedSalaryRangeId
         )
     }
 
@@ -116,10 +122,8 @@ class EmployerViewModel : ViewModel() {
         bearerToken: String,
         title: String,
         description: String,
-        roles: String,
         categoryId: String,
         subCategoryId: String,
-        position: String,
         address: String,
         type: String,
         experience: String,
@@ -153,10 +157,8 @@ class EmployerViewModel : ViewModel() {
             bearerToken,
             title,
             description,
-            roles,
             categoryId,
             subCategoryId,
-            position,
             address,
             type,
             experience,

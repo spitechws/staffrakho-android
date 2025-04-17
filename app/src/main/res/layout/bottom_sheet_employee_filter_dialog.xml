@@ -165,6 +165,65 @@
                 android:paddingStart="@dimen/_10sdp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/job_preference_profile_filter" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginHorizontal="@dimen/_18sdp">
+
+            <Spinner
+                android:id="@+id/spinnerJobPreferences"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_10sdp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/experienced_business_type_profile_filter" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginHorizontal="@dimen/_18sdp">
+
+            <Spinner
+                android:id="@+id/spinnerExperiencedBusinessType"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_10sdp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/salary_range_profile_filter" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginHorizontal="@dimen/_18sdp">
+
+            <Spinner
+                android:id="@+id/spinnerExpectedSalary"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_10sdp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
 
         <TextView
             android:id="@+id/btAdvanceFilter"

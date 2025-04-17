@@ -58,6 +58,7 @@ object AppConstant {
     const val CATEGORY_ID = "categoryId"
     const val SUB_CATEGORY_ID = "subCategoryId"
     const val BUSINESS_TYPE = "businessType"
+    const val JOB_PREFERENCE = "businessType"
     const val COMPANY_LOOK = "companyLook"
     const val PIN_CODE = "pinCode"
     const val GENDER = "gender"

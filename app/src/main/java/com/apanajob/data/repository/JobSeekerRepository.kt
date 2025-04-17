@@ -698,13 +698,13 @@ fun deleteFamilyMember(
 
 }
 
-fun getAllFilterList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+fun getAllFilterList(): SingleLiveEvent<BaseResponse<JsonObject>> {
     val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
     val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-    apiInterface.getAllFilterList(bearerToken).enqueue(object : Callback<JsonObject?> {
+    apiInterface.getAllFilterList().enqueue(object : Callback<JsonObject?> {
         override fun onResponse(
             call: Call<JsonObject?>,
             response: Response<JsonObject?>,

@@ -215,10 +215,8 @@ interface ApiRequestRetrofitInterface {
         @Header("Authorization") bearerToken: String,
         @Field("title") title: String,
         @Field("description") description: String,
-        @Field("roles") roles: String,
         @Field("category_id") categoryId: String?,
         @Field("sub_category_id") subCategoryId: String?,
-        @Field("position") position: String?,
         @Field("address") address: String,
         @Field("type") type: String,
         @Field("experience") experience: String,
@@ -271,10 +269,8 @@ interface ApiRequestRetrofitInterface {
         @Path("id") id: Int,
         @Field("title") title: String,
         @Field("description") description: String,
-        @Field("roles") roles: String,
         @Field("category_id") categoryId: String?,
         @Field("sub_category_id") subCategoryId: String?,
-        @Field("position") position: String?,
         @Field("address") address: String,
         @Field("type") type: String,
         @Field("experience") experience: String,
@@ -442,9 +438,7 @@ interface ApiRequestRetrofitInterface {
     ): Call<JsonObject?>
 
     @GET("data/all")
-    fun getAllFilterList(
-        @Header("Authorization") bearerToken: String,
-    ): Call<JsonObject?>
+    fun getAllFilterList(): Call<JsonObject?>
 
     @GET("data/education")
     fun getEducation(
@@ -612,6 +606,9 @@ interface ApiRequestRetrofitInterface {
         @Query("profile_type") profileTypeId: String,
         @Query("category_id") categoryId: String,
         @Query("sub_category_id") subCategoryId: String,
+        @Query("experienced_business_type") businessTypeId: String,
+        @Query("job_preference") jobPreferenceId: String,
+        @Query("salary_expectation") salaryExpectationId: String,
     ): Call<JsonObject?>
 
 

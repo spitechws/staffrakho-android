@@ -39,6 +39,9 @@ class SearchCandidateFragment : BaseFragment() {
     private var categoryId:String =""
     private var subCategoryId:String =""
     private var selectedMaritalStatusId: String = ""
+    private var selectedBusinessTypeId: String = ""
+    private var selectedJobPreferenceId: String = ""
+    private var selectedSalaryRangeId: String = ""
 
     private var userProfileList = ArrayList<UserData>()
     private lateinit var userProfileAdapter: UserProfileAdapter
@@ -183,7 +186,10 @@ class SearchCandidateFragment : BaseFragment() {
                 currentPage.toString(),
                 profileTypeId,
                 categoryId,
-                subCategoryId
+                subCategoryId,
+                selectedBusinessTypeId,
+                selectedJobPreferenceId,
+                selectedSalaryRangeId
             ).observe(viewLifecycleOwner) { jsonObject ->
                 binding.tvProgressBar.visibility = View.GONE
                 isLoading = false

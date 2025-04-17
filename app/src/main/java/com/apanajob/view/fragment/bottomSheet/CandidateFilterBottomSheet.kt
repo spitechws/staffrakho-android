@@ -48,6 +48,10 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
     private var subCategoryId:String =""
     private var genderID: String = ""
     private var selectedMaritalStatusId: String = ""
+    private var selectedJobPreferenceId: String = ""
+    private var selectedBusinessTypeId: String = ""
+    private var selectedSalaryRangeId: String = ""
+
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -111,7 +115,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                 lifecycleOwner = viewLifecycleOwner,
                 scope = lifecycleScope,
                 token = sessionManager.getBearerToken(),
-                fetcher = { token -> employerViewModel.getAllFilterList(token) },
+                fetcher = { employerViewModel.getAllFilterList()},
                 onSuccess = { filterList ->
                     setDataSpinner(filterList)
                 },
@@ -138,6 +142,9 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                 bundle.putString(AppConstant.PROFILE_TYPE, profileTypeId)
                 bundle.putString(AppConstant.CATEGORY_ID, categoryId)
                 bundle.putString(AppConstant.SUB_CATEGORY_ID, subCategoryId)
+                bundle.putString(AppConstant.BUSINESS_TYPE, selectedBusinessTypeId)
+                bundle.putString(AppConstant.JOB_PREFERENCE, selectedJobPreferenceId)
+                bundle.putString(AppConstant.SALARY_RANGE, selectedSalaryRangeId)
                 findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
             }
 
@@ -161,6 +168,36 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
     }
 
     private fun setDataSpinner(allFilterList: AllFilterList) {
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerJobPreferences,
+            dataList = allFilterList.data.jobType,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = selectedJobPreferenceId,
+            onItemSelected = { selectedId ->
+                selectedJobPreferenceId = selectedId?.toString().toString()
+            })
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerExperiencedBusinessType,
+            dataList = allFilterList.data.businessType,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = selectedBusinessTypeId,
+            onItemSelected = { selectedId ->
+                selectedBusinessTypeId = selectedId?.toString().toString()
+            })
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerExpectedSalary,
+            dataList = allFilterList.data.salaryRange,
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = selectedSalaryRangeId,
+            onItemSelected = { selectedId ->
+                selectedSalaryRangeId = selectedId?.toString().toString()
+            })
         AppHelper.setupSpinnerWithData(
             context = requireContext(),
             spinner = binding.spinnerMaritalStatus,
