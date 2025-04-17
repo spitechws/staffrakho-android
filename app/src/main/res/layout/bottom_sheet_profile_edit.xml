@@ -171,9 +171,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:inputType="text"
             android:paddingStart="@dimen/_10sdp" />
 
         <TextView
@@ -308,10 +306,8 @@
         <TextView
             android:id="@+id/etContactNumber"
             style="@style/editText"
-            android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
             android:inputType="phone"
             android:maxLength="10"
@@ -326,14 +322,12 @@
         <EditText
             android:id="@+id/etBio"
             style="@style/editText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
             android:gravity="top|left"
             android:minHeight="@dimen/_50sdp"
             android:paddingVertical="@dimen/_3sdp"
-            android:paddingStart="@dimen/_10sdp" />
+            android:paddingStart="@dimen/_10sdp"
+            android:inputType="textMultiLine"/>
 
 
         <TextView

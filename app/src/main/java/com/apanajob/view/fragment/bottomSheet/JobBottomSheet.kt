@@ -468,18 +468,20 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                                 dataList = categoryList.data,
                                 getDisplayText = { it.name },
                                 getId = { it.id },
-                                selectedValue = jobDataModel!!.category_name,
+                                selectedValue = jobDataModel?.category_name ?: "",
                                 onItemSelected = { selectedId ->
                                     selectedCategoryId = selectedId?.toString()
                                     selectedCategoryId?.let {
-                                        getSubCategoryList(
-                                            it
-                                        )
-                                    }
+                                            getSubCategoryList(
+                                                it
+                                            )
+                                        }
+
                                 })
 
                         } catch (e: Exception) {
-                            alertErrorDialog(requireContext(),e.toString())
+
+                            alertErrorDialog(requireContext(), e)
                         }
                     }
                 }
@@ -504,7 +506,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                                 dataList = subCategoryList.data,
                                 getDisplayText = { it.name },
                                 getId = { it.id },
-                                selectedValue = jobDataModel!!.sub_category_name,
+                                selectedValue = jobDataModel?.sub_category_name?:"",
                                 onItemSelected = { selectedId ->
                                     selectedSubCategoryId = selectedId?.toString()
                                 })

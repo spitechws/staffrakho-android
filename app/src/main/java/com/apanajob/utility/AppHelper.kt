@@ -64,25 +64,38 @@ object AppHelper {
     }
 
     // This Function is used for show error alert box
-    fun  alertErrorDialog(context: Context,msg:String?){
-        val alertErrorDialog= Dialog(context)
+    fun alertErrorDialog(context: Context, e: Exception) {
+        val stackTrace = e.stackTrace.firstOrNull()
+        val errorInfo = if (stackTrace != null) {
+            "Exception: ${e.javaClass.name}\nMessage: ${e.message}\nAt: ${stackTrace.fileName}:${stackTrace.lineNumber}"
+        } else {
+            e.toString()
+        }
+
+        showErrorDialog(context, errorInfo)
+    }
+
+    fun alertErrorDialog(context: Context, errorMessage: String) {
+        showErrorDialog(context, errorMessage)
+    }
+
+    private fun showErrorDialog(context: Context, message: String) {
+        val alertErrorDialog = Dialog(context)
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message",msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
         )
-
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text=msg
+        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text = message
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -90,7 +103,10 @@ object AppHelper {
 
         alertErrorDialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         alertErrorDialog.show()
+
+        Log.e("staffrakho_error", message)
     }
+
 
     inline fun <reified T> getAllDataDropdown(
         context: Context,

@@ -207,7 +207,7 @@ class JobDetailsFragment : BaseFragment() {
 
     // This Function is used for set screen
     private fun setScreen(dataItem: JobList) {
-        binding.tvJobTitle.text = dataItem.roles
+        binding.tvJobTitle.text = dataItem.title
         binding.tvCompanyName.text = dataItem.company_name
         binding.tvLocation.text = dataItem.address
         binding.tvSalary.text = dataItem.salary_label
