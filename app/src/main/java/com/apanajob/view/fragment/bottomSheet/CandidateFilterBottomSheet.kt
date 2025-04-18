@@ -51,6 +51,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
     private var selectedJobPreferenceId: String = ""
     private var selectedBusinessTypeId: String = ""
     private var selectedSalaryRangeId: String = ""
+    private var selectedWorkExperiencedId: String = ""
 
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -146,6 +147,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                 bundle.putString(AppConstant.BUSINESS_TYPE, selectedBusinessTypeId)
                 bundle.putString(AppConstant.JOB_PREFERENCE, selectedJobPreferenceId)
                 bundle.putString(AppConstant.SALARY_RANGE, selectedSalaryRangeId)
+                bundle.putString(AppConstant.WORK_EXPERIENCE, selectedWorkExperiencedId)
 
                 findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
             }
@@ -202,6 +204,17 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
             selectedValue = selectedSalaryRangeId,
             onItemSelected = { selectedId ->
                 selectedSalaryRangeId = selectedId?.toString().toString()
+            })
+        AppHelper.setupSpinnerWithData(
+            context = requireContext(),
+            spinner = binding.spinnerWorkExperience,
+            dataList = allFilterList.data.experiences,
+            defaultTitle="All",
+            getDisplayText = { it.name },
+            getId = { it.id },
+            selectedValue = selectedWorkExperiencedId,
+            onItemSelected = { selectedId ->
+                selectedWorkExperiencedId = selectedId?.toString().toString()
             })
         AppHelper.setupSpinnerWithData(
             context = requireContext(),

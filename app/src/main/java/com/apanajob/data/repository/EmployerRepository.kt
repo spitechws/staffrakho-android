@@ -1058,7 +1058,8 @@ class EmployerRepository {
         subCategoryId: String,
         selectedBusinessTypeId: String,
         selectedJobPreferenceId: String,
-        selectedSalaryRangeId: String
+        selectedSalaryRangeId: String,
+        selectedWorkExperiencedId:String
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -1079,7 +1080,8 @@ class EmployerRepository {
             subCategoryId,
             selectedBusinessTypeId,
             selectedJobPreferenceId,
-            selectedSalaryRangeId
+            selectedSalaryRangeId,
+            selectedWorkExperiencedId
         )
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(

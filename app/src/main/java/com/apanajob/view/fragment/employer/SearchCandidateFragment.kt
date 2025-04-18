@@ -43,6 +43,7 @@ class SearchCandidateFragment : BaseFragment() {
     private var selectedBusinessTypeId: String = ""
     private var selectedJobPreferenceId: String = ""
     private var selectedSalaryRangeId: String = ""
+    private var selectedWorkExperiencedId: String = ""
 
     private var userProfileList = ArrayList<UserData>()
     private lateinit var userProfileAdapter: UserProfileAdapter
@@ -90,6 +91,10 @@ class SearchCandidateFragment : BaseFragment() {
         categoryId = getArg(AppConstant.CATEGORY_ID)
         subCategoryId = getArg(AppConstant.SUB_CATEGORY_ID)
         selectedMaritalStatusId = getArg(AppConstant.MARITAL_STATUS)
+        selectedBusinessTypeId = getArg(AppConstant.BUSINESS_TYPE)
+        selectedJobPreferenceId = getArg(AppConstant.JOB_PREFERENCE)
+        selectedSalaryRangeId = getArg(AppConstant.SALARY_RANGE)
+        selectedWorkExperiencedId = getArg(AppConstant.WORK_EXPERIENCE)
 
         binding.btFindEmployee.setOnClickListener {
             val bottomSheetFragment = CandidateFilterBottomSheet()
@@ -156,7 +161,8 @@ class SearchCandidateFragment : BaseFragment() {
                 subCategoryId,
                 selectedBusinessTypeId,
                 selectedJobPreferenceId,
-                selectedSalaryRangeId
+                selectedSalaryRangeId,
+                selectedWorkExperiencedId
             ).observe(viewLifecycleOwner) { jsonObject ->
                 binding.tvProgressBar.visibility = View.GONE
                 isLoading = false

@@ -610,6 +610,7 @@ interface ApiRequestRetrofitInterface {
         @Query("experienced_business_type") businessTypeId: String,
         @Query("job_preference") jobPreferenceId: String,
         @Query("salary_expectation") salaryExpectationId: String,
+        @Query("work_experience") selectedWorkExperiencedId: String,
     ): Call<JsonObject?>
 
 

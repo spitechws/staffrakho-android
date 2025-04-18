@@ -194,6 +194,7 @@
     <string name="job_preference_profile_filter">इस नौकरी वरीयता वाले प्रोफाइल दिखाएं</string>
     <string name="experienced_business_type_profile_filter">इस व्यवसाय प्रकार में अनुभवी प्रोफ़ाइल दिखाएं</string>
     <string name="salary_range_profile_filter">इस वेतन सीमा में काम करने के इच्छुक प्रोफाइल दिखाएं</string>
+    <string name="work_experience_profile_filter">अनुभव के वर्षों के आधार पर प्रोफाइल दिखाएं</string>
     <string name="gender_filter_job">इस लिंग की नौकरियाँ दिखाएं</string>
     <string name="state1">राज्य</string>
     <string name="city1">शहर</string>

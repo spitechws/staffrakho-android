@@ -92,7 +92,8 @@ class EmployerViewModel : ViewModel() {
         subCategoryId: String,
         selectedBusinessTypeId: String,
         selectedJobPreferenceId: String,
-        selectedSalaryRangeId: String
+        selectedSalaryRangeId: String,
+        selectedWorkExperiencedId:String
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepository.findPerfectEmployee(
             bearerToken,
@@ -108,7 +109,8 @@ class EmployerViewModel : ViewModel() {
             subCategoryId,
             selectedBusinessTypeId,
             selectedJobPreferenceId,
-            selectedSalaryRangeId
+            selectedSalaryRangeId,
+            selectedWorkExperiencedId
         )
     }
 

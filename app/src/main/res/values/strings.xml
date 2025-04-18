@@ -196,6 +196,7 @@
     <string name="job_preference_profile_filter">Show Profiles with this job preference</string>
     <string name="experienced_business_type_profile_filter">Show Profiles experienced in this business type</string>
     <string name="salary_range_profile_filter">Show profiles willing to work in this salary range</string>
+    <string name="work_experience_profile_filter">Show profiles based on years of experience</string>
     <string name="state1">State</string>
     <string name="city1">City</string>
     <string name="state_filter_job">Show Jobs in this State</string>

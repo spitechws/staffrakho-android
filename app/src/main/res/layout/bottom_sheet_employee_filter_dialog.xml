@@ -230,6 +230,24 @@
                 android:paddingStart="@dimen/_10sdp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/work_experience_profile_filter" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginHorizontal="@dimen/_18sdp">
+
+            <Spinner
+                android:id="@+id/spinnerWorkExperience"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_10sdp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
 
 

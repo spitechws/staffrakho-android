@@ -788,7 +788,8 @@ class ApiInterface {
         subCategoryId: String,
         selectedBusinessTypeId: String,
         selectedJobPreferenceId: String,
-        selectedSalaryRangeId: String
+        selectedSalaryRangeId: String,
+        selectedWorkExperiencedId:String
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.findPerfectEmployee(
             bearerToken,
@@ -804,7 +805,8 @@ class ApiInterface {
             subCategoryId,
             selectedBusinessTypeId,
             selectedJobPreferenceId,
-            selectedSalaryRangeId
+            selectedSalaryRangeId,
+            selectedWorkExperiencedId
         )
     }
 
