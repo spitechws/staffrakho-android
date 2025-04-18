@@ -31,6 +31,8 @@ import kotlin.reflect.KMutableProperty0
 
 object AppHelper {
 
+
+
     // Helper function to set up a spinner
     fun <T> setupSpinner(
         context: Context,

@@ -226,7 +226,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                 setupSpinner(requireContext(),spinner, dataList, defaultLabel, selectedIdRef)
             }
         } catch (e: Exception) {
-            alertErrorDialog(requireContext(),e.toString())
+            alertErrorDialog(requireContext(),e)
         }
     }
 
@@ -377,7 +377,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                         dismiss()
                         findNavController().navigate(R.id.openPostJobsScreen)
                     } catch (e: Exception) {
-                        alertErrorDialog(requireContext(),e.toString())
+                        alertErrorDialog(requireContext(),e)
                     }
                 }
             }
@@ -443,7 +443,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                         dismiss()
                         findNavController().navigate(R.id.openPostJobsScreen)
                     } catch (e: Exception) {
-                        alertErrorDialog(requireContext(),e.toString())
+                        alertErrorDialog(requireContext(),e)
                     }
                 }
             }
@@ -512,7 +512,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                                 })
 
                         } catch (e: Exception) {
-                            alertErrorDialog(requireContext(),e.toString())
+                            alertErrorDialog(requireContext(),e)
                         }
                     }
                 }
@@ -599,7 +599,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                             }
 
                         } catch (e: Exception) {
-                            alertErrorDialog(requireContext(),e.toString())
+                            alertErrorDialog(requireContext(),e)
                         }
                     }
                 }
@@ -668,7 +668,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                                 }
                             }
                         } catch (e: Exception) {
-                            alertErrorDialog(requireContext(),e.toString())
+                            alertErrorDialog(requireContext(),e)
                         }
                     }
                 }

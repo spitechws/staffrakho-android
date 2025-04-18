@@ -61,6 +61,7 @@ object AppConstant {
     const val JOB_PREFERENCE = "businessType"
     const val COMPANY_LOOK = "companyLook"
     const val PIN_CODE = "pinCode"
+    const val VILLAGE = "village"
     const val GENDER = "gender"
     const val SALARY_RANGE = "salaryRange"
     const val MARITAL_STATUS = "maritalStatus"

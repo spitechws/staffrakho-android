@@ -34,6 +34,7 @@ class SearchCandidateFragment : BaseFragment() {
     private var stateId: String = ""
     private var cityId: String = ""
     private var pinCode: String = ""
+    private var village: String = ""
     private var genderID: String = ""
     private var profileTypeId: String = ""
     private var categoryId:String =""
@@ -66,6 +67,10 @@ class SearchCandidateFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
+        loadScreen()
+    }
+
+    private fun loadScreen() {
 
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true) {
@@ -76,54 +81,15 @@ class SearchCandidateFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        pinCode = if (requireArguments().getString(AppConstant.PIN_CODE) != null) {
-            requireArguments().getString(AppConstant.PIN_CODE)!!
-        } else {
-            ""
-        }
-
-
-        stateId = if (requireArguments().getString(AppConstant.STATE_ID) != null) {
-            requireArguments().getString(AppConstant.STATE_ID)!!
-        } else {
-            ""
-        }
-        cityId = if (requireArguments().getString(AppConstant.CITY_ID) != null) {
-            requireArguments().getString(AppConstant.CITY_ID)!!
-        } else {
-            ""
-        }
-
-        genderID = if (requireArguments().getString(AppConstant.GENDER) != null) {
-            requireArguments().getString(AppConstant.GENDER)!!
-        } else {
-            ""
-        }
-
-        profileTypeId= if (requireArguments().getString(AppConstant.PROFILE_TYPE) != null) {
-            requireArguments().getString(AppConstant.PROFILE_TYPE)!!
-        } else {
-            ""
-        }
-
-        categoryId= if (requireArguments().getString(AppConstant.CATEGORY_ID) != null) {
-            requireArguments().getString(AppConstant.CATEGORY_ID)!!
-        } else {
-            ""
-        }
-
-        subCategoryId= if (requireArguments().getString(AppConstant.SUB_CATEGORY_ID) != null) {
-            requireArguments().getString(AppConstant.SUB_CATEGORY_ID)!!
-        } else {
-            ""
-        }
-
-        selectedMaritalStatusId = if (requireArguments().getString(AppConstant.MARITAL_STATUS) != null) {
-            requireArguments().getString(AppConstant.MARITAL_STATUS)!!
-        } else {
-            ""
-        }
-
+        pinCode = getArg(AppConstant.PIN_CODE)
+        village = getArg(AppConstant.VILLAGE)
+        stateId = getArg(AppConstant.STATE_ID)
+        cityId = getArg(AppConstant.CITY_ID)
+        genderID = getArg(AppConstant.GENDER)
+        profileTypeId = getArg(AppConstant.PROFILE_TYPE)
+        categoryId = getArg(AppConstant.CATEGORY_ID)
+        subCategoryId = getArg(AppConstant.SUB_CATEGORY_ID)
+        selectedMaritalStatusId = getArg(AppConstant.MARITAL_STATUS)
 
         binding.btFindEmployee.setOnClickListener {
             val bottomSheetFragment = CandidateFilterBottomSheet()
@@ -133,7 +99,6 @@ class SearchCandidateFragment : BaseFragment() {
         binding.btBack.setOnClickListener {
             findNavController().navigate(R.id.openHomeScreen)
         }
-
 
         userProfileAdapter =
             UserProfileAdapter(userProfileList, requireActivity(), AppConstant.SEARCH_EMPLOYEE_SCREEN)
@@ -160,14 +125,15 @@ class SearchCandidateFragment : BaseFragment() {
                 }
             }
         }
-
-
         if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
             findMoreJobs()
         }
+    }
 
+    private fun getArg(key: String): String {
+        return requireArguments().getString(key) ?: ""
     }
 
     // This Function is used for get more and filter jobs
@@ -181,6 +147,7 @@ class SearchCandidateFragment : BaseFragment() {
                 stateId,
                 cityId,
                 pinCode,
+                village,
                 genderID,
                 selectedMaritalStatusId,
                 currentPage.toString(),

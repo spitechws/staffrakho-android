@@ -600,6 +600,7 @@ interface ApiRequestRetrofitInterface {
         @Query("state_id") stateId: String,
         @Query("city_id") cityId: String,
         @Query("zip") pinCode: String,
+        @Query("village") village: String,
         @Query("gender") genderID: String,
         @Query("marrital_status") selectedMaritalStatusId: String,
         @Query("current_page") currentPage: String,

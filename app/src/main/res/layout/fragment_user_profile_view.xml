@@ -47,9 +47,7 @@
         app:layout_constraintTop_toBottomOf="@id/header">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
+           style="@style/linearLayoutVertical"
             android:paddingHorizontal="@dimen/_30sdp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -81,49 +79,30 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <LinearLayout
-                android:id="@+id/btEdit"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+            <TextView
+                style="@style/textView"
                 android:layout_marginTop="@dimen/_15sdp"
+                android:fontFamily="@font/subhead_text"
                 android:gravity="center"
-                android:orientation="horizontal"
-                android:weightSum="2">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/subhead_text"
-                    android:gravity="center"
-                    android:text="@string/personal"
-                    android:textColor="@color/screenBackground"
-                    android:textSize="@dimen/_12sdp" />
-
-
-            </LinearLayout>
+                android:text="@string/personal"
+                android:textColor="@color/screenBackground"
+                android:textSize="@dimen/_12sdp" />
 
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                style="@style/linearLayoutVertical"
                 android:layout_marginTop="@dimen/_20sdp"
-                android:orientation="vertical"
                 android:visibility="visible">
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/full_name"
-                    android:textColor="@color/lightTextColor" />
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:text="@string/full_name"/>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                    style="@style/et_box">
 
                     <com.apanajob.view.customView.CustomTextView
-                        style="@style/textView"
+                        style="@style/et_box_text"
                         android:id="@+id/etName"
-                        android:paddingStart="@dimen/_10sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         tools:ignore="MissingConstraints" />
@@ -311,6 +290,8 @@
                     <com.apanajob.view.customView.CustomTextView
                         android:id="@+id/etGender"
                        style="@style/et_box_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
                         tools:ignore="MissingConstraints" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -370,7 +351,9 @@
                     <com.apanajob.view.customView.CustomTextView
                         style="@style/et_box_text"
                         android:id="@+id/etSkill"
-                        tools:ignore="MissingConstraints"/>
+                        tools:ignore="MissingConstraints"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"/>
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -385,7 +368,9 @@
                     <com.apanajob.view.customView.CustomTextView
                         style="@style/et_box_text"
                         android:id="@+id/etTransport"
-                        tools:ignore="MissingConstraints" />
+                        tools:ignore="MissingConstraints"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"/>
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -400,7 +385,9 @@
                     <com.apanajob.view.customView.CustomTextView
                         style="@style/et_box_text"
                         android:id="@+id/etPhysically"
-                        tools:ignore="MissingConstraints" />
+                        tools:ignore="MissingConstraints"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"/>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -540,9 +527,7 @@
 
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                  style="@style/linearLayoutHorizontal">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -556,9 +541,7 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
+                    style="@style/linearLayoutHorizontal"
                     android:weightSum="3">
 
                     <TextView
@@ -579,10 +562,8 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_15sdp"
-                    android:orientation="horizontal">
+                    style="@style/linearLayoutHorizontal"
+                    android:layout_marginTop="@dimen/_15sdp">
 
                     <TextView
                         android:layout_width="wrap_content"

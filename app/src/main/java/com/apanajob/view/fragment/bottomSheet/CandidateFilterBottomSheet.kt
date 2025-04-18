@@ -135,6 +135,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                 dismiss()
                 val bundle = Bundle()
                 bundle.putString(AppConstant.PIN_CODE, binding.etZip.text.toString())
+                bundle.putString(AppConstant.VILLAGE, binding.etVillage.text.toString())
                 bundle.putString(AppConstant.STATE_ID, stateId)
                 bundle.putString(AppConstant.CITY_ID, cityId)
                 bundle.putString(AppConstant.GENDER, genderID)
@@ -145,6 +146,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                 bundle.putString(AppConstant.BUSINESS_TYPE, selectedBusinessTypeId)
                 bundle.putString(AppConstant.JOB_PREFERENCE, selectedJobPreferenceId)
                 bundle.putString(AppConstant.SALARY_RANGE, selectedSalaryRangeId)
+
                 findNavController().navigate(R.id.openSearchEmployeeScreen, bundle)
             }
 
@@ -172,6 +174,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
             context = requireContext(),
             spinner = binding.spinnerJobPreferences,
             dataList = allFilterList.data.jobType,
+            defaultTitle="All",
             getDisplayText = { it.name },
             getId = { it.id },
             selectedValue = selectedJobPreferenceId,
@@ -182,6 +185,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
             context = requireContext(),
             spinner = binding.spinnerExperiencedBusinessType,
             dataList = allFilterList.data.businessType,
+            defaultTitle="Any",
             getDisplayText = { it.name },
             getId = { it.id },
             selectedValue = selectedBusinessTypeId,
@@ -192,6 +196,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
             context = requireContext(),
             spinner = binding.spinnerExpectedSalary,
             dataList = allFilterList.data.salaryRange,
+            defaultTitle="All",
             getDisplayText = { it.name },
             getId = { it.id },
             selectedValue = selectedSalaryRangeId,
@@ -203,6 +208,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
             spinner = binding.spinnerMaritalStatus,
             dataList = allFilterList.data.marrital_status,
             getDisplayText = { it.name },
+            defaultTitle="All",
             getId = { it.id },
             selectedValue = selectedMaritalStatusId,
             onItemSelected = { selectedId ->
@@ -214,6 +220,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
             dataList = allFilterList.data.gender,
             getDisplayText = { it.name },
             getId = { it.id },
+            defaultTitle="All",
             selectedValue = genderID,
             onItemSelected = { selectedId ->
                 genderID = selectedId?.toString().toString()
@@ -221,13 +228,14 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
 
         AppHelper.setupSpinnerWithData(
             context = requireContext(),
+            defaultTitle="All",
             spinner = binding.spinnerProfileType,
             dataList = allFilterList.data.profileType,
             getDisplayText = { it.name },
             getId = { it.id },
             selectedValue = profileTypeId,
             onItemSelected = { selectedId ->
-                profileTypeId = selectedId?.toString().toString()
+                profileTypeId = selectedId.toString()
             })
     }
 
@@ -248,6 +256,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                                 spinner = binding.spinnerCategory,
                                 dataList = categoryList.data,
                                 getDisplayText = { it.name },
+                                defaultTitle="All",
                                 getId = { it.id },
                                 selectedValue = null,
                                 onItemSelected = { selectedId ->
@@ -256,7 +265,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                                 })
 
                         } catch (e: Exception) {
-                            alertErrorDialog(requireContext(),e.toString())
+                            alertErrorDialog(requireContext(),e)
                         }
                     }
                 }
@@ -280,6 +289,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                                 spinner = binding.spinnerSubCategory,
                                 dataList = subCategoryList.data,
                                 getDisplayText = { it.name },
+                                defaultTitle="All",
                                 getId = { it.id },
                                 selectedValue = null,
                                 onItemSelected = { selectedId ->
@@ -287,7 +297,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                                 })
 
                         } catch (e: Exception) {
-                            alertErrorDialog(requireContext(),e.toString())
+                            alertErrorDialog(requireContext(),e)
                         }
                     }
                 }
@@ -311,7 +321,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                             val stateList = Gson().fromJson(jsonObjectData, StateList::class.java)
 
 
-                            val stateNames = mutableListOf("select")
+                            val stateNames = mutableListOf("All")
                             stateNames.addAll(stateList.data.map { it.state_name.toString() })
 
                             val adapter = ArrayAdapter(
@@ -343,7 +353,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                                     }
                                 }
                         } catch (e: Exception) {
-                            AppHelper.alertErrorDialog(requireContext(),e.toString())
+                            alertErrorDialog(requireContext(),e)
                         }
                     }
                 }
@@ -355,14 +365,12 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
     private fun getCityList(stateId: String) {
         lifecycleScope.launch {
 
-            Log.e("State Id", stateId)
-
             employerViewModel.getCityList(sessionManager.getBearerToken(), stateId)
                 .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = AppHelper.checkResponse(
+                    val jsonObjectData = checkResponse(
                         context = requireContext(),
                         jsonObject = jsonObject,
-                        onError = { AppHelper.alertErrorDialog(requireContext(),it) }
+                        onError = { alertErrorDialog(requireContext(),it) }
                     )
                     if (jsonObjectData != null) {
                         try {
@@ -370,7 +378,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                             val cityList = Gson().fromJson(jsonObjectData, CityList::class.java)
 
 
-                            val cityNames = mutableListOf("Select")
+                            val cityNames = mutableListOf("All")
                             cityNames.addAll(cityList.data.map { it.city_name.toString() })
                             val adapter = ArrayAdapter(
                                 requireContext(),
@@ -401,7 +409,7 @@ class CandidateFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickList
                                     }
                                 }
                         } catch (e: Exception) {
-                            AppHelper.alertErrorDialog(requireContext(),e.toString())
+                            alertErrorDialog(requireContext(),e)
                         }
                     }
                 }

@@ -124,26 +124,34 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/pin_code_filter"
-            android:textColor="@color/lightTextColor" />
-
+            />
 
         <EditText
             android:id="@+id/etZip"
             style="@style/editText"
-            android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
             android:inputType="number"
             android:maxLength="6"
+            android:paddingStart="@dimen/_10sdp" />
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/village_town_profile_filter"
+            />
+
+        <EditText
+            android:id="@+id/etVillage"
+            style="@style/editText"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
             android:paddingStart="@dimen/_10sdp" />
 
         <com.apanajob.view.customView.CustomTextView

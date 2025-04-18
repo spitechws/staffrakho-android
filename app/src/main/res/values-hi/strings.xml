@@ -346,6 +346,7 @@
     <string name="pin_code1">पिन कोड</string>
     <string name="pin_code_filter_job">इस पिन कोड में नौकरियाँ दिखाएं</string>
     <string name="pin_code_filter">इस पिन कोड में प्रोफ़ाइल दिखाएं</string>
+    <string name="village_town_profile_filter">इस गांव/शहर में प्रोफाइल दिखाएं</string>
     <string name="education_required">आवश्यक शिक्षा</string>
     <string name="contact_details">संपर्क विवरण</string>
     <string name="visited_profile">देखी गई प्रोफ़ाइल</string>

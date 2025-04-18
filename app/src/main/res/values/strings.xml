@@ -347,6 +347,7 @@
     <string name="pin_code1">Pin Code</string>
     <string name="pin_code_filter_job">Show Jobs in this Pin Code</string>
     <string name="pin_code_filter">Show Profiles in this Pin Code</string>
+    <string name="village_town_profile_filter">Show Profiles in this Village/Town</string>
     <string name="education_required">Required Education</string>
     <string name="contact_details">Contact Details</string>
     <string name="visited_profile">Visited Profile</string>
