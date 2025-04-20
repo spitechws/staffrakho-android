@@ -188,6 +188,8 @@ class JobViewFragment : Fragment() {
         binding.tvGender.text = dataItem.gender
         binding.tvState.text = dataItem.state_name
         binding.tvCity.text = dataItem.city_name
+        binding.tvSubDistrict.text = dataItem.sub_district
+        binding.tvVillage.text = dataItem.village
 
     }
 

@@ -489,10 +489,8 @@
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/linearLayoutHorizontal"
                 android:layout_marginHorizontal="@dimen/_10sdp"
-                android:orientation="horizontal"
                 android:weightSum="3">
 
                 <TextView
@@ -503,12 +501,59 @@
                     android:text="@string/city1"
                     android:textSize="@dimen/_10sdp" />
 
-                <TextView
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
                     android:id="@+id/tvCity"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
                     android:layout_weight="2"
-                    android:fontFamily="@font/normal_text"
+                    android:singleLine="true"
+                    android:text=""
+                    android:textSize="@dimen/_10sdp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/linearLayoutHorizontal"
+                android:layout_marginHorizontal="@dimen/_10sdp"
+                android:weightSum="3">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/subhead_text"
+                    android:text="@string/sub_district"
+                    android:textSize="@dimen/_10sdp" />
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:id="@+id/tvSubDistrict"
+                    android:layout_width="0dp"
+                    android:layout_weight="2"
+                    android:singleLine="true"
+                    android:text=""
+                    android:textSize="@dimen/_10sdp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/linearLayoutHorizontal"
+                android:layout_marginHorizontal="@dimen/_10sdp"
+                android:weightSum="3">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/subhead_text"
+                    android:text="@string/village"
+                    android:textSize="@dimen/_10sdp" />
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:id="@+id/tvVillage"
+                    android:layout_width="0dp"
+                    android:layout_weight="2"
                     android:singleLine="true"
                     android:text=""
                     android:textSize="@dimen/_10sdp" />
