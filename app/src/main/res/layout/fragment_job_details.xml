@@ -626,7 +626,6 @@
                 <ImageView
                     android:layout_width="@dimen/_15sdp"
                     android:layout_height="@dimen/_15sdp"
-                    android:fontFamily="@font/subhead_text"
                     android:src="@drawable/call_icon"
                     app:tint="@color/screenBackground" />
 

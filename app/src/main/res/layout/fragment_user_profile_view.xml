@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
-    tools:context=".view.fragment.employer.UserProfileViewFragment">
+    tools:context=".view.fragment.employer.CandidateViewFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
@@ -161,11 +161,23 @@
                     android:text="@string/e_mail" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    style="@style/et_box">
+                    style="@style/et_box"
+                    android:paddingLeft="@dimen/_10sdp">
+
+                    <ImageView
+                        android:id="@+id/whatsappIcon"
+                        android:layout_width="@dimen/_15sdp"
+                        android:layout_height="@dimen/_15sdp"
+                        android:src="@drawable/email_icon"
+                        app:tint="@color/screenBackground"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        app:layout_constraintBaseline_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"/>
 
                     <com.apanajob.view.customView.CustomTextView
                         style="@style/et_box_text"
                         android:id="@+id/etEmail"
+                        android:paddingStart="@dimen/_20sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         tools:ignore="MissingConstraints" />
@@ -175,12 +187,24 @@
 
                 <com.apanajob.view.customView.CustomTextView
                      style="@style/textView"
-                    android:text="@string/phone"/>
+                    android:text="@string/phone"
+                    />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                   style="@style/et_box">
-
+                   style="@style/et_box"
+                    android:paddingLeft="@dimen/_10sdp">
+                    <ImageView
+                        android:id="@+id/phoneIcon"
+                        android:layout_width="@dimen/_15sdp"
+                        android:layout_height="@dimen/_15sdp"
+                        android:src="@drawable/call_icon"
+                        app:tint="@color/screenBackground"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        app:layout_constraintBaseline_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"/>
                     <TextView
+                        android:text="12345678910"
+                        android:paddingStart="@dimen/_20sdp"
                         style="@style/et_box_text"
                         android:id="@+id/etPhone"
                         app:layout_constraintBottom_toBottomOf="parent"

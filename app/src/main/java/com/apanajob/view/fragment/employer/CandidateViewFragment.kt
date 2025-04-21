@@ -23,13 +23,15 @@ import com.apanajob.data.models.UserData
 import com.apanajob.databinding.FragmentUserProfileViewBinding
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
+import com.apanajob.utility.AppHelper.openCall
+import com.apanajob.utility.AppHelper.openEmail
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 
-class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
+class CandidateViewFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentUserProfileViewBinding
     private var resumeUrl: String? = null
@@ -163,6 +165,14 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.txtExperiencedBusinessType.text = userData.experienced_business_type_label
 
         resumeUrl = userData.resume
+
+        binding.etPhone.setOnClickListener() {
+            openCall(requireContext(),binding.etPhone.text.toString())
+        }
+
+        binding.etEmail.setOnClickListener() {
+            openEmail(requireContext(),binding.etEmail.text.toString())
+        }
 
         Glide.with(requireActivity())
             .load(AppConstant.MEDIA_BASE_URL + userProfielPicture)

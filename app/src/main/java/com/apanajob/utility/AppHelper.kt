@@ -1,11 +1,14 @@
 package com.apanajob.utility
 
+import android.app.Activity
 import android.app.Dialog
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.net.Uri
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
@@ -26,11 +29,60 @@ import com.apanajob.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import androidx.core.graphics.drawable.toDrawable
+import androidx.core.net.toUri
 import com.apanajob.data.models.HasNameAndId
 import kotlin.reflect.KMutableProperty0
 
 object AppHelper {
 
+    fun openCall(context: Context, phoneNumber: String){
+        if (phoneNumber.isNotEmpty()) {
+            val intent = Intent(Intent.ACTION_DIAL)
+            intent.data = Uri.parse("tel:$phoneNumber")
+            context.startActivity(intent)
+        }
+    }
+
+    fun openEmail(context: Context, email: String) {
+        try {
+            val emailIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_EMAIL, arrayOf(email))
+                putExtra(Intent.EXTRA_SUBJECT, "")
+                setPackage("com.google.android.gm")
+            }
+            context.startActivity(emailIntent)
+        } catch (e: ActivityNotFoundException) {
+            // Handle if Gmail is not installed
+            Toast.makeText(context, "Gmail app is not installed", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun openWhatsapp(context: Context, activity: Activity, phoneNumber: String) {
+        if (phoneNumber.isNotEmpty()) {
+            val url = "https://wa.me/$phoneNumber"
+            val uri = url.toUri()
+
+            // List of possible WhatsApp package names
+            val whatsappPackages = listOf("com.whatsapp", "com.whatsapp.w4b") // regular + business
+
+            var launched = false
+
+            for (packageName in whatsappPackages) {
+                val intent = Intent(Intent.ACTION_VIEW, uri)
+                intent.setPackage(packageName)
+                if (intent.resolveActivity(activity.packageManager) != null) {
+                    context.startActivity(intent)
+                    launched = true
+                    break
+                }
+            }
+
+            if (!launched) {
+                Toast.makeText(context, "WhatsApp is not installed.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
 
     // Helper function to set up a spinner
@@ -133,7 +185,6 @@ object AppHelper {
             }
         }
     }
-
 
 
     fun setTextViewHint(
@@ -244,7 +295,6 @@ object AppHelper {
 
         return null
     }
-
 
 
 }
