@@ -63,10 +63,11 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
     private var selectedCategoryId: String? = null
+    private var selectedSubCategoryId: String? = null
     private var profileTypeId: String? = null
     private var jobTypeId: String? = null
     private var selectedGenderId: String? = null
-    private var selectedSubCategoryId: String? = null
+
     private var experienceId: String? = null
     private var statusId: String? = null
     private var selectedStateId: String? = null

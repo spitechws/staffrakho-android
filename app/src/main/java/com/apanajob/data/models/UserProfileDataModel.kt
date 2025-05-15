@@ -48,3 +48,28 @@ data class UserData(
 )
 
 
+data class EmployerData(
+    val companyName: String,
+    val contactNumber: String,
+    val address: String,
+    val state: String,
+    val city: String,
+    val zip: String,
+    val businessType: String,
+    val floor: String,
+    val companyLook: String,
+    val fromTime: String,
+    val toTime: String,
+    val fromTimeBoys: String,
+    val toTimeBoys: String,
+    val fromTimeGirls: String,
+    val toTimeGirls: String,
+    val openingDays: String,
+    val village: String,
+    val categoryId: String,
+    val subCategoryId: String,
+    val categoryName:String?= null,
+    val subCategoryName:String?= null,
+    )
+
+

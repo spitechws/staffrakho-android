@@ -279,6 +279,8 @@ class EmployerViewModel : ViewModel() {
         companyLook: String?,
         openingDays: List<String>,
         village: String?,
+        selectedCategoryId:String?,
+    selectedSubCategoryId:String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepository.editEmployerProfile(
             bearerToken,
@@ -298,7 +300,9 @@ class EmployerViewModel : ViewModel() {
             contactNo,
             companyLook,
             openingDays,
-            village
+            village,
+            selectedCategoryId,
+        selectedSubCategoryId
         )
     }
 

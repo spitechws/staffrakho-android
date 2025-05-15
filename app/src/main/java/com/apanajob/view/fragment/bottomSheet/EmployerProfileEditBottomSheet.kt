@@ -43,28 +43,15 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 import java.util.Calendar
 import androidx.core.graphics.drawable.toDrawable
+import com.apanajob.data.models.CategoryList
+import com.apanajob.data.models.EmployerData
+import com.apanajob.data.models.MyJobs
+import com.apanajob.data.models.SubCategoryList
+import com.apanajob.utility.AppHelper
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 
-class EmployerProfileEditBottomSheet(
-    private var companyName: String,
-    private var contactNumber: String,
-    private var address: String,
-    private var state: String,
-    private var city: String,
-    private var zip: String,
-    private var businessType: String,
-    private var floor: String,
-    private var companyLook: String,
-    private var fromTime: String,
-    private var toTime: String,
-    private var fromTimeBoys: String,
-    private var toTimeBoys: String,
-    private var fromTimeGirls: String,
-    private var toTimeGirls: String,
-    private var openingDays: String,
-    private var village: String,
-) : BottomSheetDialogFragment(), View.OnClickListener {
+class EmployerProfileEditBottomSheet(private var employerDataModel: EmployerData?) : BottomSheetDialogFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentBottomSheetEmployerProfileEdittDialogBinding
     lateinit var sessionManager: SessionManager
@@ -73,6 +60,8 @@ class EmployerProfileEditBottomSheet(
     var companyLookId: String? = null
     var selectedStateId: String? = null
     var selectCityId: String? = null
+    private var selectedCategoryId: String? = null
+    private var selectedSubCategoryId: String? = null
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -112,23 +101,26 @@ class EmployerProfileEditBottomSheet(
         dialog?.setCanceledOnTouchOutside(false)
         sessionManager = SessionManager(requireContext())
         employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
+        loadData()
+    }
 
+    private fun loadData(){
+        getCategoryList()
+        binding.etCompanyName.setText(employerDataModel!!.companyName)
+        binding.etContactNumber.text = employerDataModel!!.contactNumber
+        binding.etAddress.setText(employerDataModel!!.address)
+        binding.etZip.setText(employerDataModel!!.zip)
+        binding.etFloor.setText(employerDataModel!!.floor)
+        binding.etFromTime.text = employerDataModel!!.fromTime
+        binding.etToTime.text = employerDataModel!!.toTime
+        binding.etFromTimeBoys.text = employerDataModel!!.fromTimeBoys
+        binding.etToTimeBoys.text = employerDataModel!!.toTimeBoys
+        binding.etFromTimeGirls.text = employerDataModel!!.fromTimeGirls
+        binding.etToTimeGirls.text = employerDataModel!!.toTimeGirls
+        binding.etVillage.setText(employerDataModel!!.village)
 
-        binding.etCompanyName.setText(companyName)
-        binding.etContactNumber.text = contactNumber
-        binding.etAddress.setText(address)
-        binding.etZip.setText(zip)
-        binding.etFloor.setText(floor)
-        binding.etFromTime.text = fromTime
-        binding.etToTime.text = toTime
-        binding.etFromTimeBoys.text = fromTimeBoys
-        binding.etToTimeBoys.text = toTimeBoys
-        binding.etFromTimeGirls.text = fromTimeGirls
-        binding.etToTimeGirls.text = toTimeGirls
-        binding.etVillage.setText(village)
-
-        if (openingDays.isNotEmpty() && openingDays != "null") {
-            setOpeningDays()
+        if (employerDataModel!!.openingDays.isNotEmpty() && employerDataModel!!.openingDays != "null") {
+            setOpeningDays(employerDataModel!!.openingDays)
         }
 
         binding.btnApplyFilter.setOnClickListener(this)
@@ -150,8 +142,76 @@ class EmployerProfileEditBottomSheet(
         }
     }
 
-    private fun setOpeningDays() {
-        val arr = openingDays.split(",")
+    // This Function is used for get category list form database
+    private fun getCategoryList() {
+        lifecycleScope.launch {
+            employerViewModel.getCategoryList(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            val categoryList =
+                                Gson().fromJson(jsonObjectData, CategoryList::class.java)
+
+                            AppHelper.setupSpinnerWithData(
+                                context = requireContext(),
+                                spinner = binding.spinnerCategory,
+                                dataList = categoryList.data,
+                                getDisplayText = { it.name },
+                                getId = { it.id },
+                                selectedValue = employerDataModel?.categoryName ?: "",
+                                onItemSelected = { selectedId ->
+                                    selectedCategoryId = selectedId?.toString()
+                                    selectedCategoryId?.let {
+                                        getSubCategoryList(
+                                            it
+                                        )
+                                    }
+
+                                })
+
+                        } catch (e: Exception) {
+
+                            AppHelper.alertErrorDialog(requireContext(), e)
+                        }
+                    }
+                }
+        }
+
+    }
+
+    // This Function is used for get sub category list form database
+    private fun getSubCategoryList(categoryId: String) {
+        lifecycleScope.launch {
+            employerViewModel.getSubCategoryList(sessionManager.getBearerToken(), categoryId)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        try {
+                            val subCategoryList =
+                                Gson().fromJson(jsonObjectData, SubCategoryList::class.java)
+
+                            AppHelper.setupSpinnerWithData(
+                                context = requireContext(),
+                                spinner = binding.spinnerSubCategory,
+                                dataList = subCategoryList.data,
+                                getDisplayText = { it.name },
+                                getId = { it.id },
+                                selectedValue = employerDataModel?.subCategoryName?:"",
+                                onItemSelected = { selectedId ->
+                                    selectedSubCategoryId = selectedId?.toString()
+                                })
+
+                        } catch (e: Exception) {
+                            AppHelper.alertErrorDialog(requireContext(), e)
+                        }
+                    }
+                }
+        }
+    }
+
+    private fun setOpeningDays(days:String) {
+        val arr = days.split(",")
 
         Log.e("Opening Days", arr.toString())
 
@@ -336,7 +396,9 @@ class EmployerProfileEditBottomSheet(
                 binding.etContactNumber.text.toString(),
                 companyLookId,
                 getOpeningDays(),
-                binding.etVillage.text.toString()
+                binding.etVillage.text.toString(),
+                selectedCategoryId.toString(),
+                selectedSubCategoryId.toString(),
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
@@ -461,7 +523,7 @@ class EmployerProfileEditBottomSheet(
                                 }
 
 
-                            val defaultIndex = businessTypeList.indexOf(businessType)
+                            val defaultIndex = businessTypeList.indexOf(employerDataModel!!.businessType)
                             if (defaultIndex != -1) {
                                 binding.spinnerBusinessType.setSelection(defaultIndex)
                                 selectBusinessTypeId = if (defaultIndex > 0) ({
@@ -503,7 +565,7 @@ class EmployerProfileEditBottomSheet(
                                 }
 
 
-                            val defaultIndex2 = companyLookName.indexOf(companyLook)
+                            val defaultIndex2 = companyLookName.indexOf(employerDataModel!!.companyLook)
                             if (defaultIndex2 != -1) {
                                 binding.spinnerCompanyLook.setSelection(defaultIndex2)
                                 companyLookId = if (defaultIndex2 > 0) ({
@@ -574,8 +636,8 @@ class EmployerProfileEditBottomSheet(
                                 }
 
 
-                            if (state != "") {
-                                val defaultIndex = stateNames.indexOf(state)
+                            if (employerDataModel!!.state != "") {
+                                val defaultIndex = stateNames.indexOf(employerDataModel!!.state)
                                 if (defaultIndex != -1) {
                                     binding.spinnerState.setSelection(defaultIndex)
                                     selectedStateId = if (defaultIndex > 0) {
@@ -640,11 +702,11 @@ class EmployerProfileEditBottomSheet(
                                     }
                                 }
 
-                            if (city != "" && start == 1) {
-                                Log.e("city", city)
+                            if (employerDataModel!!.city != "" && start == 1) {
+                                Log.e("city", employerDataModel!!.city)
                                 Log.e("Sub Category List", cityNames.toString())
 
-                                val defaultIndex = cityNames.indexOf(city)
+                                val defaultIndex = cityNames.indexOf(employerDataModel!!.city)
                                 Log.e("Position", defaultIndex.toString())
                                 if (defaultIndex != -1) {
                                     binding.spinnerCity.setSelection(defaultIndex)

@@ -146,6 +146,8 @@ interface ApiRequestRetrofitInterface {
         @Field("company_look") companyLook: String?,
         @Field("opening_days[]") openingDays: List<String>,
         @Field("village") village: String?,
+        @Field("category_id") selectedCategoryId: String?,
+        @Field("sub_category_id") selectedSubCategoryId: String?,
     ): Call<JsonObject?>
 
 

@@ -287,6 +287,8 @@ class ApiInterface {
         companyLook: String?,
         openingDays: List<String>,
         village: String?,
+        selectedCategoryId:String?,
+        selectedSubCategoryId:String?,
     ): Call<JsonObject?> {
 
         return apiRequestRetrofitInterface.editEmployerProfile(
@@ -307,7 +309,9 @@ class ApiInterface {
             contactNo,
             companyLook,
             openingDays,
-            village
+            village,
+            selectedCategoryId,
+            selectedSubCategoryId
         )
     }
 
