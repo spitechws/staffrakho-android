@@ -283,13 +283,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
         } else if (jobTypeId == null) {
             alertErrorDialog(requireContext(),getString(R.string.select_the_job_type))
             return false
-        } else if (selectedEducation == null) {
-            alertErrorDialog(requireContext(),getString(R.string.select_the_minimum_required_education))
-            return false
-        } else if (statusId == null) {
-            alertErrorDialog(requireContext(),getString(R.string.select_the_job_status))
-            return false
-        } else if (binding.etAddress.text.toString().isEmpty()) {
+        }else if (binding.etAddress.text.toString().isEmpty()) {
             alertErrorDialog(requireContext(),getString(R.string.fill_the_address))
             return false
         } else if (selectedStateId == null) {
@@ -304,10 +298,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
         } else if (profileTypeId == null) {
             alertErrorDialog(requireContext(),getString(R.string.select_the_profile_type))
             return false
-        } else if (selectedSalaryRange == null) {
-            alertErrorDialog(requireContext(),getString(R.string.select_the_salary))
-            return false
-        } else if (binding.etPhone.text.toString().isNotEmpty() && !ValidationData.isPhoneNumber(
+        }  else if (binding.etPhone.text.toString().isNotEmpty() && !ValidationData.isPhoneNumber(
                 binding.etPhone.text.toString()
             )
         ) {

@@ -41,15 +41,15 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <LinearLayout
+        style="@style/linearLayoutHorizontal"
         android:id="@+id/tabLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:weightSum="2"
-        app:layout_constraintTop_toBottomOf="@id/header">
+        app:layout_constraintTop_toBottomOf="@id/header"
+        tools:ignore="MissingConstraints">
 
 
         <TextView
+            android:background="@color/bgColor1"
             android:id="@+id/btOpenPostJob"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -57,10 +57,12 @@
             android:fontFamily="@font/subhead_text"
             android:gravity="center"
             android:text="@string/post_job1"
-            android:textColor="@color/black" />
-
+            android:textColor="@color/black"
+            android:textSize="@dimen/_15sdp"
+            android:layout_marginRight="@dimen/_2sdp"/>
 
         <TextView
+            android:background="@color/bgColor1"
             android:id="@+id/btOpenApplicantRecieve"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -68,7 +70,8 @@
             android:fontFamily="@font/subhead_text"
             android:gravity="center"
             android:text="@string/applicant_recieve"
-            android:textColor="@color/black" />
+            android:textColor="@color/black"
+            android:textSize="@dimen/_15sdp"/>
 
 
     </LinearLayout>

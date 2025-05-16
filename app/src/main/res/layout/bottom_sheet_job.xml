@@ -8,9 +8,7 @@
     tools:ignore="RtlSymmetry">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        style="@style/linearLayoutVertical">
 
 
         <ImageView
@@ -125,78 +123,58 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg">
-
-
             <Spinner
                 android:id="@+id/spinnerJobType"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_10sdp" />
-
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/experience"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/experience"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg">
-
-
             <Spinner
                 android:id="@+id/spinnerExperience"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_10sdp" />
-
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/minimum_education_required"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/minimum_education_required"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg">
-
-
             <Spinner
                 android:id="@+id/spinnerEducation"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_10sdp" />
-
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/number_of_vacancy"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/number_of_vacancy"/>
 
         <EditText
             android:id="@+id/etNumberOfVacancy"
@@ -210,14 +188,11 @@
             android:paddingStart="@dimen/_10sdp" />
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/skill_required"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/skill_required" />
 
         <EditText
             android:id="@+id/etSkillRequired"
@@ -230,14 +205,11 @@
             android:inputType="text"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/how_job_seeker_can_apply"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/how_job_seeker_can_apply"/>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -312,14 +284,12 @@
         </LinearLayout>
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/phone1"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/phone1"/>
 
         <EditText
             android:id="@+id/etPhone"
@@ -333,14 +303,12 @@
             android:maxLength="10"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+          style="@style/textView"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/email1"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/email1"/>
 
         <EditText
             android:id="@+id/etEmail"
@@ -353,14 +321,12 @@
             android:inputType="textEmailAddress"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/whatsapp_number"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/whatsapp_number"/>
 
         <EditText
             android:id="@+id/etWhatsAppNumber"
@@ -444,14 +410,11 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <com.apanajob.view.customView.CustomTextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+           style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/last_date"
-            android:textColor="@color/lightTextColor"
-            app:required="true" />
+            app:required="false" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -492,14 +455,12 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/address"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/address"/>
 
         <EditText
             android:id="@+id/etAddress"
@@ -514,14 +475,12 @@
             android:paddingStart="@dimen/_10sdp" />
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+           style="@style/textView"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/state"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/state"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -539,14 +498,12 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/city"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/city"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -564,14 +521,12 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/sub_district"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/sub_district"/>
 
         <EditText
             android:id="@+id/etSubDistrict"
@@ -690,13 +645,11 @@
 
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/linearLayoutHorizontal"
             android:layout_marginLeft="@dimen/_25sdp"
             android:layout_marginTop="@dimen/_20sdp"
             android:layout_marginRight="@dimen/_25sdp"
             android:layout_marginBottom="@dimen/_20sdp"
-            android:orientation="horizontal"
             android:weightSum="2">
 
             <LinearLayout

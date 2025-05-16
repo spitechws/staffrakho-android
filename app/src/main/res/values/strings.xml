@@ -50,10 +50,10 @@
     <string name="dynamicText1" translatable="false">DynamicText!</string>
     <string name="date_of_birth">Date of Birth<font color="#EE1D1D"> *</font></string>
     <string name="gender">Gender</string>
-    <string name="job_gender">Preferred Gender for the Job<font color="#EE1D1D"> *</font></string>
+    <string name="job_gender">Preferred Gender for the Job</string>
     <string name="state">State</string>
     <string name="city">City</string>
-    <string name="address">Full Job Location  <font color="#EE1D1D"> *</font></string>
+    <string name="address">Full Job Location</string>
     <string name="full_address">Full Address</string>
     <string name="zip">Pin Code</string>
     <string name="your_Skills">Your Skills<font color="#EE1D1D"> *</font></string>
@@ -109,10 +109,10 @@
     <string name="description">Job Description/Roles/Responsibilities</string>
     <string name="job_type">Job Type<font color="#EE1D1D"> *</font></string>
     <string name="experience"> Minimum Required Experience<font color="#EE1D1D"> *</font></string>
-    <string name="number_of_vacancy">Number of Vacancy<font color="#EE1D1D"> *</font></string>
-    <string name="status">Job status ( Active /Inactive)<font color="#EE1D1D"> *</font></string>
+    <string name="number_of_vacancy">Number of Vacancy</string>
+    <string name="status">Job status ( Active /Inactive)</string>
     <string name="last_date">Last date to apply</string>
-    <string name="salary">Salary<font color="#EE1D1D"> *</font></string>
+    <string name="salary">Salary</string>
     <string name="yyyy_mm_dd">yyyy-mm-dd</string>
     <string name="i_need_staff_for_my_business">I Need Staff For My Business.</string>
     <string name="i_m_looking_for_a_job">I\'m Looking For A Job.</string>
@@ -334,9 +334,9 @@
     <string name="please_fill_the_pin_code">Please fill the pin code</string>
     <string name="select_the_job_type">Select The Job Type</string>
     <string name="minimum_education_required">Minimum Education Required<font color="#EE1D1D"> *</font></string>
-    <string name="skill_required">Skill Required<font color="#EE1D1D"> *</font></string>
+    <string name="skill_required">Skill Required</string>
     <string name="fill_the_required_skill">Fill The Required Skill</string>
-    <string name="how_job_seeker_can_apply">How Job Seeker Can Apply<font color="#EE1D1D"> *</font></string>
+    <string name="how_job_seeker_can_apply">How Job Seeker Can Apply</string>
     <string name="whatsapp_number">WhatsApp Number</string>
     <string name="email1">Email</string>
     <string name="select_the_minimum_required_experience">Select The Minimum required experience</string>
@@ -365,7 +365,7 @@
     <string name="change_mobile_number">Change Phone Number</string>
     <string name="new_mobile_number">New Phone Number</string>
     <string name="post_job1">Post Job</string>
-    <string name="applicant_recieve">Applicant Receive</string>
+    <string name="applicant_recieve">Applications</string>
     <string name="fill_valid_whatsup_phone">Please enter the valid whatsapp number</string>
     <string name="recently_visited_jobs">Recently Visited Jobs</string>
     <string name="favourite_liked_jobs">Favourite/Liked Jobs</string>
