@@ -128,14 +128,12 @@
             android:maxLength="10"
             android:paddingStart="@dimen/_10sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/full_address"
-            android:textColor="@color/lightTextColor" />
+            android:text="@string/full_address"/>
 
         <EditText
             android:id="@+id/etAddress"
@@ -152,7 +150,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:required="false"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/state"/>
@@ -175,7 +173,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
-            app:required="false"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/city"/>
@@ -198,6 +196,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/zip"/>
@@ -232,6 +231,7 @@
 
         <com.apanajob.view.customView.CustomTextView
             style="@style/textView"
+            app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/type_of_business"/>

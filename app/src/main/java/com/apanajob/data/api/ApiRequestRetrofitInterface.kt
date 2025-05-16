@@ -135,7 +135,7 @@ interface ApiRequestRetrofitInterface {
         @Field("zip") zip: String,
         @Field("business_type") businessType: String?,
         @Field("state_id") stateId: String?,
-        @Field("floor") floor: Int?,
+        @Field("floor") floor: String?,
         @Field("from_time") fromTime: String,
         @Field("to_time") toTime: String,
         @Field("boys_from_time") boysFromTime: String,

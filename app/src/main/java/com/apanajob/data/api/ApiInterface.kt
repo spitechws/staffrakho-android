@@ -276,7 +276,7 @@ class ApiInterface {
         zip: String,
         businessType: String?,
         stateId: String?,
-        floor: Int?,
+        floor: String?,
         fromTime: String,
         toTime: String,
         boysFromTime: String,

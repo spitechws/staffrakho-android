@@ -376,43 +376,47 @@ class EmployerProfileEditBottomSheet(private var employerDataModel: EmployerData
 
     // This Function is used for update user profile
     private fun updateProfile() {
-
-        lifecycleScope.launch {
-            employerViewModel.editEmployerProfile(
-                sessionManager.getBearerToken(),
-                binding.etCompanyName.text.toString(),
-                binding.etAddress.text.toString(),
-                selectCityId,
-                binding.etZip.text.toString(),
-                selectBusinessTypeId,
-                selectedStateId,
-                binding.etFloor.text.toString().toInt(),
-                binding.etFromTime.text.toString(),
-                binding.etToTime.text.toString(),
-                binding.etFromTimeBoys.text.toString(),
-                binding.etToTimeBoys.text.toString(),
-                binding.etFromTimeGirls.text.toString(),
-                binding.etToTimeGirls.text.toString(),
-                binding.etContactNumber.text.toString(),
-                companyLookId,
-                getOpeningDays(),
-                binding.etVillage.text.toString(),
-                selectedCategoryId.toString(),
-                selectedSubCategoryId.toString(),
-            )
-                .observe(viewLifecycleOwner) { jsonObject ->
-                    val jsonObjectData = checkResponse(jsonObject)
-                    if (jsonObjectData != null) {
-                        try {
-                            Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
-                            dismiss()
-                            findNavController().navigate(R.id.openProfileScreen)
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
+        try{
+            lifecycleScope.launch {
+                employerViewModel.editEmployerProfile(
+                    sessionManager.getBearerToken(),
+                    binding.etCompanyName.text.toString(),
+                    binding.etAddress.text.toString(),
+                    selectCityId,
+                    binding.etZip.text.toString(),
+                    selectBusinessTypeId,
+                    selectedStateId,
+                    binding.etFloor.text.toString(),
+                    binding.etFromTime.text.toString(),
+                    binding.etToTime.text.toString(),
+                    binding.etFromTimeBoys.text.toString(),
+                    binding.etToTimeBoys.text.toString(),
+                    binding.etFromTimeGirls.text.toString(),
+                    binding.etToTimeGirls.text.toString(),
+                    binding.etContactNumber.text.toString(),
+                    companyLookId,
+                    getOpeningDays(),
+                    binding.etVillage.text.toString(),
+                    selectedCategoryId.toString(),
+                    selectedSubCategoryId.toString(),
+                )
+                    .observe(viewLifecycleOwner) { jsonObject ->
+                        val jsonObjectData = checkResponse(jsonObject)
+                        if (jsonObjectData != null) {
+                            try {
+                                Toast.makeText(requireContext(), jsonObjectData["message"].asString, Toast.LENGTH_SHORT).show()
+                                dismiss()
+                                findNavController().navigate(R.id.openProfileScreen)
+                            } catch (e: Exception) {
+                                alertErrorDialog(e.toString())
+                            }
                         }
                     }
-                }
+            }
+        }catch (ex: Exception){
+            alertErrorDialog(ex.message)
         }
+
 
     }
 
