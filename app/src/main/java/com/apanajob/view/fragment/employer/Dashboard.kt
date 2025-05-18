@@ -29,7 +29,7 @@ import com.apanajob.view.fragment.bottomSheet.CandidateFilterBottomSheet
 import kotlinx.coroutines.launch
 
 
-class DashboardEmployer : BaseFragment() {
+class Dashboard : BaseFragment() {
 
     lateinit var binding: FragmentEmployerHomeBinding
     lateinit var sessionManager: SessionManager
@@ -57,6 +57,10 @@ class DashboardEmployer : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
+        loadScreen()
+    }
+
+    private  fun loadScreen(){
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {

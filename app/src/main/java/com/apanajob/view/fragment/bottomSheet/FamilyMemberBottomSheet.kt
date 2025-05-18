@@ -195,7 +195,7 @@ class FamilyMemberBottomSheet(
     private fun getAllFilterList() {
         lifecycleScope.launch {
 
-            jobSeekerViewModel.getAllFilterList(sessionManager.getBearerToken())
+            jobSeekerViewModel.getAllFilterList()
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData =  checkResponse(jsonObject)
                     if (jsonObjectData != null) {

@@ -353,29 +353,20 @@
 
                 <TextView
                     android:id="@+id/etBio"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/editext_bg"
-                    android:gravity="center_vertical"
-                    android:minHeight="@dimen/_50sdp"
-                    android:paddingStart="@dimen/_10sdp" />
+                    android:gravity="top|start"
+                    style="@style/et_box_multiline_text"
+                    tools:ignore="MissingConstraints" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
                     android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/skill1"
-                    android:textColor="@color/lightTextColor" />
+                    android:text="@string/skill1"/>
 
                 <TextView
                     android:id="@+id/etSkill"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_30sdp"
-                    android:background="@drawable/editext_bg"
-                    android:gravity="center_vertical"
-                    android:paddingStart="@dimen/_10sdp" />
-
+                    android:gravity="top|start"
+                    style="@style/et_box_multiline_text"
+                    tools:ignore="MissingConstraints" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -501,12 +492,9 @@
 
                 <TextView
                     android:id="@+id/etAddress"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/editext_bg"
-                    android:gravity="center_vertical"
-                    android:minHeight="@dimen/_40sdp"
-                    android:paddingStart="@dimen/_10sdp" />
+                    android:gravity="top|start"
+                    style="@style/et_box_multiline_text"
+                    tools:ignore="MissingConstraints" />
 
                 <TextView
                     android:layout_width="match_parent"

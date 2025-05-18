@@ -17,6 +17,7 @@ import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.github.dhaval2404.imagepicker.ImagePicker
 import com.apanajob.R
+import com.apanajob.data.models.EmployerData
 import com.apanajob.databinding.FragmentProfileBusinessBinding
 import com.apanajob.view.fragment.bottomSheet.EmployerProfileEditBottomSheet
 import com.apanajob.viewModel.EmployerViewModel
@@ -127,7 +128,7 @@ class EmployerProfileFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btEdit -> {
-                val bottomSheetFragment = EmployerProfileEditBottomSheet(
+                val employerData = EmployerData(
                     binding.etCompanyAndStoreName.text.toString(),
                     binding.etContactNo.text.toString(),
                     binding.etAddress.text.toString(),
@@ -145,7 +146,10 @@ class EmployerProfileFragment : BaseFragment(), View.OnClickListener {
                     toTimeGirls,
                     binding.etOpeningDays.text.toString(),
                     binding.etVillage.text.toString(),
+                    binding.etCategory.text.toString(),
+                    binding.etSubCategory.text.toString(),
                 )
+                val bottomSheetFragment = EmployerProfileEditBottomSheet(employerData)
                 bottomSheetFragment.show(childFragmentManager, bottomSheetFragment.tag)
             }
 
@@ -287,6 +291,10 @@ class EmployerProfileFragment : BaseFragment(), View.OnClickListener {
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["zip"])
                             binding.etVillage.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["village"])
+                            binding.etCategory.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["category_name"])
+                            binding.etSubCategory.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["sub_category_name"])
 
                             binding.etOpeningHours.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["from_time"]) + " - " + checkFieldSting(

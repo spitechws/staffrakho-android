@@ -73,7 +73,6 @@
     <string name="sub_category">उप श्रेणी<font color="#EE1D1D"> *</font></string>
     <string name="shop_name">दुकान/कार्यालय/व्यक्ति का नाम<font color="#EE1D1D"> *</font></string>
     <string name="reason_for_leave">छुट्टी का कारण<font color="#EE1D1D"> *</font></string>
-    <string name="roles_amp_responsibilities"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]><font color="#EE1D1D"> *</font></string>
     <string name="from_date">तारीख से<font color="#EE1D1D"> *</font></string>
     <string name="to_date">तारीख तक<font color="#EE1D1D"> *</font></string>
     <string name="company_name">कंपनी का नाम<font color="#EE1D1D"> *</font></string>
@@ -105,7 +104,7 @@
     <string name="working_hours_boys">लड़को का कार्य समय </string>
     <string name="working_hours_girls">लड़कियों का कार्य समय</string>
     <string name="title">कार्य का नाम पद<font color="#EE1D1D"> *</font></string>
-    <string name="description">कार्य विवरण</string>
+    <string name="description">नौकरी का विवरण/भूमिकाएं/जिम्मेदारियां</string>
     <string name="job_type">नौकरी का प्रकार<font color="#EE1D1D"> *</font></string>
     <string name="job_gender">नौकरी के लिए पसंदीदा लिंग<font color="#EE1D1D"> *</font></string>
     <string name="experience">न्यूनतम आवश्यक अनुभव<font color="#EE1D1D"> *</font></string>
@@ -120,7 +119,7 @@
     <string name="welcome">स्वागत है!</string>
     <string name="family_member">परिवार का सदस्य</string>
     <string name="filters">फिल्टर</string>
-    <string name="job_details">नौकरी के विवरण</string>
+    <string name="job_details">नौकरी विवरण</string>
     <string name="save">सहेजें</string>
     <string name="close">बंद करें</string>
     <string name="apply">आवेदन करें</string>
@@ -192,6 +191,10 @@
     <string name="gender1">लिंग</string>
     <string name="gender_filter">इस लिंग की प्रोफ़ाइल दिखाएं</string>
     <string name="profile_type_filter">इस प्रोफ़ाइल प्रकार की प्रोफ़ाइल दिखाएँ</string>
+    <string name="job_preference_profile_filter">इस नौकरी वरीयता वाले प्रोफाइल दिखाएं</string>
+    <string name="experienced_business_type_profile_filter">इस व्यवसाय प्रकार में अनुभवी प्रोफ़ाइल दिखाएं</string>
+    <string name="salary_range_profile_filter">इस वेतन सीमा में काम करने के इच्छुक प्रोफाइल दिखाएं</string>
+    <string name="work_experience_profile_filter">अनुभव के वर्षों के आधार पर प्रोफाइल दिखाएं</string>
     <string name="gender_filter_job">इस लिंग की नौकरियाँ दिखाएं</string>
     <string name="state1">राज्य</string>
     <string name="city1">शहर</string>
@@ -223,9 +226,14 @@
     <string name="category_filter_job">इस श्रेणी की जॉबपोस्ट दिखाएं</string>
     <string name="sub_category1">उप श्रेणी</string>
     <string name="sub_category_filter_job">इस उप-श्रेणी की नौकरियाँ दिखाएँ</string>
+    <string name="skill_level_filter_job">चयनित कौशल स्तर की जॉब पोस्ट दिखाएं</string>
+    <string name="experience_filter_job">चयनित वर्षों के अनुभव की नौकरी पोस्ट दिखाएं</string>
+    <string name="district_filter_job">इस उप-जिले के अंतर्गत नौकरी के पद दिखाएं</string>
+    <string name="village_filter_job">इस गांव/कस्बे के अंतर्गत नौकरी के पद दिखाएं</string>
+    <string name="same_as_boy">लड़के के समान</string>
     <string name="shop_name1">दुकान का नाम</string>
     <string name="reason_for_leave1">छुट्टी का कारण</string>
-    <string name="roles_amp_responsibilities1"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]></string>
+    <string name="roles_amp_responsibilities"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]></string>
     <string name="duration">अवधि</string>
     <string name="family_background">परिवार के सदस्य</string>
     <string name="name1">नाम</string>
@@ -286,7 +294,7 @@
     <string name="fill_the_address">पता भरें</string>
     <string name="fill_the_date_of_birth">जन्म तिथि </string>
     <string name="name_required">नाम आवश्यक है</string>
-    <string name="fill_user_role">उपयोगकर्ता की भूमिका</string>
+    <string name="fill_user_role">आपको जिस प्रकार के काम की आवश्यकता है उसे भरें?</string>
     <string name="fill_the_skills">कौशल भरें</string>
     <string name="please_select_transport_facility">कृपया परिवहन सुविधा </string>
     <string name="select_the_physically_fit">शारीरिक रूप से फिट चुनें</string>
@@ -344,6 +352,7 @@
     <string name="pin_code1">पिन कोड</string>
     <string name="pin_code_filter_job">इस पिन कोड में नौकरियाँ दिखाएं</string>
     <string name="pin_code_filter">इस पिन कोड में प्रोफ़ाइल दिखाएं</string>
+    <string name="village_town_profile_filter">इस गांव/शहर में प्रोफाइल दिखाएं</string>
     <string name="education_required">आवश्यक शिक्षा</string>
     <string name="contact_details">संपर्क विवरण</string>
     <string name="visited_profile">देखी गई प्रोफ़ाइल</string>
@@ -388,6 +397,5 @@
     <string name="expected_salary">वेतन उम्मीदें</string>
     <string name="experienced_on_business_type">व्यवसाय प्रकार पर अनुभवी</string>
     <string name="job_preferences">काम प्राथमिकताएं</string>
-    <string name="password_validation_hint">पासवर्ड में 1 अंक, 1 बड़ा अक्षर, 1 विशेष वर्ण होना चाहिए</string>
 
 </resources>

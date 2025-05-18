@@ -2,6 +2,7 @@ package com.apanajob.view.fragment.employer
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -22,13 +23,15 @@ import com.apanajob.data.models.UserData
 import com.apanajob.databinding.FragmentUserProfileViewBinding
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
+import com.apanajob.utility.AppHelper.openCall
+import com.apanajob.utility.AppHelper.openEmail
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
 
-class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
+class CandidateViewFragment : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentUserProfileViewBinding
     private var resumeUrl: String? = null
@@ -60,28 +63,11 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         sessionManager = SessionManager(requireContext())
         employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
 
-        val callback: OnBackPressedCallback =
-            object : OnBackPressedCallback(true /* enabled by default */) {
-                override fun handleOnBackPressed() {
-                    if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
-                        findNavController().navigate(R.id.openHomeScreen)
-                    } else if (sessionManager.getSourceFragment() == AppConstant.APPLICANTS_SCREEN) {
-                        findNavController().navigate(R.id.openApplicantsScreen)
-                    } else if (sessionManager.getSourceFragment() == AppConstant.POST_JOB_SCREEN) {
-                        findNavController().navigate(R.id.openPostJobsScreen)
-                    } else if (sessionManager.getSourceFragment() == AppConstant.NEW_PROFILE_SCREEN) {
-                        findNavController().navigate(R.id.openNewProfileFragment)
-                    } else if (sessionManager.getSourceFragment() == AppConstant.VISITED_PROFILE_SCREEN) {
-                        findNavController().navigate(R.id.openVisitedProfileFragment)
-                    } else if (sessionManager.getSourceFragment() == AppConstant.SHORTLISTED_PROFILE_SCREEN) {
-                        findNavController().navigate(R.id.openShortListedProfileFragment)
-                    } else if (sessionManager.getSourceFragment() == AppConstant.SEARCH_EMPLOYEE_SCREEN) {
-                        findNavController().navigate(R.id.openHomeScreen)
-                    } else {
-                        alertErrorDialog("Path Not Found")
-                    }
-                }
+        val callback = object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                goBack()
             }
+        }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
@@ -117,6 +103,32 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
 
     }
 
+    private fun goBack() {
+        val sourceToDestinationMap = mapOf(
+            AppConstant.HOME_SCREEN to R.id.openHomeScreen,
+            AppConstant.APPLICANTS_SCREEN to R.id.openApplicantsScreen,
+            AppConstant.POST_JOB_SCREEN to R.id.openPostJobsScreen,
+            AppConstant.NEW_PROFILE_SCREEN to R.id.openNewProfileFragment,
+            AppConstant.VISITED_PROFILE_SCREEN to R.id.openVisitedProfileFragment,
+            AppConstant.SHORTLISTED_PROFILE_SCREEN to R.id.openShortListedProfileFragment,
+            AppConstant.SEARCH_EMPLOYEE_SCREEN to R.id.openHomeScreen,
+
+            )
+        Log.e("spsoni1",sessionManager.getSourceFragment())
+        val destination = sourceToDestinationMap[sessionManager.getSourceFragment()]
+        if (destination != null) {
+            try {
+                findNavController().navigate(destination)
+            } catch (e: IllegalArgumentException) {
+                alertErrorDialog("Navigation path invalid or not found.")
+            }
+        } else {
+            alertErrorDialog("Path Not Found")
+        }
+
+
+    }
+
     // This Function is used for set screen
     private fun setProfile(userData: UserData) {
         userName = userData.name
@@ -136,7 +148,6 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.txtSubDistrict.text = userData.sub_district
         binding.txtVillage.text = userData.village
         binding.txtAddress.text = userData.address
-
         binding.etBio.text = userData.bio
         binding.etTransport.text = userData.transport_facility
         binding.etSkill.text = userData.skills
@@ -153,6 +164,14 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
         binding.txtExperiencedBusinessType.text = userData.experienced_business_type_label
 
         resumeUrl = userData.resume
+
+        binding.etPhone.setOnClickListener() {
+            openCall(requireContext(),binding.etPhone.text.toString())
+        }
+
+        binding.etEmail.setOnClickListener() {
+            openEmail(requireContext(),binding.etEmail.text.toString())
+        }
 
         Glide.with(requireActivity())
             .load(AppConstant.MEDIA_BASE_URL + userProfielPicture)
@@ -229,21 +248,7 @@ class UserProfileViewFragment : BaseFragment(), View.OnClickListener {
 
 
             R.id.btBack -> {
-                if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
-                    findNavController().navigate(R.id.openHomeScreen)
-                } else if (sessionManager.getSourceFragment() == AppConstant.APPLICANTS_SCREEN) {
-                    findNavController().navigate(R.id.openApplicantsScreen)
-                } else if (sessionManager.getSourceFragment() == AppConstant.NEW_PROFILE_SCREEN) {
-                    findNavController().navigate(R.id.openNewProfileFragment)
-                } else if (sessionManager.getSourceFragment() == AppConstant.VISITED_PROFILE_SCREEN) {
-                    findNavController().navigate(R.id.openVisitedProfileFragment)
-                } else if (sessionManager.getSourceFragment() == AppConstant.SHORTLISTED_PROFILE_SCREEN) {
-                    findNavController().navigate(R.id.openShortListedProfileFragment)
-                } else if (sessionManager.getSourceFragment() == AppConstant.SEARCH_EMPLOYEE_SCREEN) {
-                    findNavController().navigate(R.id.openHomeScreen)
-                } else {
-                    alertErrorDialog("Path Not Found")
-                }
+                goBack()
             }
 
 

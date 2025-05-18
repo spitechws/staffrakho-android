@@ -152,13 +152,14 @@
             android:orientation="horizontal"
             android:weightSum="3">
 
-            <TextView
+            <com.apanajob.view.customView.CustomTextView
+                app:required="false"
+                style="@style/textView"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:paddingHorizontal="@dimen/_5sdp"
-                android:text="@string/roles_amp_responsibilities1"
+                android:text="@string/roles_amp_responsibilities"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_9sdp" />
 

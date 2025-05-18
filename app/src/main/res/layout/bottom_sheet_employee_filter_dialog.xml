@@ -124,26 +124,34 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/pin_code_filter"
-            android:textColor="@color/lightTextColor" />
-
+            />
 
         <EditText
             android:id="@+id/etZip"
             style="@style/editText"
-            android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="center_vertical"
             android:inputType="number"
             android:maxLength="6"
+            android:paddingStart="@dimen/_10sdp" />
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/village_town_profile_filter"
+            />
+
+        <EditText
+            android:id="@+id/etVillage"
+            style="@style/editText"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_20sdp"
             android:paddingStart="@dimen/_10sdp" />
 
         <com.apanajob.view.customView.CustomTextView
@@ -164,6 +172,83 @@
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_10sdp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/job_preference_profile_filter" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginHorizontal="@dimen/_18sdp">
+
+            <Spinner
+                android:id="@+id/spinnerJobPreferences"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_10sdp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/experienced_business_type_profile_filter" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginHorizontal="@dimen/_18sdp">
+
+            <Spinner
+                android:id="@+id/spinnerExperiencedBusinessType"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_10sdp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/salary_range_profile_filter" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginHorizontal="@dimen/_18sdp">
+
+            <Spinner
+                android:id="@+id/spinnerExpectedSalary"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_10sdp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.apanajob.view.customView.CustomTextView
+            style="@style/textView"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:text="@string/work_experience_profile_filter" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/et_box"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginHorizontal="@dimen/_18sdp">
+
+            <Spinner
+                android:id="@+id/spinnerWorkExperience"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_10sdp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
 
 
         <TextView
@@ -191,8 +276,7 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 style="@style/et_box"
-                android:layout_height="@dimen/_35sdp"
-                android:layout_marginHorizontal="@dimen/_18sdp">
+                android:layout_height="@dimen/_35sdp">
                 <Spinner
                     android:id="@+id/spinneGender"
                     android:layout_width="match_parent"

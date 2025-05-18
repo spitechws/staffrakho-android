@@ -76,7 +76,7 @@ class ResetPasswordScreen : BaseFragment()  , View.OnClickListener {
                     alertErrorDialog(getString(R.string.fill_password))
                     binding.etPassword.requestFocus()
                 } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
-                    alertErrorDialog(getString(R.string.password_validation_hint))
+                    alertErrorDialog(getString(R.string.password_validation_text))
                 } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
                     alertErrorDialog(getString(R.string.confirm_password_validation_text))
                 } else  if (!isNetworkAvailable(requireActivity())) {

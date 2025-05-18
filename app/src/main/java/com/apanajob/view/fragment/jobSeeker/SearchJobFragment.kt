@@ -33,6 +33,12 @@ class SearchJobFragment : BaseFragment() {
 
     private var categoryId: String = ""
     private var subCategoryId: String = ""
+
+    private var workExperienceId: String = ""
+    private var profileTypeId: String = ""
+    private var village: String = ""
+    private var subDistrict: String = ""
+
     private var jobType: String = ""
     private var stateId: String = ""
     private var cityId: String = ""
@@ -68,6 +74,8 @@ class SearchJobFragment : BaseFragment() {
         return binding.root
     }
 
+    private fun getArg(key: String): String = requireArguments().getString(key) ?: ""
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
@@ -82,75 +90,22 @@ class SearchJobFragment : BaseFragment() {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-
-        categoryId = if (requireArguments().getString(AppConstant.CATEGORY_ID) != null) {
-            requireArguments().getString(AppConstant.CATEGORY_ID)!!
-        } else {
-            ""
-        }
-
-        subCategoryId = if (requireArguments().getString(AppConstant.SUB_CATEGORY_ID) != null) {
-            requireArguments().getString(AppConstant.SUB_CATEGORY_ID)!!
-        } else {
-            ""
-        }
-
-
-        pinCode = if (requireArguments().getString(AppConstant.PIN_CODE) != null) {
-            requireArguments().getString(AppConstant.PIN_CODE)!!
-        } else {
-            ""
-        }
-
-        jobType = if (requireArguments().getString(AppConstant.JOB_TYPE) != null) {
-            requireArguments().getString(AppConstant.JOB_TYPE)!!
-        } else {
-            ""
-        }
-
-        stateId = if (requireArguments().getString(AppConstant.STATE_ID) != null) {
-            requireArguments().getString(AppConstant.STATE_ID)!!
-        } else {
-            ""
-        }
-        cityId = if (requireArguments().getString(AppConstant.CITY_ID) != null) {
-            requireArguments().getString(AppConstant.CITY_ID)!!
-        } else {
-            ""
-        }
-
-        businessType = if (requireArguments().getString(AppConstant.BUSINESS_TYPE) != null) {
-            requireArguments().getString(AppConstant.BUSINESS_TYPE)!!
-        } else {
-            ""
-        }
-
-        genderID = if (requireArguments().getString(AppConstant.GENDER) != null) {
-            requireArguments().getString(AppConstant.GENDER)!!
-        } else {
-            ""
-        }
-
-
-        selectedSalaryRange = if (requireArguments().getString(AppConstant.SALARY_RANGE) != null) {
-            requireArguments().getString(AppConstant.SALARY_RANGE)!!
-        } else {
-            ""
-        }
-
-        companyLookId = if (requireArguments().getString(AppConstant.COMPANY_LOOK) != null) {
-            requireArguments().getString(AppConstant.COMPANY_LOOK)!!
-        } else {
-            ""
-        }
-
-
-        selectedMaritalStatusId = if (requireArguments().getString(AppConstant.MARITAL_STATUS) != null) {
-            requireArguments().getString(AppConstant.MARITAL_STATUS)!!
-        } else {
-            ""
-        }
-
+        // Usage
+        workExperienceId = getArg(AppConstant.WORK_EXPERIENCE)
+        profileTypeId = getArg(AppConstant.PROFILE_TYPE)
+        subDistrict = getArg(AppConstant.SUB_DISTRICT)
+        village = getArg(AppConstant.VILLAGE)
+        categoryId = getArg(AppConstant.CATEGORY_ID)
+        subCategoryId = getArg(AppConstant.SUB_CATEGORY_ID)
+        pinCode = getArg(AppConstant.PIN_CODE)
+        jobType = getArg(AppConstant.JOB_TYPE)
+        stateId = getArg(AppConstant.STATE_ID)
+        cityId = getArg(AppConstant.CITY_ID)
+        businessType = getArg(AppConstant.BUSINESS_TYPE)
+        genderID = getArg(AppConstant.GENDER)
+        selectedSalaryRange = getArg(AppConstant.SALARY_RANGE)
+        companyLookId = getArg(AppConstant.COMPANY_LOOK)
+        selectedMaritalStatusId = getArg(AppConstant.MARITAL_STATUS)
 
         binding.btFindJob.setOnClickListener {
             val bottomSheetFragment = JobFilterBottomSheet()
@@ -164,8 +119,6 @@ class SearchJobFragment : BaseFragment() {
         binding.sortIcon.setOnClickListener() {
             openMenu()
         }
-
-
 
         jobAdapter = JobsListAdapter(jobList, requireContext())
         binding.searchJobJobRecycleView.adapter = jobAdapter
@@ -399,7 +352,11 @@ class SearchJobFragment : BaseFragment() {
                 companyLookId,
                 currentPage.toString(),
                 sortOrder,
-                sortField
+                sortField,
+                workExperienceId,
+                profileTypeId,
+                village,
+                subDistrict
             ).observe(viewLifecycleOwner) { jsonObject ->
                 binding.tvProgressBar.visibility = View.GONE
                 isLoading = false

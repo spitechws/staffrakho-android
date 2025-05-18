@@ -35,7 +35,7 @@ class JobsListAdapter(
         @SuppressLint("SetTextI18n")
         fun bind(dataItem: JobList, requireContext: Context) {
 
-            binding.tvJobTitle.text = dataItem.roles
+            binding.tvJobTitle.text = dataItem.title
             binding.tvCompanyName.text = dataItem.company_name
             binding.tvLoaction.text = dataItem.address
             binding.tvSalary.text = dataItem.salary_label

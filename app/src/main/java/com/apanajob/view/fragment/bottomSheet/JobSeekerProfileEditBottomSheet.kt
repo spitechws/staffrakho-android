@@ -10,30 +10,26 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.FrameLayout
-import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.apanajob.R
-import com.apanajob.data.api.ApiRequestRetrofitInterface
 import com.apanajob.data.models.AllFilterList
-import com.apanajob.data.models.BaseResponse
 import com.apanajob.data.models.CityList
 import com.apanajob.data.models.StateList
 import com.apanajob.databinding.BottomSheetProfileEditBinding
 import com.apanajob.utility.AppHelper
+import com.apanajob.utility.AppHelper.alertErrorDialog
 import com.apanajob.utility.SessionManager
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
-import com.google.gson.JsonObject
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -129,7 +125,7 @@ class JobSeekerProfileEditBottomSheet(
     private fun loadScreen() {
 
         if (!isNetworkAvailable(requireActivity())) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.no_internet))
+            alertErrorDialog(requireContext(),getString(R.string.no_internet))
         } else {
             sessionManager = SessionManager(requireContext())
             jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
@@ -155,12 +151,12 @@ class JobSeekerProfileEditBottomSheet(
                 lifecycleOwner = viewLifecycleOwner,
                 scope = lifecycleScope,
                 token = sessionManager.getBearerToken(),
-                fetcher = { token -> jobSeekerViewModel.getAllFilterList(token) },
+                fetcher = { jobSeekerViewModel.getAllFilterList() },
                 onSuccess = { filterList ->
                     setDataSpinner(filterList)
                 },
                 onError = {
-                    AppHelper.alertErrorDialog(requireContext(),it)
+                    alertErrorDialog(requireContext(),it)
                 }
             )
             getStateList()
@@ -325,7 +321,7 @@ class JobSeekerProfileEditBottomSheet(
             R.id.btnApplyFilter -> {
                 if (checkValidation()) {
                     if (!isNetworkAvailable(requireActivity())) {
-                        AppHelper.alertErrorDialog(requireContext(),getString(R.string.no_internet))
+                        alertErrorDialog(requireContext(),getString(R.string.no_internet))
                     } else {
                         updateProfile()
                     }
@@ -352,34 +348,38 @@ class JobSeekerProfileEditBottomSheet(
     // This Function is used for check validation in all field
     private fun checkValidation(): Boolean {
         if (binding.etFullName.text.isEmpty()) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.name_required))
+            binding.etFullName.requestFocus()
+            alertErrorDialog(requireContext(),getString(R.string.name_required))
             return false
         } else if (binding.etRole.text.isEmpty()) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_user_role))
+            alertErrorDialog(requireContext(),getString(R.string.fill_user_role))
+            binding.etRole.requestFocus()
             return false
         } else if (selectedGenderId == null) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.select_gender))
+            alertErrorDialog(requireContext(),getString(R.string.select_gender))
             return false
         } else if (selectedStateId == null) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_state))
+            alertErrorDialog(requireContext(),getString(R.string.please_select_the_state))
             return false
         } else if (selectCityId == null) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_city))
+            alertErrorDialog(requireContext(),getString(R.string.please_select_the_city))
             return false
         } else if (binding.etZip.text.isEmpty()) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_fill_the_zip_code))
+            binding.etZip.requestFocus()
+            alertErrorDialog(requireContext(),getString(R.string.please_fill_the_zip_code))
             return false
         } else if (binding.etSkill.text.isEmpty()) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.fill_the_skills))
+            binding.etSkill.requestFocus()
+            alertErrorDialog(requireContext(),getString(R.string.fill_the_skills))
             return false
         } else if (selectedMaritalStatusId == null) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_marital_status))
+            alertErrorDialog(requireContext(),getString(R.string.please_select_the_marital_status))
             return false
         } else if (ageRangeID == null) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.please_select_the_age_range))
+            alertErrorDialog(requireContext(),getString(R.string.please_select_the_age_range))
             return false
         } else if (profileTypeId == null) {
-            AppHelper.alertErrorDialog(requireContext(),getString(R.string.select_the_profile_type))
+            alertErrorDialog(requireContext(),getString(R.string.select_the_profile_type))
             return false
         } else {
             return true
@@ -446,7 +446,7 @@ class JobSeekerProfileEditBottomSheet(
                     val jsonObjectData = AppHelper.checkResponse(
                         context = requireContext(),
                         jsonObject = jsonObject,
-                        onError = {  AppHelper.alertErrorDialog(requireContext(),it) }
+                        onError = {  alertErrorDialog(requireContext(),it) }
                     )
                     if (jsonObjectData != null) {
                         try {
@@ -500,7 +500,7 @@ class JobSeekerProfileEditBottomSheet(
                                 }
                             }
                         } catch (e: Exception) {
-                            AppHelper.alertErrorDialog(requireContext(),e.toString())
+                            alertErrorDialog(requireContext(),e)
                         }
                     }
                 }
@@ -519,7 +519,7 @@ class JobSeekerProfileEditBottomSheet(
                     val jsonObjectData = AppHelper.checkResponse(
                         context = requireContext(),
                         jsonObject = jsonObject,
-                        onError = {  AppHelper.alertErrorDialog(requireContext(),it) }
+                        onError = {  alertErrorDialog(requireContext(),it) }
                     )
                     if (jsonObjectData != null) {
                         try {
@@ -570,7 +570,7 @@ class JobSeekerProfileEditBottomSheet(
                             }
 
                         } catch (e: Exception) {
-                            AppHelper.alertErrorDialog(requireContext(),e.toString())
+                            alertErrorDialog(requireContext(),e)
                         }
                     }
                 }

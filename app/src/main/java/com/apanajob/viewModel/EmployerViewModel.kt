@@ -25,8 +25,8 @@ class EmployerViewModel : ViewModel() {
         return employerRepository.getAllMyJobs(bearerToken)
     }
 
-    fun getAllFilterList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return employerRepository.getAllFilterList(bearerToken)
+    fun getAllFilterList(): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepository.getAllFilterList()
     }
 
     fun getEducation(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
@@ -83,24 +83,34 @@ class EmployerViewModel : ViewModel() {
         stateId: String,
         cityId: String,
         pinCode: String,
+        village:String,
         genderID: String,
         selectedMaritalStatusId: String,
         currentPage: String,
         profileTypeId:String,
         categoryId: String,
-        subCategoryId: String
+        subCategoryId: String,
+        selectedBusinessTypeId: String,
+        selectedJobPreferenceId: String,
+        selectedSalaryRangeId: String,
+        selectedWorkExperiencedId:String
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepository.findPerfectEmployee(
             bearerToken,
             stateId,
             cityId,
             pinCode,
+            village,
             genderID,
             selectedMaritalStatusId,
             currentPage,
             profileTypeId,
             categoryId,
-            subCategoryId
+            subCategoryId,
+            selectedBusinessTypeId,
+            selectedJobPreferenceId,
+            selectedSalaryRangeId,
+            selectedWorkExperiencedId
         )
     }
 
@@ -116,10 +126,8 @@ class EmployerViewModel : ViewModel() {
         bearerToken: String,
         title: String,
         description: String,
-        roles: String,
         categoryId: String,
         subCategoryId: String,
-        position: String,
         address: String,
         type: String,
         experience: String,
@@ -153,10 +161,8 @@ class EmployerViewModel : ViewModel() {
             bearerToken,
             title,
             description,
-            roles,
             categoryId,
             subCategoryId,
-            position,
             address,
             type,
             experience,
@@ -262,7 +268,7 @@ class EmployerViewModel : ViewModel() {
         zip: String,
         businessType: String?,
         stateId: String?,
-        floor: Int?,
+        floor: String?,
         fromTime: String,
         toTime: String,
         boysFromTime: String,
@@ -273,6 +279,8 @@ class EmployerViewModel : ViewModel() {
         companyLook: String?,
         openingDays: List<String>,
         village: String?,
+        selectedCategoryId:String?,
+    selectedSubCategoryId:String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepository.editEmployerProfile(
             bearerToken,
@@ -292,7 +300,9 @@ class EmployerViewModel : ViewModel() {
             contactNo,
             companyLook,
             openingDays,
-            village
+            village,
+            selectedCategoryId,
+        selectedSubCategoryId
         )
     }
 

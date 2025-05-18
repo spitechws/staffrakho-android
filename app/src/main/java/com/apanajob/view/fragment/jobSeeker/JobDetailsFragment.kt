@@ -26,6 +26,10 @@ import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 import kotlin.random.Random
+import androidx.core.net.toUri
+import com.apanajob.utility.AppHelper.openCall
+import com.apanajob.utility.AppHelper.openEmail
+import com.apanajob.utility.AppHelper.openWhatsapp
 
 
 class JobDetailsFragment : BaseFragment() {
@@ -148,50 +152,14 @@ class JobDetailsFragment : BaseFragment() {
         }
 
         binding.tvPhone.setOnClickListener() {
-            if (binding.tvPhone.text.isNotEmpty()) {
-                val phoneNumber = binding.tvPhone.text.toString()
-                val intent = Intent(Intent.ACTION_DIAL)
-                intent.data = Uri.parse("tel:$phoneNumber")
-                startActivity(intent)
-            }
+            openCall(requireContext(),binding.tvPhone.text.toString())
         }
 
         binding.tvEmail.setOnClickListener() {
-            if (binding.tvEmail.text.isNotEmpty()) {
-                val email = binding.tvEmail.text.toString()
-                val emailIntent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_EMAIL, arrayOf(email))
-                    putExtra(Intent.EXTRA_SUBJECT, "") // Optional: set a subject if needed
-                    setPackage("com.google.android.gm") // Ensures Gmail is opened
-                }
-
-                try {
-                    startActivity(emailIntent)
-                } catch (e: ActivityNotFoundException) {
-                    // Handle if Gmail is not installed
-                    Toast.makeText(requireContext(), "Gmail app is not installed", Toast.LENGTH_SHORT).show()
-                }
-            }
+            openEmail(requireContext(),binding.tvEmail.text.toString())
         }
         binding.tvWhatsup.setOnClickListener() {
-            if (binding.tvWhatsup.text.isNotEmpty()) {
-                val phoneNumber = binding.tvWhatsup.text.toString()
-                val url = "https://wa.me/$phoneNumber"
-                val intent = Intent(Intent.ACTION_VIEW)
-                intent.data = Uri.parse(url)
-                intent.setPackage("com.whatsapp")
-                if (intent.resolveActivity(requireActivity().packageManager) != null) {
-                    startActivity(intent)
-                } else {
-                    Toast.makeText(
-                        requireContext(),
-                        "WhatsApp is not installed.",
-                        Toast.LENGTH_SHORT
-                    )
-                        .show()
-                }
-            }
+            openWhatsapp(requireContext(),requireActivity(),binding.tvWhatsup.text.toString())
         }
 
 
@@ -207,7 +175,7 @@ class JobDetailsFragment : BaseFragment() {
 
     // This Function is used for set screen
     private fun setScreen(dataItem: JobList) {
-        binding.tvJobTitle.text = dataItem.roles
+        binding.tvJobTitle.text = dataItem.title
         binding.tvCompanyName.text = dataItem.company_name
         binding.tvLocation.text = dataItem.address
         binding.tvSalary.text = dataItem.salary_label
@@ -344,20 +312,15 @@ class JobDetailsFragment : BaseFragment() {
             }
         }
 
-
-
-
         binding.tvLastDate.text = dataItem.last_date
         binding.tvBusinessType.text = dataItem.business_type_label
         binding.tvCompanyLook.text = dataItem.company_look_label
         binding.tvProfileType.text = dataItem.profile_type_label
         binding.tvSubCategory.text = dataItem.sub_category_name
-        binding.tvRoles.text = dataItem.roles
         binding.tvJobDescription.text = dataItem.description
         binding.tvJobExprience.text = dataItem.experience_label
         binding.tvCategory.text = dataItem.category_name
         binding.tvTotalVacancy.text = dataItem.number_of_vacancy
-        binding.tvPosition.text = dataItem.position
         binding.tvType.text = dataItem.type_label
         binding.tvGender.text = dataItem.gender
         binding.tvState.text = dataItem.state_name

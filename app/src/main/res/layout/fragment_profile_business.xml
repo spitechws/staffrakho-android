@@ -175,6 +175,32 @@
                 <com.apanajob.view.customView.CustomTextView
                     style="@style/textView"
                     android:layout_marginTop="@dimen/_5sdp"
+                    android:text="@string/category" />
+
+                <TextView
+                    android:id="@+id/etCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/_10sdp" />
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:text="@string/sub_category" />
+
+                <TextView
+                    android:id="@+id/etSubCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/_10sdp" />
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:layout_marginTop="@dimen/_5sdp"
                     android:text="@string/full_address" />
 
                 <TextView

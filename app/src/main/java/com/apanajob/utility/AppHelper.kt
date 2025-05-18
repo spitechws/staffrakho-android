@@ -1,11 +1,14 @@
 package com.apanajob.utility
 
+import android.app.Activity
 import android.app.Dialog
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.net.Uri
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
@@ -26,29 +29,127 @@ import com.apanajob.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import androidx.core.graphics.drawable.toDrawable
+import androidx.core.net.toUri
+import com.apanajob.data.models.HasNameAndId
+import kotlin.reflect.KMutableProperty0
 
 object AppHelper {
 
+    fun openCall(context: Context, phoneNumber: String){
+        if (phoneNumber.isNotEmpty()) {
+            val intent = Intent(Intent.ACTION_DIAL)
+            intent.data = Uri.parse("tel:$phoneNumber")
+            context.startActivity(intent)
+        }
+    }
+
+    fun openEmail(context: Context, email: String) {
+        try {
+            val emailIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_EMAIL, arrayOf(email))
+                putExtra(Intent.EXTRA_SUBJECT, "")
+                setPackage("com.google.android.gm")
+            }
+            context.startActivity(emailIntent)
+        } catch (e: ActivityNotFoundException) {
+            // Handle if Gmail is not installed
+            Toast.makeText(context, "Gmail app is not installed", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun openWhatsapp(context: Context, activity: Activity, phoneNumber: String) {
+        if (phoneNumber.isNotEmpty()) {
+            val url = "https://wa.me/$phoneNumber"
+            val uri = url.toUri()
+
+            // List of possible WhatsApp package names
+            val whatsappPackages = listOf("com.whatsapp", "com.whatsapp.w4b") // regular + business
+
+            var launched = false
+
+            for (packageName in whatsappPackages) {
+                val intent = Intent(Intent.ACTION_VIEW, uri)
+                intent.setPackage(packageName)
+                if (intent.resolveActivity(activity.packageManager) != null) {
+                    context.startActivity(intent)
+                    launched = true
+                    break
+                }
+            }
+
+            if (!launched) {
+                Toast.makeText(context, "WhatsApp is not installed.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+
+    // Helper function to set up a spinner
+    fun <T> setupSpinner(
+        context: Context,
+        spinner: Spinner,
+        dataList: List<T>,
+        defaultLabel: String,
+        selectedIdRef: KMutableProperty0<String?>
+    ) where T : HasNameAndId {
+        val items = mutableListOf(defaultLabel).apply { addAll(dataList.map { it.name }) }
+
+        val adapter = ArrayAdapter(context, android.R.layout.simple_spinner_item, items)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinner.adapter = adapter
+
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(
+                parent: AdapterView<*>, view: View?, position: Int, id: Long
+            ) {
+                selectedIdRef.set((if (position > 0) dataList[position - 1].id else null).toString())
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) {}
+        }
+
+        // Set default selection
+        val defaultIndex = items.indexOf(defaultLabel)
+        if (defaultIndex != -1) {
+            spinner.setSelection(defaultIndex)
+            selectedIdRef.set((if (defaultIndex > 0) dataList[defaultIndex - 1].id else null).toString())
+        }
+    }
+
     // This Function is used for show error alert box
-    fun  alertErrorDialog(context: Context,msg:String?){
-        val alertErrorDialog= Dialog(context)
+    fun alertErrorDialog(context: Context, e: Exception) {
+        val stackTrace = e.stackTrace.firstOrNull()
+        val errorInfo = if (stackTrace != null) {
+            "Exception: ${e.javaClass.name}\nMessage: ${e.message}\nAt: ${stackTrace.fileName}:${stackTrace.lineNumber}"
+        } else {
+            e.toString()
+        }
+
+        showErrorDialog(context, errorInfo)
+    }
+
+    fun alertErrorDialog(context: Context, errorMessage: String) {
+        showErrorDialog(context, errorMessage)
+    }
+
+    private fun showErrorDialog(context: Context, message: String) {
+        val alertErrorDialog = Dialog(context)
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
 
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message",msg.toString())
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
         )
-
         alertErrorDialog.window!!.attributes = layoutParams
 
-        val tvTitle: TextView =alertErrorDialog.findViewById(R.id.tv_title)
-        val btnOk: TextView =alertErrorDialog.findViewById(R.id.btn_ok)
-        tvTitle.text=msg
+        val tvTitle: TextView = alertErrorDialog.findViewById(R.id.tv_title)
+        val btnOk: TextView = alertErrorDialog.findViewById(R.id.btn_ok)
+        tvTitle.text = message
 
         btnOk.setOnClickListener {
             alertErrorDialog.dismiss()
@@ -56,7 +157,10 @@ object AppHelper {
 
         alertErrorDialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         alertErrorDialog.show()
+
+        Log.e("staffrakho_error", message)
     }
+
 
     inline fun <reified T> getAllDataDropdown(
         context: Context,
@@ -81,7 +185,6 @@ object AppHelper {
             }
         }
     }
-
 
 
     fun setTextViewHint(
@@ -192,7 +295,5 @@ object AppHelper {
 
         return null
     }
-
-
 
 }

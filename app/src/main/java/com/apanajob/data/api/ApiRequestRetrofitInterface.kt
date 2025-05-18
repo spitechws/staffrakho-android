@@ -135,7 +135,7 @@ interface ApiRequestRetrofitInterface {
         @Field("zip") zip: String,
         @Field("business_type") businessType: String?,
         @Field("state_id") stateId: String?,
-        @Field("floor") floor: Int?,
+        @Field("floor") floor: String?,
         @Field("from_time") fromTime: String,
         @Field("to_time") toTime: String,
         @Field("boys_from_time") boysFromTime: String,
@@ -146,6 +146,8 @@ interface ApiRequestRetrofitInterface {
         @Field("company_look") companyLook: String?,
         @Field("opening_days[]") openingDays: List<String>,
         @Field("village") village: String?,
+        @Field("category_id") selectedCategoryId: String?,
+        @Field("sub_category_id") selectedSubCategoryId: String?,
     ): Call<JsonObject?>
 
 
@@ -215,10 +217,8 @@ interface ApiRequestRetrofitInterface {
         @Header("Authorization") bearerToken: String,
         @Field("title") title: String,
         @Field("description") description: String,
-        @Field("roles") roles: String,
         @Field("category_id") categoryId: String?,
         @Field("sub_category_id") subCategoryId: String?,
-        @Field("position") position: String?,
         @Field("address") address: String,
         @Field("type") type: String,
         @Field("experience") experience: String,
@@ -271,10 +271,8 @@ interface ApiRequestRetrofitInterface {
         @Path("id") id: Int,
         @Field("title") title: String,
         @Field("description") description: String,
-        @Field("roles") roles: String,
         @Field("category_id") categoryId: String?,
         @Field("sub_category_id") subCategoryId: String?,
-        @Field("position") position: String?,
         @Field("address") address: String,
         @Field("type") type: String,
         @Field("experience") experience: String,
@@ -442,9 +440,7 @@ interface ApiRequestRetrofitInterface {
     ): Call<JsonObject?>
 
     @GET("data/all")
-    fun getAllFilterList(
-        @Header("Authorization") bearerToken: String,
-    ): Call<JsonObject?>
+    fun getAllFilterList(): Call<JsonObject?>
 
     @GET("data/education")
     fun getEducation(
@@ -598,6 +594,10 @@ interface ApiRequestRetrofitInterface {
         @Query("current_page") currentPage: String,
         @Query("sort_order") sortOrder: String,
         @Query("sort_field") sortField: String,
+        @Query("experience") experience: String,
+        @Query("profile_type") profileType: String,
+        @Query("village") village: String,
+        @Query("sub_district") subDistrict: String,
     ): Call<JsonObject?>
 
     @GET("profile/search")
@@ -606,12 +606,17 @@ interface ApiRequestRetrofitInterface {
         @Query("state_id") stateId: String,
         @Query("city_id") cityId: String,
         @Query("zip") pinCode: String,
+        @Query("village") village: String,
         @Query("gender") genderID: String,
         @Query("marrital_status") selectedMaritalStatusId: String,
         @Query("current_page") currentPage: String,
         @Query("profile_type") profileTypeId: String,
         @Query("category_id") categoryId: String,
         @Query("sub_category_id") subCategoryId: String,
+        @Query("experienced_business_type") businessTypeId: String,
+        @Query("job_preference") jobPreferenceId: String,
+        @Query("salary_expectation") salaryExpectationId: String,
+        @Query("work_experience") selectedWorkExperiencedId: String,
     ): Call<JsonObject?>
 
 

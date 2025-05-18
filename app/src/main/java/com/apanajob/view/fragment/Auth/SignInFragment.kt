@@ -278,7 +278,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
     // This function is use for check validation in all screen field
     private fun checkValidation(): Boolean {
         if (binding.etMail.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_email))
+            alertErrorDialog(getString(R.string.fill_valid_phone))
             binding.etMail.requestFocus()
             return false
         } else if (!ValidationData.isPhoneNumber(binding.etMail.text.toString())) {
@@ -286,7 +286,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
             binding.etMail.requestFocus()
             return false
         } else if (binding.etPassword.text.isEmpty()) {
-            alertErrorDialog(getString(R.string.fill_email))
+            alertErrorDialog(getString(R.string.fill_password))
             binding.etPassword.requestFocus()
             return false
         } else if (!isNetworkAvailable(requireActivity())) {

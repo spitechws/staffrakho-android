@@ -124,7 +124,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             binding.txtComponentConfirmPassword,
             getString(R.string.confirmPassword),
             true,
-            getString(R.string.password_validation_hint)
+            getString(R.string.password_validation_text)
         )
 
         AppHelper.setTextViewHint(
@@ -132,7 +132,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             binding.txtComponentPassword,
             getString(R.string.password),
             true,
-            getString(R.string.password_validation_hint)
+            getString(R.string.password_validation_text)
         )
 
 
@@ -251,7 +251,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             binding.etPassword.requestFocus()
             return false
         } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
-            alertErrorDialog(getString(R.string.password_validation_hint))
+            alertErrorDialog(getString(R.string.password_validation_text))
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))
@@ -480,7 +480,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             binding.etPassword.requestFocus()
             return false
         } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
-            alertErrorDialog(getString(R.string.password_validation_hint))
+            alertErrorDialog(getString(R.string.password_validation_text))
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))

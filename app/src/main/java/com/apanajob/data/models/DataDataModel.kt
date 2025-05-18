@@ -25,6 +25,8 @@ data class AllFilterDataModel(
     val marrital_status: ArrayList<FilterItem>,
     val job_looking_status: ArrayList<FilterItem>,
     val short_term_job_duration: ArrayList<FilterItem>,
+    val education: ArrayList<FilterItem>,
+    val active_inactive: ArrayList<FilterItem>,
 )
 
 // Interface for common structure

@@ -276,7 +276,7 @@ class ApiInterface {
         zip: String,
         businessType: String?,
         stateId: String?,
-        floor: Int?,
+        floor: String?,
         fromTime: String,
         toTime: String,
         boysFromTime: String,
@@ -287,6 +287,8 @@ class ApiInterface {
         companyLook: String?,
         openingDays: List<String>,
         village: String?,
+        selectedCategoryId:String?,
+        selectedSubCategoryId:String?,
     ): Call<JsonObject?> {
 
         return apiRequestRetrofitInterface.editEmployerProfile(
@@ -307,7 +309,9 @@ class ApiInterface {
             contactNo,
             companyLook,
             openingDays,
-            village
+            village,
+            selectedCategoryId,
+            selectedSubCategoryId
         )
     }
 
@@ -341,10 +345,8 @@ class ApiInterface {
         bearerToken: String,
         title: String,
         description: String,
-        roles: String,
         categoryId: String,
         subCategoryId: String,
-        position: String,
         address: String,
         type: String,
         experience: String,
@@ -379,10 +381,8 @@ class ApiInterface {
                 id,
                 title,
                 description,
-                roles,
                 categoryId,
                 subCategoryId,
-                position,
                 address,
                 type,
                 experience,
@@ -416,10 +416,8 @@ class ApiInterface {
                 bearerToken,
                 title,
                 description,
-                roles,
                 categoryId,
                 subCategoryId,
-                position,
                 address,
                 type,
                 experience,
@@ -620,8 +618,8 @@ class ApiInterface {
     }
 
 
-    fun getAllFilterList(bearerToken: String): Call<JsonObject?> {
-        return apiRequestRetrofitInterface.getAllFilterList(bearerToken)
+    fun getAllFilterList(): Call<JsonObject?> {
+        return apiRequestRetrofitInterface.getAllFilterList()
     }
 
     fun getEducation(bearerToken: String): Call<JsonObject?> {
@@ -761,6 +759,10 @@ class ApiInterface {
         currentPage: String,
         sortOrder: String,
         sortField: String,
+        workExperienceId: String,
+        profileTypeId: String,
+        village: String,
+        subDistrict: String
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.findJobList(
             bearerToken,
@@ -776,7 +778,11 @@ class ApiInterface {
             companyLook,
             currentPage,
             sortOrder,
-            sortField
+            sortField,
+            workExperienceId,
+            profileTypeId,
+            village,
+            subDistrict
         )
     }
 
@@ -785,24 +791,34 @@ class ApiInterface {
         stateId: String,
         cityId: String,
         pinCode: String,
+        village:String,
         genderID: String,
         selectedMaritalStatusId: String,
         currentPage: String,
         profileTypeId:String,
         categoryId: String,
-        subCategoryId: String
+        subCategoryId: String,
+        selectedBusinessTypeId: String,
+        selectedJobPreferenceId: String,
+        selectedSalaryRangeId: String,
+        selectedWorkExperiencedId:String
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.findPerfectEmployee(
             bearerToken,
             stateId,
             cityId,
             pinCode,
+            village,
             genderID,
             selectedMaritalStatusId,
             currentPage,
             profileTypeId,
             categoryId,
-            subCategoryId
+            subCategoryId,
+            selectedBusinessTypeId,
+            selectedJobPreferenceId,
+            selectedSalaryRangeId,
+            selectedWorkExperiencedId
         )
     }
 

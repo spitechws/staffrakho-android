@@ -340,13 +340,13 @@ class EmployerRepository {
 
     }
 
-    fun getAllFilterList(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+    fun getAllFilterList(): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
         val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-        apiInterface.getAllFilterList(bearerToken).enqueue(object : Callback<JsonObject?> {
+        apiInterface.getAllFilterList().enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
                 response: Response<JsonObject?>,
@@ -701,10 +701,8 @@ class EmployerRepository {
         bearerToken: String,
         title: String,
         description: String,
-        roles: String,
         categoryId: String,
         subCategoryId: String,
-        position: String,
         address: String,
         type: String,
         experience: String,
@@ -744,10 +742,8 @@ class EmployerRepository {
             bearerToken,
             title,
             description,
-            roles,
             categoryId,
             subCategoryId,
-            position,
             address,
             type,
             experience,
@@ -1053,12 +1049,17 @@ class EmployerRepository {
         stateId: String,
         cityId: String,
         pinCode: String,
+        village:String,
         genderID: String,
         selectedMaritalStatusId: String,
         currentPage: String,
         profileTypeId:String,
         categoryId: String,
-        subCategoryId: String
+        subCategoryId: String,
+        selectedBusinessTypeId: String,
+        selectedJobPreferenceId: String,
+        selectedSalaryRangeId: String,
+        selectedWorkExperiencedId:String
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -1070,12 +1071,17 @@ class EmployerRepository {
             stateId,
             cityId,
             pinCode,
+            village,
             genderID,
             selectedMaritalStatusId,
             currentPage,
             profileTypeId,
             categoryId,
-            subCategoryId
+            subCategoryId,
+            selectedBusinessTypeId,
+            selectedJobPreferenceId,
+            selectedSalaryRangeId,
+            selectedWorkExperiencedId
         )
             .enqueue(object : Callback<JsonObject?> {
                 override fun onResponse(
@@ -1302,7 +1308,7 @@ class EmployerRepository {
         zip: String,
         businessType: String?,
         stateId: String?,
-        floor: Int?,
+        floor: String?,
         fromTime: String,
         toTime: String,
         boysFromTime: String,
@@ -1313,6 +1319,8 @@ class EmployerRepository {
         companyLook: String?,
         openingDays: List<String>,
         village: String?,
+        selectedCategoryId:String?,
+        selectedSubCategoryId:String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
@@ -1337,7 +1345,9 @@ class EmployerRepository {
             contactNo,
             companyLook,
             openingDays,
-            village
+            village,
+            selectedCategoryId,
+            selectedSubCategoryId
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,

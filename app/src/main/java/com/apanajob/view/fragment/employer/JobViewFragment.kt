@@ -180,16 +180,16 @@ class JobViewFragment : Fragment() {
         binding.tvCompanyLook.text = dataItem.company_look_label
         binding.tvProfileType.text = dataItem.profile_type_label
         binding.tvSubCategory.text = dataItem.sub_category_name
-        binding.tvRoles.text = dataItem.roles
         binding.tvJobDescription.text = dataItem.description
         binding.tvJobExprience.text = dataItem.experience_label
         binding.tvCategory.text = dataItem.category_name
         binding.tvTotalVacancy.text = dataItem.number_of_vacancy
-        binding.tvPosition.text = dataItem.position
         binding.tvType.text = dataItem.type_label
         binding.tvGender.text = dataItem.gender
         binding.tvState.text = dataItem.state_name
         binding.tvCity.text = dataItem.city_name
+        binding.tvSubDistrict.text = dataItem.sub_district
+        binding.tvVillage.text = dataItem.village
 
     }
 
