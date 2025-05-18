@@ -348,10 +348,12 @@ class JobSeekerProfileEditBottomSheet(
     // This Function is used for check validation in all field
     private fun checkValidation(): Boolean {
         if (binding.etFullName.text.isEmpty()) {
+            binding.etFullName.requestFocus()
             alertErrorDialog(requireContext(),getString(R.string.name_required))
             return false
         } else if (binding.etRole.text.isEmpty()) {
             alertErrorDialog(requireContext(),getString(R.string.fill_user_role))
+            binding.etRole.requestFocus()
             return false
         } else if (selectedGenderId == null) {
             alertErrorDialog(requireContext(),getString(R.string.select_gender))
@@ -363,9 +365,11 @@ class JobSeekerProfileEditBottomSheet(
             alertErrorDialog(requireContext(),getString(R.string.please_select_the_city))
             return false
         } else if (binding.etZip.text.isEmpty()) {
+            binding.etZip.requestFocus()
             alertErrorDialog(requireContext(),getString(R.string.please_fill_the_zip_code))
             return false
         } else if (binding.etSkill.text.isEmpty()) {
+            binding.etSkill.requestFocus()
             alertErrorDialog(requireContext(),getString(R.string.fill_the_skills))
             return false
         } else if (selectedMaritalStatusId == null) {

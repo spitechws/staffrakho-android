@@ -292,7 +292,7 @@
     <string name="fill_the_address">Fill the Address</string>
     <string name="fill_the_date_of_birth">Fill the date of birth</string>
     <string name="name_required">Name is Required</string>
-    <string name="fill_user_role">Fill the User Role</string>
+    <string name="fill_user_role">Fill the type of work you need?</string>
     <string name="fill_the_skills">Fill the skills</string>
     <string name="please_select_transport_facility">Please Select Transport Facility</string>
     <string name="select_the_physically_fit">Select the physically fit</string>

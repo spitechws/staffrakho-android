@@ -294,7 +294,7 @@
     <string name="fill_the_address">पता भरें</string>
     <string name="fill_the_date_of_birth">जन्म तिथि </string>
     <string name="name_required">नाम आवश्यक है</string>
-    <string name="fill_user_role">उपयोगकर्ता की भूमिका</string>
+    <string name="fill_user_role">आपको जिस प्रकार के काम की आवश्यकता है उसे भरें?</string>
     <string name="fill_the_skills">कौशल भरें</string>
     <string name="please_select_transport_facility">कृपया परिवहन सुविधा </string>
     <string name="select_the_physically_fit">शारीरिक रूप से फिट चुनें</string>

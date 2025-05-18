@@ -93,7 +93,7 @@ object AppHelper {
         defaultLabel: String,
         selectedIdRef: KMutableProperty0<String?>
     ) where T : HasNameAndId {
-        val items = mutableListOf("Select").apply { addAll(dataList.map { it.name }) }
+        val items = mutableListOf(defaultLabel).apply { addAll(dataList.map { it.name }) }
 
         val adapter = ArrayAdapter(context, android.R.layout.simple_spinner_item, items)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)

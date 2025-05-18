@@ -194,9 +194,15 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
             // Define dropdown data mapping
             val dropdownConfigs = listOf(
                 DropdownConfig(
+                    binding.spinnerJobType,
+                    allFilterList.data.jobType,
+                    "All",
+                    ::jobType
+                ),
+                DropdownConfig(
                     binding.spinnerProfileType,
                     allFilterList.data.profileType,
-                    "",
+                    "All",
                     ::profileTypeId
                 ),
                 DropdownConfig(
