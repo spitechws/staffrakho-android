@@ -379,6 +379,7 @@
     <string name="please_select_the_age_range">PLease select the age range</string>
     <string name="please_select_the_marital_status">Please Select The Marital Status</string>
     <string name="short_term_work">Select if you need an employee for a short term duration</string>
+    <string name="same_as_boy">Same as Boy</string>
     <string name="ready_for_short_term_job">Ready for short-term job</string>
     <string name="current_job_status">Current Job Status</string>
     <string name="change_password">Change Password</string>

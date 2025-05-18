@@ -148,7 +148,6 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
         binding.txtSubDistrict.text = userData.sub_district
         binding.txtVillage.text = userData.village
         binding.txtAddress.text = userData.address
-
         binding.etBio.text = userData.bio
         binding.etTransport.text = userData.transport_facility
         binding.etSkill.text = userData.skills

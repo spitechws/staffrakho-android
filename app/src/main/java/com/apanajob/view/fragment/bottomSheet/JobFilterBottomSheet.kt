@@ -41,6 +41,9 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.isVisible
+import com.apanajob.data.models.DropdownConfig
+import com.apanajob.utility.AppHelper
+import com.apanajob.utility.AppHelper.setupSpinner
 
 class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
@@ -51,17 +54,17 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     private var categoryId: String = ""
     private var subCategoryId: String = ""
-    private var experienceId: String = ""
-    private var profileTypeId: String = ""
-    private var jobType: String = ""
+    private var experienceId: String? = null
+    private var profileTypeId: String? = null
+    private var jobType: String? = null
     private var stateId: String = ""
     private var cityId: String = ""
 
-    private var businessType: String = ""
-    private var genderID: String = ""
-    private var selectedSalaryRange: String = ""
-    private var companyLookId: String = ""
-    private var selectedMaritalStatusId: String = ""
+    private var businessType:  String? = null
+    private var genderID: String? = null
+    private var selectedSalaryRange:  String? = null
+    private var companyLookId: String? = null
+    private var selectedMaritalStatusId: String? = null
 
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -174,231 +177,74 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
     // This Function is used for get all filter list form database
     private fun getAllFilterList() {
         lifecycleScope.launch {
-
             jobSeekerViewModel.getAllFilterList()
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
-                        try {
-                            val allFilterList =
-                                Gson().fromJson(jsonObjectData, AllFilterList::class.java)
-
-
-                            val relationsName = mutableListOf("All Type")
-                            relationsName.addAll(allFilterList.data.jobType.map { it.name.toString() })
-
-                            val relationsAdapter = ArrayAdapter(
-                                requireContext(),
-                                android.R.layout.simple_spinner_item,
-                                relationsName
-                            )
-                            relationsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                            binding.spinnerJobType.adapter = relationsAdapter
-                            binding.spinnerJobType.onItemSelectedListener =
-                                object : AdapterView.OnItemSelectedListener {
-                                    override fun onItemSelected(
-                                        parent: AdapterView<*>,
-                                        view: View?,
-                                        position: Int,
-                                        id: Long,
-                                    ) {
-                                        jobType = if (position > 0) (
-                                            allFilterList.data.jobType[position - 1].id
-                                        )else {
-                                            ""
-                                        }
-
-                                    }
-
-                                    override fun onNothingSelected(parent: AdapterView<*>) {
-                                        // Do nothing
-                                    }
-                                }
-
-                            setBusinessType(allFilterList)
-                            setGenderDropdown(allFilterList)
-                            setSalaryRange(allFilterList)
-                            setMaritalStatus(allFilterList)
-                            setCompanyLook(allFilterList)
-
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
-                        }
+                        setDropdowns(jsonObjectData)
                     }
                 }
         }
-
     }
 
-    private fun setCompanyLook(allFilterList : AllFilterList) {
-        val companyLookName = mutableListOf("All")
-        companyLookName.addAll(allFilterList.data.companyLook.map { it.name.toString() })
-        val companyLookAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            companyLookName
-        )
-        companyLookAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerCompanyLook.adapter = companyLookAdapter
-        binding.spinnerCompanyLook.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    companyLookId = if (position > 0) {
-                        allFilterList.data.companyLook[position - 1].id
-                    } else {
-                        ""
-                    }
-                }
+    private fun setDropdowns(jsonObjectData: JsonObject) {
+        try {
+            val allFilterList = Gson().fromJson(jsonObjectData, AllFilterList::class.java)
 
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
+            // Define dropdown data mapping
+            val dropdownConfigs = listOf(
+                DropdownConfig(
+                    binding.spinnerProfileType,
+                    allFilterList.data.profileType,
+                    "",
+                    ::profileTypeId
+                ),
+                DropdownConfig(
+                    binding.spinnerExperience,
+                    allFilterList.data.experiences,
+                    "",
+                    ::experienceId
+                ),
+                DropdownConfig(
+                    binding.spinnerCompanyLook,
+                    allFilterList.data.companyLook,
+                    "",
+                    ::companyLookId
+                ),
+                DropdownConfig(
+                    binding.spinnerBusinessType,
+                    allFilterList.data.businessType,
+                    "",
+                    ::selectedMaritalStatusId
+                ),
+                DropdownConfig(
+                    binding.spinnerMaritalStatus,
+                    allFilterList.data.marrital_status,
+                    "",
+                    ::selectedMaritalStatusId
+                ),
+                DropdownConfig(
+                    binding.spinnerSalary,
+                    allFilterList.data.salaryRange,
+                    "",
+                    ::selectedSalaryRange
+                ),
+                DropdownConfig(
+                    binding.spinneGender,
+                    allFilterList.data.gender,
+                     "",
+                    ::genderID
+                ),
+            )
+
+            // Set up all spinners dynamically
+            dropdownConfigs.forEach { (spinner, dataList, defaultLabel, selectedIdRef) ->
+                setupSpinner(requireContext(),spinner, dataList, defaultLabel, selectedIdRef)
             }
-
+        } catch (e: Exception) {
+            AppHelper.alertErrorDialog(requireContext(), e)
+        }
     }
-
-    private fun setBusinessType(allFilterList: AllFilterList) {
-        val businessTypeName = mutableListOf("All Business Type")
-        businessTypeName.addAll(allFilterList.data.businessType.map { it.name.toString() })
-
-        val businessTypeAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            businessTypeName
-        )
-        businessTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerBusinessType.adapter = businessTypeAdapter
-        binding.spinnerBusinessType.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    businessType = if (position > 0) {
-                        allFilterList.data.businessType[position - 1].id
-                    } else {
-                        ""
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-
-    }
-
-    private fun setMaritalStatus(allFilterList: AllFilterList) {
-        val data = allFilterList.data.marrital_status
-        val list = mutableListOf("All")
-        list.addAll(data.map { it.name })
-        val adapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            list
-        )
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerMaritalStatus.adapter = adapter
-        binding.spinnerMaritalStatus.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    selectedMaritalStatusId = if (position > 0) {
-                        data[position - 1].id
-                    }else {
-                        ""
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-    }
-
-    private fun setSalaryRange(allFilterList: AllFilterList){
-        // Set Salary Range
-        val salaryRange = mutableListOf("All Salary Range")
-        salaryRange.addAll(allFilterList.data.salaryRange.map { it.name.toString() })
-        val salaryAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            salaryRange
-        )
-        salaryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerSalary.adapter = salaryAdapter
-        binding.spinnerSalary.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    selectedSalaryRange = if (position > 0) {
-                        allFilterList.data.salaryRange[position - 1].id
-                    } else {
-                        ""
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-    }
-
-    private fun setGenderDropdown(allFilterList: AllFilterList) {
-        val data = allFilterList.data.gender
-        val list = mutableListOf("Select")
-        list.addAll(data.map { it.name })
-        val adapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            list
-        )
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinneGender.adapter = adapter
-        binding.spinneGender.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long,
-                ) {
-                    genderID = if (position > 0) {
-                        data[position - 1].id
-                    }else {
-                        ""
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {
-                    // Do nothing
-                }
-            }
-
-    }
-
 
     // This Function is used for get category list form database
     private fun getCategoryList() {

@@ -230,6 +230,7 @@
     <string name="experience_filter_job">चयनित वर्षों के अनुभव की नौकरी पोस्ट दिखाएं</string>
     <string name="district_filter_job">इस उप-जिले के अंतर्गत नौकरी के पद दिखाएं</string>
     <string name="village_filter_job">इस गांव/कस्बे के अंतर्गत नौकरी के पद दिखाएं</string>
+    <string name="same_as_boy">लड़के के समान</string>
     <string name="shop_name1">दुकान का नाम</string>
     <string name="reason_for_leave1">छुट्टी का कारण</string>
     <string name="roles_amp_responsibilities"><![CDATA[भूमिकाएँ और जिम्मेदारियाँ]]></string>

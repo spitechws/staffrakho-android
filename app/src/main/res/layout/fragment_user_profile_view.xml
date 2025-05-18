@@ -293,16 +293,12 @@
                     style="@style/textView"
                     android:text="@string/address"/>
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    style="@style/et_box">
-                    <TextView
-                        android:id="@+id/txtAddress"
-                        style="@style/et_box_text"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:ignore="MissingConstraints" />
+                <TextView
+                    android:id="@+id/txtAddress"
+                    android:gravity="top|start"
+                    style="@style/et_box_multiline_text"
+                    tools:ignore="MissingConstraints" />
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <com.apanajob.view.customView.CustomTextView
                   style="@style/textView"
@@ -369,18 +365,11 @@
                     style="@style/textView"
                     android:text="@string/skill1"/>
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    style="@style/et_box">
-
-                    <com.apanajob.view.customView.CustomTextView
-                        style="@style/et_box_text"
-                        android:id="@+id/etSkill"
-                        tools:ignore="MissingConstraints"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"/>
-
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/etSkill"
+                    android:gravity="top|start"
+                    style="@style/et_box_multiline_text"
+                    tools:ignore="MissingConstraints" />
 
                 <com.apanajob.view.customView.CustomTextView
                     style="@style/textView"
@@ -506,21 +495,11 @@
                     android:text="@string/about1"/>
 
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    style="@style/et_box"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/_120sdp">
-                    <TextView
-                        android:id="@+id/etBio"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="top|start"
-                        android:maxLines="5"
-                        android:scrollbars="vertical"
-                        style="@style/et_box_text"
-                        android:paddingTop="@dimen/_10sdp"
-                        tools:ignore="MissingConstraints" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/etBio"
+                    android:gravity="top|start"
+                    style="@style/et_box_multiline_text"
+                    tools:ignore="MissingConstraints" />
 
 
             </LinearLayout>

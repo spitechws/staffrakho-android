@@ -106,6 +106,7 @@ class EmployerProfileEditBottomSheet(private var employerDataModel: EmployerData
 
     private fun loadData(){
         getCategoryList()
+
         binding.etCompanyName.setText(employerDataModel!!.companyName)
         binding.etContactNumber.text = employerDataModel!!.contactNumber
         binding.etAddress.setText(employerDataModel!!.address)
@@ -139,6 +140,19 @@ class EmployerProfileEditBottomSheet(private var employerDataModel: EmployerData
         }else{
             getAllFilterList()
             getStateList()
+        }
+        binding.isSameAsBoy.setOnCheckedChangeListener { _, isChecked ->
+            setSameAsBoy(isChecked)
+        }
+    }
+
+    private  fun setSameAsBoy(isChecked: Boolean){
+        if (isChecked) {
+            binding.etFromTimeGirls.text = binding.etFromTimeBoys.text
+            binding.etToTimeGirls.text = binding.etToTimeBoys.text
+        } else {
+            binding.etFromTimeGirls.text = employerDataModel!!.fromTimeGirls
+            binding.etToTimeGirls.text = employerDataModel!!.toTimeGirls
         }
     }
 

@@ -123,13 +123,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
         binding.tvLastDate.setOnClickListener(this)
 
         binding.isShotTermJobCheckBox.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                binding.durationHead.visibility = View.VISIBLE
-                binding.durationSelectBox.visibility = View.VISIBLE
-            } else {
-                binding.durationHead.visibility = View.GONE
-                binding.durationSelectBox.visibility = View.GONE
-            }
+            showHideShortTermduration(isChecked)
         }
 
         if (isNetworkAvailable(requireActivity())) {
@@ -141,10 +135,22 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
     }
 
 
+    private  fun showHideShortTermduration(isChecked: Boolean){
+        if (isChecked) {
+            binding.durationHead.visibility = View.VISIBLE
+            binding.durationSelectBox.visibility = View.VISIBLE
+        } else {
+            binding.durationHead.visibility = View.GONE
+            binding.durationSelectBox.visibility = View.GONE
+        }
+    }
+
+
     private fun loadData() {
         getCategoryList()
         getAllFilterList()
         getStateList()
+        showHideShortTermduration(binding.isShotTermJobCheckBox.isChecked)
 
         if (jobDataModel != null) {
             binding.etTitle.setText(jobDataModel!!.title)

@@ -301,9 +301,7 @@
             android:text="@string/opening_days"/>
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
+          style="@style/linearLayoutHorizontal"
             android:paddingHorizontal="@dimen/_20sdp"
             android:weightSum="4">
 
@@ -472,12 +470,29 @@
             android:hint="@string/hh_mm"
             android:paddingStart="@dimen/_10sdp" />
 
-        <com.apanajob.view.customView.CustomTextView
-            style="@style/textView"
-            app:required="false"
+        <LinearLayout
+            style="@style/linearLayoutHorizontal"
+            android:layout_weight="2"
             android:layout_marginTop="@dimen/_5sdp"
-            android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/working_hours_girls1"/>
+            android:paddingHorizontal="@dimen/_20sdp">
+
+            <com.apanajob.view.customView.CustomTextView
+                style="@style/textView"
+                app:required="false"
+                android:text="@string/working_hours_girls1"
+                android:layout_weight="1"/>
+            <CheckBox
+                android:layout_weight="1"
+                android:id="@+id/isSameAsBoy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/normal_text"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:text="@string/same_as_boy"
+                android:textColor="@color/lightTextColor" />
+        </LinearLayout>
+
 
         <TextView
             android:layout_width="match_parent"
