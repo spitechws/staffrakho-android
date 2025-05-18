@@ -51,7 +51,8 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
 
     private var categoryId: String = ""
     private var subCategoryId: String = ""
-    private var pinCode: String = ""
+    private var experienceId: String = ""
+    private var profileTypeId: String = ""
     private var jobType: String = ""
     private var stateId: String = ""
     private var cityId: String = ""
@@ -138,6 +139,10 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                 bundle.putString(AppConstant.PIN_CODE, binding.etZip.text.toString())
                 bundle.putString(AppConstant.STATE_ID, stateId)
                 bundle.putString(AppConstant.CITY_ID, cityId)
+                bundle.putString(AppConstant.WORK_EXPERIENCE, experienceId)
+                bundle.putString(AppConstant.PROFILE_TYPE, profileTypeId)
+                bundle.putString(AppConstant.SUB_DISTRICT, binding.etSubDistrict.text.toString())
+                bundle.putString(AppConstant.VILLAGE, binding.etVilage.text.toString())
 
                 bundle.putString(AppConstant.GENDER, genderID)
                 bundle.putString(AppConstant.SALARY_RANGE, selectedSalaryRange)

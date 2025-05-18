@@ -759,6 +759,10 @@ class ApiInterface {
         currentPage: String,
         sortOrder: String,
         sortField: String,
+        workExperienceId: String,
+        profileTypeId: String,
+        village: String,
+        subDistrict: String
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.findJobList(
             bearerToken,
@@ -774,7 +778,11 @@ class ApiInterface {
             companyLook,
             currentPage,
             sortOrder,
-            sortField
+            sortField,
+            workExperienceId,
+            profileTypeId,
+            village,
+            subDistrict
         )
     }
 

@@ -227,6 +227,8 @@
     <string name="category_filter_job">Show Jobs of this category</string>
     <string name="sub_category1">Sub Category</string>
     <string name="sub_category_filter_job">Show Jobs of this Sub Category</string>
+    <string name="skill_level_filter_job">Show Job Posts of selected skill level</string>
+    <string name="experience_filter_job">Show job posts of selected years of experience</string>
     <string name="shop_name1">Shop Name</string>
     <string name="reason_for_leave1">Reason For Leave</string>
     <string name="roles_amp_responsibilities"><![CDATA[Roles & Responsibilities]]></string>
@@ -347,6 +349,8 @@
     <string name="select_the_salary">Select The Salary</string>
     <string name="pin_code1">Pin Code</string>
     <string name="pin_code_filter_job">Show Jobs in this Pin Code</string>
+    <string name="district_filter_job">Show job posts Under this Sub-district</string>
+    <string name="village_filter_job">Show job posts under this Village/Town</string>
     <string name="pin_code_filter">Show Profiles in this Pin Code</string>
     <string name="village_town_profile_filter">Show Profiles in this Village/Town</string>
     <string name="education_required">Required Education</string>

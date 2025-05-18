@@ -64,6 +64,7 @@ object AppConstant {
     const val COMPANY_LOOK = "companyLook"
     const val PIN_CODE = "pinCode"
     const val VILLAGE = "village"
+    const val SUB_DISTRICT = "sub_district"
     const val GENDER = "gender"
 
     const val MARITAL_STATUS = "maritalStatus"

@@ -594,6 +594,10 @@ interface ApiRequestRetrofitInterface {
         @Query("current_page") currentPage: String,
         @Query("sort_order") sortOrder: String,
         @Query("sort_field") sortField: String,
+        @Query("experience") experience: String,
+        @Query("profile_type") profileType: String,
+        @Query("village") village: String,
+        @Query("sub_district") subDistrict: String,
     ): Call<JsonObject?>
 
     @GET("profile/search")
