@@ -8,6 +8,24 @@ class SessionManager(var context: Context) {
     private var sharedPreferences: SharedPreferences =context.getSharedPreferences("staffAppTempStorage", Context.MODE_PRIVATE)
     private var editor: SharedPreferences.Editor = sharedPreferences.edit()
 
+    fun setUserName(value: String) {
+        editor.putString(AppConstant.USER_NAME, value)
+        editor.apply()
+    }
+
+    fun getUserName():String{
+        return sharedPreferences.getString(AppConstant.USER_NAME,"").toString()
+    }
+
+    fun setUserPhoto(value: String) {
+        editor.putString(AppConstant.USER_PHOTO, value)
+        editor.apply()
+    }
+
+    fun getUserPhoto():String{
+        return sharedPreferences.getString(AppConstant.USER_PHOTO,"").toString()
+    }
+
     fun setUserType(userType: String) {
         editor.putString(AppConstant.USER_TYPE, userType)
         editor.apply()

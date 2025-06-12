@@ -260,8 +260,11 @@
     <string name="details">विवरण</string>
     <string name="photos">फोटो</string>
     <string name="banner">आपकी फर्म/कंपनी का लोगो</string>
+    <string name="company_details_logo">फर्म/कंपनी का लोगो</string>
     <string name="interior_photo">अपने कार्यालय/स्टोर की आंतरिक फ़ोटो अपलोड करें</string>
+    <string name="company_details_interior_photo">कार्यालय/स्टोर की आंतरिक फ़ोटो</string>
     <string name="exterior_photo">अपने कार्यालय/स्टोर की बाहरी फ़ोटो अपलोड करें</string>
+    <string name="company_details_exterior_photo">कार्यालय/स्टोर की बाहरी फ़ोटो</string>
     <string name="search_emplyee">कर्मचारी खोजें</string>
     <string name="view_resume">रिज्यूमे देखें</string>
     <string name="job_type1">नौकरी का प्रकार</string>
@@ -397,5 +400,6 @@
     <string name="expected_salary">वेतन उम्मीदें</string>
     <string name="experienced_on_business_type">व्यवसाय प्रकार पर अनुभवी</string>
     <string name="job_preferences">काम प्राथमिकताएं</string>
+    <string name="view_company_details">नियोक्ता विवरण देखें</string>
 
 </resources>

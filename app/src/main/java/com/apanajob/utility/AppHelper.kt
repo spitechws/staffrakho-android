@@ -296,4 +296,9 @@ object AppHelper {
         return null
     }
 
+    fun showCallStack(e: Throwable): String {
+        return e.stackTrace.joinToString("\n") { element ->
+            "at ${element.className}.${element.methodName}(${element.fileName}:${element.lineNumber})"
+        }
+    }
 }

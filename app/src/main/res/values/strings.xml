@@ -258,8 +258,11 @@
     <string name="details">Details</string>
     <string name="photos">Photos</string>
     <string name="banner">Logo of your firm /company</string>
+    <string name="company_details_logo">Logo of firm /company</string>
     <string name="interior_photo">Upload your office / Store\'s interior photo</string>
+    <string name="company_details_interior_photo">Office / Store\'s interior photo</string>
     <string name="exterior_photo">Upload your office / Store’s exterior photo</string>
+    <string name="company_details_exterior_photo">Office / Store’s exterior photo</string>
     <string name="search_emplyee">Search Employee</string>
     <string name="view_resume">View Resume</string>
     <string name="job_type1">Job Type</string>
@@ -395,9 +398,10 @@
     <string name="help" translatable="false">Help</string>
     <string name="profile_completion_notice">Complete your profile 100% to receive more accurate job matches.</string>
     <string name="profile_completion_notice_employer">Complete your profile 100% to receive more accurate job applications.</string>
-    <string name="work_experiance">Work Experiance</string>
-    <string name="expected_salary">Salary Expections</string>
+    <string name="work_experiance">Work Experience</string>
+    <string name="expected_salary">Salary Expectations</string>
     <string name="experienced_on_business_type">Experienced on Business Type</string>
     <string name="job_preferences">Job Preferences</string>
+    <string name="view_company_details">View Employer Details</string>
 
 </resources>

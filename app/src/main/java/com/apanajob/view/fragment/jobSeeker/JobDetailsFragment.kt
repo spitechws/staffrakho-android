@@ -30,6 +30,8 @@ import androidx.core.net.toUri
 import com.apanajob.utility.AppHelper.openCall
 import com.apanajob.utility.AppHelper.openEmail
 import com.apanajob.utility.AppHelper.openWhatsapp
+import com.apanajob.view.activity.ChatActivity
+import com.apanajob.viewModel.EmployerViewModel
 
 
 class JobDetailsFragment : BaseFragment() {
@@ -37,7 +39,8 @@ class JobDetailsFragment : BaseFragment() {
     lateinit var binding: FragmentJobDetailsBinding
     private lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
-
+    private lateinit var employerViewModel: EmployerViewModel
+    var employerId=""
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -55,6 +58,7 @@ class JobDetailsFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
+        employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
 
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
@@ -101,9 +105,7 @@ class JobDetailsFragment : BaseFragment() {
         val arrayListJson = requireArguments().getString(AppConstant.JOB_DETAIL)
         val arrayType = object : TypeToken<JobList>() {}.type
         val jobDetails: JobList = Gson().fromJson(arrayListJson, arrayType)
-
-        Log.e("Attorney Detail", jobDetails.toString())
-
+        employerId = jobDetails.user_id
         setScreen(jobDetails)
 
 
@@ -151,6 +153,13 @@ class JobDetailsFragment : BaseFragment() {
             findNavController().navigate(R.id.openCompanyDetailFragment, bundle)
         }
 
+        binding.tvViewCompany.setOnClickListener(){
+            val bundle = Bundle()
+            bundle.putString(AppConstant.JOB_DETAIL , requireArguments().getString(AppConstant.JOB_DETAIL))
+            bundle.putString(AppConstant.COMPANY_ID , jobDetails.company_id)
+            findNavController().navigate(R.id.openCompanyDetailFragment, bundle)
+        }
+
         binding.tvPhone.setOnClickListener() {
             openCall(requireContext(),binding.tvPhone.text.toString())
         }
@@ -160,6 +169,9 @@ class JobDetailsFragment : BaseFragment() {
         }
         binding.tvWhatsup.setOnClickListener() {
             openWhatsapp(requireContext(),requireActivity(),binding.tvWhatsup.text.toString())
+        }
+        binding.btMessage.setOnClickListener() {
+            createChannelList()
         }
 
 
@@ -173,8 +185,42 @@ class JobDetailsFragment : BaseFragment() {
 
     }
 
+    private fun createChannelList() {
+        try {
+        lifecycleScope.launch {
+            employerViewModel.createChannelList(
+                sessionManager.getBearerToken(),
+                employerId
+            )
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    binding.tvProgressBar.visibility = View.GONE
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+
+
+                            val data = checkFieldObject(jsonObjectData["data"])
+
+                            if (data != null) {
+                                val channelId = checkFieldSting(data.get("id"))
+                                val intent = Intent(requireActivity(), ChatActivity::class.java)
+                                intent.putExtra(AppConstant.CHANNEL_ID, channelId)
+                                intent.putExtra(AppConstant.RECEIVER_NAME, sessionManager.getUserName())
+                                intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE, sessionManager.getUserPhoto())
+                                requireActivity().startActivity(intent)
+                            }
+
+
+
+                    }
+                }
+        }
+        } catch (e: Exception) {
+            alertErrorDialog(e.message,e)
+        }
+    }
     // This Function is used for set screen
     private fun setScreen(dataItem: JobList) {
+
         binding.tvJobTitle.text = dataItem.title
         binding.tvCompanyName.text = dataItem.company_name
         binding.tvLocation.text = dataItem.address

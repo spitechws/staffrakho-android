@@ -275,7 +275,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
             binding.tvDefalutImage.visibility = View.GONE
 
             Glide.with(this)
-                .load(AppConstant.MEDIA_BASE_URL + userProfilePicture)
+                .load(userProfilePicture)
                 .into(binding.tvLogo)
         }
 

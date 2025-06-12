@@ -28,6 +28,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import androidx.core.graphics.drawable.toDrawable
+import com.apanajob.utility.AppHelper.showCallStack
 
 
 open class BaseFragment : Fragment() {
@@ -63,7 +64,7 @@ open class BaseFragment : Fragment() {
 
 
 
-    fun alertErrorDialog(msg: String?) {
+    fun alertErrorDialog(msg: String?,e: Throwable?=null) {
         val alertErrorDialog = Dialog(requireActivity())
         alertErrorDialog.setCancelable(false)
         alertErrorDialog.setContentView(R.layout.alertbox_error)
@@ -71,7 +72,10 @@ open class BaseFragment : Fragment() {
         val layoutParams = WindowManager.LayoutParams()
         layoutParams.copyFrom(alertErrorDialog.window!!.attributes)
 
-        Log.e("Error Message", msg.toString())
+        Log.e("ErrorLog", msg.toString())
+        if(e !=null){
+            Log.e("ErrorLog",showCallStack(e))
+        }
         alertErrorDialog.window!!.setLayout(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
