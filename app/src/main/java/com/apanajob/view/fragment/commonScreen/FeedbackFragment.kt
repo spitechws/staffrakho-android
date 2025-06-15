@@ -27,6 +27,7 @@ import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.MediaUtility
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
+import com.apanajob.viewModel.CommonViewModel
 import com.github.dhaval2404.imagepicker.ImagePicker
 import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaType
@@ -40,6 +41,8 @@ class FeedbackFragment : BaseFragment() {
     lateinit var binding: FragmentFeedbackBinding
     lateinit var sessionManager: SessionManager
     lateinit var jobSeekerViewModel: JobSeekerViewModel
+    lateinit var commonViewModel: CommonViewModel
+    var imageFile: File? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -71,6 +74,9 @@ class FeedbackFragment : BaseFragment() {
 
         binding.imgPhoto.setOnClickListener {
             browseCameraAndGallery()
+        }
+        binding.btnSubmit.setOnClickListener {
+            submitFeedback()
         }
         if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
@@ -145,7 +151,7 @@ class FeedbackFragment : BaseFragment() {
             if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
-                submitFeedback(File(MediaUtility.getPath(requireContext(), data.data!!)))
+                imageFile = File(MediaUtility.getPath(requireContext(), data.data!!))
             }
 
         } catch (e: java.lang.Exception) {
@@ -154,22 +160,25 @@ class FeedbackFragment : BaseFragment() {
     }
 
     // this function is used for edit attorney profile
-    private fun submitFeedback(image: File?) {
+    private fun submitFeedback() {
+        if(imageFile!=null){
 
-        val imageRequestBody = image?.asRequestBody("application/octet-stream".toMediaType())
+        val imageRequestBody = imageFile?.asRequestBody("application/octet-stream".toMediaType())
         val imagePart = imageRequestBody?.let {
-            MultipartBody.Part.createFormData("avatar", image.name, it)
+            MultipartBody.Part.createFormData("avatar", imageFile?.name, it)
         }
 
         lifecycleScope.launch {
-            jobSeekerViewModel.updateProfilePicture(
-                sessionManager.getBearerToken(), imagePart
+            commonViewModel.submitFeedback(
+                sessionManager.getBearerToken(),
+                imagePart,
+                binding.etFeedback.text.toString()
             ).observe(viewLifecycleOwner) { jsonObject ->
                 val jsonObjectData = checkResponse(jsonObject)
                 Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        Glide.with(requireActivity()).load(image).into(binding.imgPhoto)
+                        Glide.with(requireActivity()).load(imageFile).into(binding.imgPhoto)
                         Toast.makeText(
                             requireContext(),
                             checkFieldSting(jsonObjectData["message"]),
@@ -181,6 +190,9 @@ class FeedbackFragment : BaseFragment() {
                 }
 
             }
+        }
+        }else{
+            alertErrorDialog("Please select image")
         }
     }
 

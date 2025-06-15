@@ -714,6 +714,15 @@ class ApiInterface {
     }
 
 
+    fun submitFeedback(
+        bearerToken: String,
+        profilePicture: MultipartBody.Part?,
+        feedback: String?
+    ): Call<JsonObject?> {
+        return apiRequestRetrofitInterface.submitFeedback(bearerToken, profilePicture, feedback)
+    }
+
+
     fun updateEmployerLogo(
         bearerToken: String, logo: MultipartBody.Part?,
     ): Call<JsonObject?> {
