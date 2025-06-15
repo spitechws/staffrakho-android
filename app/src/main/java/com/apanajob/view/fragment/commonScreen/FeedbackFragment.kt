@@ -58,6 +58,7 @@ class FeedbackFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
+        commonViewModel = ViewModelProvider(this)[CommonViewModel::class.java]
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
@@ -152,6 +153,7 @@ class FeedbackFragment : BaseFragment() {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
                 imageFile = File(MediaUtility.getPath(requireContext(), data.data!!))
+                Glide.with(requireActivity()).load(imageFile).into(binding.imgPhoto)
             }
 
         } catch (e: java.lang.Exception) {
@@ -165,7 +167,7 @@ class FeedbackFragment : BaseFragment() {
 
         val imageRequestBody = imageFile?.asRequestBody("application/octet-stream".toMediaType())
         val imagePart = imageRequestBody?.let {
-            MultipartBody.Part.createFormData("avatar", imageFile?.name, it)
+            MultipartBody.Part.createFormData("image", imageFile?.name, it)
         }
 
         lifecycleScope.launch {
@@ -175,15 +177,18 @@ class FeedbackFragment : BaseFragment() {
                 binding.etFeedback.text.toString()
             ).observe(viewLifecycleOwner) { jsonObject ->
                 val jsonObjectData = checkResponse(jsonObject)
-                Log.e("Edit Profile", "True")
                 if (jsonObjectData != null) {
                     try {
-                        Glide.with(requireActivity()).load(imageFile).into(binding.imgPhoto)
                         Toast.makeText(
                             requireContext(),
                             checkFieldSting(jsonObjectData["message"]),
                             Toast.LENGTH_SHORT
                         ).show()
+                        //Reset
+                        binding.etFeedback.setText("")
+                        Glide.with(requireActivity())
+                            .load(R.drawable.no_image)  // or null if you want no image
+                            .into(binding.imgPhoto)
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                     }

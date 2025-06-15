@@ -544,12 +544,12 @@ interface ApiRequestRetrofitInterface {
         @Header("Authorization") bearerToken: String, @Part avatar: MultipartBody.Part?,
     ): Call<JsonObject?>
 
-    @POST("common/feedback")
+    @POST("feedback")
     @Multipart
     fun submitFeedback(
         @Header("Authorization") bearerToken: String,
-        @Part avatar: MultipartBody.Part?,
-        @Field("feedback") feedback: String?,
+        @Part image: MultipartBody.Part?,
+        @Part("feedback") feedback: String?,
     ): Call<JsonObject?>
 
     @POST("employer/logo")
