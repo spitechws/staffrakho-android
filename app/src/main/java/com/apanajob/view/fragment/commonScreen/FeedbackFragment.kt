@@ -1,11 +1,17 @@
 package com.apanajob.view.fragment.commonScreen
 
 import android.annotation.SuppressLint
+import android.content.DialogInterface
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -18,9 +24,15 @@ import com.apanajob.databinding.FragmentFeedbackBinding
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
+import com.apanajob.utility.MediaUtility
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
+import com.github.dhaval2404.imagepicker.ImagePicker
 import kotlinx.coroutines.launch
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import java.io.File
 
 
 class FeedbackFragment : BaseFragment() {
@@ -57,6 +69,9 @@ class FeedbackFragment : BaseFragment() {
             findNavController().navigate(R.id.openMenuScreen)
         }
 
+        binding.imgPhoto.setOnClickListener {
+            browseCameraAndGallery()
+        }
         if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         }else{
@@ -65,7 +80,109 @@ class FeedbackFragment : BaseFragment() {
 
     }
 
+    // this function is used for open the menu for opening gallery of camera
+    private fun browseCameraAndGallery() {
+        val items = arrayOf<CharSequence>("Take Photo", "Choose Image", "Cancel")
+        val builder = AlertDialog.Builder(
+            requireContext()
+        )
+        builder.setTitle("Choose File")
+        builder.setItems(
+            items
+        ) { dialog: DialogInterface, item: Int ->
+            if (items[item] == "Take Photo") {
+                try {
+                    cameraIntent()
+                } catch (e: java.lang.Exception) {
+                    Log.v("Exception", e.message!!)
+                }
+            } else if (items[item] == "Choose Image") {
+                try {
+                    galleryIntent()
+                } catch (e: java.lang.Exception) {
+                    Log.v("Exception", e.message!!)
+                }
+            } else if (items[item] == "Cancel") {
+                dialog.dismiss()
+            }
+        }
+        builder.show()
+    }
 
+
+
+    // this function is used for open the camera
+    private fun cameraIntent() {
+        ImagePicker.with(this).crop(150f, 150f).cameraOnly().compress(1024).maxResultSize(
+            1080, 1080
+        ).start()
+    }
+
+    // this function is used for open the gallery
+    private fun galleryIntent() {
+        ImagePicker.with(this).crop(150f, 150f).galleryOnly().compress(1024).maxResultSize(
+            1080, 1080
+        ).start()
+    }
+
+    @Deprecated("Deprecated in Java")
+    // this function is used for to get image from camera or gallery
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == ImagePicker.REQUEST_CODE) {
+            data?.let {
+                onSelectFromGalleryResultant(it)
+            }
+        }
+
+
+    }
+
+    // this function is used for to get image from gallery
+    private fun onSelectFromGalleryResultant(data: Intent) {
+        try {
+            if (!isNetworkAvailable(requireActivity())) {
+                alertErrorDialog(getString(R.string.no_internet))
+            } else {
+                submitFeedback(File(MediaUtility.getPath(requireContext(), data.data!!)))
+            }
+
+        } catch (e: java.lang.Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    // this function is used for edit attorney profile
+    private fun submitFeedback(image: File?) {
+
+        val imageRequestBody = image?.asRequestBody("application/octet-stream".toMediaType())
+        val imagePart = imageRequestBody?.let {
+            MultipartBody.Part.createFormData("avatar", image.name, it)
+        }
+
+        lifecycleScope.launch {
+            jobSeekerViewModel.updateProfilePicture(
+                sessionManager.getBearerToken(), imagePart
+            ).observe(viewLifecycleOwner) { jsonObject ->
+                val jsonObjectData = checkResponse(jsonObject)
+                Log.e("Edit Profile", "True")
+                if (jsonObjectData != null) {
+                    try {
+                        Glide.with(requireActivity()).load(image).into(binding.imgPhoto)
+                        Toast.makeText(
+                            requireContext(),
+                            checkFieldSting(jsonObjectData["message"]),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } catch (e: Exception) {
+                        alertErrorDialog(e.toString())
+                    }
+                }
+
+            }
+        }
+    }
 
 
     private fun getCMS() {
