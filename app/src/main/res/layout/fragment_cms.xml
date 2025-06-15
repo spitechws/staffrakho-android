@@ -53,6 +53,7 @@
             android:paddingTop="@dimen/_10sdp">
 
             <ImageView
+                android:visibility="gone"
                 android:contentDescription="@string/about"
                 android:scaleType="fitXY"
                 android:src="@drawable/about_bg"

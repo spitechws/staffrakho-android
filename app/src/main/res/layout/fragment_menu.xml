@@ -185,12 +185,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-                <TextView
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
                     android:id="@+id/Contact"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_20sdp"
-                    android:fontFamily="@font/normal_text"
                     android:text="@string/contact_us"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_14ssp"

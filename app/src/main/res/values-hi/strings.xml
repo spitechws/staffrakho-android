@@ -138,7 +138,7 @@
     <string name="my_profile">मेरी प्रोफ़ाइल</string>
     <string name="menu">मेन्यू</string>
     <string name="about_us">हमारे बारे में</string>
-    <string name="contact_us">हमसे संपर्क करें</string>
+    <string name="contact_us">हमसे संपर्क करें / प्रतिक्रिया</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="terms_amp_conditions">नियम और शर्तें</string>
     <string name="language">भाषा</string>
@@ -401,5 +401,6 @@
     <string name="experienced_on_business_type">व्यवसाय प्रकार पर अनुभवी</string>
     <string name="job_preferences">काम प्राथमिकताएं</string>
     <string name="view_company_details">नियोक्ता विवरण देखें</string>
+    <string name="send_feedback">Send Feedback</string>
 
 </resources>

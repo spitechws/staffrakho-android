@@ -139,7 +139,7 @@
     <string name="my_profile">My Profile</string>
     <string name="menu">Menu</string>
     <string name="about_us">About Us</string>
-    <string name="contact_us">Contact Us</string>
+    <string name="contact_us">Contact Us / Feedback</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="terms_amp_conditions">Terms &amp; Condition </string>
     <string name="language">Language</string>
@@ -403,5 +403,6 @@
     <string name="experienced_on_business_type">Experienced on Business Type</string>
     <string name="job_preferences">Job Preferences</string>
     <string name="view_company_details">View Employer Details</string>
+    <string name="send_feedback">Send Feedback</string>
 
 </resources>

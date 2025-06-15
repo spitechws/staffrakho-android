@@ -104,8 +104,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btContactUs -> {
-                sessionManager.setSourceFragment(AppConstant.CONTACT_US)
-                findNavController().navigate(R.id.openCMSScreen)
+                findNavController().navigate(R.id.openFeedbackScreen)
             }
 
             R.id.btDeleteAccount -> {

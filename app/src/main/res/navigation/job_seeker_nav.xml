@@ -92,6 +92,10 @@
             app:destination="@id/CMSScreen" />
 
         <action
+            android:id="@+id/openFeedbackScreen"
+            app:destination="@id/FeedbackScreen" />
+
+        <action
             android:id="@+id/openProfileScreen"
             app:destination="@id/profileScreen" />
 
@@ -274,6 +278,17 @@
         android:id="@+id/CMSScreen"
         android:name="com.apanajob.view.fragment.commonScreen.CMSFragment"
         android:label="CMS Screen"
+        tools:layout="@layout/fragment_cms">
+        <action
+            android:id="@+id/openMenuScreen"
+            app:destination="@id/menuScreen" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/FeedbackScreen"
+        android:name="com.apanajob.view.fragment.commonScreen.FeedbackFragment"
+        android:label="Feedback Screen"
         tools:layout="@layout/fragment_cms">
         <action
             android:id="@+id/openMenuScreen"
