@@ -401,6 +401,7 @@
     <string name="experienced_on_business_type">व्यवसाय प्रकार पर अनुभवी</string>
     <string name="job_preferences">काम प्राथमिकताएं</string>
     <string name="view_company_details">नियोक्ता विवरण देखें</string>
-    <string name="send_feedback">Send Feedback</string>
-
+    <string name="send_feedback">प्रतिक्रिया भेजें</string>
+    <string name="write_your_feedback">अपना संदेश/प्रतिक्रिया लिखें</string>
+    <string name="submit">Submit</string>
 </resources>

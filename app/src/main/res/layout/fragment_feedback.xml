@@ -73,15 +73,60 @@
                 android:textSize="@dimen/_12sdp" />
 
 
-            <TextView
+            <com.apanajob.view.customView.CustomTextView
+                style="@style/textView"
                 android:textAlignment="center"
                 android:id="@+id/tvHead"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
                 android:fontFamily="@font/head_text"
                 android:text="@string/send_feedback"
                 android:textColor="@color/black"
-                android:textSize="@dimen/_15sdp" />
+                android:textSize="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_30sdp"/>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/photoBox"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_120sdp">
+
+                <ImageView
+                    android:id="@+id/imgPhoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/no_image" />
+
+
+            </androidx.cardview.widget.CardView>
+
+            <com.apanajob.view.customView.CustomTextView
+                style="@style/textView"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:text="@string/write_your_feedback"/>
+
+            <EditText
+                android:id="@+id/etFeedback"
+                style="@style/editText"
+                android:gravity="top|left"
+                android:minHeight="@dimen/_150sdp"
+                android:paddingVertical="@dimen/_3sdp"
+                android:paddingStart="@dimen/_10sdp"
+                android:inputType="textMultiLine"/>
+
+            <com.apanajob.view.customView.CustomTextView
+                android:layout_marginTop="@dimen/_20sdp"
+                android:id="@+id/btnSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btdark_red_bg"
+                android:fontFamily="@font/subhead_text"
+                android:paddingTop="@dimen/_7sdp"
+                android:paddingBottom="@dimen/_7sdp"
+                android:text="@string/submit"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold"/>
+
 
         </LinearLayout>
 

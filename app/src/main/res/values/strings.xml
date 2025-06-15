@@ -404,5 +404,6 @@
     <string name="job_preferences">Job Preferences</string>
     <string name="view_company_details">View Employer Details</string>
     <string name="send_feedback">Send Feedback</string>
-
+    <string name="write_your_feedback">Write your message/feedback</string>
+    <string name="submit">Submit</string>
 </resources>
