@@ -90,32 +90,29 @@ object AppHelper {
         context: Context,
         spinner: Spinner,
         dataList: List<T>,
-        defaultLabel: String,
+        defaultItemLabel: String, // like "Select Education"
+        preSelectedLabel: String, // like "Bachelor's Degree"
         selectedIdRef: KMutableProperty0<String?>
     ) where T : HasNameAndId {
-        val items = mutableListOf(defaultLabel).apply { addAll(dataList.map { it.name }) }
+        val items = mutableListOf(defaultItemLabel).apply { addAll(dataList.map { it.name }) }
 
         val adapter = ArrayAdapter(context, android.R.layout.simple_spinner_item, items)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = adapter
 
+        // Find index of preselected label
+        val preselectedIndex = items.indexOf(preSelectedLabel).takeIf { it >= 0 } ?: 0
+        spinner.setSelection(preselectedIndex)
+
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>, view: View?, position: Int, id: Long
-            ) {
-                selectedIdRef.set((if (position > 0) dataList[position - 1].id else null).toString())
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                selectedIdRef.set(if (position > 0) dataList[position - 1].id else null)
             }
 
             override fun onNothingSelected(parent: AdapterView<*>) {}
         }
-
-        // Set default selection
-        val defaultIndex = items.indexOf(defaultLabel)
-        if (defaultIndex != -1) {
-            spinner.setSelection(defaultIndex)
-            selectedIdRef.set((if (defaultIndex > 0) dataList[defaultIndex - 1].id else null).toString())
-        }
     }
+
 
     // This Function is used for show error alert box
     fun alertErrorDialog(context: Context, e: Exception) {

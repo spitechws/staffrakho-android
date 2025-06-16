@@ -39,13 +39,13 @@ class PostJobAdapter(
             binding.tvTotApplicants.text = dataItem.applicant_count +" "+ requireContext.getString(R.string.Applicants)
 
 
-/*            if (dataItem.status == "0") {
-                binding.jobStatus.text = requireContext.getString(R.string.inactive)
-                binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.redTextColor))
+            if (dataItem.status == "0") {
+                binding.switchActive.text = requireContext.getString(R.string.inactive)
+                binding.switchActive.setTextColor(requireContext.resources.getColor(R.color.redTextColor))
             } else {
-                binding.jobStatus.text = requireContext.getString(R.string.active)
-                binding.jobStatus.setTextColor(requireContext.resources.getColor(R.color.greenTextColor))
-            }*/
+                binding.switchActive.text = requireContext.getString(R.string.active)
+                binding.switchActive.setTextColor(requireContext.resources.getColor(R.color.greenTextColor))
+            }
         }
     }
 
@@ -72,6 +72,13 @@ class PostJobAdapter(
 
         holder.binding.switchActive.setOnCheckedChangeListener { _, isChecked ->
             listener?.changeJobState(dataItem)
+            if (!isChecked) {
+                holder.binding.switchActive.text = requireContext.getString(R.string.inactive)
+                holder.binding.switchActive.setTextColor(requireContext.resources.getColor(R.color.redTextColor))
+            } else {
+                holder.binding.switchActive.text = requireContext.getString(R.string.active)
+                holder.binding.switchActive.setTextColor(requireContext.resources.getColor(R.color.greenTextColor))
+            }
         }
         holder.bind(dataItem, requireContext)
     }

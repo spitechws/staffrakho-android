@@ -37,13 +37,13 @@ interface HasNameAndId {
 
 data class FilterItem(override val name: String, override val id: String) : HasNameAndId
 
-data class DropdownConfig(
+data class DropdownConfig<T : HasNameAndId>(
     val spinner: Spinner,
-    val dataList: List<HasNameAndId>,
-    val defaultLabel: String,
+    val dataList: List<T>,
+    val defaultItemLabel: String,
+    val preSelectedLabel: String,
     val selectedIdRef: KMutableProperty0<String?>
 )
-
 
 
 data class Model2(

@@ -184,53 +184,54 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
             // Define dropdown data mapping
             val dropdownConfigs = listOf(
                 DropdownConfig(
-                    binding.spinnerStatus,
-                    allFilterList.data.active_inactive,
-                    jobDataModel?.status ?: "",
-                    ::statusId
-                ),
-                DropdownConfig(
                     binding.spinnerEducation,
                     allFilterList.data.education,
+                    "Select",
                     jobDataModel?.required_education_label ?: "",
                     ::selectedEducation
                 ),
                 DropdownConfig(
                     binding.spinnerDuration,
                     allFilterList.data.short_term_job_duration,
+                    "Select",
                     jobDataModel?.job_duration_label ?: "",
                     ::selectedDuration
                 ), DropdownConfig(
                     binding.spinnerSalary,
                     allFilterList.data.salaryRange,
+                    "Select",
                     jobDataModel?.salary_label ?: "",
                     ::selectedSalaryRange
                 ), DropdownConfig(
                     binding.spinnerGender,
                     allFilterList.data.gender,
+                    "Select",
                     jobDataModel?.gender_label ?: "",
                     ::selectedGenderId
                 ), DropdownConfig(
                     binding.spinnerProfileType,
                     allFilterList.data.profileType,
+                    "Select",
                     jobDataModel?.profile_type_label ?: "",
                     ::profileTypeId
                 ), DropdownConfig(
                     binding.spinnerExperience,
                     allFilterList.data.experiences,
+                    "Select",
                     jobDataModel?.experience_label ?: "",
                     ::experienceId
                 ), DropdownConfig(
                     binding.spinnerJobType,
                     allFilterList.data.jobType,
+                    "Select",
                     jobDataModel?.type_label ?: "",
                     ::jobTypeId
                 )
             )
 
             // Set up all spinners dynamically
-            dropdownConfigs.forEach { (spinner, dataList, defaultLabel, selectedIdRef) ->
-                setupSpinner(requireContext(),spinner, dataList, defaultLabel, selectedIdRef)
+            dropdownConfigs.forEach { (spinner, dataList, defaultLabel,preSelectedLabel, selectedIdRef) ->
+                setupSpinner(requireContext(),spinner, dataList, defaultLabel,preSelectedLabel, selectedIdRef)
             }
         } catch (e: Exception) {
             alertErrorDialog(requireContext(),e)
@@ -341,7 +342,6 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                 experienceId.toString(),
                 binding.etNumberOfVacancy.text.toString(),
                 selectedGenderId.toString(),
-                statusId.toString(),
                 binding.tvLastDate.text.toString(),
                 selectedStateId.toString(),
                 selectCityId.toString(),
@@ -407,7 +407,6 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                 experienceId.toString(),
                 binding.etNumberOfVacancy.text.toString(),
                 selectedGenderId.toString(),
-                statusId.toString(),
                 binding.tvLastDate.text.toString(),
                 selectedStateId.toString(),
                 selectCityId.toString(),
