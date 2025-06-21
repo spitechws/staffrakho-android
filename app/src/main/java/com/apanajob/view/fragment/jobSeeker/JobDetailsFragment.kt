@@ -203,7 +203,7 @@ class JobDetailsFragment : BaseFragment() {
                                 val intent = Intent(requireActivity(), ChatActivity::class.java)
                                 intent.putExtra(AppConstant.CHANNEL_ID, channelId)
                                 intent.putExtra(AppConstant.RECEIVER_NAME, dataItem.company_name)
-                                intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE, dataItem.company_logo)
+                                intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE, AppConstant.MEDIA_BASE_URL +dataItem.company_logo)
                                 requireActivity().startActivity(intent)
                             }
                     }

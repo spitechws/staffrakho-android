@@ -210,7 +210,7 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                 DropdownConfig(
                     binding.spinnerExperience,
                     allFilterList.data.experiences,
-                    "",
+                    "All",
                     "",
                     ::experienceId
                 ),
