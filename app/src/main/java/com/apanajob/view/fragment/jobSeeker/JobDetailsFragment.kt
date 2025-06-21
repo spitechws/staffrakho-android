@@ -142,7 +142,7 @@ class JobDetailsFragment : BaseFragment() {
                 )
                 findNavController().navigate(R.id.openSearchJobScreen, bundle)
             } else {
-                alertErrorDialog("Path Not Found")
+                findNavController().navigate(R.id.openHomeScreen)
             }
         }
 
@@ -171,7 +171,7 @@ class JobDetailsFragment : BaseFragment() {
             openWhatsApp(requireContext(),binding.tvWhatsup.text.toString(),"Hi..")
         }
         binding.btMessage.setOnClickListener() {
-            createChannelList()
+            createChannelList(jobDetails)
         }
 
 
@@ -185,7 +185,7 @@ class JobDetailsFragment : BaseFragment() {
 
     }
 
-    private fun createChannelList() {
+    private fun createChannelList(dataItem: JobList) {
         try {
         lifecycleScope.launch {
             employerViewModel.createChannelList(
@@ -196,21 +196,16 @@ class JobDetailsFragment : BaseFragment() {
                     binding.tvProgressBar.visibility = View.GONE
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
-
-
                             val data = checkFieldObject(jsonObjectData["data"])
 
                             if (data != null) {
                                 val channelId = checkFieldSting(data.get("id"))
                                 val intent = Intent(requireActivity(), ChatActivity::class.java)
                                 intent.putExtra(AppConstant.CHANNEL_ID, channelId)
-                                intent.putExtra(AppConstant.RECEIVER_NAME, sessionManager.getUserName())
-                                intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE, sessionManager.getUserPhoto())
+                                intent.putExtra(AppConstant.RECEIVER_NAME, dataItem.company_name)
+                                intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE, dataItem.company_logo)
                                 requireActivity().startActivity(intent)
                             }
-
-
-
                     }
                 }
         }

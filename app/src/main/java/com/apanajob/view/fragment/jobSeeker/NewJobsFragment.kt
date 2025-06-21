@@ -96,6 +96,7 @@ class NewJobsFragment : BaseFragment() {
                         binding.recycleView.adapter = jobAdapter
                         jobAdapter.setOnRequestAction(object : JobsListAdapter.OnRequestAction {
                             override fun viewJobs(item: JobList) {
+                                showJobDetailsPage(item)
                             }
 
                             override fun savedJob(item: JobList) {
@@ -127,9 +128,6 @@ class NewJobsFragment : BaseFragment() {
 
         }
     }
-
-
-
 
 
     private fun showJobDetailsPage(item: JobList){
