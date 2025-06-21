@@ -6,6 +6,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
@@ -15,8 +16,10 @@ import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Spinner
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LiveData
 import com.apanajob.data.models.BaseResponse
@@ -34,6 +37,28 @@ import com.apanajob.data.models.HasNameAndId
 import kotlin.reflect.KMutableProperty0
 
 object AppHelper {
+
+    fun updateSwitchStatus(switch: Switch, context: Context, status: String) {
+        if (status == "0") {
+            switch.text = context.getString(R.string.inactive)
+            switch.setTextColor(ContextCompat.getColor(context, R.color.redTextColor))
+
+            switch.thumbTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.redTextColor))
+            switch.trackTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.redTextColor))
+            switch.buttonTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.redTextColor))
+
+            switch.isChecked = false
+        } else {
+            switch.text = context.getString(R.string.active)
+            switch.setTextColor(ContextCompat.getColor(context, R.color.greenTextColor))
+
+            switch.thumbTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.greenTextColor))
+            switch.trackTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.greenTextColor))
+            switch.buttonTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.greenTextColor))
+
+            switch.isChecked = true
+        }
+    }
 
     fun openCall(context: Context, phoneNumber: String){
         if (phoneNumber.isNotEmpty()) {

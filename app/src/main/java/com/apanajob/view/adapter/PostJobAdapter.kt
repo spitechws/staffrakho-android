@@ -2,14 +2,19 @@ package com.apanajob.view.adapter
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Context
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.PopupMenu
+import android.widget.Switch
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.apanajob.R
 import com.apanajob.data.models.MyJobs
 import com.apanajob.databinding.ItemPostJobBinding
+import com.apanajob.utility.AppHelper.updateSwitchStatus
 
 
 class PostJobAdapter(
@@ -37,16 +42,10 @@ class PostJobAdapter(
             binding.jobTitle.text = dataItem.title
             binding.jobPosted.text = dataItem.created_at
             binding.tvTotApplicants.text = dataItem.applicant_count +" "+ requireContext.getString(R.string.Applicants)
-
-
-            if (dataItem.status == "0") {
-                binding.switchActive.text = requireContext.getString(R.string.inactive)
-                binding.switchActive.setTextColor(requireContext.resources.getColor(R.color.redTextColor))
-            } else {
-                binding.switchActive.text = requireContext.getString(R.string.active)
-                binding.switchActive.setTextColor(requireContext.resources.getColor(R.color.greenTextColor))
-            }
+            updateSwitchStatus(binding.switchActive,requireContext,dataItem.status)
         }
+
+
     }
 
 
@@ -72,12 +71,10 @@ class PostJobAdapter(
 
         holder.binding.switchActive.setOnCheckedChangeListener { _, isChecked ->
             listener?.changeJobState(dataItem)
-            if (!isChecked) {
-                holder.binding.switchActive.text = requireContext.getString(R.string.inactive)
-                holder.binding.switchActive.setTextColor(requireContext.resources.getColor(R.color.redTextColor))
+            if (isChecked) {
+                updateSwitchStatus(holder.binding.switchActive,requireContext,"1")
             } else {
-                holder.binding.switchActive.text = requireContext.getString(R.string.active)
-                holder.binding.switchActive.setTextColor(requireContext.resources.getColor(R.color.greenTextColor))
+                updateSwitchStatus(holder.binding.switchActive,requireContext,"0")
             }
         }
         holder.bind(dataItem, requireContext)
