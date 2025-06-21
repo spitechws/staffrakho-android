@@ -29,7 +29,7 @@ import kotlin.random.Random
 import androidx.core.net.toUri
 import com.apanajob.utility.AppHelper.openCall
 import com.apanajob.utility.AppHelper.openEmail
-import com.apanajob.utility.AppHelper.openWhatsapp
+import com.apanajob.utility.AppHelper.openWhatsApp
 import com.apanajob.view.activity.ChatActivity
 import com.apanajob.viewModel.EmployerViewModel
 
@@ -168,7 +168,7 @@ class JobDetailsFragment : BaseFragment() {
             openEmail(requireContext(),binding.tvEmail.text.toString())
         }
         binding.tvWhatsup.setOnClickListener() {
-            openWhatsapp(requireContext(),requireActivity(),binding.tvWhatsup.text.toString())
+            openWhatsApp(requireContext(),binding.tvWhatsup.text.toString(),"Hi..")
         }
         binding.btMessage.setOnClickListener() {
             createChannelList()

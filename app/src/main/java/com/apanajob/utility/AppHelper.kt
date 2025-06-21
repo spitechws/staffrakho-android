@@ -6,6 +6,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -34,6 +35,7 @@ import kotlinx.coroutines.launch
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.net.toUri
 import com.apanajob.data.models.HasNameAndId
+import java.net.URLEncoder
 import kotlin.reflect.KMutableProperty0
 
 object AppHelper {
@@ -83,31 +85,46 @@ object AppHelper {
         }
     }
 
-    fun openWhatsapp(context: Context, activity: Activity, phoneNumber: String) {
-        if (phoneNumber.isNotEmpty()) {
-            val url = "https://wa.me/$phoneNumber"
-            val uri = url.toUri()
+    fun isAnyWhatsAppInstalled(context: Context): Boolean {
+        val packageManager = context.packageManager
+        val whatsappPackages = listOf("com.whatsapp", "com.whatsapp.w4b")
 
-            // List of possible WhatsApp package names
-            val whatsappPackages = listOf("com.whatsapp", "com.whatsapp.w4b") // regular + business
-
-            var launched = false
-
-            for (packageName in whatsappPackages) {
-                val intent = Intent(Intent.ACTION_VIEW, uri)
-                intent.setPackage(packageName)
-                if (intent.resolveActivity(activity.packageManager) != null) {
-                    context.startActivity(intent)
-                    launched = true
-                    break
-                }
-            }
-
-            if (!launched) {
-                Toast.makeText(context, "WhatsApp is not installed.", Toast.LENGTH_SHORT).show()
+        for (packageName in whatsappPackages) {
+            try {
+                packageManager.getPackageInfo(packageName, PackageManager.GET_ACTIVITIES)
+                return true
+            } catch (e: PackageManager.NameNotFoundException) {
+                // Continue checking next
             }
         }
+        return false // None installed
     }
+
+    fun openWhatsApp(context: Context, phoneNumber: String, message: String = "") {
+        if (isAnyWhatsAppInstalled(context)) {
+            val formattedNumber = phoneNumber.replace("+", "").replace(" ", "").trim()
+            val url = "https://api.whatsapp.com/send?phone=$formattedNumber&text=${URLEncoder.encode(message, "UTF-8")}"
+
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                data = url.toUri()
+                setPackage("com.whatsapp") // force WhatsApp
+            }
+
+            if (intent.resolveActivity(context.packageManager) != null) {
+                context.startActivity(intent)
+            } else {
+                // Try WhatsApp Business
+                intent.setPackage("com.whatsapp.w4b")
+                context.startActivity(intent)
+            }
+        } else {
+            Toast.makeText(context, "WhatsApp is not installed.", Toast.LENGTH_SHORT).show()
+        }
+
+    }
+
+
+
 
 
     // Helper function to set up a spinner
