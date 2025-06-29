@@ -62,4 +62,7 @@ data class JobList(
     val state_name: String,
     val city_name: String,
     val already_applied: String,
+    val gender_label: String?,
+    val sub_district: String?,
+    val village: String?,
 )

@@ -363,9 +363,11 @@ class JobDetailsFragment : BaseFragment() {
         binding.tvCategory.text = dataItem.category_name
         binding.tvTotalVacancy.text = dataItem.number_of_vacancy
         binding.tvType.text = dataItem.type_label
-        binding.tvGender.text = dataItem.gender
+        binding.tvGender.text = dataItem.gender_label
         binding.tvState.text = dataItem.state_name
         binding.tvCity.text = dataItem.city_name
+        binding.tvSubDistrict.text = dataItem.sub_district
+        binding.tvVillage.text = dataItem.village
 
     }
 

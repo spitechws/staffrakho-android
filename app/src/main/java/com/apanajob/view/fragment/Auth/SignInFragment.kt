@@ -195,14 +195,15 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         sessionManager.setUserName(data["name"].asString)
-                        if(data["photo"]!=null){
+                        if(data["photo"].toString()!="null"){
                             sessionManager.setUserPhoto(MEDIA_BASE_URL+data["photo"].asString)
                         }
-
-                        Log.e("Token", sessionManager.getBearerToken())
                         openHomeScreen()
                     } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
+                        alertErrorDialog(
+                            e = e,
+                            msg = "Login Failed"
+                        )
                     }
                 }
             }

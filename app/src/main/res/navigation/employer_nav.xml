@@ -181,7 +181,7 @@
 
     <fragment
         android:id="@+id/messageScreen"
-        android:name="com.apanajob.view.fragment.commonScreen.MessageInboxFragment"
+        android:name="com.apanajob.view.fragment.commonScreen.MessageChannelFragment"
         android:label="Message Screen"
         tools:layout="@layout/fragment_message_inbox">
         <action

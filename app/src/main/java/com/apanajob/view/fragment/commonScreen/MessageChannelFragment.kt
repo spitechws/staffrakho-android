@@ -13,7 +13,7 @@ import com.google.gson.Gson
 import com.apanajob.R
 import com.apanajob.view.activity.EmployerHomeActivity
 import com.apanajob.view.activity.JobseekerHomeActivity
-import com.apanajob.view.adapter.MessageInboxAdapter
+import com.apanajob.view.adapter.MessageChannelAdapter
 import com.apanajob.data.models.MessageInboxDataModel
 import com.apanajob.data.models.MessageInboxList
 import com.apanajob.databinding.FragmentMessageInboxBinding
@@ -24,7 +24,7 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 
 
-class MessageInboxFragment : BaseFragment() {
+class MessageChannelFragment : BaseFragment() {
 
     private lateinit var binding: FragmentMessageInboxBinding
     private lateinit var sessionManager: SessionManager
@@ -63,12 +63,7 @@ class MessageInboxFragment : BaseFragment() {
         binding.btBack.setOnClickListener {
             findNavController().navigate(R.id.openHomeScreen)
         }
-
-
     }
-
-
-
 
     private fun getChannelList() {
 
@@ -84,7 +79,7 @@ class MessageInboxFragment : BaseFragment() {
                             val channelList =
                                 Gson().fromJson(jsonObjectData, MessageInboxDataModel::class.java)
 
-                            val adapter =         MessageInboxAdapter(channelList.data, requireActivity())
+                            val adapter =         MessageChannelAdapter(channelList.data, requireActivity())
                             binding.notificationRecyclerView.adapter = adapter
 
                             binding.notificationRecyclerView.layoutManager = LinearLayoutManager(
@@ -93,7 +88,7 @@ class MessageInboxFragment : BaseFragment() {
                                 false
                             )
 
-                            adapter.setOnRequestAction(object : MessageInboxAdapter.OnRequestAction{
+                            adapter.setOnRequestAction(object : MessageChannelAdapter.OnRequestAction{
                                 override fun clearChat(item: MessageInboxList) {
                                     clearAllChat(item)
                                 }

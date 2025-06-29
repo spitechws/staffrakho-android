@@ -2,6 +2,7 @@ package com.apanajob.view.fragment.jobSeeker
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -76,11 +77,18 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
                     if (jsonObjectData != null) {
                         binding.tvProgressBar.visibility = View.GONE
                         try {
-
+                            Log.e("getCompanyDetails",jsonObjectData["data"].toString())
                             binding.etCompanyAndStoreName.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["cname"])
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["company_name"])
+                            binding.etCategory.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["category_name"])
+                            binding.etSubCategory.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["sub_category_name"])
                             binding.etAddress.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["address"])
+
+                            binding.etVillage.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["village"])
 
                             binding.etState.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["state_name"])

@@ -36,7 +36,7 @@
             android:id="@+id/TextFilters"
             style="@style/textViewHeading"
             android:layout_marginTop="@dimen/_15sdp"
-            android:text="@string/job_details"
+            android:text="@string/job_manage"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ViewOrange" />
@@ -383,15 +383,6 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/normal_text"
-            android:paddingHorizontal="@dimen/_20sdp"
-            android:text="@string/status"
-            android:textColor="@color/lightTextColor" />
-
 
 
         <com.apanajob.view.customView.CustomTextView
@@ -448,14 +439,10 @@
             android:text="@string/address"/>
 
         <EditText
+
             android:id="@+id/etAddress"
-            style="@style/editText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/editTextMultiline"
             android:layout_marginHorizontal="@dimen/_20sdp"
-            android:background="@drawable/editext_bg"
-            android:gravity="top|left"
-            android:minHeight="@dimen/_50sdp"
             android:paddingVertical="@dimen/_3sdp"
             android:paddingStart="@dimen/_10sdp" />
 

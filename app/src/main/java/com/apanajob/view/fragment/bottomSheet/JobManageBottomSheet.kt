@@ -7,21 +7,16 @@ import android.app.Dialog
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.CheckBox
 import android.widget.FrameLayout
-import android.widget.Spinner
-import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -36,14 +31,12 @@ import com.apanajob.view.activity.IdentityActivity
 import com.apanajob.data.models.AllFilterList
 import com.apanajob.data.models.CategoryList
 import com.apanajob.data.models.CityList
-import com.apanajob.data.models.EducationList
 import com.apanajob.data.models.MyJobs
 import com.apanajob.data.models.StateList
 import com.apanajob.data.models.SubCategoryList
 import com.apanajob.databinding.BottomSheetJobBinding
 import com.apanajob.data.models.BaseResponse
 import com.apanajob.data.models.DropdownConfig
-import com.apanajob.data.models.HasNameAndId
 import com.apanajob.utility.AppHelper
 import com.apanajob.utility.AppHelper.alertErrorDialog
 import com.apanajob.utility.AppHelper.setupSpinner
@@ -54,9 +47,8 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
-import kotlin.reflect.KMutableProperty0
 
-class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragment(),
+class JobManageBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragment(),
     View.OnClickListener {
 
     lateinit var binding: BottomSheetJobBinding
@@ -205,7 +197,7 @@ class JobBottomSheet(private var jobDataModel: MyJobs?) : BottomSheetDialogFragm
                 ), DropdownConfig(
                     binding.spinnerGender,
                     allFilterList.data.gender,
-                    "Select",
+                    "All",
                     jobDataModel?.gender_label ?: "",
                     ::selectedGenderId
                 ), DropdownConfig(
