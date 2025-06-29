@@ -18,10 +18,10 @@ import com.apanajob.utility.AppConstant
 import kotlin.random.Random
 
 
-class MessageInboxAdapter(
+class MessageChannelAdapter(
     private var notificationList: ArrayList<MessageInboxList>,
     var requireContext: Activity,
-) : RecyclerView.Adapter<MessageInboxAdapter.Holder>() {
+) : RecyclerView.Adapter<MessageChannelAdapter.Holder>() {
 
     interface OnRequestAction {
         fun clearChat(item: MessageInboxList)
@@ -36,26 +36,22 @@ class MessageInboxAdapter(
 
     class Holder(val binding: ItemMessageInboxBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(dataItem: MessageInboxList, requireContext: Activity) {
-            binding.tvName.text = dataItem.to_name
+            binding.tvName.text = dataItem.name
             binding.tvRole.text = ""
 
-            if (dataItem.profile_picture == null || dataItem.profile_picture == "") {
+            if (dataItem.photo == null || dataItem.photo == "") {
                 binding.tvLogo.visibility = View.GONE
                 binding.tvDefalutImage.visibility = View.VISIBLE
 
-                if (dataItem.to_name != null) {
-                    if (dataItem.to_name.split(" ").filter { it.isNotEmpty() }
-                            .joinToString("") { it[0].uppercase() }.length >= 2) {
-                        binding.tvDefalutImage.text =
-                            dataItem.to_name.split(" ").filter { it.isNotEmpty() }
-                                .joinToString("") { it[0].uppercase() }.substring(0, 2)
-                    } else {
-                        binding.tvDefalutImage.text =
-                            dataItem.to_name.split(" ").filter { it.isNotEmpty() }
-                                .joinToString("") { it[0].uppercase() }
-                    }
+                if (dataItem.name.split(" ").filter { it.isNotEmpty() }
+                        .joinToString("") { it[0].uppercase() }.length >= 2) {
+                    binding.tvDefalutImage.text =
+                        dataItem.name.split(" ").filter { it.isNotEmpty() }
+                            .joinToString("") { it[0].uppercase() }.substring(0, 2)
                 } else {
-                    binding.tvDefalutImage.text = null
+                    binding.tvDefalutImage.text =
+                        dataItem.name.split(" ").filter { it.isNotEmpty() }
+                            .joinToString("") { it[0].uppercase() }
                 }
 
                 when (Random.nextInt(1, 11)) {
@@ -136,7 +132,7 @@ class MessageInboxAdapter(
                 binding.tvLogo.visibility = View.VISIBLE
                 binding.tvDefalutImage.visibility = View.GONE
 
-                Glide.with(requireContext).load(AppConstant.MEDIA_BASE_URL + dataItem.profile_picture)
+                Glide.with(requireContext).load(AppConstant.MEDIA_BASE_URL + dataItem.photo)
                     .into(binding.tvLogo)
             }
         }
@@ -163,8 +159,8 @@ class MessageInboxAdapter(
         holder.itemView.setOnClickListener(){
             val intent = Intent(requireContext, ChatActivity::class.java)
             intent.putExtra(AppConstant.CHANNEL_ID , dataItem.id)
-            intent.putExtra(AppConstant.RECEIVER_NAME ,  dataItem.to_name)
-            intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE ,  dataItem.profile_picture)
+            intent.putExtra(AppConstant.RECEIVER_NAME ,  dataItem.name)
+            intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE ,  dataItem.photo)
             requireContext.startActivity(intent)
         }
 

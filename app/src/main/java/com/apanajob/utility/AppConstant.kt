@@ -20,6 +20,8 @@ object AppConstant {
     const val EMAIL = "email"
     const val COMPANY_ID = "companyID"
     const val USER_TYPE = "userType"
+    const val USER_NAME = "userName"
+    const val USER_PHOTO = "userPhoto"
     const val JOB_PERSON = "seeker"
     const val BUSINESS_PERSON = "employer"
     const val SOURCE_FRAGMENT = "sourceFragment"

@@ -90,7 +90,9 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
         binding.btBack.setOnClickListener(this)
         binding.btViewResume.setOnClickListener(this)
         binding.btStatus.setOnClickListener(this)
-        binding.btMessage.setOnClickListener(this)
+        binding.btMessage.setOnClickListener{
+            createChannelList(userData)
+        }
 
         if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
@@ -114,7 +116,6 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
             AppConstant.SEARCH_EMPLOYEE_SCREEN to R.id.openHomeScreen,
 
             )
-        Log.e("spsoni1",sessionManager.getSourceFragment())
         val destination = sourceToDestinationMap[sessionManager.getSourceFragment()]
         if (destination != null) {
             try {
@@ -219,16 +220,9 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-    private fun showJobDetailsPage(){
-        createChannelList()
-    }
 
     override fun onClick(v: View?) {
         when (v!!.id) {
-
-            R.id.btMessage -> {
-                showJobDetailsPage()
-            }
 
             R.id.btStatus -> {
                 if (isShortListed == 0 && binding.btStatus.text == getString(R.string.shortlist)) {
@@ -306,7 +300,7 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-    private fun createChannelList() {
+    private fun createChannelList(userData: UserData) {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
@@ -326,14 +320,13 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                                 val channelId = checkFieldSting(data.get("id"))
                                 val intent = Intent(requireActivity(), ChatActivity::class.java)
                                 intent.putExtra(AppConstant.CHANNEL_ID, channelId)
-                                intent.putExtra(AppConstant.RECEIVER_NAME, userName)
+                                intent.putExtra(AppConstant.RECEIVER_NAME, userData.name)
                                 intent.putExtra(
                                     AppConstant.RECEIVER_PROFILE_PICTURE,
-                                    userProfielPicture
+                                    AppConstant.MEDIA_BASE_URL +userData.avatar
                                 )
                                 requireActivity().startActivity(intent)
                             }
-
 
                         } catch (e: Exception) {
                             alertErrorDialog(e.message)

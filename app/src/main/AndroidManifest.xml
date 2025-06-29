@@ -10,6 +10,10 @@
         android:maxSdkVersion="32"
         tools:ignore="ScopedStorage" />
 
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+    </queries>
     <application
         android:usesCleartextTraffic="true"
         android:name=".view.BaseApplication"

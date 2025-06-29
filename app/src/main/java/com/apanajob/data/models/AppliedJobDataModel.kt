@@ -17,7 +17,7 @@ data class PageSetup(
 
 data class JobList(
     val id: Int,
-    val userId: String,
+    val user_id: String,
     val company_id: String,
     val title: String,
     val slug: String,
@@ -62,4 +62,7 @@ data class JobList(
     val state_name: String,
     val city_name: String,
     val already_applied: String,
+    val gender_label: String?,
+    val sub_district: String?,
+    val village: String?,
 )

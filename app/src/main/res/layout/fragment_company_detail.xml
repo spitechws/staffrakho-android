@@ -80,17 +80,6 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/_20sdp"
-                android:layout_marginTop="10dp"
-                android:fontFamily="@font/normal_text"
-                android:gravity="center"
-                android:text="@string/upload_your_store_office_front_view_photo"
-                android:textColor="@color/blackTextColor"
-                android:textSize="@dimen/_9sdp" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -127,6 +116,7 @@
 
             </LinearLayout>
 
+
             <LinearLayout
                 android:id="@+id/tvPersonalDetail"
                 android:layout_width="match_parent"
@@ -136,9 +126,9 @@
                 android:visibility="visible">
 
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    app:required="false"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:fontFamily="@font/normal_text"
                     android:text="@string/company_store_name"
@@ -152,13 +142,36 @@
                     android:gravity="center_vertical"
                     android:paddingStart="@dimen/_10sdp" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
                     android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/full_address"
-                    android:textColor="@color/lightTextColor" />
+                    android:text="@string/category" />
+
+                <TextView
+                    android:id="@+id/etCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/_10sdp" />
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:text="@string/sub_category" />
+
+                <TextView
+                    android:id="@+id/etSubCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/_10sdp" />
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:text="@string/full_address" />
 
                 <TextView
                     android:id="@+id/etAddress"
@@ -201,16 +214,26 @@
                     android:gravity="center_vertical"
                     android:paddingStart="@dimen/_10sdp" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
                     android:layout_marginTop="@dimen/_5sdp"
-                    android:fontFamily="@font/normal_text"
-                    android:text="@string/zip"
-                    android:textColor="@color/lightTextColor" />
+                    android:text="@string/zip"/>
 
                 <TextView
                     android:id="@+id/etZip"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/editext_bg"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/_10sdp" />
+
+                <com.apanajob.view.customView.CustomTextView
+                    style="@style/textView"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:text="@string/village" />
+
+                <TextView
+                    android:id="@+id/etVillage"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_30sdp"
                     android:background="@drawable/editext_bg"
@@ -358,6 +381,7 @@
 
             </LinearLayout>
 
+
             <LinearLayout
                 android:id="@+id/tvPhotosBox"
                 android:layout_width="match_parent"
@@ -376,7 +400,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/normal_text"
-                        android:text="@string/banner"
+                        android:text="@string/company_details_logo"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_13sdp" />
 
@@ -426,7 +450,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/normal_text"
-                        android:text="@string/interior_photo"
+                        android:text="@string/company_details_interior_photo"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_13sdp" />
 
@@ -545,7 +569,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/normal_text"
-                        android:text="@string/exterior_photo"
+                        android:text="@string/company_details_exterior_photo"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_13sdp" />
 

@@ -368,10 +368,6 @@ class JobSeekerProfileEditBottomSheet(
             binding.etZip.requestFocus()
             alertErrorDialog(requireContext(),getString(R.string.please_fill_the_zip_code))
             return false
-        } else if (binding.etSkill.text.isEmpty()) {
-            binding.etSkill.requestFocus()
-            alertErrorDialog(requireContext(),getString(R.string.fill_the_skills))
-            return false
         } else if (selectedMaritalStatusId == null) {
             alertErrorDialog(requireContext(),getString(R.string.please_select_the_marital_status))
             return false

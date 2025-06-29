@@ -52,7 +52,6 @@ class ChatAdapter(
         return if (message.from_name == senderName) {
             if (message.attachment != null) {
                 val ext = getFileExtensionFromUrl(AppConstant.MEDIA_BASE_URL + message.attachment)
-                Log.e("Extenssion", ext.toString())
                 if (ext == "jpg" || ext == "jpeg" || ext == "png") {
                     VIEW_TYPE_IMAGE_RECEIVED
                 } else {
@@ -64,7 +63,6 @@ class ChatAdapter(
         } else {
             if (message.attachment != null) {
                 val ext = getFileExtensionFromUrl(AppConstant.MEDIA_BASE_URL + message.attachment)
-                Log.e("Extenssion", ext.toString())
                 if (ext == "jpg" || ext == "jpeg" || ext == "png") {
                     VIEW_TYPE_IMAGE_SENT
                 } else {

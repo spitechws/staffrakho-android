@@ -147,7 +147,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
                             val channelList =
                                 Gson().fromJson(jsonObjectData, ChatMessage::class.java)
 
-                            adapter = ChatAdapter(channelList.data, userName!!, this@ChatActivity)
+                            adapter = ChatAdapter(channelList.data, sessionManager.getUserName(), this@ChatActivity)
                             binding.chatRecyclerView.adapter = adapter
 
                             adapter.setOnRequestAction(object : ChatAdapter.OnRequestAction {
@@ -275,7 +275,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
             binding.tvDefalutImage.visibility = View.GONE
 
             Glide.with(this)
-                .load(AppConstant.MEDIA_BASE_URL + userProfilePicture)
+                .load(userProfilePicture)
                 .into(binding.tvLogo)
         }
 

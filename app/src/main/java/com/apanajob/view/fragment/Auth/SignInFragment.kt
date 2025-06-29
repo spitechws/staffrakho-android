@@ -34,6 +34,7 @@ import com.apanajob.view.activity.JobseekerHomeActivity
 import com.apanajob.databinding.FragmentSignInBinding
 import com.apanajob.viewModel.AuthViewModel
 import com.apanajob.utility.AppConstant
+import com.apanajob.utility.AppConstant.MEDIA_BASE_URL
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
@@ -193,10 +194,16 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                         sessionManager.setUserID(data["id"].asString)
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
-                        Log.e("Token", sessionManager.getBearerToken())
+                        sessionManager.setUserName(data["name"].asString)
+                        if(data["photo"].toString()!="null"){
+                            sessionManager.setUserPhoto(MEDIA_BASE_URL+data["photo"].asString)
+                        }
                         openHomeScreen()
                     } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
+                        alertErrorDialog(
+                            e = e,
+                            msg = "Login Failed"
+                        )
                     }
                 }
             }

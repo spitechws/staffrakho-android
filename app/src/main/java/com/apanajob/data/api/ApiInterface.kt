@@ -352,7 +352,6 @@ class ApiInterface {
         experience: String,
         numberOfVacancy: String,
         gender: String,
-        status: String,
         lastDate: String,
         stateId: String,
         cityId: String,
@@ -388,7 +387,6 @@ class ApiInterface {
                 experience,
                 numberOfVacancy,
                 gender,
-                status,
                 lastDate,
                 stateId,
                 cityId,
@@ -423,7 +421,6 @@ class ApiInterface {
                 experience,
                 numberOfVacancy,
                 gender,
-                status,
                 lastDate,
                 stateId,
                 cityId,
@@ -711,6 +708,15 @@ class ApiInterface {
         bearerToken: String, profilePicture: MultipartBody.Part?,
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.updateProfilePicture(bearerToken, profilePicture)
+    }
+
+
+    fun submitFeedback(
+        bearerToken: String,
+        profilePicture: MultipartBody.Part?,
+        feedback: String?
+    ): Call<JsonObject?> {
+        return apiRequestRetrofitInterface.submitFeedback(bearerToken, profilePicture, feedback)
     }
 
 

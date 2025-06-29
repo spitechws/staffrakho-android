@@ -224,7 +224,6 @@ interface ApiRequestRetrofitInterface {
         @Field("experience") experience: String,
         @Field("number_of_vacancy") numberOfVacancy: String,
         @Field("gender") gender: String,
-        @Field("status") status: String?,
         @Field("last_date") lastDate: String,
         @Field("state_id") stateId: String?,
         @Field("city_id") cityId: String?,
@@ -278,7 +277,6 @@ interface ApiRequestRetrofitInterface {
         @Field("experience") experience: String,
         @Field("number_of_vacancy") numberOfVacancy: String,
         @Field("gender") gender: String,
-        @Field("status") status: String?,
         @Field("last_date") lastDate: String,
         @Field("state_id") stateId: String?,
         @Field("city_id") cityId: String?,
@@ -542,6 +540,14 @@ interface ApiRequestRetrofitInterface {
     @Multipart
     fun updateProfilePicture(
         @Header("Authorization") bearerToken: String, @Part avatar: MultipartBody.Part?,
+    ): Call<JsonObject?>
+
+    @POST("feedback")
+    @Multipart
+    fun submitFeedback(
+        @Header("Authorization") bearerToken: String,
+        @Part image: MultipartBody.Part?,
+        @Part("feedback") feedback: String?,
     ): Call<JsonObject?>
 
     @POST("employer/logo")

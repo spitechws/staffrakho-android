@@ -2,6 +2,7 @@ package com.apanajob.view.fragment.jobSeeker
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +15,7 @@ import com.apanajob.R
 import com.apanajob.databinding.FragmentCompanyDetailBinding
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
+import com.apanajob.utility.AppHelper.showCallStack
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
@@ -75,11 +77,18 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
                     if (jsonObjectData != null) {
                         binding.tvProgressBar.visibility = View.GONE
                         try {
-
+                            Log.e("getCompanyDetails",jsonObjectData["data"].toString())
                             binding.etCompanyAndStoreName.text =
-                                checkFieldSting(jsonObjectData["data"].asJsonObject["cname"])
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["company_name"])
+                            binding.etCategory.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["category_name"])
+                            binding.etSubCategory.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["sub_category_name"])
                             binding.etAddress.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["address"])
+
+                            binding.etVillage.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["village"])
 
                             binding.etState.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["state_name"])
@@ -105,7 +114,10 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
                                     jsonObjectData["data"].asJsonObject["girls_to_time"]
                                 )
 
-                            binding.etOpeningDays.text = checkFieldSting(jsonObjectData["data"].asJsonObject["opening_days"])
+                            if (checkFieldArray(jsonObjectData["data"].asJsonObject["opening_days"]) != null){
+                                binding.etOpeningDays.text = checkFieldArray(jsonObjectData["data"].asJsonObject["opening_days"])!!.joinToString(",")
+                            }
+
 
 
                             binding.etContactNo.text =
@@ -115,10 +127,8 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
                             binding.etCompanyLook.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["company_look_label"])
 
-                            if (checkFieldArray(jsonObjectData["data"].asJsonObject["business_type"]) != null){
-                                binding.etTypeOfBusiness.text =
-                                    checkFieldArray(jsonObjectData["data"].asJsonObject["business_type"])!!.joinToString(",")
-                            }
+                            binding.etTypeOfBusiness.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["business_type"])
 
 
                             Glide.with(requireActivity())
@@ -156,8 +166,8 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
 
                             showDetails()
 
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
+                        } catch (e: Throwable) {
+                            alertErrorDialog(e.toString(),e)
                         }
                     }
                 }

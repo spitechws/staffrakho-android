@@ -121,6 +121,7 @@
     <string name="family_member">Family Members</string>
     <string name="filters">Filters</string>
     <string name="job_details">Job Details</string>
+    <string name="job_manage">Create/Edit Job</string>
     <string name="save">Save</string>
     <string name="close">Close</string>
     <string name="apply">Apply</string>
@@ -139,7 +140,7 @@
     <string name="my_profile">My Profile</string>
     <string name="menu">Menu</string>
     <string name="about_us">About Us</string>
-    <string name="contact_us">Contact Us</string>
+    <string name="contact_us">Contact Us / Feedback</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="terms_amp_conditions">Terms &amp; Condition </string>
     <string name="language">Language</string>
@@ -258,8 +259,11 @@
     <string name="details">Details</string>
     <string name="photos">Photos</string>
     <string name="banner">Logo of your firm /company</string>
+    <string name="company_details_logo">Logo of firm /company</string>
     <string name="interior_photo">Upload your office / Store\'s interior photo</string>
+    <string name="company_details_interior_photo">Office / Store\'s interior photo</string>
     <string name="exterior_photo">Upload your office / Store’s exterior photo</string>
+    <string name="company_details_exterior_photo">Office / Store’s exterior photo</string>
     <string name="search_emplyee">Search Employee</string>
     <string name="view_resume">View Resume</string>
     <string name="job_type1">Job Type</string>
@@ -395,9 +399,13 @@
     <string name="help" translatable="false">Help</string>
     <string name="profile_completion_notice">Complete your profile 100% to receive more accurate job matches.</string>
     <string name="profile_completion_notice_employer">Complete your profile 100% to receive more accurate job applications.</string>
-    <string name="work_experiance">Work Experiance</string>
-    <string name="expected_salary">Salary Expections</string>
+    <string name="work_experiance">Work Experience</string>
+    <string name="expected_salary">Salary Expectations</string>
     <string name="experienced_on_business_type">Experienced on Business Type</string>
     <string name="job_preferences">Job Preferences</string>
-
+    <string name="view_company_details">View Employer Details</string>
+    <string name="send_feedback">Send Feedback</string>
+    <string name="write_your_feedback">Write your message/feedback</string>
+    <string name="submit">Submit</string>
+    <string name="status_active">Active</string>
 </resources>

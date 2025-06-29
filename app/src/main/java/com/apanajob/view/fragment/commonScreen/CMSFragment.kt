@@ -88,11 +88,6 @@ class CMSFragment : BaseFragment() {
                 binding.tvImage.visibility = View.VISIBLE
             }
 
-            AppConstant.CONTACT_US -> {
-                binding.tvPageTitle.text = getString(R.string.contact_us)
-                binding.tvImage.visibility = View.GONE
-            }
-
             else -> {
                 alertErrorDialog(getString(R.string.route_not_found))
             }
@@ -123,6 +118,7 @@ class CMSFragment : BaseFragment() {
                                 binding.tvHead.text = cmsData.data.terms_conditions.page_title
                                 binding.tvContent.text = htmlToPlainText(cmsData.data.terms_conditions.page_content)
                                 if(cmsData.data.terms_conditions.image!=null){
+                                    binding.tvImage.visibility=View.VISIBLE
                                     Glide.with(requireActivity())
                                         .load(AppConstant.MEDIA_BASE_URL + cmsData.data.terms_conditions.image)
                                         .into(binding.tvImage)
@@ -134,6 +130,7 @@ class CMSFragment : BaseFragment() {
                                 binding.tvHead.text = cmsData.data.privacy_policy.page_title
                                 binding.tvContent.text = htmlToPlainText(cmsData.data.privacy_policy.page_content)
                                 if(cmsData.data.privacy_policy.image!=null){
+                                    binding.tvImage.visibility=View.VISIBLE
                                 Glide.with(requireActivity())
                                     .load(AppConstant.MEDIA_BASE_URL + cmsData.data.privacy_policy.image)
                                     .into(binding.tvImage)
@@ -144,19 +141,10 @@ class CMSFragment : BaseFragment() {
                                 binding.tvHead.text = cmsData.data.about_us.page_title
                                 binding.tvContent.text = htmlToPlainText(cmsData.data.about_us.page_content)
                                 if(cmsData.data.about_us.image!=null){
+                                    binding.tvImage.visibility=View.VISIBLE
                                 Glide.with(requireActivity())
                                     .load(AppConstant.MEDIA_BASE_URL + cmsData.data.about_us.image)
                                     .into(binding.tvImage)
-                                }
-                            }
-
-                            AppConstant.CONTACT_US -> {
-                                binding.tvHead.text = cmsData.data.contact_us.page_title
-                                binding.tvContent.text = htmlToPlainText(cmsData.data.contact_us.page_content)
-                                if(cmsData.data.contact_us.image!=null) {
-                                    Glide.with(requireActivity())
-                                        .load(AppConstant.MEDIA_BASE_URL + cmsData.data.contact_us.image)
-                                        .into(binding.tvImage)
                                 }
                             }
 

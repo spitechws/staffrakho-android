@@ -197,55 +197,63 @@ class JobFilterBottomSheet : BottomSheetDialogFragment(), View.OnClickListener {
                     binding.spinnerJobType,
                     allFilterList.data.jobType,
                     "All",
+                    "",
                     ::jobType
                 ),
                 DropdownConfig(
                     binding.spinnerProfileType,
                     allFilterList.data.profileType,
                     "All",
+                    "",
                     ::profileTypeId
                 ),
                 DropdownConfig(
                     binding.spinnerExperience,
                     allFilterList.data.experiences,
+                    "All",
                     "",
                     ::experienceId
                 ),
                 DropdownConfig(
                     binding.spinnerCompanyLook,
                     allFilterList.data.companyLook,
+                    "All",
                     "",
                     ::companyLookId
                 ),
                 DropdownConfig(
                     binding.spinnerBusinessType,
                     allFilterList.data.businessType,
+                    "All",
                     "",
                     ::selectedMaritalStatusId
                 ),
                 DropdownConfig(
                     binding.spinnerMaritalStatus,
                     allFilterList.data.marrital_status,
+                    "All",
                     "",
                     ::selectedMaritalStatusId
                 ),
                 DropdownConfig(
                     binding.spinnerSalary,
                     allFilterList.data.salaryRange,
+                    "All",
                     "",
                     ::selectedSalaryRange
                 ),
                 DropdownConfig(
                     binding.spinneGender,
                     allFilterList.data.gender,
-                     "",
+                    "All",
+                    "",
                     ::genderID
                 ),
             )
 
             // Set up all spinners dynamically
-            dropdownConfigs.forEach { (spinner, dataList, defaultLabel, selectedIdRef) ->
-                setupSpinner(requireContext(),spinner, dataList, defaultLabel, selectedIdRef)
+            dropdownConfigs.forEach { (spinner, dataList, defaultLabel,preSelectedLabel, selectedIdRef) ->
+                setupSpinner(requireContext(),spinner, dataList, defaultLabel, preSelectedLabel,selectedIdRef)
             }
         } catch (e: Exception) {
             AppHelper.alertErrorDialog(requireContext(), e)
