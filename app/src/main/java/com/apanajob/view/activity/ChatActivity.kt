@@ -15,6 +15,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.Navigation
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.github.dhaval2404.imagepicker.ImagePicker
@@ -23,6 +25,7 @@ import com.apanajob.R
 import com.apanajob.view.adapter.ChatAdapter
 import com.apanajob.data.models.ChatList
 import com.apanajob.data.models.ChatMessage
+import com.apanajob.data.models.UserData
 import com.apanajob.databinding.ActivityChatBinding
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
@@ -30,6 +33,7 @@ import com.apanajob.utility.BaseActivity
 import com.apanajob.utility.MediaUtility
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
+import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -105,6 +109,10 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         binding = ActivityChatBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        loadScreen()
+    }
+
+    private fun loadScreen(){
         sessionManager = SessionManager(this)
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
 
@@ -128,9 +136,15 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
         binding.btAttachImage.setOnClickListener(this)
         binding.btMenu.setOnClickListener(this)
         binding.btRemoveFile.setOnClickListener(this)
-
+        binding.tvName.setOnClickListener(this)
         setUserDetail()
+    }
 
+    private fun openCandidateOrEmployerProfile(){
+        val bundle = Bundle()
+        bundle.putString(AppConstant.USER_ID, intent.getStringExtra(AppConstant.USER_ID))
+        Navigation.findNavController(binding.root)
+            .navigate(R.id.openUserProfileViewScreen, bundle)
     }
 
     private fun getChatHistory() {
@@ -289,6 +303,10 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
 
             R.id.btBack -> {
                 finish()
+            }
+
+            R.id.tvName -> {
+                openCandidateOrEmployerProfile()
             }
 
             R.id.btMenu -> {

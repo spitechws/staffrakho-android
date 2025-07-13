@@ -17,6 +17,7 @@ object AppConstant {
 
     const val USER_DETAIL = "userDetails"
     const val JOB_DETAIL = "jobDetails"
+    const val USER_ID = "userId"
     const val EMAIL = "email"
     const val COMPANY_ID = "companyID"
     const val USER_TYPE = "userType"
