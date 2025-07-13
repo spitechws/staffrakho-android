@@ -106,6 +106,7 @@
                 tools:listitem="@layout/item_dashboard_counter" />
 
             <TextView
+                android:background="@color/bgColor2"
                 android:layout_marginTop="30dp"
                 android:id="@+id/marqueeText"
                 android:layout_width="match_parent"
@@ -117,7 +118,7 @@
                 android:focusable="true"
                 android:focusableInTouchMode="true"
                 android:scrollHorizontally="true"
-                android:textColor="@android:color/holo_red_dark"
+                android:textColor="@android:color/black"
                 android:textSize="16sp" />
 
             <TextView

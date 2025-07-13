@@ -886,10 +886,10 @@ class ApiInterface {
     }
 
     fun getCompanyDetails(
-        bearerToken: String, companyId: String,
+        bearerToken: String, employerUserId: String,
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.getCompanyDetails(
-            bearerToken, companyId
+            bearerToken, employerUserId
         )
     }
 

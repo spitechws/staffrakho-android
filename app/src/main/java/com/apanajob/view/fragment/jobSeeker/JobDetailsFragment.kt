@@ -149,14 +149,14 @@ class JobDetailsFragment : BaseFragment() {
         binding.tvDefalutImage.setOnClickListener(){
             val bundle = Bundle()
             bundle.putString(AppConstant.JOB_DETAIL , requireArguments().getString(AppConstant.JOB_DETAIL))
-            bundle.putString(AppConstant.COMPANY_ID , jobDetails.company_id)
+            bundle.putString(AppConstant.USER_ID , employerId)
             findNavController().navigate(R.id.openCompanyDetailFragment, bundle)
         }
 
         binding.tvViewCompany.setOnClickListener(){
             val bundle = Bundle()
             bundle.putString(AppConstant.JOB_DETAIL , requireArguments().getString(AppConstant.JOB_DETAIL))
-            bundle.putString(AppConstant.COMPANY_ID , jobDetails.company_id)
+            bundle.putString(AppConstant.USER_ID , employerId)
             findNavController().navigate(R.id.openCompanyDetailFragment, bundle)
         }
 
@@ -203,7 +203,9 @@ class JobDetailsFragment : BaseFragment() {
                                 val intent = Intent(requireActivity(), ChatActivity::class.java)
                                 intent.putExtra(AppConstant.CHANNEL_ID, channelId)
                                 intent.putExtra(AppConstant.RECEIVER_NAME, dataItem.company_name)
-                                intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE, AppConstant.MEDIA_BASE_URL +dataItem.company_logo)
+                                intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE, dataItem.company_logo)
+                                intent.putExtra(AppConstant.USER_ROLE, AppConstant.USER_ROLE_EMPLOYER)
+                                intent.putExtra(AppConstant.USER_ID, employerId)
                                 requireActivity().startActivity(intent)
                             }
                     }

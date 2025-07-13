@@ -90,6 +90,7 @@
         app:layout_constraintTop_toBottomOf="@id/header">
 
         <ImageView
+            android:visibility="gone"
             android:id="@+id/noDataicon"
             android:layout_width="@dimen/_130sdp"
             android:layout_height="@dimen/_150sdp"
@@ -104,7 +105,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/subhead_text"
             android:gravity="center"
-            android:text="No Record Found"
+            android:text="@string/no_job_found"
             android:textColor="@color/black"
             android:textSize="@dimen/_20sdp"
             app:layout_constraintTop_toBottomOf="@id/noDataicon" />

@@ -1360,14 +1360,14 @@ fun applyTheJob(bearerToken: String, jobId: String): SingleLiveEvent<BaseRespons
 
 fun getCompanyDetails(
     bearerToken: String,
-    companyId: String,
+    employerUserId: String,
 ): SingleLiveEvent<BaseResponse<JsonObject>> {
     val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
 
     val obj: BaseResponse<JsonObject> = BaseResponse()
 
 
-    apiInterface.getCompanyDetails(bearerToken, companyId)
+    apiInterface.getCompanyDetails(bearerToken, employerUserId)
         .enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,

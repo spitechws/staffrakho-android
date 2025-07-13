@@ -70,7 +70,7 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
             binding.tvProgressBar.visibility = View.VISIBLE
 
             jobSeekerViewModel.getCompanyDetails(sessionManager.getBearerToken() ,
-                requireArguments().getString(AppConstant.COMPANY_ID).toString()
+                requireArguments().getString(AppConstant.USER_ID).toString()
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)

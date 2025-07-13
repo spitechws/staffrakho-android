@@ -56,6 +56,8 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
     lateinit var adapter: ChatAdapter
     var selectfile: File? = null
     var selectFileType: Int? = null
+    var userId:String?="0"
+    var userRole:String?="0"
 
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
 
@@ -67,7 +69,6 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
             val data = result.data
             if (data != null) {
                 val pdfUri: Uri? = data.data!!
-                Log.e("PDF", pdfUri.toString())
                 if (pdfUri != null) {
                     val pdfFile = getFileFromUri(this, pdfUri)
                     Log.e("Pdf File ", pdfFile!!.name.toString())
@@ -129,6 +130,8 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
         ChannelId = intent.getStringExtra(AppConstant.CHANNEL_ID)
         userProfilePicture = intent.getStringExtra(AppConstant.RECEIVER_PROFILE_PICTURE)
         userName = intent.getStringExtra(AppConstant.RECEIVER_NAME)
+        userId = intent.getStringExtra(AppConstant.USER_ID)
+        userRole = intent.getStringExtra(AppConstant.USER_ROLE)
 
         binding.btBack.setOnClickListener(this)
         binding.btSendMessage.setOnClickListener(this)
@@ -142,9 +145,14 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
 
     private fun openCandidateOrEmployerProfile(){
         val bundle = Bundle()
-        bundle.putString(AppConstant.USER_ID, intent.getStringExtra(AppConstant.USER_ID))
-        Navigation.findNavController(binding.root)
-            .navigate(R.id.openUserProfileViewScreen, bundle)
+        bundle.putString(AppConstant.USER_ID, userId)
+        if(userRole== AppConstant.USER_ROLE_SEEKER){
+            Navigation.findNavController(binding.root)
+                .navigate(R.id.openUserProfileViewScreen, bundle)
+        }else{
+            Navigation.findNavController(binding.root)
+                .navigate(R.id.openCompanyDetailFragment, bundle)
+        }
     }
 
     private fun getChatHistory() {
@@ -289,7 +297,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
             binding.tvDefalutImage.visibility = View.GONE
 
             Glide.with(this)
-                .load(userProfilePicture)
+                .load(AppConstant.MEDIA_BASE_URL +userProfilePicture)
                 .into(binding.tvLogo)
         }
 

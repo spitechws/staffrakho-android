@@ -73,7 +73,7 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
         }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
-        userId = requireArguments().getInt(AppConstant.USER_ID)
+        userId = requireArguments().getString(AppConstant.USER_ID)?.toInt() ?: 0
         if (isShortListed == 1) {
             binding.btStatus.text = getString(R.string.already_shortlist)
         } else {
@@ -104,7 +104,7 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
         lifecycleScope.launch {
             binding.tvProgressBar.visibility = View.VISIBLE
 
-            employerViewModel.getUserEmployerProfile(sessionManager.getBearerToken())
+            employerViewModel.candidateProfileView(sessionManager.getBearerToken(),userId)
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
                     if (jsonObjectData != null) {
@@ -209,8 +209,8 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                             }
 
 
-                        } catch (e: Exception) {
-                            alertErrorDialog(e.toString())
+                        } catch (e: Throwable) {
+                            alertErrorDialog(e.toString(),e)
                         }
                     }
                 }
@@ -344,10 +344,12 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                                 val intent = Intent(requireActivity(), ChatActivity::class.java)
                                 intent.putExtra(AppConstant.CHANNEL_ID, channelId)
                                 intent.putExtra(AppConstant.RECEIVER_NAME, userName)
+                                intent.putExtra(AppConstant.USER_ID, userId)
                                 intent.putExtra(
                                     AppConstant.RECEIVER_PROFILE_PICTURE,
-                                    AppConstant.MEDIA_BASE_URL +userProfielPicture
+                                    userProfielPicture
                                 )
+                                intent.putExtra(AppConstant.USER_ROLE, AppConstant.USER_ROLE_SEEKER)
                                 requireActivity().startActivity(intent)
                             }
 

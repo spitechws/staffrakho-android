@@ -52,6 +52,9 @@ object AppConstant {
     const val CHANNEL_ID = "channelID"
     const val RECEIVER_NAME = "userName"
     const val RECEIVER_PROFILE_PICTURE = "userProfilePicture"
+    const val USER_ROLE = "user_role"
+    const val USER_ROLE_EMPLOYER = "employer"
+    const val USER_ROLE_SEEKER = "seeker"
 
 
     // Validation On Search

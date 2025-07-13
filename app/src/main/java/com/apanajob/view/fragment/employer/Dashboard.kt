@@ -150,26 +150,33 @@ class Dashboard : BaseFragment() {
                 val jsonObjectData = checkResponse(jsonObject)
                 if (jsonObjectData != null) {
                     try {
-                        val jobList =
-                            Gson().fromJson(jsonObjectData, UserProfileDataModel::class.java)
-                        binding.recentProfileRecycleView.adapter =
-                            UserProfileAdapter(
-                                jobList.data,
-                                requireActivity(),
-                                AppConstant.HOME_SCREEN
-                            )
-                        binding.recentProfileRecycleView.layoutManager =
-                            LinearLayoutManager(requireContext())
+                        val jobList = Gson().fromJson(jsonObjectData, UserProfileDataModel::class.java)
+
+                        if (jobList.data.isEmpty()) {
+                            binding.recentProfileRecycleView.visibility = View.GONE
+                            binding.tvEmptyProfileMessage.visibility = View.VISIBLE
+                        } else {
+                            binding.tvEmptyProfileMessage.visibility = View.GONE
+                            binding.recentProfileRecycleView.visibility = View.VISIBLE
+
+                            binding.recentProfileRecycleView.adapter =
+                                UserProfileAdapter(
+                                    jobList.data,
+                                    requireActivity(),
+                                    AppConstant.HOME_SCREEN
+                                )
+                            binding.recentProfileRecycleView.layoutManager =
+                                LinearLayoutManager(requireContext())
+                        }
 
                     } catch (e: Exception) {
                         alertErrorDialog(e.message.toString())
                     }
                 }
-
             }
-
         }
     }
+
 
     // This Function is used for get user profile from database
     @SuppressLint("SetTextI18n")

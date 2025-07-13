@@ -667,10 +667,10 @@ interface ApiRequestRetrofitInterface {
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
-    @GET("company/{company_id}")
+    @GET("company/{user_id}")
     fun getCompanyDetails(
         @Header("Authorization") bearerToken: String,
-        @Path("company_id") companyId: String,
+        @Path("user_id") employerUserId: String,
     ): Call<JsonObject?>
 
 

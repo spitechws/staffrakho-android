@@ -405,9 +405,9 @@ class JobSeekerViewModel() : ViewModel() {
 
     fun getCompanyDetails(
         bearerToken: String,
-        companyId: String,
+        employerUserId: String,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return repository.getCompanyDetails(bearerToken, companyId)
+        return repository.getCompanyDetails(bearerToken, employerUserId)
     }
 
 
