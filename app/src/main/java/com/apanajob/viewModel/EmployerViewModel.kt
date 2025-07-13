@@ -17,6 +17,10 @@ class EmployerViewModel : ViewModel() {
         return employerRepository.getUserEmployerProfile(bearerToken)
     }
 
+    fun candidateProfileView(bearerToken: String,userId:Int): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return employerRepository.candidateProfileView(bearerToken,userId)
+    }
+
     fun getUserEmployerDashBoard(bearerToken: String): SingleLiveEvent<BaseResponse<JsonObject>> {
         return employerRepository.getUserEmployerDashBoard(bearerToken)
     }

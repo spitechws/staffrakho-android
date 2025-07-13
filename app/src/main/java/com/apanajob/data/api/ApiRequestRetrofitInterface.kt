@@ -417,6 +417,12 @@ interface ApiRequestRetrofitInterface {
     ): Call<JsonObject?>
 
 
+    @GET("profile/view/{id}")
+    fun candidateProfileView(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
     @GET("profile/recent-profiles")
     fun getRecentProfiles(
         @Header("Authorization") bearerToken: String,

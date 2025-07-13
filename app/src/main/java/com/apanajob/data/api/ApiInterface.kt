@@ -162,6 +162,13 @@ class ApiInterface {
         return apiRequestRetrofitInterface.getUserEmployerProfile(bearerToken)
     }
 
+    fun candidateProfileView(
+        bearerToken: String,
+        userId:Int
+    ): Call<JsonObject?> {
+        return apiRequestRetrofitInterface.candidateProfileView(bearerToken,userId)
+    }
+
     fun getRecentProfiles(
         bearerToken: String,
     ): Call<JsonObject?> {

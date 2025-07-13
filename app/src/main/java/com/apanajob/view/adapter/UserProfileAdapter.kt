@@ -148,7 +148,8 @@ class UserProfileAdapter(
         holder.itemView.setOnClickListener {
             sessionManager.setSourceFragment(sourceFragment)
             val bundle = Bundle()
-            bundle.putString(AppConstant.USER_DETAIL, Gson().toJson(dataItem))
+            //bundle.putString(AppConstant.USER_DETAIL, Gson().toJson(dataItem))
+            bundle.putString(AppConstant.USER_ID, dataItem.id.toString())
             Navigation.findNavController(holder.itemView)
                 .navigate(R.id.openUserProfileViewScreen, bundle)
         }

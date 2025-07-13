@@ -86,7 +86,7 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
         binding.btViewResume.setOnClickListener(this)
         binding.btStatus.setOnClickListener(this)
         binding.btMessage.setOnClickListener{
-           // createChannelList(userData)
+           createChannelList()
         }
 
         if (!isNetworkAvailable(requireActivity())) {
@@ -143,7 +143,6 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                                 binding.txtExpectedSalary to "salary_expectation_label",
                                 binding.txtJobPreference to "job_preference_label",
                                 binding.txtExperiencedBusinessType to "experienced_business_type_label",
-                                binding.txtShortTermJob to "interested_for_short_term_jobs"
                             )
 
                             fieldMappings.forEach { (view, key) ->
@@ -324,7 +323,7 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-    private fun createChannelList(userData: UserData) {
+    private fun createChannelList() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
@@ -344,12 +343,11 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                                 val channelId = checkFieldSting(data.get("id"))
                                 val intent = Intent(requireActivity(), ChatActivity::class.java)
                                 intent.putExtra(AppConstant.CHANNEL_ID, channelId)
-                                intent.putExtra(AppConstant.RECEIVER_NAME, userData.name)
+                                intent.putExtra(AppConstant.RECEIVER_NAME, userName)
                                 intent.putExtra(
                                     AppConstant.RECEIVER_PROFILE_PICTURE,
-                                    AppConstant.MEDIA_BASE_URL +userData.avatar
+                                    AppConstant.MEDIA_BASE_URL +userProfielPicture
                                 )
-                                intent.putExtra(AppConstant.USER_DETAIL, Gson().toJson(userData))
                                 requireActivity().startActivity(intent)
                             }
 
