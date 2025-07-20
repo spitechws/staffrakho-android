@@ -162,6 +162,7 @@ class MessageChannelAdapter(
             intent.putExtra(AppConstant.RECEIVER_NAME ,  dataItem.name)
             intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE ,  dataItem.photo)
             intent.putExtra(AppConstant.USER_ROLE ,  dataItem.role)
+            intent.putExtra(AppConstant.USER_ID ,  dataItem.chat_with)
             requireContext.startActivity(intent)
         }
 

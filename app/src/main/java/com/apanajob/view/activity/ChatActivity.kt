@@ -16,6 +16,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -132,7 +133,7 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
         userName = intent.getStringExtra(AppConstant.RECEIVER_NAME)
         userId = intent.getStringExtra(AppConstant.USER_ID)
         userRole = intent.getStringExtra(AppConstant.USER_ROLE)
-
+        Log.d("ChatUserId", "ChatUserId: $userId")
         binding.btBack.setOnClickListener(this)
         binding.btSendMessage.setOnClickListener(this)
         binding.btAttachFile.setOnClickListener(this)
@@ -144,15 +145,20 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun openCandidateOrEmployerProfile(){
-        val bundle = Bundle()
-        bundle.putString(AppConstant.USER_ID, userId)
-        if(userRole== AppConstant.USER_ROLE_SEEKER){
-            Navigation.findNavController(binding.root)
-                .navigate(R.id.openUserProfileViewScreen, bundle)
-        }else{
-            Navigation.findNavController(binding.root)
-                .navigate(R.id.openCompanyDetailFragment, bundle)
-        }
+//        val bundle = Bundle()
+//        bundle.putString(AppConstant.USER_ID, userId)
+//        if(userRole== AppConstant.USER_ROLE_SEEKER){
+//            findNavController(R.id.nav_host_fragment)
+//                .navigate(R.id.openUserProfileViewScreen, bundle)
+//        }else{
+//            findNavController(R.id.nav_host_fragment)
+//                .navigate(R.id.openCompanyDetailFragment, bundle)
+//        }
+        Log.d("ChatUserId", "ChatUserId: $userId")
+        val intent = Intent(this, OpenProfileActivity::class.java)
+        intent.putExtra(AppConstant.USER_ID, userId)
+        intent.putExtra("is_seeker", userRole == AppConstant.USER_ROLE_SEEKER)
+        startActivity(intent)
     }
 
     private fun getChatHistory() {

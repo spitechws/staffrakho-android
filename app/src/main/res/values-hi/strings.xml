@@ -403,7 +403,7 @@
     <string name="view_company_details">नियोक्ता विवरण देखें</string>
     <string name="send_feedback">प्रतिक्रिया भेजें</string>
     <string name="write_your_feedback">अपना संदेश/प्रतिक्रिया लिखें</string>
-    <string name="no_job_found">यह ऐप नया है, जैसे-जैसे लोग जुड़ेंगे, यहाँ और रिज़ल्ट्स दिखने लगेंगे। अगर आपने कोई फ़िल्टर लगाया है, तो जो ज़रूरी न लगे उसे हटा कर देखें — हो सकता है कुछ और प्रोफ़ाइल्स दिखें।</string>
+
     <string name="no_profile_match_found">अपनी पसंद के आधार पर मिलान देखने के लिए अपनी प्रोफ़ाइल पूरी करें</string>
     <string name="submit">सुरक्षित करें</string>
     <string name="status_active">सक्रिय</string>

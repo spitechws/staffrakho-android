@@ -101,14 +101,26 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
+            android:id="@+id/no_job_english"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/subhead_text"
             android:gravity="center"
             android:text="@string/no_job_found"
             android:textColor="@color/black"
-            android:textSize="@dimen/_20sdp"
+            android:textSize="@dimen/_12sdp"
+            android:padding="@dimen/_10sdp"
             app:layout_constraintTop_toBottomOf="@id/noDataicon" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/subhead_text"
+            android:gravity="center"
+            android:text="@string/no_job_found_hindi"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_12sdp"
+            android:padding="@dimen/_10sdp"
+            app:layout_constraintTop_toBottomOf="@id/no_job_english" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

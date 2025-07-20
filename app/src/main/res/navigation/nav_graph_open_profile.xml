@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph_open_profile"
+    app:startDestination="@id/openUserProfileViewScreen"> <!-- ✅ REQUIRED -->
+
+    <fragment
+        android:id="@+id/openUserProfileViewScreen"
+        android:name="com.apanajob.view.fragment.employer.CandidateViewFragment"
+        android:label="User Profile" />
+
+    <fragment
+        android:id="@+id/openCompanyDetailFragment"
+        android:name="com.apanajob.view.fragment.jobSeeker.CompanyDetailFragment"
+        android:label="Company Detail" />
+</navigation>
