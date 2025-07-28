@@ -237,7 +237,7 @@
 
     <fragment
         android:id="@+id/profileScreen"
-        android:name="com.apanajob.view.fragment.employer.EmployerProfileFragment"
+        android:name="com.apanajob.view.fragment.employer.MyProfile"
         android:label="Profile  Screen"
         tools:layout="@layout/fragment_profile_business">
         <action

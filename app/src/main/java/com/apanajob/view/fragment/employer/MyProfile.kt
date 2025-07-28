@@ -33,7 +33,7 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
 
 
-class EmployerProfileFragment : BaseFragment(), View.OnClickListener {
+class MyProfile : BaseFragment(), View.OnClickListener {
 
     lateinit var binding: FragmentProfileBusinessBinding
     lateinit var sessionManager: SessionManager
@@ -277,6 +277,8 @@ class EmployerProfileFragment : BaseFragment(), View.OnClickListener {
                             sessionManager.setUserEmail(checkFieldSting(jsonObjectData["data"].asJsonObject["email"]))
                             sessionManager.setUserPhone(checkFieldSting(jsonObjectData["data"].asJsonObject["mobile"]))
 
+                            binding.etName.text =
+                                checkFieldSting(jsonObjectData["data"].asJsonObject["name"])
                             binding.etCompanyAndStoreName.text =
                                 checkFieldSting(jsonObjectData["data"].asJsonObject["company_name"])
 

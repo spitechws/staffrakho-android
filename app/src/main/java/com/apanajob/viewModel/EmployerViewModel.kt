@@ -265,6 +265,7 @@ class EmployerViewModel : ViewModel() {
     fun editEmployerProfile(
         bearerToken: String,
         companyName: String,
+        name: String,
         address: String,
         cityId: String?,
         zip: String,
@@ -287,6 +288,7 @@ class EmployerViewModel : ViewModel() {
         return employerRepository.editEmployerProfile(
             bearerToken,
             companyName,
+            name,
             address,
             cityId,
             zip,

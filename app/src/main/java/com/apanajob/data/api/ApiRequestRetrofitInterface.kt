@@ -130,6 +130,7 @@ interface ApiRequestRetrofitInterface {
     fun editEmployerProfile(
         @Header("Authorization") bearerToken: String,
         @Field("cname") companyName: String,
+        @Field("name") name: String,
         @Field("address") address: String,
         @Field("city_id") cityId: String?,
         @Field("zip") zip: String,

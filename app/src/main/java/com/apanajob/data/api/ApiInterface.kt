@@ -278,6 +278,7 @@ class ApiInterface {
     fun editEmployerProfile(
         bearerToken: String,
         companyName: String,
+        name: String,
         address: String,
         cityId: String?,
         zip: String,
@@ -301,6 +302,7 @@ class ApiInterface {
         return apiRequestRetrofitInterface.editEmployerProfile(
             bearerToken,
             companyName,
+            name,
             address,
             cityId,
             zip,

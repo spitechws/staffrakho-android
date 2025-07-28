@@ -1335,6 +1335,7 @@ class EmployerRepository {
     fun editEmployerProfile(
         bearerToken: String,
         companyName: String,
+        name:String,
         address: String,
         cityId: String?,
         zip: String,
@@ -1362,6 +1363,7 @@ class EmployerRepository {
         apiInterface.editEmployerProfile(
             bearerToken,
             companyName,
+            name,
             address,
             cityId,
             zip,
