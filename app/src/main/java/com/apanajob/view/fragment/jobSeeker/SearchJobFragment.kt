@@ -367,12 +367,7 @@ class SearchJobFragment : BaseFragment() {
 
                         val list = Gson().fromJson(jsonObjectData, AppliedJobDataModel::class.java)
 
-                        if (list.data.isEmpty()) {
-                            binding.noRecordDataBox.visibility = View.VISIBLE
-                        } else {
-                            binding.noRecordDataBox.visibility = View.GONE
 
-                        }
 
 
                         if (update){
@@ -390,8 +385,6 @@ class SearchJobFragment : BaseFragment() {
                     } catch (e: Exception) {
                         alertErrorDialog(e.message.toString())
                     }
-                } else {
-                    binding.noRecordDataBox.visibility = View.VISIBLE
                 }
 
             }

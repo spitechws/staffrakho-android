@@ -79,26 +79,15 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/header"
         tools:itemCount="3"
-        tools:listitem="@layout/item_applied_job" />
+        tools:listitem="@layout/item_applied_job"
+        app:layout_constraintBottom_toTopOf="@id/noRecordDataBox"/>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/noRecordDataBox"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header">
-
-        <ImageView
-            android:visibility="gone"
-            android:id="@+id/noDataicon"
-            android:layout_width="@dimen/_130sdp"
-            android:layout_height="@dimen/_150sdp"
-            android:src="@drawable/no_data_icon"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/searchJobJobRecycleView"
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <TextView
             android:id="@+id/no_job_english"
@@ -109,8 +98,7 @@
             android:text="@string/no_job_found"
             android:textColor="@color/black"
             android:textSize="@dimen/_12sdp"
-            android:padding="@dimen/_10sdp"
-            app:layout_constraintTop_toBottomOf="@id/noDataicon" />
+            android:padding="@dimen/_10sdp"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
