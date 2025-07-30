@@ -129,6 +129,7 @@ class MyProfile : BaseFragment(), View.OnClickListener {
 
             R.id.btEdit -> {
                 val employerData = EmployerData(
+                    binding.etName.text.toString(),
                     binding.etCompanyAndStoreName.text.toString(),
                     binding.etContactNo.text.toString(),
                     binding.etAddress.text.toString(),
