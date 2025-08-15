@@ -39,6 +39,7 @@ interface ApiRequestRetrofitInterface {
         @Field("password") password: String,
         @Field("gender") gender: String,
         @Field("dob") dob: String,
+        @Field("otp") otp: String,
     ): Call<JsonObject?>
 
 
@@ -51,6 +52,7 @@ interface ApiRequestRetrofitInterface {
         @Field("mobile") mobile: String,
         @Field("password") password: String,
         @Field("cname") gender: String,
+        @Field("otp") otp: String,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")

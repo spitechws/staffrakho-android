@@ -408,5 +408,5 @@
     <string name="submit">सुरक्षित करें</string>
     <string name="status_active">सक्रिय</string>
     <string name="job_manage">नौकरी बनाएँ/संपादित करें</string>
-
+    <string name="otp">OTP</string>
 </resources>

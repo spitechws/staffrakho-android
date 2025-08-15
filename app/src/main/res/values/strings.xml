@@ -369,7 +369,7 @@
     <string name="change_email">Change Email</string>
     <string name="new_email_address">New Email</string>
     <string name="email_verify_type_your_code">Verification Code</string>
-    <string name="continue1">CONTINUE</string>
+    <string name="continue1">Continue</string>
     <string name="change_mobile_number">Change Phone Number</string>
     <string name="new_mobile_number">New Phone Number</string>
     <string name="post_job1">Post Job</string>
@@ -412,4 +412,5 @@
 
     <string name="no_job_found_hindi" translatable="false">यह ऐप नया है, जैसे-जैसे लोग जुड़ेंगे, यहाँ और रिज़ल्ट्स दिखने लगेंगे। अगर आपने कोई फ़िल्टर लगाया है, तो जो ज़रूरी न लगे उसे हटा कर देखें — हो सकता है कुछ और प्रोफ़ाइल्स दिखें।</string>
     <string name="no_profile_match_found">Complete your profile to see matches based on your preferences</string>
+    <string name="otp">OTP</string>
 </resources>

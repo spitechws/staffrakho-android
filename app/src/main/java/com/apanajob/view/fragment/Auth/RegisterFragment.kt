@@ -45,6 +45,7 @@ import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
+import androidx.core.view.isVisible
 
 class RegisterFragment : BaseFragment(), View.OnClickListener {
 
@@ -244,7 +245,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             alertErrorDialog(getString(R.string.fill_valid_phone))
             return false
         } else if (binding.etCompnayName.text.toString().isEmpty()) {
-            alertErrorDialog("Please enter the company nae ")
+            alertErrorDialog("Please enter the company name ")
             return false
         } else if (binding.etPassword.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_password))
@@ -283,26 +284,32 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 binding.etPassword.text.toString(),
                 gender,
                 binding.etDob.text.toString(),
+                binding.etOTP.text.toString(),
             ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
 
-                val jsonObjectData = checkResponse(jsonObject)
-
-                if (jsonObjectData != null) {
-                    try {
-                        Log.e("Sign Up Response", jsonObjectData.toString())
-                        val data = jsonObjectData["data"].asJsonObject
-                        sessionManager.setUserID(data["id"].asString)
-                        sessionManager.setBearerToken(data["token"].asString)
-                        sessionManager.setUserType(data["user_type"].asString)
-                        Log.e("Token", sessionManager.getBearerToken())
-                        userRegisterSuccessFullAlertBox()
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
+                val jsonObjectData = checkResponse(jsonObject)             
+                    if (jsonObjectData != null) {
+                        try {
+                            binding.otpBox.visibility = View.VISIBLE
+                            Log.e("Sign Up Response", jsonObjectData.toString())
+                            
+                            if (jsonObjectData.has("data") && !jsonObjectData["data"].isJsonNull) {
+                                val data = jsonObjectData["data"].asJsonObject
+                                sessionManager.setUserID(data["id"].asString)
+                                sessionManager.setBearerToken(data["token"].asString)
+                                sessionManager.setUserType(data["user_type"].asString)
+                                Log.e("Token", sessionManager.getBearerToken())
+                                userRegisterSuccessFullAlertBox()
+                            } else {
+                                alertErrorDialog(jsonObjectData["message"].asString)
+                            }
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                            binding.otpBox.visibility = View.GONE
+                        }
                     }
-
-                }
 
             }
 
@@ -323,6 +330,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 binding.etPhone.text.toString(),
                 binding.etPassword.text.toString(),
                 binding.etCompnayName.text.toString(),
+                binding.etOTP.text.toString()
             ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
@@ -331,6 +339,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
                 if (jsonObjectData != null) {
                     try {
+                        binding.otpBox.visibility=View.VISIBLE
                         Log.e("Sign Up Response", jsonObjectData.toString())
                         val data = jsonObjectData["data"].asJsonObject
                         sessionManager.setUserID(data["id"].asString)
@@ -340,6 +349,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                         userRegisterSuccessFullAlertBox()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
+                        binding.otpBox.visibility=View.GONE
                     }
 
                 }

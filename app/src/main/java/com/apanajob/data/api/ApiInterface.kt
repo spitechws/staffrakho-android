@@ -86,15 +86,15 @@ class ApiInterface {
     }
 
     fun register(
-        name: String, email: String, mobile: String, password: String, gender: String, dob: String,
+        name: String, email: String, mobile: String, password: String, gender: String, dob: String,otp: String,
     ): Call<JsonObject?> {
-        return apiRequestRetrofitInterface.register(name, email, mobile, password, gender, dob)
+        return apiRequestRetrofitInterface.register(name, email, mobile, password, gender, dob,otp)
     }
 
     fun employerRegister(
-        name: String, email: String, mobile: String, password: String, cname: String,
+        name: String, email: String, mobile: String, password: String, cname: String,otp: String,
     ): Call<JsonObject?> {
-        return apiRequestRetrofitInterface.employerRegister(name, email, mobile, password, cname)
+        return apiRequestRetrofitInterface.employerRegister(name, email, mobile, password, cname,otp)
     }
 
     fun savedTheJob(
