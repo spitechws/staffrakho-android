@@ -341,12 +341,16 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                     try {
                         binding.otpBox.visibility=View.VISIBLE
                         Log.e("Sign Up Response", jsonObjectData.toString())
-                        val data = jsonObjectData["data"].asJsonObject
-                        sessionManager.setUserID(data["id"].asString)
-                        sessionManager.setBearerToken(data["token"].asString)
-                        sessionManager.setUserType(data["user_type"].asString)
-                        Log.e("Token", sessionManager.getBearerToken())
-                        userRegisterSuccessFullAlertBox()
+                        if (jsonObjectData.has("data") && !jsonObjectData["data"].isJsonNull) {
+                            val data = jsonObjectData["data"].asJsonObject
+                            sessionManager.setUserID(data["id"].asString)
+                            sessionManager.setBearerToken(data["token"].asString)
+                            sessionManager.setUserType(data["user_type"].asString)
+                            Log.e("Token", sessionManager.getBearerToken())
+                            userRegisterSuccessFullAlertBox()
+                        } else {
+                            alertErrorDialog(jsonObjectData["message"].asString)
+                        }
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
                         binding.otpBox.visibility=View.GONE
