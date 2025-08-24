@@ -38,42 +38,48 @@ class ChatAdapter(
 
     // Different View Types
     companion object {
-        const val VIEW_TYPE_TEXT_SENT = 1
-        const val VIEW_TYPE_TEXT_RECEIVED = 2
-        const val VIEW_TYPE_PDF_SENT = 3
-        const val VIEW_TYPE_PDF_RECEIVED = 4
-        const val VIEW_TYPE_IMAGE_SENT = 5
-        const val VIEW_TYPE_IMAGE_RECEIVED = 6
+        const val VIEW_TYPE_TEXT_LEFT = 1      // Messages received from others (LEFT side)
+        const val VIEW_TYPE_TEXT_RIGHT = 2     // Messages sent by current user (RIGHT side)
+        const val VIEW_TYPE_PDF_LEFT = 3       // PDFs received from others (LEFT side)
+        const val VIEW_TYPE_PDF_RIGHT = 4      // PDFs sent by current user (RIGHT side)
+        const val VIEW_TYPE_IMAGE_LEFT = 5     // Images received from others (LEFT side)
+        const val VIEW_TYPE_IMAGE_RIGHT = 6    // Images sent by current user (RIGHT side)
     }
 
 
+    /**
+     * Determines which side each message appears on:
+     * - LEFT side: Messages received from others (not from current user)
+     * - RIGHT side: Messages sent by current user
+     */
     override fun getItemViewType(position: Int): Int {
         val message = chatMessages[position]
+        
         return if (message.from_name == senderName) {
+            // Message is FROM current user → RIGHT side (sent messages)
             if (message.attachment != null) {
                 val ext = getFileExtensionFromUrl(AppConstant.MEDIA_BASE_URL + message.attachment)
                 if (ext == "jpg" || ext == "jpeg" || ext == "png") {
-                    VIEW_TYPE_IMAGE_RECEIVED
+                    VIEW_TYPE_IMAGE_RIGHT
                 } else {
-                    VIEW_TYPE_PDF_RECEIVED
+                    VIEW_TYPE_PDF_RIGHT
                 }
             } else {
-                VIEW_TYPE_TEXT_RECEIVED
+                VIEW_TYPE_TEXT_RIGHT
             }
         } else {
+            // Message is FROM someone else → LEFT side (received messages)
             if (message.attachment != null) {
                 val ext = getFileExtensionFromUrl(AppConstant.MEDIA_BASE_URL + message.attachment)
                 if (ext == "jpg" || ext == "jpeg" || ext == "png") {
-                    VIEW_TYPE_IMAGE_SENT
+                    VIEW_TYPE_IMAGE_LEFT
                 } else {
-                    VIEW_TYPE_PDF_SENT
+                    VIEW_TYPE_PDF_LEFT
                 }
             } else {
-                VIEW_TYPE_TEXT_SENT
+                VIEW_TYPE_TEXT_LEFT
             }
-
         }
-
     }
 
     private fun getFileExtensionFromUrl(url: String): String? {
@@ -87,27 +93,30 @@ class ChatAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return when (viewType) {
-            VIEW_TYPE_TEXT_SENT -> TextViewHolder(
-                LayoutInflater.from(parent.context).inflate(R.layout.item_text_sent, parent, false)
+            VIEW_TYPE_TEXT_LEFT -> TextViewHolder(
+                LayoutInflater.from(parent.context).inflate(R.layout.item_text_received, parent, false)
             )
 
-            VIEW_TYPE_TEXT_RECEIVED -> TextViewHolder(
+            VIEW_TYPE_TEXT_RIGHT -> TextViewHolder(
                 LayoutInflater.from(parent.context)
-                    .inflate(R.layout.item_text_received, parent, false)
+                    .inflate(R.layout.item_text_sent, parent, false)
             )
 
+            VIEW_TYPE_PDF_LEFT -> PdfViewHolder(
+                LayoutInflater.from(parent.context).inflate(R.layout.item_pdf_received, parent, false)
+            )
 
-            VIEW_TYPE_PDF_SENT -> PdfViewHolder(
+            VIEW_TYPE_PDF_RIGHT -> PdfViewHolder(
                 LayoutInflater.from(parent.context).inflate(R.layout.item_pdf_sent, parent, false)
             )
 
-            VIEW_TYPE_IMAGE_SENT -> ImageViewHolder(
-                LayoutInflater.from(parent.context).inflate(R.layout.item_image_sent, parent, false)
+            VIEW_TYPE_IMAGE_LEFT -> ImageViewHolder(
+                LayoutInflater.from(parent.context).inflate(R.layout.item_image_received, parent, false)
             )
 
-            VIEW_TYPE_IMAGE_RECEIVED -> ImageViewHolder(
+            VIEW_TYPE_IMAGE_RIGHT -> ImageViewHolder(
                 LayoutInflater.from(parent.context)
-                    .inflate(R.layout.item_image_received, parent, false)
+                    .inflate(R.layout.item_image_sent, parent, false)
             )
 
             else -> PdfViewHolder(
