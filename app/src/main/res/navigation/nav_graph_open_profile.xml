@@ -12,5 +12,35 @@
     <fragment
         android:id="@+id/openCompanyDetailFragment"
         android:name="com.apanajob.view.fragment.jobSeeker.CompanyDetailFragment"
-        android:label="Company Detail" />
+        android:label="Company Detail">
+        
+        <action
+            android:id="@+id/openJobDetailsScreen"
+            app:destination="@id/jobDetailsScreen" />
+            
+    </fragment>
+
+    <fragment
+        android:id="@+id/jobDetailsScreen"
+        android:name="com.apanajob.view.fragment.jobSeeker.JobDetailsFragment"
+        android:label="Job Details Screen">
+        
+        <action
+            android:id="@+id/openHomeScreen"
+            app:destination="@id/openUserProfileViewScreen" />
+            
+        <action
+            android:id="@+id/openAppliedJobScreen"
+            app:destination="@id/openUserProfileViewScreen" />
+            
+        <action
+            android:id="@+id/openSearchJobScreen"
+            app:destination="@id/openUserProfileViewScreen" />
+            
+        <action
+            android:id="@+id/openCompanyDetailFragment"
+            app:destination="@id/openCompanyDetailFragment" />
+            
+    </fragment>
+
 </navigation>

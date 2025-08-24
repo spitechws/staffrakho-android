@@ -44,17 +44,28 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
 
+        // Check if we're in profile context (no job details) or job context (with job details)
+        val isProfileContext = requireArguments().getString(AppConstant.JOB_DETAIL).isNullOrEmpty()
+        Log.d("CompanyDetailFragment", "Context: ${if (isProfileContext) "Profile" else "Job"}, Arguments: ${requireArguments().keySet()}")
+
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    val bundle = Bundle()
-                    bundle.putString(AppConstant.JOB_DETAIL , requireArguments().getString(AppConstant.JOB_DETAIL))
-                    findNavController().navigate(R.id.openJobDetailsScreen,bundle)
+                    if (isProfileContext) {
+                        // When accessed from profile context (nav_graph_open_profile), 
+                        // just finish the activity since this is a standalone view
+                        requireActivity().finish()
+                    } else {
+                        // Navigate back to job details screen when accessed from job context
+                        val jobDetail = requireArguments().getString(AppConstant.JOB_DETAIL)
+                        val bundle = Bundle()
+                        bundle.putString(AppConstant.JOB_DETAIL, jobDetail)
+                        findNavController().navigate(R.id.openJobDetailsScreen, bundle)
+                    }
                 }
             }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
-
 
         binding.btBack.setOnClickListener(this)
         binding.btDetails.setOnClickListener(this)
@@ -196,9 +207,20 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
         when (p0!!.id) {
 
             R.id.btBack -> {
-                val bundle = Bundle()
-                bundle.putString(AppConstant.JOB_DETAIL , requireArguments().getString(AppConstant.JOB_DETAIL))
-                findNavController().navigate(R.id.openJobDetailsScreen,bundle)
+                // Check if we're in profile context (no job details) or job context (with job details)
+                val isProfileContext = requireArguments().getString(AppConstant.JOB_DETAIL).isNullOrEmpty()
+                
+                if (isProfileContext) {
+                    // When accessed from profile context (nav_graph_open_profile), 
+                    // just finish the activity since this is a standalone view
+                    requireActivity().finish()
+                } else {
+                    // Navigate back to job details screen when accessed from job context
+                    val jobDetail = requireArguments().getString(AppConstant.JOB_DETAIL)
+                    val bundle = Bundle()
+                    bundle.putString(AppConstant.JOB_DETAIL, jobDetail)
+                    findNavController().navigate(R.id.openJobDetailsScreen, bundle)
+                }
             }
 
             R.id.btDetails -> {

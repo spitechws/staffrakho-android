@@ -103,8 +103,28 @@ class JobDetailsFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         val arrayListJson = requireArguments().getString(AppConstant.JOB_DETAIL)
+        
+        if (arrayListJson.isNullOrEmpty()) {
+            // Handle case when JOB_DETAIL is not provided
+            // This can happen when navigating from nav_graph_open_profile context
+            Log.e("JobDetailsFragment", "JOB_DETAIL argument is null or empty. Arguments: ${requireArguments().keySet()}")
+            alertErrorDialog("Job details not available", Exception("Job details not provided. This fragment requires job details to function properly."))
+            return
+        }
+        
         val arrayType = object : TypeToken<JobList>() {}.type
-        val jobDetails: JobList = Gson().fromJson(arrayListJson, arrayType)
+        val jobDetails: JobList = try {
+            Gson().fromJson(arrayListJson, arrayType)
+        } catch (e: Exception) {
+            alertErrorDialog("Error parsing job details", e)
+            return
+        }
+        
+        if (jobDetails == null) {
+            alertErrorDialog("Invalid job details", Exception("Failed to parse job details"))
+            return
+        }
+        
         employerId = jobDetails.user_id
         setScreen(jobDetails)
 
