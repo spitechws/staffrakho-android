@@ -488,7 +488,7 @@
                        android:layout_marginLeft="@dimen/_10sdp"
                        android:layout_marginBottom="@dimen/_5sdp"
                        android:background="@color/transparent"
-                       android:hint="@string/e_mail"
+                       android:hint="@string/otp"
                        android:inputType="text"
                        android:singleLine="true"
                        android:textColor="@color/black"
