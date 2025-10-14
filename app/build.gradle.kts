@@ -16,8 +16,8 @@ android {
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 35
-        versionCode = 18
-        versionName = "1.015"
+        versionCode = 19
+        versionName = "1.019"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
