@@ -16,6 +16,7 @@ import com.apanajob.R
 import com.apanajob.data.models.ChatList
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.FileDownloader
+import com.apanajob.utility.SessionManager
 import java.net.URL
 
 
@@ -31,6 +32,7 @@ class ChatAdapter(
     }
 
     private var listener: OnRequestAction? = null
+    private val sessionManager: SessionManager = SessionManager(requireContect)
 
     fun setOnRequestAction(listener: OnRequestAction) {
         this.listener = listener
@@ -55,7 +57,7 @@ class ChatAdapter(
     override fun getItemViewType(position: Int): Int {
         val message = chatMessages[position]
         
-        return if (message.from_name == senderName) {
+        return if (message.from_id == sessionManager.getUserId()) {
             // Message is FROM current user → RIGHT side (sent messages)
             if (message.attachment != null) {
                 val ext = getFileExtensionFromUrl(AppConstant.MEDIA_BASE_URL + message.attachment)

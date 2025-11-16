@@ -4,10 +4,13 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Rect
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.ViewTreeObserver
+import android.view.WindowManager
 import android.widget.PopupMenu
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResult
@@ -61,6 +64,8 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
     var userRole:String?="0"
 
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
+    
+    private var keyboardLayoutListener: ViewTreeObserver.OnGlobalLayoutListener? = null
 
 
     private val resultLauncher = registerForActivityResult(
@@ -111,7 +116,48 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         binding = ActivityChatBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        setupKeyboardListener()
         loadScreen()
+    }
+    
+    private fun setupKeyboardListener() {
+        val rootView = binding.root
+        keyboardLayoutListener = object : ViewTreeObserver.OnGlobalLayoutListener {
+            private var wasKeyboardVisible = false
+            
+            override fun onGlobalLayout() {
+                val rect = Rect()
+                rootView.getWindowVisibleDisplayFrame(rect)
+                val screenHeight = rootView.rootView.height
+                val keypadHeight = screenHeight - rect.bottom
+                
+                val isKeyboardVisible = keypadHeight > screenHeight * 0.15
+                
+                if (isKeyboardVisible != wasKeyboardVisible) {
+                    wasKeyboardVisible = isKeyboardVisible
+                    if (isKeyboardVisible) {
+                        // Keyboard is visible, scroll RecyclerView to bottom
+                        binding.chatRecyclerView.post {
+                            val itemCount = binding.chatRecyclerView.adapter?.itemCount ?: 0
+                            if (itemCount > 0) {
+                                binding.chatRecyclerView.smoothScrollToPosition(itemCount - 1)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        keyboardLayoutListener?.let {
+            rootView.viewTreeObserver.addOnGlobalLayoutListener(it)
+        }
+    }
+    
+    override fun onDestroy() {
+        super.onDestroy()
+        keyboardLayoutListener?.let {
+            binding.root.viewTreeObserver.removeOnGlobalLayoutListener(it)
+        }
     }
 
     private fun loadScreen(){
@@ -141,6 +187,21 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
         binding.btMenu.setOnClickListener(this)
         binding.btRemoveFile.setOnClickListener(this)
         binding.tvName.setOnClickListener(this)
+        
+        // Ensure EditText stays visible when keyboard opens
+        binding.etMessage.setOnFocusChangeListener { view, hasFocus ->
+            if (hasFocus) {
+                view.postDelayed({
+                    binding.chatRecyclerView.post {
+                        val itemCount = binding.chatRecyclerView.adapter?.itemCount ?: 0
+                        if (itemCount > 0) {
+                            binding.chatRecyclerView.smoothScrollToPosition(itemCount - 1)
+                        }
+                    }
+                }, 100)
+            }
+        }
+        
         setUserDetail()
     }
 

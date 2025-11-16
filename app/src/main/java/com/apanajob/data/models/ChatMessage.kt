@@ -12,5 +12,7 @@ data class ChatList(
     val read_status: Int,
     val from_name: String,
     val to_name: String,
+    val from_id: String,
+    val to_id: String,
 )
 

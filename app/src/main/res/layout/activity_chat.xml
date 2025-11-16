@@ -6,7 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/whiteScreenBackground"
-    tools:context=".view.activity.ChatActivity">
+    tools:context=".view.activity.ChatActivity"
+    android:fitsSystemWindows="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
@@ -106,12 +107,11 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/chatRecyclerView"
         android:layout_width="match_parent"
-        tools:listitem="@layout/item_text_sent"
         android:layout_height="0dp"
-        tools:itemCount="18"
-        android:layout_marginTop="@dimen/_5sdp"
-        app:layout_constraintBottom_toTopOf="@id/fileSelectBox"
-        app:layout_constraintTop_toBottomOf="@id/header" />
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintBottom_toTopOf="@id/footer" />
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -121,8 +121,9 @@
         android:visibility="gone"
         android:background="@color/screenBackground"
         android:paddingHorizontal="@dimen/_5sdp"
+        android:paddingVertical="@dimen/_8sdp"
         app:layout_constraintBottom_toTopOf="@id/footer"
-        android:paddingVertical="@dimen/_8sdp">
+        app:layout_constraintTop_toBottomOf="@id/chatRecyclerView">
 
         <ImageView
             android:id="@+id/pdfIcon"
@@ -163,7 +164,9 @@
         android:layout_height="wrap_content"
         android:background="@color/screenBackground"
         android:paddingVertical="@dimen/_8sdp"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
 
 
         <ImageView

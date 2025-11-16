@@ -89,8 +89,8 @@ class ForgetPasswordFragment : BaseFragment(), View.OnClickListener {
                 sessionManager.getUserType()
             ).observe(viewLifecycleOwner) { jsonObject ->
                 val jsonObjectData = checkResponse(jsonObject)
+                binding.tvProgressBar.visibility = View.GONE
                 if (jsonObjectData != null) {
-                    binding.tvProgressBar.visibility = View.GONE
                     try {
                         val otp = jsonObjectData["message"].asString
                         Log.e("OTP",otp.toString())
