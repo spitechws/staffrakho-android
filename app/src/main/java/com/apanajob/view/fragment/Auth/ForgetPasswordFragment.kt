@@ -92,10 +92,7 @@ class ForgetPasswordFragment : BaseFragment(), View.OnClickListener {
                 if (jsonObjectData != null) {
                     binding.tvProgressBar.visibility = View.GONE
                     try {
-                        val data = jsonObjectData["message"].asString
-                        val regex = Regex("OTP\\s*=\\s*(\\d+)")
-                        val matchResult = regex.find(data)
-                        val otp = matchResult?.groups?.get(1)?.value
+                        val otp = jsonObjectData["message"].asString
                         Log.e("OTP",otp.toString())
                         val bundle = Bundle()
                         bundle.putString(
