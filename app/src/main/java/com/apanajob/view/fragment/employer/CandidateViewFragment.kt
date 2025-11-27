@@ -19,6 +19,7 @@ import com.google.gson.reflect.TypeToken
 import com.apanajob.R
 import com.apanajob.data.models.FamilyDataModel
 import com.apanajob.view.activity.ChatActivity
+import com.apanajob.view.activity.OpenProfileActivity
 import com.apanajob.view.adapter.FamilyRelationAdapter
 import com.apanajob.view.adapter.WorkExperienceAdapter
 import com.apanajob.data.models.UserData
@@ -220,6 +221,13 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
 
 
     private fun goBack() {
+        // Check if we're in OpenProfileActivity (standalone activity opened from Chat)
+        // If so, just finish the activity instead of trying to navigate
+        if (requireActivity() is OpenProfileActivity) {
+            requireActivity().finish()
+            return
+        }
+
         val sourceToDestinationMap = mapOf(
             AppConstant.HOME_SCREEN to R.id.openHomeScreen,
             AppConstant.APPLICANTS_SCREEN to R.id.openApplicantsScreen,
@@ -238,7 +246,19 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                 alertErrorDialog("Navigation path invalid or not found.")
             }
         } else {
-            alertErrorDialog("Path Not Found")
+            // If no source fragment is set and we're not in OpenProfileActivity,
+            // try to navigate back using the navigation controller's back stack
+            try {
+                if (findNavController().previousBackStackEntry != null) {
+                    findNavController().popBackStack()
+                } else {
+                    // If there's no back stack, finish the activity
+                    requireActivity().finish()
+                }
+            } catch (e: Exception) {
+                // Fallback: finish the activity if navigation fails
+                requireActivity().finish()
+            }
         }
 
 
