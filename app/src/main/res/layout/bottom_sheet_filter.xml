@@ -193,8 +193,8 @@
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:inputType="number"
-            android:maxLength="6"
+            android:inputType="text"
+            android:maxLength="50"
             android:paddingStart="@dimen/_10sdp" />
 
 
@@ -214,8 +214,8 @@
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:background="@drawable/editext_bg"
             android:gravity="center_vertical"
-            android:inputType="number"
-            android:maxLength="6"
+            android:inputType="text"
+            android:maxLength="50"
             android:paddingStart="@dimen/_10sdp" />
 
 
