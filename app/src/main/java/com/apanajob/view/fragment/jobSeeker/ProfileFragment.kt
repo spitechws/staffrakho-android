@@ -610,34 +610,31 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
     // This Function is used for update Resume
     private fun updateResume(pdf: File?) {
-        val pdfRequestBody = pdf?.asRequestBody("application/pdf".toMediaType())
-
-        val pdfPart = pdfRequestBody?.let {
-            MultipartBody.Part.createFormData("resume", pdf.name, it)
+        if (pdf == null) {
+            alertErrorDialog(getString(R.string.file_not_selected))
+            return
         }
 
-        lifecycleScope.launch {
-            jobSeekerViewModel.updateResume(
-                sessionManager.getBearerToken(), pdfPart
-            ).observe(viewLifecycleOwner) { jsonObject ->
-                val jsonObjectData = checkResponse(jsonObject)
-                Log.e("Edit Profile", "True")
-                if (jsonObjectData != null) {
-                    try {
-                        Toast.makeText(
-                            requireContext(),
-                            checkFieldSting(jsonObjectData["message"]),
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        loadScreen()
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
-                    }
-                }
+        val pdfRequestBody = pdf.asRequestBody("application/pdf".toMediaType())
+        val pdfPart = MultipartBody.Part.createFormData("resume", pdf.name, pdfRequestBody)
 
+        jobSeekerViewModel.updateResume(
+            sessionManager.getBearerToken(), pdfPart
+        ).observe(viewLifecycleOwner) { jsonObject ->
+            val jsonObjectData = checkResponse(jsonObject)
+            if (jsonObjectData != null) {
+                try {
+                    Toast.makeText(
+                        requireContext(),
+                        checkFieldSting(jsonObjectData["message"]),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    loadScreen()
+                } catch (e: Exception) {
+                    alertErrorDialog(e.toString())
+                }
             }
         }
-
     }
 
 

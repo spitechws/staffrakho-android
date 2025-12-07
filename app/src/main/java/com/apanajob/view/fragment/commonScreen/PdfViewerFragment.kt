@@ -5,9 +5,11 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
 import androidx.navigation.fragment.findNavController
-//import com.github.barteksc.pdfviewer.PDFView
 import com.apanajob.R
 import com.apanajob.databinding.FragmentPdfViewerBinding
 import com.apanajob.utility.AppConstant
@@ -35,61 +37,118 @@ class PdfViewerFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        
+        // Setup back button click listener
+        binding.btBack.setOnClickListener {
+            navigateBackToProfile()
+        }
+
+        // Setup back pressed callback
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    if (requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.USER_PROFILE_SCREEN) {
-                        val bundle = Bundle()
-                        bundle.putInt(AppConstant.SCREEN, 2)
-                        findNavController().navigate(R.id.openProfileScreen, bundle)
-                    }else if(requireArguments().getString(AppConstant.SOURCE_FRAGMENT) == AppConstant.USER_PROFILE_VIEW_SCREEN){
-                        val bundle = Bundle()
-                        bundle.putString(AppConstant.USER_DETAIL, requireArguments().getString(AppConstant.USER_DETAIL))
-                        findNavController().navigate(R.id.openUserProfileViewScreen, bundle)
-                    }
+                    navigateBackToProfile()
                 }
             }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
-        currentUrl = requireArguments().getString(AppConstant.PDF_URL)!!
+        // Get PDF URL from arguments
+        currentUrl = requireArguments().getString(AppConstant.PDF_URL) ?: ""
         Log.e("PDF URL", currentUrl)
+
+        if (currentUrl.isEmpty()) {
+            alertErrorDialog("PDF URL not found")
+            return
+        }
 
         if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
         } else {
-            //RetrievePDFFromURL(binding.idPDFView).execute(currentUrl)
+            setupWebView()
+            loadPdf()
         }
-
     }
 
-//    class RetrievePDFFromURL(pdfView: PDFView) :
-//        AsyncTask<String, Void, InputStream>() {
-//        @SuppressLint("StaticFieldLeak")
-//        val myPdfView: PDFView = pdfView
-//
-//        @Deprecated("Deprecated in Java")
-//        override fun doInBackground(vararg params: String?): InputStream? {
-//            var inputStream: InputStream? = null
-//            try {
-//                val url = URL(params[0])
-//
-//                val urlConnection: HttpURLConnection = url.openConnection() as HttpsURLConnection
-//
-//                if (urlConnection.responseCode == 200) {
-//                    inputStream = BufferedInputStream(urlConnection.inputStream)
-//                }
-//            } catch (e: Exception) {
-//                e.printStackTrace()
-//                return null
-//            }
-//            return inputStream
-//        }
-//
-//        @Deprecated("Deprecated in Java", ReplaceWith("mypdfView.fromStream(result).load()"))
-//        override fun onPostExecute(result: InputStream?) {
-//            myPdfView.fromStream(result).load()
-//
-//        }
-//    }
+    private fun setupWebView() {
+        binding.pdfWebView.settings.apply {
+            javaScriptEnabled = true
+            loadWithOverviewMode = true
+            useWideViewPort = true
+            builtInZoomControls = true
+            displayZoomControls = false
+            setSupportZoom(true)
+        }
+
+        binding.pdfWebView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                binding.progressBar.visibility = View.GONE
+            }
+
+            override fun onReceivedError(
+                view: WebView?,
+                errorCode: Int,
+                description: String?,
+                failingUrl: String?
+            ) {
+                super.onReceivedError(view, errorCode, description, failingUrl)
+                binding.progressBar.visibility = View.GONE
+                alertErrorDialog("Failed to load PDF: $description")
+            }
+        }
+
+        binding.pdfWebView.webChromeClient = object : WebChromeClient() {
+            override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                super.onProgressChanged(view, newProgress)
+                if (newProgress == 100) {
+                    binding.progressBar.visibility = View.GONE
+                }
+            }
+        }
+    }
+
+    private fun loadPdf() {
+        binding.progressBar.visibility = View.VISIBLE
+        
+        // Use Google Docs Viewer for better PDF rendering
+        val pdfUrl = if (currentUrl.startsWith("http://") || currentUrl.startsWith("https://")) {
+            "https://docs.google.com/viewer?url=$currentUrl&embedded=true"
+        } else {
+            currentUrl
+        }
+        
+        binding.pdfWebView.loadUrl(pdfUrl)
+    }
+
+    private fun navigateBackToProfile() {
+        val sourceFragment = requireArguments().getString(AppConstant.SOURCE_FRAGMENT)
+        
+        when (sourceFragment) {
+            AppConstant.USER_PROFILE_SCREEN -> {
+                val bundle = Bundle()
+                bundle.putInt(AppConstant.SCREEN, 2)
+                findNavController().navigate(R.id.openProfileScreen, bundle)
+            }
+            AppConstant.USER_PROFILE_VIEW_SCREEN -> {
+                val bundle = Bundle()
+                bundle.putString(
+                    AppConstant.USER_DETAIL,
+                    requireArguments().getString(AppConstant.USER_DETAIL)
+                )
+                findNavController().navigate(R.id.openUserProfileViewScreen, bundle)
+            }
+            else -> {
+                // Default: navigate back
+                if (!findNavController().popBackStack()) {
+                    requireActivity().finish()
+                }
+            }
+        }
+    }
+
+    override fun onDestroyView() {
+        binding.pdfWebView.destroy()
+        super.onDestroyView()
+    }
 }
