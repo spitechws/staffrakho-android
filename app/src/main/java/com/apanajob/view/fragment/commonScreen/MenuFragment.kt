@@ -121,29 +121,17 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
                     sessionManager.setLanguage(getString(R.string.hindi))
                     setLocale("hi")
                     // Restart activity to apply language change
-                    if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
-                        val intent = requireActivity().intent
-                        requireActivity().finish()
-                        startActivity(intent)
-                    } else {
-                        val intent = requireActivity().intent
-                        requireActivity().finish()
-                        startActivity(intent)
-                    }
+                    val intent = requireActivity().intent
+                    requireActivity().finish()
+                    requireActivity().startActivity(intent)
                 } else {
                     // Switch to English
                     sessionManager.setLanguage(getString(R.string.english))
                     setLocale("en")
                     // Restart activity to apply language change
-                    if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
-                        val intent = requireActivity().intent
-                        requireActivity().finish()
-                        startActivity(intent)
-                    } else {
-                        val intent = requireActivity().intent
-                        requireActivity().finish()
-                        startActivity(intent)
-                    }
+                    val intent = requireActivity().intent
+                    requireActivity().finish()
+                    requireActivity().startActivity(intent)
                 }
             }
 
