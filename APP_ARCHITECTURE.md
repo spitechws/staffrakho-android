@@ -251,11 +251,14 @@ com.apanajob/
 ### Required Permissions
 - INTERNET
 - ACCESS_NETWORK_STATE
-- READ_MEDIA_IMAGES (API 33+)
-- READ_MEDIA_VIDEO (API 33+)
-- READ_MEDIA_AUDIO (API 33+)
 - READ_EXTERNAL_STORAGE (API ≤32)
 - WRITE_EXTERNAL_STORAGE (API ≤32)
+
+### Note on Media Permissions
+- **READ_MEDIA_IMAGES/READ_MEDIA_VIDEO permissions have been removed** to comply with Google Play's Photo and Video Permissions policy
+- The app now uses Android Photo Picker (API 33+) or ACTION_GET_CONTENT (older versions) for gallery image selection
+- These approaches do not require READ_MEDIA_IMAGES permission
+- Camera functionality still uses ImagePicker library (camera doesn't require READ_MEDIA_IMAGES permission)
 
 ### Queries
 - WhatsApp package queries for sharing functionality

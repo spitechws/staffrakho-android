@@ -15,16 +15,18 @@ class JobseekerHomeActivity : BaseActivity(), View.OnClickListener {
     lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding = JobseekerDashboardBinding.inflate(layoutInflater)
-        setContentView(binding.root)
         sessionManager = SessionManager(this)
-
+        
+        // Set locale BEFORE setContentView
         if (sessionManager.getLanguage() == getString(R.string.english)) {
-            setLocale("eng")
+            setLocale("en")
         } else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
             setLocale("hi")
         }
+        
+        super.onCreate(savedInstanceState)
+        binding = JobseekerDashboardBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         binding.btHomeBottomMenu.setOnClickListener(this)

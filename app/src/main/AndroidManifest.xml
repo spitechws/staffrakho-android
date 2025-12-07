@@ -6,11 +6,6 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     
-    <!-- Storage permissions for Android 13+ (API 33+) -->
-    <!-- Only request images permission as the app only uses images for profile pictures and chat -->
-    <!-- The ImagePicker library handles runtime permission requests, so this is optional -->
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    
     <!-- Legacy storage permissions for older Android versions -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" 
         android:maxSdkVersion="32" />

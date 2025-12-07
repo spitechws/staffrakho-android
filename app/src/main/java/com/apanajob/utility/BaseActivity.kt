@@ -98,9 +98,14 @@ open class BaseActivity : AppCompatActivity() {
     fun setLocale(languageCode: String) {
         val locale = Locale(languageCode)
         Locale.setDefault(locale)
-        val config = Configuration()
+        val config = Configuration(resources.configuration)
         config.setLocale(locale)
         resources.updateConfiguration(config, resources.displayMetrics)
+    }
+
+    fun restartActivity() {
+        finish()
+        startActivity(intent)
     }
 
 

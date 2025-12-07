@@ -117,15 +117,33 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
             R.id.btLanguageChange -> {
                 if (sessionManager.getLanguage() == getString(R.string.english)) {
-                    setLocale("hi")
-                    binding.tvLanguage.text = getString(R.string.hindi)
+                    // Switch to Hindi
                     sessionManager.setLanguage(getString(R.string.hindi))
-                    findNavController().navigate(R.id.openMenuScreen)
+                    setLocale("hi")
+                    // Restart activity to apply language change
+                    if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
+                        val intent = requireActivity().intent
+                        requireActivity().finish()
+                        startActivity(intent)
+                    } else {
+                        val intent = requireActivity().intent
+                        requireActivity().finish()
+                        startActivity(intent)
+                    }
                 } else {
-                    setLocale("eng")
-                    binding.tvLanguage.text = getString(R.string.english)
+                    // Switch to English
                     sessionManager.setLanguage(getString(R.string.english))
-                    findNavController().navigate(R.id.openMenuScreen)
+                    setLocale("en")
+                    // Restart activity to apply language change
+                    if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
+                        val intent = requireActivity().intent
+                        requireActivity().finish()
+                        startActivity(intent)
+                    } else {
+                        val intent = requireActivity().intent
+                        requireActivity().finish()
+                        startActivity(intent)
+                    }
                 }
             }
 

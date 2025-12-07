@@ -10,7 +10,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import android.net.Uri
+import android.os.Build
+import java.io.FileOutputStream
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -39,6 +43,14 @@ class MyProfile : BaseFragment(), View.OnClickListener {
     lateinit var sessionManager: SessionManager
     private lateinit var employerViewModel: EmployerViewModel
     private var btActionUpload: Int? = null
+
+    // Photo Picker launcher for gallery selection (no permission required)
+    // Using ACTION_GET_CONTENT which doesn't require READ_MEDIA_IMAGES permission
+    private val photoPickerLauncher by lazy {
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            result.data?.data?.let { handleSelectedImageUri(it) }
+        }
+    }
     private var fromTime: String = ""
     private var toTime: String = ""
     private var fromTimeBoys: String = ""
@@ -249,16 +261,57 @@ class MyProfile : BaseFragment(), View.OnClickListener {
     }
 
     // this function is used for open the gallery
+    // Uses ACTION_GET_CONTENT which doesn't require READ_MEDIA_IMAGES permission
+    // This approach works on all Android versions and is compliant with Google Play policy
     private fun galleryIntent() {
-        ImagePicker.with(this)
-            .crop(150f, 150f)
-            .galleryOnly()
-            .compress(1024)
-            .maxResultSize(
-                1080,
-                1080
-            )
-            .start()
+        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+            type = "image/*"
+            addCategory(Intent.CATEGORY_OPENABLE)
+        }
+        photoPickerLauncher.launch(Intent.createChooser(intent, "Select Image"))
+    }
+    
+    // Handle selected image URI from Photo Picker
+    private fun handleSelectedImageUri(uri: Uri) {
+        try {
+            val imagePath = MediaUtility.getPath(requireContext(), uri)
+            val imageFile = if (imagePath != null) {
+                File(imagePath)
+            } else {
+                // Fallback: copy URI content to a temporary file
+                val inputStream = requireContext().contentResolver.openInputStream(uri)
+                inputStream?.let {
+                    val tempFile = File(requireContext().cacheDir, "selected_image_${System.currentTimeMillis()}.jpg")
+                    FileOutputStream(tempFile).use { outputStream ->
+                        it.copyTo(outputStream)
+                    }
+                    it.close()
+                    tempFile
+                } ?: run {
+                    alertErrorDialog("Failed to load image")
+                    return
+                }
+            }
+            
+            if (!isNetworkAvailable(requireActivity())) {
+                alertErrorDialog(getString(R.string.no_internet))
+                return
+            }
+            
+            when (btActionUpload) {
+                1 -> updateEmployerLogo(imageFile)
+                2 -> updateEmployerBanner(imageFile)
+                3 -> updateEmployerInteriorPhoto(imageFile, 1)
+                4 -> updateEmployerInteriorPhoto(imageFile, 2)
+                5 -> updateEmployerInteriorPhoto(imageFile, 3)
+                6 -> updateEmployerExteriorPhoto(imageFile, 1)
+                7 -> updateEmployerExteriorPhoto(imageFile, 2)
+                8 -> updateEmployerExteriorPhoto(imageFile, 3)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            alertErrorDialog("Error loading image: ${e.message}")
+        }
     }
 
     // This Function is used for get User Profile
@@ -388,18 +441,58 @@ class MyProfile : BaseFragment(), View.OnClickListener {
     }
 
     @Deprecated("Deprecated in Java")
-    // this function is used for to get image from camera or gallery
+    // this function is used for to get image from camera
+    // Gallery selection now uses Photo Picker (see galleryIntent and handleSelectedImageUri)
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
         if (requestCode == ImagePicker.REQUEST_CODE) {
             data?.let {
-
-                onSelectFromGalleryResultant(it)
+                // This is only for camera now (gallery uses Photo Picker)
+                onSelectFromCameraResultant(it)
             }
         }
-
-
+    }
+    
+    // this function is used for to get image from camera
+    private fun onSelectFromCameraResultant(data: Intent) {
+        try {
+            data.data?.let { uri ->
+                val imagePath = MediaUtility.getPath(requireContext(), uri)
+                val imageFile = if (imagePath != null) {
+                    File(imagePath)
+                } else {
+                    // Fallback: copy URI content to a temporary file
+                    val inputStream = requireContext().contentResolver.openInputStream(uri)
+                    inputStream?.let {
+                        val tempFile = File(requireContext().cacheDir, "camera_image_${System.currentTimeMillis()}.jpg")
+                        FileOutputStream(tempFile).use { outputStream ->
+                            it.copyTo(outputStream)
+                        }
+                        it.close()
+                        tempFile
+                    } ?: return
+                }
+                
+                if (!isNetworkAvailable(requireActivity())) {
+                    alertErrorDialog(getString(R.string.no_internet))
+                    return
+                }
+                
+                when (btActionUpload) {
+                    1 -> updateEmployerLogo(imageFile)
+                    2 -> updateEmployerBanner(imageFile)
+                    3 -> updateEmployerInteriorPhoto(imageFile, 1)
+                    4 -> updateEmployerInteriorPhoto(imageFile, 2)
+                    5 -> updateEmployerInteriorPhoto(imageFile, 3)
+                    6 -> updateEmployerExteriorPhoto(imageFile, 1)
+                    7 -> updateEmployerExteriorPhoto(imageFile, 2)
+                    8 -> updateEmployerExteriorPhoto(imageFile, 3)
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     // this function is used for to get image from gallery

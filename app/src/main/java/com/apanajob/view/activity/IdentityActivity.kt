@@ -14,10 +14,18 @@ class IdentityActivity : BaseActivity() {
     private lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        sessionManager = SessionManager(this)
+        
+        // Set locale BEFORE setContentView
+        if(sessionManager.getLanguage() == getString(R.string.english)){
+            setLocale("en")
+        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
+            setLocale("hi")
+        }
+        
         super.onCreate(savedInstanceState)
         binding = ActivityIdentityBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        sessionManager = SessionManager(this)
 
         val callback: OnBackPressedCallback = object : OnBackPressedCallback(true /* enabled by default */) {
             override fun handleOnBackPressed() {
@@ -27,27 +35,21 @@ class IdentityActivity : BaseActivity() {
 
         onBackPressedDispatcher.addCallback(this, callback)
 
-        if(sessionManager.getLanguage() == getString(R.string.english)){
-            setLocale("eng")
-        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
-            setLocale("hi")
-        }
-
         binding.btNext.setOnClickListener{
             openOnBoardingPanel()
         }
 
         binding.btEnglish.setOnClickListener{
-            setLocale("eng")
             sessionManager.setLanguage(getString(R.string.english))
+            setLocale("en")
             val intent = Intent(this, IdentityActivity::class.java)
             startActivity(intent)
             finish()
         }
 
         binding.btHindi.setOnClickListener{
-            setLocale("hi")
             sessionManager.setLanguage(getString(R.string.hindi))
+            setLocale("hi")
             val intent = Intent(this, IdentityActivity::class.java)
             startActivity(intent)
             finish()

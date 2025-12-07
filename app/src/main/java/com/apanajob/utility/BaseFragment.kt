@@ -216,12 +216,17 @@ open class BaseFragment : Fragment() {
     fun setLocale(languageCode: String) {
         val locale = Locale(languageCode)
         Locale.setDefault(locale)
-        val config = Configuration()
+        val config = Configuration(requireActivity().resources.configuration)
         config.setLocale(locale)
         requireActivity().resources.updateConfiguration(
             config,
             requireActivity().resources.displayMetrics
         )
+    }
+
+    fun restartActivity() {
+        requireActivity().finish()
+        requireActivity().startActivity(requireActivity().intent)
     }
 
     @SuppressLint("ObsoleteSdkInt")

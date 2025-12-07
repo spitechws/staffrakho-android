@@ -16,6 +16,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import android.os.Build
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
@@ -67,6 +68,13 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
     
     private var keyboardLayoutListener: ViewTreeObserver.OnGlobalLayoutListener? = null
 
+    // Photo Picker launcher for gallery selection (no permission required)
+    // Using ACTION_GET_CONTENT which doesn't require READ_MEDIA_IMAGES permission
+    private val photoPickerLauncher by lazy {
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            result.data?.data?.let { handleSelectedImageUri(it) }
+        }
+    }
 
     private val resultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -113,6 +121,15 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        sessionManager = SessionManager(this)
+        
+        // Set locale BEFORE setContentView
+        if (sessionManager.getLanguage() == getString(R.string.english)) {
+            setLocale("en")
+        } else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
+            setLocale("hi")
+        }
+        
         super.onCreate(savedInstanceState)
         binding = ActivityChatBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -498,35 +515,91 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
     }
 
     // this function is used for open the gallery
+    // Uses ACTION_GET_CONTENT which doesn't require READ_MEDIA_IMAGES permission
+    // This approach works on all Android versions and is compliant with Google Play policy
     private fun galleryIntent() {
-        ImagePicker.with(this).crop(150f, 150f).galleryOnly().compress(1024).maxResultSize(
-            1080, 1080
-        ).start()
+        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+            type = "image/*"
+            addCategory(Intent.CATEGORY_OPENABLE)
+        }
+        photoPickerLauncher.launch(Intent.createChooser(intent, "Select Image"))
+    }
+    
+    // Handle selected image URI from Photo Picker
+    private fun handleSelectedImageUri(uri: Uri) {
+        try {
+            if (!isNetworkAvailable(this)) {
+                alertErrorDialog(getString(R.string.no_internet))
+            } else {
+                val imagePath = MediaUtility.getPath(this, uri)
+                if (imagePath != null) {
+                    selectfile = File(imagePath)
+                    binding.fileSelectBox.visibility = View.VISIBLE
+                    binding.tvFileName.text = selectfile!!.name
+                } else {
+                    // Fallback: copy URI content to a temporary file
+                    val inputStream = contentResolver.openInputStream(uri)
+                    inputStream?.let {
+                        val tempFile = File(cacheDir, "selected_image_${System.currentTimeMillis()}.jpg")
+                        FileOutputStream(tempFile).use { outputStream ->
+                            it.copyTo(outputStream)
+                        }
+                        it.close()
+                        selectfile = tempFile
+                        binding.fileSelectBox.visibility = View.VISIBLE
+                        binding.tvFileName.text = selectfile!!.name
+                    } ?: run {
+                        alertErrorDialog("Failed to load image")
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            alertErrorDialog("Error loading image: ${e.message}")
+        }
     }
 
     @Deprecated("Deprecated in Java")
-    // this function is used for to get image from camera or gallery
+    // this function is used for to get image from camera
+    // Gallery selection now uses Photo Picker (see galleryIntent and handleSelectedImageUri)
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
         if (requestCode == ImagePicker.REQUEST_CODE) {
             data?.let {
-                onSelectFromGalleryResultant(it)
+                // This is only for camera now (gallery uses Photo Picker)
+                onSelectFromCameraResultant(it)
             }
         }
-
-
     }
 
-    // this function is used for to get image from gallery
-    private fun onSelectFromGalleryResultant(data: Intent) {
+    // this function is used for to get image from camera
+    private fun onSelectFromCameraResultant(data: Intent) {
         try {
             if (!isNetworkAvailable(this)) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
-                selectfile = File(MediaUtility.getPath(this, data.data!!))
-                binding.fileSelectBox.visibility = View.VISIBLE
-                binding.tvFileName.text = selectfile!!.name
+                data.data?.let { uri ->
+                    val imagePath = MediaUtility.getPath(this, uri)
+                    if (imagePath != null) {
+                        selectfile = File(imagePath)
+                        binding.fileSelectBox.visibility = View.VISIBLE
+                        binding.tvFileName.text = selectfile!!.name
+                    } else {
+                        // Fallback: copy URI content to a temporary file
+                        val inputStream = contentResolver.openInputStream(uri)
+                        inputStream?.let {
+                            val tempFile = File(cacheDir, "camera_image_${System.currentTimeMillis()}.jpg")
+                            FileOutputStream(tempFile).use { outputStream ->
+                                it.copyTo(outputStream)
+                            }
+                            it.close()
+                            selectfile = tempFile
+                            binding.fileSelectBox.visibility = View.VISIBLE
+                            binding.tvFileName.text = selectfile!!.name
+                        }
+                    }
+                }
             }
         } catch (e: java.lang.Exception) {
             e.printStackTrace()

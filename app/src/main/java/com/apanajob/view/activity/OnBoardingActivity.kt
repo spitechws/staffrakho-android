@@ -19,10 +19,18 @@ class OnBoardingActivity : BaseActivity() {
     private lateinit var adapter: OnBoardingAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        sessionManager = SessionManager(this)
+        
+        // Set locale BEFORE setContentView
+        if(sessionManager.getLanguage() == getString(R.string.english)){
+            setLocale("en")
+        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
+            setLocale("hi")
+        }
+        
         super.onCreate(savedInstanceState)
         binding = ActivityOnBoardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        sessionManager = SessionManager(this)
 
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
@@ -34,12 +42,6 @@ class OnBoardingActivity : BaseActivity() {
             }
 
         onBackPressedDispatcher.addCallback(this, callback)
-
-        if(sessionManager.getLanguage() == getString(R.string.english)){
-            setLocale("eng")
-        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
-            setLocale("hi")
-        }
 
 
 
