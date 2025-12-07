@@ -19,7 +19,7 @@ class EmployerHomeActivity : BaseActivity(), View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         sessionManager = SessionManager(this)
-        
+
         // Set locale BEFORE setContentView
         if (sessionManager.getLanguage() == getString(R.string.english)) {
             setLocale("en")
