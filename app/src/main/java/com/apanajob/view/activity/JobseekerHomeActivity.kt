@@ -3,6 +3,9 @@ package com.apanajob.view.activity
 import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.navigation.findNavController
 import com.apanajob.R
 import com.apanajob.databinding.JobseekerDashboardBinding
@@ -28,6 +31,8 @@ class JobseekerHomeActivity : BaseActivity(), View.OnClickListener {
         binding = JobseekerDashboardBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Handle window insets for system bars
+        setupWindowInsets()
 
         binding.btHomeBottomMenu.setOnClickListener(this)
         binding.btAppliedJobsBottomMenu.setOnClickListener(this)
@@ -35,6 +40,25 @@ class JobseekerHomeActivity : BaseActivity(), View.OnClickListener {
         binding.btMenuBottomMenu.setOnClickListener(this)
 
         openHomeScreen()
+    }
+
+    private fun setupWindowInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val navigationBarInsets = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            
+            // Add padding to bottom navigation to avoid system navigation bar
+            binding.bottomSheet.updatePadding(
+                bottom = navigationBarInsets.bottom
+            )
+            
+            // Add padding to fragment container to avoid status bar/notch
+            binding.fragmentJobContainerView.updatePadding(
+                top = systemBars.top
+            )
+            
+            insets
+        }
     }
 
     override fun onClick(view: View?) {

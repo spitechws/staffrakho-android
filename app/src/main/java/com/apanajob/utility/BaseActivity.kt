@@ -10,11 +10,15 @@ import android.graphics.drawable.ColorDrawable
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
+import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
@@ -25,6 +29,30 @@ import java.util.Locale
 import androidx.core.graphics.drawable.toDrawable
 
 open class BaseActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setupTransparentStatusBar()
+    }
+
+    private fun setupTransparentStatusBar() {
+        // Make status bar transparent
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        
+        // Set status bar color to transparent
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
+        
+        // Get WindowInsetsController
+        val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
+        
+        // Enable light status bar icons (for light backgrounds)
+        // This makes battery, network icons dark/visible on light backgrounds
+        windowInsetsController?.isAppearanceLightStatusBars = true
+        
+        // Enable light navigation bar icons
+        windowInsetsController?.isAppearanceLightNavigationBars = true
+    }
 
 
     fun  sessionEndDialog(msg:String?){

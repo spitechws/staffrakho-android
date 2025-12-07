@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     tools:context=".view.activity.JobseekerHomeActivity">
 
 
@@ -24,8 +25,10 @@
     <LinearLayout
         android:id="@+id/bottomSheet"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_55sdp"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/_55sdp"
         android:orientation="horizontal"
+        android:paddingBottom="@dimen/_8sdp"
         android:weightSum="4"
         app:layout_constraintBottom_toBottomOf="parent">
 
