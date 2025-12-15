@@ -7,6 +7,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -43,6 +46,9 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
+
+        // Setup window insets to handle notch and system bars
+        setupWindowInsets()
 
         // Check if we're in profile context (no job details) or job context (with job details)
         val isProfileContext = requireArguments().getString(AppConstant.JOB_DETAIL).isNullOrEmpty()
@@ -231,6 +237,21 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
                 showPhotos()
             }
 
+        }
+    }
+
+    private fun setupWindowInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            // Convert 20dp to pixels (approximately 20 * density)
+            val extraPadding = (20 * resources.displayMetrics.density).toInt()
+            
+            // Add top padding to header to avoid notch/status bar
+            binding.header.updatePadding(
+                top = systemBars.top + extraPadding
+            )
+            
+            insets
         }
     }
 

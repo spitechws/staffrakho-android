@@ -9,6 +9,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -66,6 +69,9 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
+
+        // Setup window insets to handle notch and system bars
+        setupWindowInsets()
 
         val callback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -412,7 +418,19 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-
-
+    private fun setupWindowInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            // Convert 20dp to pixels (approximately 20 * density)
+            val extraPadding = (20 * resources.displayMetrics.density).toInt()
+            
+            // Add top padding to header to avoid notch/status bar
+            binding.header.updatePadding(
+                top = systemBars.top + extraPadding
+            )
+            
+            insets
+        }
+    }
 
 }

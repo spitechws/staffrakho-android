@@ -1,20 +1,14 @@
 package com.apanajob.view.activity
 
-import android.content.res.Configuration
 import android.os.Bundle
 import android.util.Log
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import com.apanajob.R
 import com.apanajob.utility.AppConstant
+import com.apanajob.utility.BaseActivity
 import com.apanajob.utility.SessionManager
-import java.util.Locale
 
-class OpenProfileActivity : AppCompatActivity() {
+class OpenProfileActivity : BaseActivity() {
     
     private lateinit var sessionManager: SessionManager
     
@@ -49,13 +43,5 @@ class OpenProfileActivity : AppCompatActivity() {
         )
 
         navController.setGraph(graph, bundle)
-    }
-    
-    private fun setLocale(languageCode: String) {
-        val locale = Locale(languageCode)
-        Locale.setDefault(locale)
-        val config = Configuration(resources.configuration)
-        config.setLocale(locale)
-        resources.updateConfiguration(config, resources.displayMetrics)
     }
 }
