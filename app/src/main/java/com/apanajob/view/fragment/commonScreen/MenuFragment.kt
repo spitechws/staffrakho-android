@@ -64,8 +64,21 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         binding.btBack.setOnClickListener(this)
         binding.btLanguageChange.setOnClickListener(this)
 
-        binding.tvLanguage.text = sessionManager.getLanguage()
+        updateLanguageLabel()
 
+    }
+    
+    private fun updateLanguageLabel() {
+        // Get current locale to determine which language name to show
+        val currentLocale = resources.configuration.locales[0]
+        val languageCode = currentLocale.language
+        
+        // Show the language name based on current locale
+        binding.tvLanguage.text = if (languageCode == "hi") {
+            getString(R.string.hindi) // Show "हिन्‍दी" when in Hindi locale
+        } else {
+            getString(R.string.english) // Show "English" when in English locale
+        }
     }
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -116,8 +129,12 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btLanguageChange -> {
-                if (sessionManager.getLanguage() == getString(R.string.english)) {
-                    // Switch to Hindi
+                // Get current locale to determine which language to switch to
+                val currentLocale = resources.configuration.locales[0]
+                val currentLanguageCode = currentLocale.language
+                
+                if (currentLanguageCode == "en") {
+                    // Currently in English, switch to Hindi
                     sessionManager.setLanguage(getString(R.string.hindi))
                     setLocale("hi")
                     // Restart activity to apply language change
@@ -125,7 +142,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
                     requireActivity().finish()
                     requireActivity().startActivity(intent)
                 } else {
-                    // Switch to English
+                    // Currently in Hindi, switch to English
                     sessionManager.setLanguage(getString(R.string.english))
                     setLocale("en")
                     // Restart activity to apply language change
@@ -141,6 +158,9 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
+        // Update language label when fragment resumes (after activity restart)
+        updateLanguageLabel()
+        
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
             val activity = requireActivity() as JobseekerHomeActivity
             activity.openMenuScreen()
