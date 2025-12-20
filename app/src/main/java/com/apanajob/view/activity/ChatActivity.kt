@@ -458,15 +458,23 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun browseCameraAndGallery() {
-        val items = arrayOf<CharSequence>("Take Photo", "Choose Image", "Cancel")
+        val items = mutableListOf<CharSequence>()
+        
+        // Add "Take Photo" option only if camera upload is enabled
+        if (AppConstant.ENABLE_CAMERA_PHOTO_UPLOAD) {
+            items.add("Take Photo")
+        }
+        items.add("Choose Image")
+        items.add("Cancel")
+        
         val builder = AlertDialog.Builder(
             this
         )
         builder.setTitle("Choose File")
         builder.setItems(
-            items
+            items.toTypedArray()
         ) { dialog: DialogInterface, item: Int ->
-            if (items[item] == "Take Photo") {
+            if (AppConstant.ENABLE_CAMERA_PHOTO_UPLOAD && items[item] == "Take Photo") {
                 try {
                     cameraIntent()
                 } catch (e: java.lang.Exception) {

@@ -83,8 +83,9 @@ object AppConstant {
     const val ABOUT_US = "aboutUs"
     const val CONTACT_US = "contactUS"
     const val PROFILE_TYPE = "profileType"
-
-
-
+    
+    // Camera Photo Upload Feature Toggle
+    // Set to true to enable camera photo upload, false to disable
+    const val ENABLE_CAMERA_PHOTO_UPLOAD = true
 
 }
