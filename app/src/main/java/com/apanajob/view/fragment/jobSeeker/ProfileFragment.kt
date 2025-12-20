@@ -449,11 +449,12 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
     private fun browseCameraAndGallery() {
         val items = mutableListOf<CharSequence>()
         
-        // Add "Take Photo" option only if camera upload is enabled
-        if (AppConstant.ENABLE_CAMERA_PHOTO_UPLOAD) {
-            items.add("Take Photo")
+        items.add("Take Photo")
+        
+        // Add "Choose Image" option only if gallery upload is enabled
+        if (AppConstant.ENABLE_GALLERY_PHOTO_UPLOAD) {
+            items.add("Choose Image")
         }
-        items.add("Choose Image")
         items.add("Cancel")
         
         val builder = AlertDialog.Builder(
@@ -463,13 +464,13 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
         builder.setItems(
             items.toTypedArray()
         ) { dialog: DialogInterface, item: Int ->
-            if (AppConstant.ENABLE_CAMERA_PHOTO_UPLOAD && items[item] == "Take Photo") {
+            if (items[item] == "Take Photo") {
                 try {
                     cameraIntent()
                 } catch (e: java.lang.Exception) {
                     Log.v("Exception", e.message!!)
                 }
-            } else if (items[item] == "Choose Image") {
+            } else if (AppConstant.ENABLE_GALLERY_PHOTO_UPLOAD && items[item] == "Choose Image") {
                 try {
                     galleryIntent()
                 } catch (e: java.lang.Exception) {

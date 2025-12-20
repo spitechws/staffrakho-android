@@ -18,4 +18,30 @@
     </style>
 
     <style name="Theme.StaffRakho" parent="Base.Theme.StaffRakho" />
+    
+    <!-- Custom theme for ImagePicker Edit Photo screen -->
+    <!-- This theme ensures status bar has white background with dark icons for good UX -->
+    <style name="Theme.ImagePicker" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- White status bar background to match the edit screen -->
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+        
+        <!-- Ensure status bar is visible and draws system bar backgrounds -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+        
+        <!-- Prevent fullscreen mode which hides status bar -->
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowNoTitle">false</item>
+        
+        <!-- Dark status bar icons (dark icons) for visibility on white background -->
+        <!-- This ensures battery, network signals are visible on white background -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        
+        <!-- Ensure system UI visibility and proper layout -->
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
+        <item name="android:fitsSystemWindows">true</item>
+    </style>
 </resources>

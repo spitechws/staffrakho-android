@@ -61,6 +61,21 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        
+        <!-- ImagePicker Activity with custom theme for proper status bar visibility -->
+        <!-- Override ImagePicker activities theme to ensure status bar icons are visible -->
+        <activity
+            android:name="com.github.dhaval2404.imagepicker.ImagePickerActivity"
+            android:theme="@style/Theme.ImagePicker"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            tools:replace="android:theme" />
+        <activity
+            android:name="com.github.dhaval2404.imagepicker.ImagePickerCropActivity"
+            android:theme="@style/Theme.ImagePicker"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            tools:replace="android:theme" />
     </application>
 
 </manifest>
