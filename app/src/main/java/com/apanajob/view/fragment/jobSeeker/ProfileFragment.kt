@@ -447,22 +447,13 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
     // this function is used for open the menu for opening gallery of camera
     private fun browseCameraAndGallery() {
-        val items = mutableListOf<CharSequence>()
-        
-        items.add("Take Photo")
-        
-        // Add "Choose Image" option only if gallery upload is enabled
-        if (AppConstant.ENABLE_GALLERY_PHOTO_UPLOAD) {
-            items.add("Choose Image")
-        }
-        items.add("Cancel")
-        
+        val items = arrayOf<CharSequence>("Take Photo", "Choose Image", "Cancel")
         val builder = AlertDialog.Builder(
             requireContext()
         )
         builder.setTitle("Choose File")
         builder.setItems(
-            items.toTypedArray()
+            items
         ) { dialog: DialogInterface, item: Int ->
             if (items[item] == "Take Photo") {
                 try {
@@ -470,7 +461,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                 } catch (e: java.lang.Exception) {
                     Log.v("Exception", e.message!!)
                 }
-            } else if (AppConstant.ENABLE_GALLERY_PHOTO_UPLOAD && items[item] == "Choose Image") {
+            } else if (items[item] == "Choose Image") {
                 try {
                     galleryIntent()
                 } catch (e: java.lang.Exception) {
