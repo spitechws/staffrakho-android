@@ -86,6 +86,6 @@ object AppConstant {
     
     // Camera Photo Upload Feature Toggle
     // Set to true to enable camera photo upload, false to disable
-    const val ENABLE_CAMERA_PHOTO_UPLOAD = true
+    const val ENABLE_CAMERA_PHOTO_UPLOAD = false
 
 }
