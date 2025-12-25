@@ -61,6 +61,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        
+        <!-- Theme for ImagePicker/UCrop activity to fix status bar overlap -->
+        <!-- Try both possible UCrop activity names -->
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:theme="@style/Theme.ImagePicker"
+            android:exported="false"
+            tools:replace="android:theme" />
+        <activity
+            android:name="com.github.dhaval2404.imagepicker.ImagePickerActivity"
+            android:theme="@style/Theme.ImagePicker"
+            android:exported="false"
+            tools:replace="android:theme" />
     </application>
 
 </manifest>
