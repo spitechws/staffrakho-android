@@ -414,4 +414,10 @@
     <string name="no_job_found_hindi" translatable="false">यह ऐप नया है, जैसे-जैसे लोग जुड़ेंगे, यहाँ और रिज़ल्ट्स दिखने लगेंगे। अगर आपने कोई फ़िल्टर लगाया है, तो जो ज़रूरी न लगे उसे हटा कर देखें — हो सकता है कुछ और प्रोफ़ाइल्स दिखें।</string>
     <string name="no_profile_match_found">Complete your profile to see matches based on your preferences</string>
     <string name="otp">OTP</string>
+    
+    <!-- Meta SDK Configuration -->
+    <!-- Replace with your actual Facebook App ID from Meta Business Manager -->
+    <string name="facebook_app_id">1525166958536668</string>
+    <!-- Replace with your actual Facebook Client Token from Meta Business Manager -->
+    <string name="facebook_client_token">bd777a762ff1c81390ed996499b9cfc2</string>
 </resources>

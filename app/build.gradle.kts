@@ -16,8 +16,8 @@ android {
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 35
-        versionCode = 23
-        versionName = "1.023"
+        versionCode = 24
+        versionName = "1.024"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
@@ -117,5 +117,7 @@ dependencies {
     implementation(libs.play.services.auth)
     implementation (libs.firebase.messaging.ktx)
 
+    // Meta SDK for install tracking
+    implementation(libs.facebook.android)
 
 }

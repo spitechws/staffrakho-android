@@ -4,9 +4,23 @@ import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
 import com.apanajob.utility.SessionManager
+import com.facebook.FacebookSdk
+import com.facebook.appevents.AppEventsLogger
 import java.util.Locale
 
 class BaseApplication : Application() {
+
+    override fun onCreate() {
+        super.onCreate()
+        
+        // Initialize Meta SDK
+        FacebookSdk.sdkInitialize(applicationContext)
+        FacebookSdk.setAutoInitEnabled(true)
+        FacebookSdk.fullyInitialize()
+        
+        // Enable automatic event logging for app installs
+        AppEventsLogger.activateApp(this)
+    }
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(updateBaseContextLocale(base))
