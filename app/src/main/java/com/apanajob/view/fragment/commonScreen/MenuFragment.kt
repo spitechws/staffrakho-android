@@ -136,6 +136,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
                 if (currentLanguageCode == "en") {
                     // Currently in English, switch to Hindi
                     sessionManager.setLanguage(getString(R.string.hindi))
+                    sessionManager.setLocaleCode("hi") // Store locale code directly
                     setLocale("hi")
                     // Restart activity to apply language change
                     val intent = requireActivity().intent
@@ -144,6 +145,7 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
                 } else {
                     // Currently in Hindi, switch to English
                     sessionManager.setLanguage(getString(R.string.english))
+                    sessionManager.setLocaleCode("en") // Store locale code directly
                     setLocale("en")
                     // Restart activity to apply language change
                     val intent = requireActivity().intent

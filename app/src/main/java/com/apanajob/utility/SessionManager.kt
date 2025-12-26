@@ -103,5 +103,15 @@ class SessionManager(var context: Context) {
         return languageSharedPreferences.getString(AppConstant.LANGUAGE,"English").toString()
     }
 
+    // Store locale code directly (e.g., "en", "hi") for more reliable access
+    fun setLocaleCode(localeCode: String) {
+        languageEditor.putString("localeCode", localeCode)
+        languageEditor.apply()
+    }
+
+    fun getLocaleCode(): String {
+        return languageSharedPreferences.getString("localeCode", "en").toString()
+    }
+
 
 }

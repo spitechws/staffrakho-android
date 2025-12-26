@@ -19,6 +19,9 @@ android {
         versionCode = 23
         versionName = "1.023"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        
+        // Explicitly include supported locales to prevent resource stripping
+        resConfigs("en", "hi")
     }
 
     buildTypes {
@@ -28,6 +31,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Ensure resources are not stripped in release builds
+            isShrinkResources = false
         }
     }
 

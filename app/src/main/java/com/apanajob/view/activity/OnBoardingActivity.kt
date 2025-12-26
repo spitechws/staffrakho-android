@@ -21,11 +21,12 @@ class OnBoardingActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         sessionManager = SessionManager(this)
         
-        // Set locale BEFORE setContentView
-        if(sessionManager.getLanguage() == getString(R.string.english)){
-            setLocale("en")
-        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
+        // Set locale BEFORE setContentView - use locale code for reliability
+        val localeCode = sessionManager.getLocaleCode()
+        if (localeCode == "hi") {
             setLocale("hi")
+        } else {
+            setLocale("en") // default to English
         }
         
         super.onCreate(savedInstanceState)

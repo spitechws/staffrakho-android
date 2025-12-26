@@ -18,28 +18,4 @@
     </style>
 
     <style name="Theme.StaffRakho" parent="Base.Theme.StaffRakho" />
-    
-    <!-- Custom theme for ImagePicker/UCrop activity to handle status bar properly -->
-    <!-- This theme ensures the crop/edit screen has proper top margin for status bar -->
-    <style name="Theme.ImagePicker" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Make status bar transparent -->
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
-        
-        <!-- Enable drawing behind status bar -->
-        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
-        <item name="android:windowTranslucentStatus">false</item>
-        <item name="android:windowTranslucentNavigation">false</item>
-        
-        <!-- Light status bar icons -->
-        <item name="android:windowLightStatusBar">true</item>
-        
-        <!-- Add padding for status bar to prevent overlap -->
-        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
-        
-        <!-- Ensure content respects system windows (adds padding for status bar) -->
-        <!-- This is key: it tells the layout to add padding equal to status bar height -->
-        <!-- The UCrop layout should respect this and add top padding to prevent overlap -->
-        <item name="android:fitsSystemWindows">true</item>
-    </style>
 </resources>

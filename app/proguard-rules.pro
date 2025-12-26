@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Keep all string resources to prevent locale resources from being stripped
+-keepclassmembers class **.R$string {
+    public static <fields>;
+}
+
+# Keep all locale-specific resources
+-keep class **.R$* { *; }

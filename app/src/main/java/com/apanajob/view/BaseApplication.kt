@@ -3,7 +3,6 @@ package com.apanajob.view
 import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
-import com.apanajob.R
 import com.apanajob.utility.SessionManager
 import java.util.Locale
 
@@ -15,13 +14,23 @@ class BaseApplication : Application() {
 
     private fun updateBaseContextLocale(context: Context): Context {
         val sessionManager = SessionManager(context)
-        val language = sessionManager.getLanguage()
-        val localeCode = if (language == context.getString(R.string.english)) {
-            "en"
-        } else if (language == context.getString(R.string.hindi)) {
-            "hi"
-        } else {
-            "en" // default to English
+        
+        // First try to get locale code directly (more reliable)
+        var localeCode = sessionManager.getLocaleCode()
+        
+        // Fallback: if locale code not set, try to get from language string
+        // This handles migration from old version
+        if (localeCode == "en" || localeCode.isEmpty()) {
+            val language = sessionManager.getLanguage()
+            localeCode = when {
+                language.contains("English", ignoreCase = true) || language == "English" -> "en"
+                language.contains("Hindi", ignoreCase = true) || language.contains("हिन्", ignoreCase = true) -> "hi"
+                else -> "en" // default to English
+            }
+            // Save the locale code for future use
+            if (localeCode != "en" || language != "English") {
+                sessionManager.setLocaleCode(localeCode)
+            }
         }
         
         val locale = Locale(localeCode)

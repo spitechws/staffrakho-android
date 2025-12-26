@@ -16,11 +16,12 @@ class IdentityActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         sessionManager = SessionManager(this)
         
-        // Set locale BEFORE setContentView
-        if(sessionManager.getLanguage() == getString(R.string.english)){
-            setLocale("en")
-        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
+        // Set locale BEFORE setContentView - use locale code for reliability
+        val localeCode = sessionManager.getLocaleCode()
+        if (localeCode == "hi") {
             setLocale("hi")
+        } else {
+            setLocale("en") // default to English
         }
         
         super.onCreate(savedInstanceState)
@@ -41,6 +42,7 @@ class IdentityActivity : BaseActivity() {
 
         binding.btEnglish.setOnClickListener{
             sessionManager.setLanguage(getString(R.string.english))
+            sessionManager.setLocaleCode("en") // Store locale code directly
             setLocale("en")
             val intent = Intent(this, IdentityActivity::class.java)
             startActivity(intent)
@@ -49,6 +51,7 @@ class IdentityActivity : BaseActivity() {
 
         binding.btHindi.setOnClickListener{
             sessionManager.setLanguage(getString(R.string.hindi))
+            sessionManager.setLocaleCode("hi") // Store locale code directly
             setLocale("hi")
             val intent = Intent(this, IdentityActivity::class.java)
             startActivity(intent)
