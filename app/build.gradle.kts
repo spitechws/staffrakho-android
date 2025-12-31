@@ -22,8 +22,8 @@ android {
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 35
-        versionCode = 25
-        versionName = "1.025"
+        versionCode = 27
+        versionName = "1.027"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
@@ -32,13 +32,13 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Ensure resources are not stripped in release builds
-            isShrinkResources = false
+            // Enable resource shrinking for smaller APK size
+            isShrinkResources = true
         }
     }
 
@@ -68,9 +68,20 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+        // Support 16KB page sizes for Android 15+
+        jniLibs {
+            useLegacyPackaging = false
+        }
     }
 
+}
 
+configurations.all {
+    resolutionStrategy {
+        // Force kotlinx-metadata-jvm version compatible with Kotlin 2.0.x
+        // This resolves the metadata version mismatch with KAPT
+        force("org.jetbrains.kotlinx:kotlinx-metadata-jvm:0.7.0")
+    }
 }
 
 dependencies {
