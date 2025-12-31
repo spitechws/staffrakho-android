@@ -56,6 +56,7 @@ Replace placeholders in `app/src/main/res/values/strings.xml`:
    - Added Meta SDK meta-data tags:
      - `com.facebook.sdk.ApplicationId`
      - `com.facebook.sdk.ClientToken`
+     - `com.facebook.sdk.AutoLogAppEventsEnabled` (set to `false` for manual control)
 
 5. **`app/src/main/java/com/apanajob/view/BaseApplication.kt`**
    - Initialized Facebook SDK in `onCreate()`
@@ -92,6 +93,8 @@ The SDK automatically tracks:
 - **App Installs**: When user first opens the app
 - **App Activations**: When app is opened
 - **App Sessions**: User engagement metrics
+
+**Note**: `AutoLogAppEventsEnabled` is set to `false` in AndroidManifest.xml. This means automatic event logging is disabled, and events must be logged manually using `AppEventsLogger`. The `AppEventsLogger.activateApp()` call in BaseApplication still works for install tracking.
 
 ## Verification Steps
 
@@ -194,9 +197,10 @@ AppEventsLogger.setUserData("email", "user@example.com")
 ### December 2024 - Initial Integration
 - ✅ Added Meta SDK dependency (v17.0.0)
 - ✅ Configured AndroidManifest.xml with App ID and Client Token
+- ✅ Added `AutoLogAppEventsEnabled` meta-data (set to `false` for manual control)
 - ✅ Initialized SDK in BaseApplication
 - ✅ Added ProGuard rules
-- ✅ Enabled automatic install tracking
+- ✅ Enabled automatic install tracking via `AppEventsLogger.activateApp()`
 
 ---
 

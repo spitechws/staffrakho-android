@@ -38,6 +38,9 @@
         <meta-data 
             android:name="com.facebook.sdk.ClientToken" 
             android:value="@string/facebook_client_token"/>
+        <meta-data 
+            android:name="com.facebook.sdk.AutoLogAppEventsEnabled"
+            android:value="false"/>
         
         <activity
             android:name=".view.activity.OpenProfileActivity"
