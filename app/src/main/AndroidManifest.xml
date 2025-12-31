@@ -25,22 +25,15 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.StaffRakho"
         android:usesCleartextTraffic="true"
         tools:targetApi="35">
         
-        <!-- Meta SDK Configuration -->
-        <meta-data 
-            android:name="com.facebook.sdk.ApplicationId" 
-            android:value="@string/facebook_app_id"/>
-        <meta-data 
-            android:name="com.facebook.sdk.ClientToken" 
-            android:value="@string/facebook_client_token"/>
-        <meta-data 
-            android:name="com.facebook.sdk.AutoLogAppEventsEnabled"
-            android:value="false"/>
+        <meta-data android:name="com.facebook.sdk.AutoLogAppEventsEnabled"
+                   android:value="false"/>
         
         <activity
             android:name=".view.activity.OpenProfileActivity"

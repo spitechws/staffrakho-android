@@ -1,9 +1,15 @@
 plugins {
-    id ("com.android.application")
-    id ("org.jetbrains.kotlin.android")
-    id ("kotlin-kapt")
-    id ("com.google.gms.google-services")
+    id("com.android.application")
+    // ...
+
+    // Make sure that you have the Google services Gradle plugin
+    id("com.google.gms.google-services")
+
+    // Add the Crashlytics Gradle plugin
     id("com.google.firebase.crashlytics")
+    
+    id("org.jetbrains.kotlin.android")
+    id("kotlin-kapt")
 }
 
 android {
@@ -74,7 +80,6 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
-    implementation(libs.firebase.inappmessaging.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -111,14 +116,14 @@ dependencies {
     implementation(kotlin("script-runtime"))
 
     // Import the BoM for the Firebase platform
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth.ktx)
-    implementation(libs.firebase.crashlytics)
-    implementation(libs.firebase.analytics)
-    implementation(libs.play.services.auth)
-    implementation (libs.firebase.messaging.ktx)
+    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
 
-    // Meta SDK for install tracking
-    implementation(libs.facebook.android)
+    // Add the dependencies for the Crashlytics and Analytics libraries
+    // When using the BoM, you don't specify versions in Firebase library dependencies
+    implementation("com.google.firebase:firebase-crashlytics")
+    implementation("com.google.firebase:firebase-analytics")
+    
+    implementation(libs.play.services.auth)
+
 
 }

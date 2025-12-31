@@ -30,7 +30,6 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
-import com.google.firebase.messaging.FirebaseMessaging
 import com.apanajob.R
 import com.apanajob.view.activity.EmployerHomeActivity
 import com.apanajob.view.activity.IdentityActivity
@@ -301,10 +300,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                                 sessionManager.setUserType(data["user_type"].asString)
                                 Log.e("Token", sessionManager.getBearerToken())
                                 
-                                // Enable Meta SDK event logging after successful registration
-                                // User has completed registration, which implies consent
-                                (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
-                                
                                 userRegisterSuccessFullAlertBox()
                             } else {
                                 alertErrorDialog(jsonObjectData["message"].asString)
@@ -351,10 +346,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                             sessionManager.setBearerToken(data["token"].asString)
                             sessionManager.setUserType(data["user_type"].asString)
                             Log.e("Token", sessionManager.getBearerToken())
-                            
-                            // Enable Meta SDK event logging after successful registration
-                            // User has completed registration, which implies consent
-                            (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
                             
                             userRegisterSuccessFullAlertBox()
                         } else {
@@ -518,15 +509,9 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     // This function is used for get device token of firebase
     private fun getDeviceToken(displayName: String, email: String) {
-
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                socialLogIn(displayName, email, task.result!!)
-            } else {
-                Log.e("Token Error", task.exception?.message.toString())
-            }
-        }
-
+        // Firebase Messaging removed - calling social login directly with empty token
+        // If your backend requires a device token, you may need to add Firebase Messaging back
+        socialLogIn(displayName, email, "")
     }
 
     // This function is used for social login
@@ -550,10 +535,6 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())
-                        
-                        // Enable Meta SDK event logging after successful social registration
-                        // User has completed registration, which implies consent
-                        (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
                         
                         userRegisterSuccessFullAlertBox()
                     } catch (e: Exception) {

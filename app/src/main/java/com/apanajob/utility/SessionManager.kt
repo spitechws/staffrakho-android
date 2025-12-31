@@ -113,14 +113,5 @@ class SessionManager(var context: Context) {
         return languageSharedPreferences.getString("localeCode", "en").toString()
     }
 
-    // Meta SDK Consent Management
-    fun setMetaSdkConsentGiven(consentGiven: Boolean) {
-        editor.putBoolean("meta_sdk_consent_given", consentGiven)
-        editor.apply()
-    }
-
-    fun isMetaSdkConsentGiven(): Boolean {
-        return sharedPreferences.getBoolean("meta_sdk_consent_given", false)
-    }
 
 }

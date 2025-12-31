@@ -27,9 +27,3 @@
 
 # Keep all locale-specific resources
 -keep class **.R$* { *; }
-
-# Meta SDK ProGuard Rules
--keep class com.facebook.** { *; }
--keepattributes Signature
--keepattributes *Annotation*
--dontwarn com.facebook.**

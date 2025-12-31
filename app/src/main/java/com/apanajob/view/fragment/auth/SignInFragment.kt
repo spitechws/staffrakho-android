@@ -26,7 +26,6 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
-import com.google.firebase.messaging.FirebaseMessaging
 import com.apanajob.R
 import com.apanajob.view.activity.EmployerHomeActivity
 import com.apanajob.view.activity.IdentityActivity
@@ -200,10 +199,6 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                             sessionManager.setUserPhoto(MEDIA_BASE_URL+data["photo"].asString)
                         }
                         
-                        // Enable Meta SDK event logging after successful login
-                        // User has logged in, which implies consent
-                        (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
-                        
                         openHomeScreen()
                     } catch (e: Exception) {
                         alertErrorDialog(
@@ -312,15 +307,9 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
 
     // This function is used for get device token of firebase
     private fun getDeviceToken(displayName: String, email: String) {
-
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                socialLogIn(displayName, email, task.result!!)
-            } else {
-                Log.e("Token Error", task.exception?.message.toString())
-            }
-        }
-
+        // Firebase Messaging removed - calling social login directly with empty token
+        // If your backend requires a device token, you may need to add Firebase Messaging back
+        socialLogIn(displayName, email, "")
     }
 
     // This function is used for social login
@@ -344,10 +333,6 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())
-                        
-                        // Enable Meta SDK event logging after successful social login
-                        // User has logged in, which implies consent
-                        (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
                         
                         openHomeScreen()
                     } catch (e: Exception) {
