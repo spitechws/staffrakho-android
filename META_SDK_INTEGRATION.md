@@ -60,7 +60,23 @@ Replace placeholders in `app/src/main/res/values/strings.xml`:
 
 5. **`app/src/main/java/com/apanajob/view/BaseApplication.kt`**
    - Initialized Facebook SDK in `onCreate()`
-   - Enabled automatic event logging with `AppEventsLogger.activateApp()`
+   - Implemented consent-based event logging with `enableMetaSdkEventLogging()`
+   - Checks user consent status on app start
+   - Enables event logging only after user consent (registration/login)
+   - **Debug logging enabled** (only in debug builds) for App Events verification
+
+6. **`app/src/main/java/com/apanajob/utility/SessionManager.kt`**
+   - Added methods to store and retrieve Meta SDK consent status:
+     - `setMetaSdkConsentGiven(consentGiven: Boolean)`
+     - `isMetaSdkConsentGiven(): Boolean`
+
+7. **`app/src/main/java/com/apanajob/view/fragment/auth/RegisterFragment.kt`**
+   - Calls `enableMetaSdkEventLogging()` after successful registration
+   - Enables event logging for both regular and social registration
+
+8. **`app/src/main/java/com/apanajob/view/fragment/auth/SignInFragment.kt`**
+   - Calls `enableMetaSdkEventLogging()` after successful login
+   - Enables event logging for both regular and social login
 
 6. **`app/proguard-rules.pro`**
    - Added ProGuard rules to prevent obfuscation of Meta SDK classes
@@ -71,30 +87,70 @@ Replace placeholders in `app/src/main/res/values/strings.xml`:
 override fun onCreate() {
     super.onCreate()
     
-    // Initialize Meta SDK
+    // Initialize Meta SDK (without auto-logging events)
     FacebookSdk.sdkInitialize(applicationContext)
     FacebookSdk.setAutoInitEnabled(true)
     FacebookSdk.fullyInitialize()
     
-    // Enable automatic event logging for app installs
-    AppEventsLogger.activateApp(this)
+    // Enable debug logs only in debug builds
+    enableDebugLogging()
+    
+    // Check if user has given consent and enable event logging accordingly
+    checkAndEnableMetaSdkEventLogging()
+}
+
+private fun enableDebugLogging() {
+    if (BuildConfig.DEBUG) {
+        FacebookSdk.setIsDebugEnabled(true)
+        FacebookSdk.addLoggingBehavior(LoggingBehavior.APP_EVENTS)
+    }
 }
 ```
 
+fun enableMetaSdkEventLogging() {
+    // Enable automatic event logging after user consent
+    FacebookSdk.setAutoLogAppEventsEnabled(true)
+    AppEventsLogger.activateApp(this)
+    
+    // Save consent status
+    sessionManager.setMetaSdkConsentGiven(true)
+}
+```
+
+### Consent-Based Event Logging
+
+The implementation follows Meta's best practices for delayed event collection:
+
+1. **Initial State**: `AutoLogAppEventsEnabled` is set to `false` in AndroidManifest.xml
+2. **SDK Initialization**: SDK is initialized but event logging is disabled
+3. **User Consent**: After successful registration or login, `enableMetaSdkEventLogging()` is called
+4. **Consent Storage**: Consent status is saved in SharedPreferences via SessionManager
+5. **App Restart**: On app restart, consent status is checked and event logging is enabled if consent was given
+
 ## How It Works
 
-### Automatic Install Tracking
-- When the app is first launched, `AppEventsLogger.activateApp()` automatically logs an app install event
-- Meta SDK tracks this event and reports it to Meta's servers
+### Consent-Based Install Tracking
+- Event logging is **disabled by default** until user provides consent
+- After successful registration or login, `enableMetaSdkEventLogging()` is called
+- This enables automatic event logging and logs the app install event
+- Consent status is persisted, so event logging remains enabled on subsequent app launches
+- Meta SDK tracks events and reports them to Meta's servers
 - This enables Meta to attribute app installs to your ad campaigns
 
-### Event Tracking
-The SDK automatically tracks:
-- **App Installs**: When user first opens the app
+### Event Tracking Flow
+1. **App Launch (First Time)**: SDK initialized, event logging disabled
+2. **User Registration/Login**: Consent implied, `enableMetaSdkEventLogging()` called
+3. **Event Logging Enabled**: `FacebookSdk.setAutoLogAppEventsEnabled(true)` enables automatic tracking
+4. **App Install Event**: `AppEventsLogger.activateApp()` logs the install event
+5. **Subsequent Launches**: Consent status checked, event logging remains enabled
+
+### Events Tracked
+Once consent is given, the SDK automatically tracks:
+- **App Installs**: When user first opens the app (after consent)
 - **App Activations**: When app is opened
 - **App Sessions**: User engagement metrics
 
-**Note**: `AutoLogAppEventsEnabled` is set to `false` in AndroidManifest.xml. This means automatic event logging is disabled, and events must be logged manually using `AppEventsLogger`. The `AppEventsLogger.activateApp()` call in BaseApplication still works for install tracking.
+**Note**: `AutoLogAppEventsEnabled` is set to `false` in AndroidManifest.xml. Event logging is enabled programmatically after user consent via `FacebookSdk.setAutoLogAppEventsEnabled(true)`.
 
 ## Verification Steps
 
@@ -103,13 +159,13 @@ The SDK automatically tracks:
 2. Open the app for the first time
 3. Check Meta Events Manager for install events (may take a few minutes to appear)
 
-### 2. Verify in Meta Business Manager
+### 3. Verify in Meta Business Manager
 1. Go to **Events Manager** in Meta Business Manager
 2. Select your app
 3. Check for "App Install" events
 4. Verify events are being received
 
-### 3. Test Ad Campaign
+### 4. Test Ad Campaign
 1. Create a new ad campaign in Meta Ads Manager
 2. Select **App Promotion** objective
 3. Choose **App Installs** as the optimization goal
@@ -135,6 +191,20 @@ The SDK automatically tracks:
 - Ensure ProGuard rules are added (already included)
 - Verify `isMinifyEnabled = false` in build.gradle.kts (currently disabled)
 
+### Issue: Not seeing debug logs
+**Solution**:
+- Ensure you're running a **debug build** (not release)
+- Check Logcat filter for `FacebookSDK` or `AppEvents` tags
+- Verify `BuildConfig.DEBUG` is `true` in debug builds
+- Debug logs are automatically disabled in release builds for security
+
+### Issue: Not seeing debug logs
+**Solution**:
+- Ensure you're running a **debug build** (not release)
+- Check Logcat filter for `FacebookSDK` or `AppEvents` tags
+- Verify `BuildConfig.DEBUG` is `true` in debug builds
+- Debug logs are automatically disabled in release builds for security
+
 ## Privacy & Compliance
 
 ### Data Collection
@@ -148,6 +218,35 @@ Ensure your app's privacy policy mentions:
 - Data sharing with Meta/Facebook
 - Purpose of data collection (advertising attribution)
 - User rights regarding data collection
+
+## Manual Consent Management
+
+If you need to enable Meta SDK event logging manually (e.g., after showing a privacy consent dialog), you can call:
+
+```kotlin
+// Get BaseApplication instance
+val baseApplication = requireActivity().application as? BaseApplication
+
+// Enable Meta SDK event logging
+baseApplication?.enableMetaSdkEventLogging()
+```
+
+This method:
+- Enables automatic event logging via `FacebookSdk.setAutoLogAppEventsEnabled(true)`
+- Activates app events via `AppEventsLogger.activateApp()`
+- Saves consent status in SessionManager for future app launches
+
+### Example: Enable After Privacy Consent Dialog
+
+```kotlin
+// Show privacy consent dialog
+showPrivacyConsentDialog { userAccepted ->
+    if (userAccepted) {
+        // User accepted, enable Meta SDK event logging
+        (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
+    }
+}
+```
 
 ## Additional Features (Future Enhancements)
 
@@ -197,10 +296,14 @@ AppEventsLogger.setUserData("email", "user@example.com")
 ### December 2024 - Initial Integration
 - ✅ Added Meta SDK dependency (v17.0.0)
 - ✅ Configured AndroidManifest.xml with App ID and Client Token
-- ✅ Added `AutoLogAppEventsEnabled` meta-data (set to `false` for manual control)
+- ✅ Added `AutoLogAppEventsEnabled` meta-data (set to `false` for consent-based control)
 - ✅ Initialized SDK in BaseApplication
 - ✅ Added ProGuard rules
-- ✅ Enabled automatic install tracking via `AppEventsLogger.activateApp()`
+- ✅ Implemented consent-based event logging
+- ✅ Added consent management in SessionManager
+- ✅ Integrated consent enablement in registration and login flows
+- ✅ Event logging enabled after user consent (registration/login)
+- ✅ **Added debug logging** (enabled only in debug builds) for App Events verification
 
 ---
 

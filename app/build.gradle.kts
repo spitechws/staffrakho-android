@@ -16,8 +16,8 @@ android {
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 35
-        versionCode = 24
-        versionName = "1.024"
+        versionCode = 25
+        versionName = "1.025"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
@@ -54,6 +54,7 @@ android {
     buildFeatures {
         viewBinding = true
         dataBinding = true
+        buildConfig = true
     }
     
     // Ensure compatibility with Android 15

@@ -39,6 +39,7 @@ import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
 import com.apanajob.utility.ValidationData.isNetworkAvailable
+import com.apanajob.view.BaseApplication
 import kotlinx.coroutines.launch
 
 class SignInFragment : BaseFragment(), View.OnClickListener {
@@ -198,6 +199,11 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                         if(data["photo"].toString()!="null"){
                             sessionManager.setUserPhoto(MEDIA_BASE_URL+data["photo"].asString)
                         }
+                        
+                        // Enable Meta SDK event logging after successful login
+                        // User has logged in, which implies consent
+                        (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
+                        
                         openHomeScreen()
                     } catch (e: Exception) {
                         alertErrorDialog(
@@ -338,6 +344,11 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())
+                        
+                        // Enable Meta SDK event logging after successful social login
+                        // User has logged in, which implies consent
+                        (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
+                        
                         openHomeScreen()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())

@@ -43,6 +43,7 @@ import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
 import com.apanajob.utility.ValidationData.isNetworkAvailable
+import com.apanajob.view.BaseApplication
 import kotlinx.coroutines.launch
 
 class RegisterFragment : BaseFragment(), View.OnClickListener {
@@ -299,6 +300,11 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                                 sessionManager.setBearerToken(data["token"].asString)
                                 sessionManager.setUserType(data["user_type"].asString)
                                 Log.e("Token", sessionManager.getBearerToken())
+                                
+                                // Enable Meta SDK event logging after successful registration
+                                // User has completed registration, which implies consent
+                                (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
+                                
                                 userRegisterSuccessFullAlertBox()
                             } else {
                                 alertErrorDialog(jsonObjectData["message"].asString)
@@ -345,6 +351,11 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                             sessionManager.setBearerToken(data["token"].asString)
                             sessionManager.setUserType(data["user_type"].asString)
                             Log.e("Token", sessionManager.getBearerToken())
+                            
+                            // Enable Meta SDK event logging after successful registration
+                            // User has completed registration, which implies consent
+                            (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
+                            
                             userRegisterSuccessFullAlertBox()
                         } else {
                             alertErrorDialog(jsonObjectData["message"].asString)
@@ -539,6 +550,11 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())
+                        
+                        // Enable Meta SDK event logging after successful social registration
+                        // User has completed registration, which implies consent
+                        (requireActivity().application as? BaseApplication)?.enableMetaSdkEventLogging()
+                        
                         userRegisterSuccessFullAlertBox()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
