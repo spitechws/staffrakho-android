@@ -41,22 +41,100 @@
 -dontwarn com.google.android.gms.measurement.**
 
 # Retrofit
--keepattributes Signature, InnerClasses, EnclosingMethod
+# CRITICAL: Signature attribute MUST be kept to preserve generic type information
+-keepattributes Signature
+-keepattributes InnerClasses, EnclosingMethod
 -keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations
--keepclassmembers,allowshrinking,allowobfuscation interface * {
+-keepattributes AnnotationDefault
+-keepattributes Exceptions
+-keepattributes *Annotation*
+
+# Keep Retrofit Call with generic type parameters - DO NOT obfuscate
+-keep class retrofit2.Call { *; }
+-keep interface retrofit2.Call { *; }
+-keep class retrofit2.Response { *; }
+-keep interface retrofit2.http.* { *; }
+
+# Keep all Retrofit interfaces with their generic signatures - DO NOT obfuscate
+# This prevents obfuscation of interface names and methods
+-keep interface com.apanajob.data.api.ApiRequestRetrofitInterface { 
+    *; 
+}
+-keep interface com.apanajob.data.api.ApiService { 
+    *; 
+}
+
+# Keep the entire API package to prevent any obfuscation issues
+# DO NOT obfuscate anything in the API package
+-keep class com.apanajob.data.api.** { *; }
+-keep interface com.apanajob.data.api.** { *; }
+
+# Prevent obfuscation of Retrofit interface class names and methods
+-keepnames interface com.apanajob.data.api.ApiRequestRetrofitInterface
+-keepnames interface com.apanajob.data.api.ApiService
+-keepnames class com.apanajob.data.api.**
+-keepnames interface com.apanajob.data.api.**
+
+# Ensure generic signatures are preserved for API interfaces
+# The Signature attribute (already set above) preserves generic type information
+
+# Keep all methods in Retrofit interfaces (prevents method name obfuscation)
+-keepclassmembers interface com.apanajob.data.api.ApiRequestRetrofitInterface { 
+    *; 
+}
+-keepclassmembers interface com.apanajob.data.api.ApiService { 
+    *; 
+}
+
+# Keep Retrofit call adapters
+-keep class retrofit2.CallAdapter { *; }
+-keep class retrofit2.CallAdapter$* { *; }
+-keep class retrofit2.DefaultCallAdapterFactory { *; }
+-keep class retrofit2.DefaultCallAdapterFactory$* { *; }
+-keep class retrofit2.Converter { *; }
+-keep class retrofit2.Converter$* { *; }
+
+# Keep Retrofit service methods with their return types - preserve generics
+# Remove allowobfuscation to preserve method signatures
+-keepclassmembers interface * {
     @retrofit2.http.* <methods>;
 }
+
+# Keep all methods in Retrofit interfaces to preserve generic signatures
+# Using * instead of <methods> to ensure full method signatures are preserved
+-keepclassmembers interface com.apanajob.data.api.ApiRequestRetrofitInterface {
+    *;
+}
+-keepclassmembers interface com.apanajob.data.api.ApiService {
+    *;
+}
+
+# Explicitly keep Call interface with generic type parameter support
+-keep interface retrofit2.Call
+-keep class retrofit2.Call
+
+# Keep Retrofit classes
+-keep class retrofit2.Retrofit { *; }
+-keep class retrofit2.Retrofit$* { *; }
+-keep class retrofit2.ServiceMethod { *; }
+-keep class retrofit2.ServiceMethod$* { *; }
+-keep class retrofit2.HttpServiceMethod { *; }
+-keep class retrofit2.HttpServiceMethod$* { *; }
+-keep class retrofit2.Utils { *; }
+
 -dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
 -dontwarn javax.annotation.**
 -dontwarn kotlin.Unit
 -dontwarn retrofit2.KotlinExtensions
 -dontwarn retrofit2.KotlinExtensions$*
 
-# Gson
+# Gson - Keep JsonObject to preserve generic type parameters
 -keepattributes Signature
 -keepattributes *Annotation*
 -dontwarn sun.misc.**
 -keep class com.google.gson.** { *; }
+-keep class com.google.gson.JsonObject { *; }
+-keep class com.google.gson.JsonObject$* { *; }
 -keep class * implements com.google.gson.TypeAdapter
 -keep class * implements com.google.gson.TypeAdapterFactory
 -keep class * implements com.google.gson.JsonSerializer
