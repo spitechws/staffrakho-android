@@ -18,6 +18,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
@@ -36,6 +37,7 @@ import com.apanajob.view.activity.IdentityActivity
 import com.apanajob.view.activity.JobseekerHomeActivity
 import com.apanajob.databinding.FragmentRegisterBinding
 import com.apanajob.viewModel.AuthViewModel
+import com.apanajob.viewModel.CommonViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.AppHelper
 import com.apanajob.utility.BaseFragment
@@ -43,6 +45,7 @@ import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 import com.apanajob.view.BaseApplication
+import com.google.gson.Gson
 import kotlinx.coroutines.launch
 
 class RegisterFragment : BaseFragment(), View.OnClickListener {
@@ -50,6 +53,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
     private lateinit var binding: FragmentRegisterBinding
     private lateinit var sessionManager: SessionManager
     private lateinit var authViewModel: AuthViewModel
+    private lateinit var commonViewModel: CommonViewModel
     private var confirmEye = false
     private var eye = false
     private lateinit var activityResultLauncher: ActivityResultLauncher<Intent>
@@ -70,6 +74,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         authViewModel = ViewModelProvider(this)[AuthViewModel::class.java]
+        commonViewModel = ViewModelProvider(this)[CommonViewModel::class.java]
         loadScreen()
     }
 
@@ -143,6 +148,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         binding.Eye.setOnClickListener(this)
         screenText()
         logInButtonClickable()
+        setupTermsAndConditionsText()
     }
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -222,6 +228,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
             }
 
+
         }
     }
 
@@ -254,6 +261,9 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))
+            return false
+        } else if (!binding.cbTermsConditions.isChecked) {
+            alertErrorDialog(getString(R.string.accept_term_condition))
             return false
         } else if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
@@ -360,9 +370,67 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
             }
 
-
         }
 
+    }
+
+    // This function is used to show Terms and Conditions dialog
+    private fun showTermsAndConditionsDialog() {
+        val termsDialog = Dialog(requireContext())
+        termsDialog.setContentView(R.layout.dialog_terms_conditions)
+        termsDialog.setCancelable(true)
+
+        val layoutParams = WindowManager.LayoutParams()
+        layoutParams.copyFrom(termsDialog.window!!.attributes)
+        termsDialog.window!!.setLayout(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.WRAP_CONTENT
+        )
+        termsDialog.window!!.attributes = layoutParams
+
+        val tvTitle: TextView = termsDialog.findViewById(R.id.tv_title)
+        val tvContent: TextView = termsDialog.findViewById(R.id.tv_content)
+        val btnClose: TextView = termsDialog.findViewById(R.id.btn_close)
+
+        btnClose.setOnClickListener {
+            termsDialog.dismiss()
+        }
+
+        termsDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        termsDialog.show()
+
+        // Load CMS content
+        lifecycleScope.launch {
+            commonViewModel.getCMSByPageName("terms_conditions")
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    if (!jsonObject.isIsError) {
+                        if (jsonObject.response != null) {
+                            try {
+                                val jsonObjectData: com.google.gson.JsonObject = jsonObject.response!!
+                                val status = jsonObjectData["success"].asBoolean
+                                if (status) {
+                                    val data = jsonObjectData["data"].asJsonObject
+                                    tvTitle.text = data["page_title"].asString
+                                    // Display HTML content using htmlToPlainText helper
+                                    tvContent.text = htmlToPlainText(data["page_content"].asString)
+                                } else {
+                                    alertErrorDialog(jsonObjectData["message"].asString)
+                                    termsDialog.dismiss()
+                                }
+                            } catch (e: Exception) {
+                                alertErrorDialog("Failed to load terms and conditions: ${e.message}")
+                                termsDialog.dismiss()
+                            }
+                        } else {
+                            alertErrorDialog("Failed to load terms and conditions")
+                            termsDialog.dismiss()
+                        }
+                    } else {
+                        alertErrorDialog(jsonObject.message)
+                        termsDialog.dismiss()
+                    }
+                }
+        }
     }
 
     // This function is used for register successFull Alert Box
@@ -428,6 +496,45 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 requireActivity().finish()
             }
         }
+    }
+
+    // This function is used to setup Terms and Conditions text with clickable link
+    private fun setupTermsAndConditionsText() {
+        val termsText = getString(R.string.i_agree_to_accept_terms_and_conditions)
+        val clickHereText = getString(R.string.click_here)
+        val fullText = "$termsText $clickHereText"
+        
+        val spannedString = SpannableString(fullText)
+        
+        val clickableSpan = object : ClickableSpan() {
+            override fun onClick(p0: View) {
+                if (isNetworkAvailable(requireActivity())) {
+                    showTermsAndConditionsDialog()
+                } else {
+                    alertErrorDialog(getString(R.string.no_internet))
+                }
+            }
+            
+            override fun updateDrawState(ds: TextPaint) {
+                super.updateDrawState(ds)
+                ds.color = ContextCompat.getColor(requireContext(), R.color.blueTextColor)
+                ds.isUnderlineText = false
+                ds.typeface = android.graphics.Typeface.DEFAULT_BOLD
+            }
+        }
+        
+        val linkStartIndex = fullText.indexOf(clickHereText)
+        val linkEndIndex = linkStartIndex + clickHereText.length
+        
+        spannedString.setSpan(
+            clickableSpan,
+            linkStartIndex,
+            linkEndIndex,
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+        
+        binding.tvTermsText.text = spannedString
+        binding.tvTermsText.movementMethod = LinkMovementMethod.getInstance()
     }
 
     // This function is used for log in button Clickable
@@ -498,6 +605,9 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))
+            return false
+        } else if (!binding.cbTermsConditions.isChecked) {
+            alertErrorDialog(getString(R.string.accept_term_condition))
             return false
         } else if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))

@@ -29,6 +29,8 @@
     <string name="confirm_password_validation_text">Password and confirm password is not match</string>
     <string name="fill_message">Message field can\'t be empty!</string>
     <string name="accept_term_condition">"Please accept the terms and condition"</string>
+    <string name="i_agree_to_accept_terms_and_conditions">I agree to accept terms and conditions</string>
+    <string name="click_here">Click Here</string>
     <string name="fill_otp">Otp field can\'t be empty!</string>
     <string name="fill_complete_otp">enter correct OTP</string>
     <string name="fill_new_password">New Password field can\'t be empty!</string>

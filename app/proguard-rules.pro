@@ -28,6 +28,73 @@
 # Keep all locale-specific resources
 -keep class **.R$* { *; }
 
+# ============================================
+# Language/Locale Support - CRITICAL for release builds
+# ============================================
+
+# Keep BaseApplication and locale-related methods
+-keep class com.apanajob.view.BaseApplication { *; }
+-keepclassmembers class com.apanajob.view.BaseApplication {
+    *;
+}
+
+# Keep SessionManager locale methods
+-keep class com.apanajob.utility.SessionManager { *; }
+-keepclassmembers class com.apanajob.utility.SessionManager {
+    *;
+}
+
+# Keep BaseActivity and BaseFragment locale methods
+-keep class com.apanajob.utility.BaseActivity { *; }
+-keep class com.apanajob.utility.BaseFragment { *; }
+-keepclassmembers class com.apanajob.utility.BaseActivity {
+    *;
+}
+-keepclassmembers class com.apanajob.utility.BaseFragment {
+    *;
+}
+
+# Preserve Locale and Configuration classes
+-keep class java.util.Locale { *; }
+-keep class android.content.res.Configuration { *; }
+-keep class android.content.Context { *; }
+-keepclassmembers class android.content.Context {
+    android.content.Context createConfigurationContext(android.content.res.Configuration);
+}
+
+# Keep all activities that use locale switching
+-keep class com.apanajob.view.activity.IdentityActivity { *; }
+-keep class com.apanajob.view.fragment.commonScreen.MenuFragment { *; }
+-keepclassmembers class com.apanajob.view.activity.IdentityActivity {
+    *;
+}
+-keepclassmembers class com.apanajob.view.fragment.commonScreen.MenuFragment {
+    *;
+}
+
+# Preserve SharedPreferences for locale storage
+-keep class android.content.SharedPreferences { *; }
+-keep class android.content.SharedPreferences$Editor { *; }
+
+# Keep all locale-related string resources
+-keep class **.R$string { *; }
+-keepclassmembers class **.R$string {
+    public static <fields>;
+}
+
+# Prevent obfuscation of locale-related reflection calls
+-keepattributes Signature
+-keepattributes *Annotation*
+-keepattributes EnclosingMethod
+-keepattributes InnerClasses
+
+# Keep all methods that use locale switching
+-keepclassmembers class * {
+    void setLocale(java.lang.String);
+    void updateBaseContextLocale(android.content.Context);
+    android.content.Context createConfigurationContext(android.content.res.Configuration);
+}
+
 # Firebase Crashlytics
 -keepattributes SourceFile,LineNumberTable
 -keep public class * extends java.lang.Exception

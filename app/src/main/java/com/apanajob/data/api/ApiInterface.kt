@@ -708,6 +708,10 @@ class ApiInterface {
         return apiRequestRetrofitInterface.getCMS(bearerToken)
     }
 
+    fun getCMSByPageName(pageName: String): Call<JsonObject?> {
+        return apiRequestRetrofitInterface.getCMSByPageName(pageName)
+    }
+
     fun getSubCategoryList(bearerToken: String, categoryId: String): Call<JsonObject?> {
         return apiRequestRetrofitInterface.getSubCategoryList(bearerToken, categoryId)
     }

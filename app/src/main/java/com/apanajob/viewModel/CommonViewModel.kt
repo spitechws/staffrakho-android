@@ -19,4 +19,8 @@ class CommonViewModel() : ViewModel() {
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
         return repository.submitFeedback(bearerToken, profilePicture,feedback)
     }
+
+    fun getCMSByPageName(pageName: String): SingleLiveEvent<BaseResponse<JsonObject>> {
+        return repository.getCMSByPageName(pageName)
+    }
 }

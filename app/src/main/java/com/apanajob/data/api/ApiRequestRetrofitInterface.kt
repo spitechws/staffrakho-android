@@ -495,6 +495,12 @@ interface ApiRequestRetrofitInterface {
         @Header("Authorization") bearerToken: String,
     ): Call<JsonObject?>
 
+    @Headers("Accept: application/json")
+    @GET("data/cms")
+    fun getCMSByPageName(
+        @Query("page_name") pageName: String,
+    ): Call<JsonObject?>
+
 
     @GET("data/sub-category")
     fun getSubCategoryList(

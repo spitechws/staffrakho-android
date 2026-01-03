@@ -22,11 +22,12 @@ android {
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 35
-        versionCode = 28
-        versionName = "1.028"
+        versionCode = 29
+        versionName = "1.029"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
+        // This ensures Hindi resources are kept in release builds
         resConfigs("en", "hi")
     }
 
