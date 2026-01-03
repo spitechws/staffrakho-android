@@ -214,14 +214,10 @@ open class BaseFragment : Fragment() {
     }
 
     fun setLocale(languageCode: String) {
-        val locale = Locale(languageCode)
-        Locale.setDefault(locale)
-        val config = Configuration(requireActivity().resources.configuration)
-        config.setLocale(locale)
-        requireActivity().resources.updateConfiguration(
-            config,
-            requireActivity().resources.displayMetrics
-        )
+        // This method is kept for compatibility but the actual locale change
+        // happens in BaseApplication.attachBaseContext() which uses createConfigurationContext()
+        // For immediate effect, we need to restart the activity
+        Locale.setDefault(Locale(languageCode))
     }
 
     fun restartActivity() {

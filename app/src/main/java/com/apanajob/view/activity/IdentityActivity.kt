@@ -3,10 +3,12 @@ package com.apanajob.view.activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
+import com.apanajob.BuildConfig
 import com.apanajob.R
 import com.apanajob.databinding.ActivityIdentityBinding
 import com.apanajob.utility.BaseActivity
 import com.apanajob.utility.SessionManager
+import java.util.Locale
 
 class IdentityActivity : BaseActivity() {
 
@@ -15,15 +17,7 @@ class IdentityActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         sessionManager = SessionManager(this)
-        
-        // Set locale BEFORE setContentView - use locale code for reliability
-        val localeCode = sessionManager.getLocaleCode()
-        if (localeCode == "hi") {
-            setLocale("hi")
-        } else {
-            setLocale("en") // default to English
-        }
-        
+        // Locale is set in attachBaseContext() via BaseActivity
         super.onCreate(savedInstanceState)
         binding = ActivityIdentityBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -36,6 +30,9 @@ class IdentityActivity : BaseActivity() {
 
         onBackPressedDispatcher.addCallback(this, callback)
 
+        // Set app version at bottom
+        binding.tvVersion.text = "Version ${BuildConfig.VERSION_NAME}"
+
         binding.btNext.setOnClickListener{
             openOnBoardingPanel()
         }
@@ -43,19 +40,23 @@ class IdentityActivity : BaseActivity() {
         binding.btEnglish.setOnClickListener{
             sessionManager.setLanguage(getString(R.string.english))
             sessionManager.setLocaleCode("en") // Store locale code directly
-            setLocale("en")
+            Locale.setDefault(Locale("en"))
             val intent = Intent(this, IdentityActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             startActivity(intent)
             finish()
+            recreate() // Force recreate to apply locale
         }
 
         binding.btHindi.setOnClickListener{
             sessionManager.setLanguage(getString(R.string.hindi))
             sessionManager.setLocaleCode("hi") // Store locale code directly
-            setLocale("hi")
+            Locale.setDefault(Locale("hi"))
             val intent = Intent(this, IdentityActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             startActivity(intent)
             finish()
+            recreate() // Force recreate to apply locale
         }
 
     }

@@ -2,6 +2,7 @@ package com.apanajob.view.fragment.commonScreen
 
 import android.annotation.SuppressLint
 import android.app.Dialog
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
@@ -24,6 +25,7 @@ import com.apanajob.utility.SessionManager
 import kotlinx.coroutines.launch
 import androidx.core.graphics.drawable.toDrawable
 import com.apanajob.utility.ValidationData.isNetworkAvailable
+import java.util.Locale
 
 
 class MenuFragment : BaseFragment(), View.OnClickListener {
@@ -137,20 +139,26 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
                     // Currently in English, switch to Hindi
                     sessionManager.setLanguage(getString(R.string.hindi))
                     sessionManager.setLocaleCode("hi") // Store locale code directly
-                    setLocale("hi")
-                    // Restart activity to apply language change
+                    Locale.setDefault(Locale("hi"))
+                    // Restart activity to apply language change - this will trigger attachBaseContext
                     val intent = requireActivity().intent
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
                     requireActivity().finish()
                     requireActivity().startActivity(intent)
+                    // Force recreate to ensure locale is applied
+                    requireActivity().recreate()
                 } else {
                     // Currently in Hindi, switch to English
                     sessionManager.setLanguage(getString(R.string.english))
                     sessionManager.setLocaleCode("en") // Store locale code directly
-                    setLocale("en")
-                    // Restart activity to apply language change
+                    Locale.setDefault(Locale("en"))
+                    // Restart activity to apply language change - this will trigger attachBaseContext
                     val intent = requireActivity().intent
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
                     requireActivity().finish()
                     requireActivity().startActivity(intent)
+                    // Force recreate to ensure locale is applied
+                    requireActivity().recreate()
                 }
             }
 

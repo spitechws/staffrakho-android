@@ -93,6 +93,24 @@
     void setLocale(java.lang.String);
     void updateBaseContextLocale(android.content.Context);
     android.content.Context createConfigurationContext(android.content.res.Configuration);
+    android.content.Context attachBaseContext(android.content.Context);
+}
+
+# CRITICAL: Keep attachBaseContext method in all activities
+-keepclassmembers class * extends android.app.Activity {
+    android.content.Context attachBaseContext(android.content.Context);
+}
+
+# Keep BaseActivity attachBaseContext
+-keepclassmembers class com.apanajob.utility.BaseActivity {
+    android.content.Context attachBaseContext(android.content.Context);
+}
+
+# Prevent obfuscation of ContextWrapper methods
+-keep class android.content.ContextWrapper { *; }
+-keep class android.content.Context { *; }
+-keepclassmembers class android.content.Context {
+    android.content.Context createConfigurationContext(android.content.res.Configuration);
 }
 
 # Firebase Crashlytics

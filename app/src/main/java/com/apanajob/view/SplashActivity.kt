@@ -23,15 +23,7 @@ class SplashActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         sessionManager = SessionManager(this)
-        
-        // Set locale BEFORE setContentView - use locale code for reliability
-        val localeCode = sessionManager.getLocaleCode()
-        if (localeCode == "hi") {
-            setLocale("hi")
-        } else {
-            setLocale("en") // default to English
-        }
-        
+        // Locale is set in attachBaseContext() via BaseActivity
         super.onCreate(savedInstanceState)
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)

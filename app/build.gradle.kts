@@ -22,8 +22,8 @@ android {
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 35
-        versionCode = 29
-        versionName = "1.029"
+        versionCode = 30
+        versionName = "1.030"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
@@ -39,6 +39,7 @@ android {
                 "proguard-rules.pro"
             )
             // Enable resource shrinking for smaller APK size
+            // BUT keep all string resources to preserve Hindi translations
             isShrinkResources = true
         }
     }

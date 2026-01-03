@@ -29,6 +29,15 @@ import java.util.Locale
 import androidx.core.graphics.drawable.toDrawable
 
 open class BaseActivity : AppCompatActivity() {
+    
+    override fun attachBaseContext(newBase: Context) {
+        val sessionManager = SessionManager(newBase)
+        val localeCode = sessionManager.getLocaleCode()
+        val locale = if (localeCode == "hi") Locale("hi") else Locale("en")
+        val config = Configuration(newBase.resources.configuration)
+        config.setLocale(locale)
+        super.attachBaseContext(newBase.createConfigurationContext(config))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -124,11 +133,10 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     fun setLocale(languageCode: String) {
-        val locale = Locale(languageCode)
-        Locale.setDefault(locale)
-        val config = Configuration(resources.configuration)
-        config.setLocale(locale)
-        resources.updateConfiguration(config, resources.displayMetrics)
+        // This method is kept for compatibility but the actual locale change
+        // happens in attachBaseContext() which uses createConfigurationContext()
+        // For immediate effect, we need to restart the activity
+        Locale.setDefault(Locale(languageCode))
     }
 
     fun restartActivity() {
