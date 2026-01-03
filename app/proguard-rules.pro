@@ -139,6 +139,81 @@
 }
 
 # ============================================
+# Language/Locale Support - CRITICAL for release builds
+# This fixes language switching not working in release mode
+# ============================================
+
+# Keep BaseApplication and locale-related methods
+-keep class com.apanajob.view.BaseApplication { *; }
+-keepclassmembers class com.apanajob.view.BaseApplication {
+    *;
+}
+
+# Keep SessionManager locale methods - CRITICAL
+-keep class com.apanajob.utility.SessionManager { *; }
+-keepclassmembers class com.apanajob.utility.SessionManager {
+    *;
+}
+-keepnames class com.apanajob.utility.SessionManager
+
+# Keep BaseActivity and BaseFragment locale methods
+-keep class com.apanajob.utility.BaseActivity { *; }
+-keep class com.apanajob.utility.BaseFragment { *; }
+-keepclassmembers class com.apanajob.utility.BaseActivity {
+    *;
+}
+-keepclassmembers class com.apanajob.utility.BaseFragment {
+    *;
+}
+-keepnames class com.apanajob.utility.BaseActivity
+-keepnames class com.apanajob.utility.BaseFragment
+
+# CRITICAL: Keep attachBaseContext method in BaseActivity
+-keepclassmembers class com.apanajob.utility.BaseActivity {
+    android.content.Context attachBaseContext(android.content.Context);
+}
+
+# Keep IdentityActivity - language switching screen
+-keep class com.apanajob.view.activity.IdentityActivity { *; }
+-keepclassmembers class com.apanajob.view.activity.IdentityActivity {
+    *;
+}
+-keepnames class com.apanajob.view.activity.IdentityActivity
+
+# Preserve Locale and Configuration classes
+-keep class java.util.Locale { *; }
+-keep class android.content.res.Configuration { *; }
+-keep class android.content.Context { *; }
+-keepclassmembers class android.content.Context {
+    android.content.Context createConfigurationContext(android.content.res.Configuration);
+}
+
+# Keep all methods that use locale switching
+-keepclassmembers class * {
+    void setLocale(java.lang.String);
+    void updateBaseContextLocale(android.content.Context);
+    android.content.Context createConfigurationContext(android.content.res.Configuration);
+    android.content.Context attachBaseContext(android.content.Context);
+}
+
+# CRITICAL: Keep attachBaseContext method in all activities
+-keepclassmembers class * extends android.app.Activity {
+    android.content.Context attachBaseContext(android.content.Context);
+}
+
+# Preserve SharedPreferences for locale storage
+-keep class android.content.SharedPreferences { *; }
+-keep class android.content.SharedPreferences$Editor { *; }
+
+# Keep all string resources to prevent locale resources from being stripped
+-keepclassmembers class **.R$string {
+    public static <fields>;
+}
+
+# Keep all locale-specific resources
+-keep class **.R$* { *; }
+
+# ============================================
 # Suppress warnings for optional SSL/TLS security providers
 # These are referenced by OkHttp's platform detection code but are not required at runtime.
 # OkHttp gracefully handles missing providers and falls back to Android's default SSL implementation.
