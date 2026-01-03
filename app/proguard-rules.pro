@@ -20,112 +20,11 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
-# Keep all string resources to prevent locale resources from being stripped
--keepclassmembers class **.R$string {
-    public static <fields>;
-}
-
-# Keep all locale-specific resources
--keep class **.R$* { *; }
-
 # ============================================
-# Language/Locale Support - CRITICAL for release builds
+# Retrofit - CRITICAL: Preserve generic type information
+# This fixes "Call return type must be parameterized" error
 # ============================================
 
-# Keep BaseApplication and locale-related methods
--keep class com.apanajob.view.BaseApplication { *; }
--keepclassmembers class com.apanajob.view.BaseApplication {
-    *;
-}
-
-# Keep SessionManager locale methods
--keep class com.apanajob.utility.SessionManager { *; }
--keepclassmembers class com.apanajob.utility.SessionManager {
-    *;
-}
-
-# Keep BaseActivity and BaseFragment locale methods
--keep class com.apanajob.utility.BaseActivity { *; }
--keep class com.apanajob.utility.BaseFragment { *; }
--keepclassmembers class com.apanajob.utility.BaseActivity {
-    *;
-}
--keepclassmembers class com.apanajob.utility.BaseFragment {
-    *;
-}
-
-# Preserve Locale and Configuration classes
--keep class java.util.Locale { *; }
--keep class android.content.res.Configuration { *; }
--keep class android.content.Context { *; }
--keepclassmembers class android.content.Context {
-    android.content.Context createConfigurationContext(android.content.res.Configuration);
-}
-
-# Keep all activities that use locale switching
--keep class com.apanajob.view.activity.IdentityActivity { *; }
--keep class com.apanajob.view.fragment.commonScreen.MenuFragment { *; }
--keepclassmembers class com.apanajob.view.activity.IdentityActivity {
-    *;
-}
--keepclassmembers class com.apanajob.view.fragment.commonScreen.MenuFragment {
-    *;
-}
-
-# Preserve SharedPreferences for locale storage
--keep class android.content.SharedPreferences { *; }
--keep class android.content.SharedPreferences$Editor { *; }
-
-# Keep all locale-related string resources
--keep class **.R$string { *; }
--keepclassmembers class **.R$string {
-    public static <fields>;
-}
-
-# Prevent obfuscation of locale-related reflection calls
--keepattributes Signature
--keepattributes *Annotation*
--keepattributes EnclosingMethod
--keepattributes InnerClasses
-
-# Keep all methods that use locale switching
--keepclassmembers class * {
-    void setLocale(java.lang.String);
-    void updateBaseContextLocale(android.content.Context);
-    android.content.Context createConfigurationContext(android.content.res.Configuration);
-    android.content.Context attachBaseContext(android.content.Context);
-}
-
-# CRITICAL: Keep attachBaseContext method in all activities
--keepclassmembers class * extends android.app.Activity {
-    android.content.Context attachBaseContext(android.content.Context);
-}
-
-# Keep BaseActivity attachBaseContext
--keepclassmembers class com.apanajob.utility.BaseActivity {
-    android.content.Context attachBaseContext(android.content.Context);
-}
-
-# Prevent obfuscation of ContextWrapper methods
--keep class android.content.ContextWrapper { *; }
--keep class android.content.Context { *; }
--keepclassmembers class android.content.Context {
-    android.content.Context createConfigurationContext(android.content.res.Configuration);
-}
-
-# Firebase Crashlytics
--keepattributes SourceFile,LineNumberTable
--keep public class * extends java.lang.Exception
--keep class com.google.firebase.crashlytics.** { *; }
--dontwarn com.google.firebase.crashlytics.**
-
-# Firebase Analytics
--keep class com.google.firebase.analytics.** { *; }
--keep class com.google.android.gms.measurement.** { *; }
--dontwarn com.google.firebase.analytics.**
--dontwarn com.google.android.gms.measurement.**
-
-# Retrofit
 # CRITICAL: Signature attribute MUST be kept to preserve generic type information
 -keepattributes Signature
 -keepattributes InnerClasses, EnclosingMethod
@@ -141,16 +40,20 @@
 -keep interface retrofit2.http.* { *; }
 
 # Keep all Retrofit interfaces with their generic signatures - DO NOT obfuscate
-# This prevents obfuscation of interface names and methods
--keep interface com.apanajob.data.api.ApiRequestRetrofitInterface { 
-    *; 
+-keep interface com.apanajob.data.api.ApiRequestRetrofitInterface { *; }
+-keep interface com.apanajob.data.api.ApiService { *; }
+
+# CRITICAL: Keep ApiInterface wrapper class and ALL its methods
+# This class wraps the Retrofit interface and must preserve method signatures
+-keep class com.apanajob.data.api.ApiInterface { *; }
+-keepclassmembers class com.apanajob.data.api.ApiInterface {
+    <methods>;
+    <fields>;
+    <init>(...);
 }
--keep interface com.apanajob.data.api.ApiService { 
-    *; 
-}
+-keepnames class com.apanajob.data.api.ApiInterface
 
 # Keep the entire API package to prevent any obfuscation issues
-# DO NOT obfuscate anything in the API package
 -keep class com.apanajob.data.api.** { *; }
 -keep interface com.apanajob.data.api.** { *; }
 
@@ -160,16 +63,9 @@
 -keepnames class com.apanajob.data.api.**
 -keepnames interface com.apanajob.data.api.**
 
-# Ensure generic signatures are preserved for API interfaces
-# The Signature attribute (already set above) preserves generic type information
-
 # Keep all methods in Retrofit interfaces (prevents method name obfuscation)
--keepclassmembers interface com.apanajob.data.api.ApiRequestRetrofitInterface { 
-    *; 
-}
--keepclassmembers interface com.apanajob.data.api.ApiService { 
-    *; 
-}
+-keepclassmembers interface com.apanajob.data.api.ApiRequestRetrofitInterface { *; }
+-keepclassmembers interface com.apanajob.data.api.ApiService { *; }
 
 # Keep Retrofit call adapters
 -keep class retrofit2.CallAdapter { *; }
@@ -180,23 +76,9 @@
 -keep class retrofit2.Converter$* { *; }
 
 # Keep Retrofit service methods with their return types - preserve generics
-# Remove allowobfuscation to preserve method signatures
 -keepclassmembers interface * {
     @retrofit2.http.* <methods>;
 }
-
-# Keep all methods in Retrofit interfaces to preserve generic signatures
-# Using * instead of <methods> to ensure full method signatures are preserved
--keepclassmembers interface com.apanajob.data.api.ApiRequestRetrofitInterface {
-    *;
-}
--keepclassmembers interface com.apanajob.data.api.ApiService {
-    *;
-}
-
-# Explicitly keep Call interface with generic type parameter support
--keep interface retrofit2.Call
--keep class retrofit2.Call
 
 # Keep Retrofit classes
 -keep class retrofit2.Retrofit { *; }
@@ -213,10 +95,10 @@
 -dontwarn retrofit2.KotlinExtensions
 -dontwarn retrofit2.KotlinExtensions$*
 
-# Gson - Keep JsonObject to preserve generic type parameters
--keepattributes Signature
--keepattributes *Annotation*
--dontwarn sun.misc.**
+# ============================================
+# Gson - Keep JsonObject for Retrofit responses
+# ============================================
+
 -keep class com.google.gson.** { *; }
 -keep class com.google.gson.JsonObject { *; }
 -keep class com.google.gson.JsonObject$* { *; }
@@ -225,26 +107,43 @@
 -keep class * implements com.google.gson.JsonSerializer
 -keep class * implements com.google.gson.JsonDeserializer
 
-# Glide
--keep public class * implements com.bumptech.glide.module.GlideModule
--keep class * extends com.bumptech.glide.module.AppGlideModule {
- <init>(...);
+# ============================================
+# CRITICAL: Keep ALL data models for Gson deserialization
+# This fixes "Abstract classes can't be instantiated" error
+# ============================================
+
+# Keep ALL data models - DO NOT obfuscate (Gson needs to instantiate them)
+-keepnames class com.apanajob.data.models.** { *; }
+-keep class com.apanajob.data.models.** { *; }
+-keepclassmembers class com.apanajob.data.models.** { *; }
+
+# CRITICAL: Keep BaseResponse class - Gson needs to instantiate it
+-keep class com.apanajob.data.models.BaseResponse { *; }
+-keepclassmembers class com.apanajob.data.models.BaseResponse {
+    <init>();
+    <init>(...);
+    <fields>;
+    <methods>;
 }
--keep public enum com.bumptech.glide.load.ImageHeaderParser$** {
-  **[] $VALUES;
-  public *;
-}
--keep class com.bumptech.glide.load.data.ParcelFileDescriptorRewinder$InternalRewinder {
-  *** rewind();
+-keepnames class com.apanajob.data.models.BaseResponse
+
+# Ensure all data models can be instantiated by Gson (preserve constructors)
+-keepclassmembers class com.apanajob.data.models.** {
+    <init>();
+    <init>(...);
 }
 
-# Keep native methods
--keepclasseswithmembernames class * {
-    native <methods>;
+# Keep all fields in data models (Gson needs them for deserialization)
+-keepclassmembers class com.apanajob.data.models.** {
+    <fields>;
 }
 
+# ============================================
 # Suppress warnings for optional SSL/TLS security providers
-# These are referenced by some libraries but not required at runtime
+# These are referenced by OkHttp's platform detection code but are not required at runtime.
+# OkHttp gracefully handles missing providers and falls back to Android's default SSL implementation.
+# ============================================
+
 -dontwarn org.bouncycastle.jsse.BCSSLParameters
 -dontwarn org.bouncycastle.jsse.BCSSLSocket
 -dontwarn org.bouncycastle.jsse.provider.BouncyCastleJsseProvider
