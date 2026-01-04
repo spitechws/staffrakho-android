@@ -23,7 +23,7 @@ class CategoryAdapter(
         RecyclerView.ViewHolder(binding.root) {
         fun bind(dataItem: PopularCategoryList, requireContext: Context) {
             binding.tvCategoryName.text = dataItem.name
-            Glide.with(requireContext)
+            Glide.with(binding.root)
                 .load(AppConstant.MEDIA_BASE_URL + dataItem.image)
                 .into(binding.tvImage)
 

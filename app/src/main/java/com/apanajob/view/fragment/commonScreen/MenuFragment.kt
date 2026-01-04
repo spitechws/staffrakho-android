@@ -21,11 +21,11 @@ import com.apanajob.databinding.FragmentMenuBinding
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
-import com.apanajob.utility.SessionManager
+import com.apanajob.utility.LocaleHelper
 import kotlinx.coroutines.launch
 import androidx.core.graphics.drawable.toDrawable
+import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
-import java.util.Locale
 
 
 class MenuFragment : BaseFragment(), View.OnClickListener {
@@ -131,35 +131,8 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btLanguageChange -> {
-                // Get current locale to determine which language to switch to
-                val currentLocale = resources.configuration.locales[0]
-                val currentLanguageCode = currentLocale.language
-                
-                if (currentLanguageCode == "en") {
-                    // Currently in English, switch to Hindi
-                    sessionManager.setLanguage(getString(R.string.hindi))
-                    sessionManager.setLocaleCode("hi") // Store locale code directly
-                    Locale.setDefault(Locale("hi"))
-                    // Restart activity to apply language change - this will trigger attachBaseContext
-                    val intent = requireActivity().intent
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-                    requireActivity().finish()
-                    requireActivity().startActivity(intent)
-                    // Force recreate to ensure locale is applied
-                    requireActivity().recreate()
-                } else {
-                    // Currently in Hindi, switch to English
-                    sessionManager.setLanguage(getString(R.string.english))
-                    sessionManager.setLocaleCode("en") // Store locale code directly
-                    Locale.setDefault(Locale("en"))
-                    // Restart activity to apply language change - this will trigger attachBaseContext
-                    val intent = requireActivity().intent
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-                    requireActivity().finish()
-                    requireActivity().startActivity(intent)
-                    // Force recreate to ensure locale is applied
-                    requireActivity().recreate()
-                }
+                // Toggle between English and Hindi
+                LocaleHelper.toggleLanguage(this)
             }
 
         }

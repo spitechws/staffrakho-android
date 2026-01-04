@@ -16,6 +16,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import android.os.Build
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -298,74 +299,75 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
             when (Random.nextInt(1, 11)) {
                 1 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(
+                            this,
                             R.color.bgColor1
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor1))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(this, R.color.textColor1))
                 }
 
                 2 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(this,
                             R.color.bgColor2
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor2))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(this,R.color.textColor2))
                 }
 
                 3 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(this,
                             R.color.bgColor3
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor3))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(this,R.color.textColor3))
                 }
 
                 4 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(this,
                             R.color.bgColor4
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor4))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(this,R.color.textColor4))
                 }
 
                 5 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(this,
                             R.color.bgColor5
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor5))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(this,R.color.textColor5))
                 }
 
                 6 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(this,
                             R.color.bgColor6
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor6))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(this,R.color.textColor6))
                 }
 
                 7 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(this,
                             R.color.bgColor7
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor7))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(this,R.color.textColor7))
                 }
 
                 else -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(this,
                             R.color.bgColor8
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor8))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(this,R.color.textColor8))
                 }
             }
 

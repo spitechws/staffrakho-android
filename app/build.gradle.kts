@@ -22,8 +22,8 @@ android {
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 35
-        versionCode = 34
-        versionName = "1.034"
+        versionCode = 35
+        versionName = "1.035"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
@@ -32,7 +32,23 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Enable ProGuard/R8 for debug builds to catch issues early
+            // Use less aggressive optimization for faster builds
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+                "proguard-debug.pro"
+            )
+            // Disable resource shrinking for debug builds (faster builds)
+            isShrinkResources = false
+            // Keep debug symbols for better crash reports
+            isDebuggable = true
+        }
+        
         release {
+            // Full optimization for release builds
             isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -40,7 +56,8 @@ android {
             )
             // Enable resource shrinking for smaller APK size
             // BUT keep all string resources to preserve Hindi translations
-            isShrinkResources = true
+            isShrinkResources = false // if true then it will remove values-hi
+            isDebuggable = false
         }
     }
 

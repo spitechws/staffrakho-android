@@ -9,6 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -332,7 +333,7 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                     if (jsonObjectData != null) {
                         try {
                             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-                            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+                            binding.btStatus.setTextColor(ContextCompat.getColor(requireContext(),R.color.white))
                             binding.btStatus.text = getString(R.string.already_shortlist)
                             isShortListed = 1
                             Toast.makeText(
@@ -401,7 +402,7 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                     if (jsonObjectData != null) {
                         try {
                             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-                            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+                            binding.btStatus.setTextColor(ContextCompat.getColor(requireContext(),R.color.white))
                             binding.btStatus.text = getString(R.string.shortlist)
                             isShortListed = 0
                             Toast.makeText(

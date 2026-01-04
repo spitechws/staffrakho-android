@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -195,16 +196,16 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
 
     // This Function is used for display details screen
     private fun showDetails() {
-        binding.btDetails.setTextColor(resources.getColor(R.color.blueTextColor))
-        binding.btPhotos.setTextColor(resources.getColor(R.color.lightTextColor))
+        binding.btDetails.setTextColor(ContextCompat.getColor(requireContext(),R.color.blueTextColor))
+        binding.btPhotos.setTextColor(ContextCompat.getColor(requireContext(),R.color.lightTextColor))
         binding.tvPersonalDetail.visibility = View.VISIBLE
         binding.tvPhotosBox.visibility = View.GONE
     }
 
     // This Function is used for display photos screen
     private fun showPhotos() {
-        binding.btDetails.setTextColor(resources.getColor(R.color.lightTextColor))
-        binding.btPhotos.setTextColor(resources.getColor(R.color.blueTextColor))
+        binding.btDetails.setTextColor(ContextCompat.getColor(requireContext(),R.color.lightTextColor))
+        binding.btPhotos.setTextColor(ContextCompat.getColor(requireContext(),R.color.blueTextColor))
         binding.tvPhotosBox.visibility = View.VISIBLE
         binding.tvPersonalDetail.visibility = View.GONE
     }

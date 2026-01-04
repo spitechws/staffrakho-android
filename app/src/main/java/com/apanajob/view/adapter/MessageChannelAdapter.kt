@@ -8,6 +8,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.apanajob.R
@@ -57,74 +58,82 @@ class MessageChannelAdapter(
                 when (Random.nextInt(1, 11)) {
                     1 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor1
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor1))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor1))
                     }
 
                     2 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor2
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor2))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor2))
                     }
 
                     3 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor3
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor3))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor3))
                     }
 
                     4 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor4
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor4))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor4))
                     }
 
                     5 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor5
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor5))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor5))
                     }
 
                     6 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor6
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor6))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor6))
                     }
 
                     7 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor7
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor7))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor7))
                     }
 
                     else -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor8
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor8))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor8))
                     }
                 }
 
@@ -132,7 +141,7 @@ class MessageChannelAdapter(
                 binding.tvLogo.visibility = View.VISIBLE
                 binding.tvDefalutImage.visibility = View.GONE
 
-                Glide.with(requireContext).load(AppConstant.MEDIA_BASE_URL + dataItem.photo)
+                Glide.with(binding.root).load(AppConstant.MEDIA_BASE_URL + dataItem.photo)
                     .into(binding.tvLogo)
             }
         }
@@ -170,11 +179,11 @@ class MessageChannelAdapter(
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     // When the button is pressed, change the background color
-                    holder.itemView.setBackgroundColor(requireContext.resources.getColor(R.color.pressColor))
+                    holder.itemView.setBackgroundColor(ContextCompat.getColor(requireContext, R.color.pressColor))
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     // When the press is released, reset the background color
-                    holder.itemView.setBackgroundColor(requireContext.resources.getColor(R.color.white))
+                    holder.itemView.setBackgroundColor(ContextCompat.getColor(requireContext, R.color.white))
                 }
             }
             false

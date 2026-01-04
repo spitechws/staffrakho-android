@@ -2,10 +2,9 @@ package com.apanajob.view
 
 import android.app.Application
 import android.content.Context
-import android.content.res.Configuration
 import com.apanajob.BuildConfig
+import com.apanajob.utility.LocaleHelper
 import com.apanajob.utility.SessionManager
-import java.util.Locale
 
 class BaseApplication : Application() {
 
@@ -18,7 +17,10 @@ class BaseApplication : Application() {
      * Call this method after the end-user provides consent to fulfill legal obligations
      */
 
-
+    /**
+     * Apply locale in Application context - ensures locale is set before any activity starts.
+     * Uses the same LocaleHelper.applyLocale() method for consistency.
+     */
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(updateBaseContextLocale(base))
     }
@@ -31,7 +33,7 @@ class BaseApplication : Application() {
         
         // Fallback: if locale code not set, try to get from language string
         // This handles migration from old version
-        if (localeCode == "en" || localeCode.isEmpty()) {
+        if (localeCode.isEmpty() || localeCode == "en") {
             val language = sessionManager.getLanguage()
             localeCode = when {
                 language.contains("English", ignoreCase = true) || language == "English" -> "en"
@@ -44,10 +46,7 @@ class BaseApplication : Application() {
             }
         }
         
-        val locale = Locale(localeCode)
-        Locale.setDefault(locale)
-        val config = Configuration(context.resources.configuration)
-        config.setLocale(locale)
-        return context.createConfigurationContext(config)
+        // Use LocaleHelper.applyLocale() for consistency and production-ready implementation
+        return LocaleHelper.applyLocale(context, localeCode)
     }
 }

@@ -27,6 +27,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+@file:Suppress("DEPRECATION")
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
@@ -372,7 +373,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
         }
 
-    }
+        }
 
     // This function is used to show Terms and Conditions dialog
     private fun showTermsAndConditionsDialog() {

@@ -7,16 +7,13 @@ import com.apanajob.BuildConfig
 import com.apanajob.R
 import com.apanajob.databinding.ActivityIdentityBinding
 import com.apanajob.utility.BaseActivity
-import com.apanajob.utility.SessionManager
-import java.util.Locale
+import com.apanajob.utility.LocaleHelper
 
 class IdentityActivity : BaseActivity() {
 
     private lateinit var binding: ActivityIdentityBinding
-    private lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        sessionManager = SessionManager(this)
         // Locale is set in attachBaseContext() via BaseActivity
         super.onCreate(savedInstanceState)
         binding = ActivityIdentityBinding.inflate(layoutInflater)
@@ -37,26 +34,12 @@ class IdentityActivity : BaseActivity() {
             openOnBoardingPanel()
         }
 
-        binding.btEnglish.setOnClickListener{
-            sessionManager.setLanguage(getString(R.string.english))
-            sessionManager.setLocaleCode("en") // Store locale code directly
-            Locale.setDefault(Locale("en"))
-            val intent = Intent(this, IdentityActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-            startActivity(intent)
-            finish()
-            recreate() // Force recreate to apply locale
+        binding.btEnglish.setOnClickListener {
+            LocaleHelper.changeLanguage(this, "en")
         }
 
-        binding.btHindi.setOnClickListener{
-            sessionManager.setLanguage(getString(R.string.hindi))
-            sessionManager.setLocaleCode("hi") // Store locale code directly
-            Locale.setDefault(Locale("hi"))
-            val intent = Intent(this, IdentityActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-            startActivity(intent)
-            finish()
-            recreate() // Force recreate to apply locale
+        binding.btHindi.setOnClickListener {
+            LocaleHelper.changeLanguage(this, "hi")
         }
 
     }

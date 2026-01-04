@@ -86,6 +86,7 @@ class PdfViewerFragment : BaseFragment() {
                 binding.progressBar.visibility = View.GONE
             }
 
+            @Suppress("DEPRECATION")
             override fun onReceivedError(
                 view: WebView?,
                 errorCode: Int,

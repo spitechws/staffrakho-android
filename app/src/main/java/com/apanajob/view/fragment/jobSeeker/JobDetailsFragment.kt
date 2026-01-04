@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -114,14 +115,12 @@ class JobDetailsFragment : BaseFragment() {
         
         val arrayType = object : TypeToken<JobList>() {}.type
         val jobDetails: JobList = try {
-            Gson().fromJson(arrayListJson, arrayType)
+            Gson().fromJson(arrayListJson, arrayType) ?: run {
+                alertErrorDialog("Invalid job details", Exception("Failed to parse job details"))
+                return
+            }
         } catch (e: Exception) {
             alertErrorDialog("Error parsing job details", e)
-            return
-        }
-        
-        if (jobDetails == null) {
-            alertErrorDialog("Invalid job details", Exception("Failed to parse job details"))
             return
         }
         
@@ -271,74 +270,74 @@ class JobDetailsFragment : BaseFragment() {
             when (Random.nextInt(1, 11)) {
                 1 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor1
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor1))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor1))
                 }
 
                 2 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor2
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor2))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor2))
                 }
 
                 3 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor3
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor3))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor3))
                 }
 
                 4 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor4
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor4))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor4))
                 }
 
                 5 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor5
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor5))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor5))
                 }
 
                 6 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor6
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor6))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor6))
                 }
 
                 7 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor7
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor7))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor7))
                 }
 
                 else -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor8
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor8))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor8))
                 }
             }
 
@@ -352,13 +351,13 @@ class JobDetailsFragment : BaseFragment() {
 
         if (dataItem.already_applied == "0") {
             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+            binding.btStatus.setTextColor(ContextCompat.getColor(requireContext(),R.color.white))
             binding.btStatus.text = getString(R.string.Apply)
         }
 
         if (dataItem.already_applied == "1") {
             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+            binding.btStatus.setTextColor(ContextCompat.getColor(requireContext(),R.color.white))
             binding.btStatus.text = getString(R.string.Applied)
         }
 
@@ -404,7 +403,7 @@ class JobDetailsFragment : BaseFragment() {
                     if (jsonObjectData != null) {
                         try {
                             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-                            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+                            binding.btStatus.setTextColor(ContextCompat.getColor(requireContext(),R.color.white))
                             binding.btStatus.text = getString(R.string.Applied)
                             Toast.makeText(
                                 requireContext(),

@@ -184,6 +184,16 @@
 -keep class java.util.Locale { *; }
 -keep class android.content.res.Configuration { *; }
 -keep class android.content.Context { *; }
+
+# Keep locale related classes - CRITICAL for resource loading
+-keep class android.content.res.Resources { *; }
+-keep class android.content.res.AssetManager { *; }
+
+# Keep LocaleHelper - CRITICAL for language switching
+-keep class com.apanajob.utility.LocaleHelper { *; }
+-keepclassmembers class com.apanajob.utility.LocaleHelper {
+    *;
+}
 -keepclassmembers class android.content.Context {
     android.content.Context createConfigurationContext(android.content.res.Configuration);
 }
@@ -194,6 +204,12 @@
     void updateBaseContextLocale(android.content.Context);
     android.content.Context createConfigurationContext(android.content.res.Configuration);
     android.content.Context attachBaseContext(android.content.Context);
+}
+
+# CRITICAL: Keep setLocale methods with any parameters (for programmatic locale changes)
+# This preserves methods like: Locale.setDefault(locale) and custom setLocale implementations
+-keepclassmembers class * {
+    public void setLocale(...);
 }
 
 # CRITICAL: Keep attachBaseContext method in all activities
@@ -211,7 +227,18 @@
 }
 
 # Keep all locale-specific resources
+# NOTE: This is specific to R classes, not all classes - this is safe
 -keep class **.R$* { *; }
+
+# ============================================
+# IMPORTANT: COMMON MISTAKES TO AVOID
+# ============================================
+# ❌ DO NOT use overly broad rules like these - they can confuse resource shrinking:
+#    -keepnames class **
+#    -keep class ** { *; }
+# These rules prevent R8 from properly analyzing and shrinking unused resources.
+# Always use specific package/class patterns instead (e.g., com.apanajob.data.models.**)
+# ============================================
 
 # ============================================
 # Suppress warnings for optional SSL/TLS security providers

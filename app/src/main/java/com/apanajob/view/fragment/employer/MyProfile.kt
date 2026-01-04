@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import android.net.Uri
 import android.os.Build
 import java.io.FileOutputStream
@@ -112,16 +113,16 @@ class MyProfile : BaseFragment(), View.OnClickListener {
 
     // This Function is used for display details screen
     private fun showDetails() {
-        binding.btDetails.setTextColor(resources.getColor(R.color.blueTextColor))
-        binding.btPhotos.setTextColor(resources.getColor(R.color.lightTextColor))
+        binding.btDetails.setTextColor(ContextCompat.getColor(requireContext(),R.color.blueTextColor))
+        binding.btPhotos.setTextColor(ContextCompat.getColor(requireContext(),R.color.lightTextColor))
         binding.tvPersonalDetail.visibility = View.VISIBLE
         binding.tvPhotosBox.visibility = View.GONE
     }
 
     // This Function is used for display photos screen
     private fun showPhotos() {
-        binding.btDetails.setTextColor(resources.getColor(R.color.lightTextColor))
-        binding.btPhotos.setTextColor(resources.getColor(R.color.blueTextColor))
+        binding.btDetails.setTextColor(ContextCompat.getColor(requireContext(),R.color.lightTextColor))
+        binding.btPhotos.setTextColor(ContextCompat.getColor(requireContext(),R.color.blueTextColor))
         binding.tvPhotosBox.visibility = View.VISIBLE
         binding.tvPersonalDetail.visibility = View.GONE
     }

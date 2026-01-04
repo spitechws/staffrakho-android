@@ -19,6 +19,7 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AlertDialog
 import android.os.Build
 import androidx.lifecycle.ViewModelProvider
@@ -320,7 +321,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                             resumeUrl = AppConstant.MEDIA_BASE_URL + checkFieldSting(data.asJsonObject["resume"])
 
                             binding.btDownload.text = getString(R.string.View)
-                            binding.btDownload.setTextColor(resources.getColor(R.color.blueTextColor))
+                            binding.btDownload.setTextColor(ContextCompat.getColor(requireContext(),R.color.blueTextColor))
                             binding.tvFileName.text =
                                 resumeUrl.substring(resumeUrl.lastIndexOf('/') + 1)
 

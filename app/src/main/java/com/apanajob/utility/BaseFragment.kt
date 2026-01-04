@@ -213,17 +213,6 @@ open class BaseFragment : Fragment() {
         }
     }
 
-    fun setLocale(languageCode: String) {
-        // This method is kept for compatibility but the actual locale change
-        // happens in BaseApplication.attachBaseContext() which uses createConfigurationContext()
-        // For immediate effect, we need to restart the activity
-        Locale.setDefault(Locale(languageCode))
-    }
-
-    fun restartActivity() {
-        requireActivity().finish()
-        requireActivity().startActivity(requireActivity().intent)
-    }
 
     @SuppressLint("ObsoleteSdkInt")
     fun htmlToPlainText(html: String): String {
