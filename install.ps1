@@ -79,12 +79,21 @@ Write-Host "Starting Release Build and Install" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
+# Step 0: Stop Gradle daemons to release file locks
+Write-Host "[0/5] Stopping Gradle daemons..." -ForegroundColor Gray
+& .\gradlew.bat --stop 2>&1 | Out-Null
+Start-Sleep -Seconds 2
+Write-Host ""
+
 # Step 1: Clean build (non-fatal - continue even if clean fails)
 Write-Host "[1/5] Cleaning build..." -ForegroundColor Yellow
 & .\gradlew.bat clean
 if ($LASTEXITCODE -ne 0) {
     Write-Host "WARNING: Clean failed (some files may be locked). Continuing with build..." -ForegroundColor Yellow
-    Write-Host "If you see build issues, try closing Android Studio or other processes using the build directory." -ForegroundColor Yellow
+    Write-Host "If you see build issues, try:" -ForegroundColor Yellow
+    Write-Host "  - Closing Android Studio or other IDEs" -ForegroundColor Yellow
+    Write-Host "  - Closing file explorer windows in the build directory" -ForegroundColor Yellow
+    Write-Host "  - Stopping antivirus scanning temporarily" -ForegroundColor Yellow
     Write-Host ""
 } else {
     Write-Host "Clean completed successfully!" -ForegroundColor Green
