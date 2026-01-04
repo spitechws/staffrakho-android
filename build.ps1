@@ -140,6 +140,13 @@ $apksOutput = "staffrakho.apks"
 
 Write-Host "Using Java at: $javaPath" -ForegroundColor Gray
 Write-Host "Using bundletool at: $bundletoolPath" -ForegroundColor Gray
+
+# Remove existing APKS file if it exists
+if (Test-Path $apksOutput) {
+    Write-Host "Removing existing APKS file..." -ForegroundColor Gray
+    Remove-Item $apksOutput -Force
+}
+
 Write-Host "Building APKS..." -ForegroundColor Gray
 
 # Build APKS with bundletool

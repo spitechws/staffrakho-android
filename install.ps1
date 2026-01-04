@@ -190,4 +190,3 @@ Write-Host ""
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host "SUCCESS! Release APKS installed!" -ForegroundColor Green
 Write-Host "========================================" -ForegroundColor Cyan
-Read-Host "Press Enter to exit"
