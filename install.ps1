@@ -168,7 +168,7 @@ Write-Host "APKS built successfully!" -ForegroundColor Green
 Write-Host ""
 
 # Step 4: Install APKS using bundletool
-Write-Host "[4/4] Installing APKS to device..." -ForegroundColor Yellow
+Write-Host "[4/5] Installing APKS to device..." -ForegroundColor Yellow
 
 if (-not (Test-Path $apksOutput)) {
     Write-Host "ERROR: APKS file not found at $apksOutput!" -ForegroundColor Red
@@ -213,6 +213,13 @@ if ($LASTEXITCODE -ne 0) {
     Read-Host "Press Enter to exit"
     exit $LASTEXITCODE
 }
+Write-Host "Installation completed successfully!" -ForegroundColor Green
+Write-Host ""
+
+# Step 5: Show final APKS file path
+Write-Host "[5/5] Final APKS file location:" -ForegroundColor Yellow
+$apksFullPath = (Get-Item $apksOutput).FullName
+Write-Host "  $apksFullPath" -ForegroundColor Cyan
 Write-Host ""
 
 Write-Host "========================================" -ForegroundColor Cyan
