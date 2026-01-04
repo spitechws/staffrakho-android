@@ -140,6 +140,13 @@ $apksOutput = "staffrakho.apks"
 
 Write-Host "Using Java at: $javaPath" -ForegroundColor Gray
 Write-Host "Using bundletool at: $bundletoolPath" -ForegroundColor Gray
+
+# Remove existing APKS file if it exists
+if (Test-Path $apksOutput) {
+    Write-Host "Removing existing APKS file..." -ForegroundColor Gray
+    Remove-Item $apksOutput -Force
+}
+
 Write-Host "Building APKS..." -ForegroundColor Gray
 
 # Build APKS with bundletool
@@ -169,8 +176,29 @@ if (-not (Test-Path $apksOutput)) {
     exit 1
 }
 
+# Find ADB for bundletool
+$adbPath = Find-Adb
+if (-not $adbPath) {
+    Write-Host "ERROR: ADB not found!" -ForegroundColor Red
+    Write-Host ""
+    Write-Host "ADB (Android Debug Bridge) is required to install the APKS." -ForegroundColor Yellow
+    Write-Host "Please do one of the following:" -ForegroundColor Yellow
+    Write-Host "  1. Add ADB to your system PATH" -ForegroundColor Yellow
+    Write-Host "  2. Set ANDROID_HOME environment variable to your Android SDK path" -ForegroundColor Yellow
+    Write-Host "  3. Update local.properties with your SDK path" -ForegroundColor Yellow
+    Write-Host ""
+    Write-Host "ADB is typically located at:" -ForegroundColor Yellow
+    Write-Host "  %LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe" -ForegroundColor Yellow
+    Write-Host ""
+    Write-Host "You can manually install the APKS later from:" -ForegroundColor Yellow
+    Write-Host "  $((Get-Item $apksOutput).FullName)" -ForegroundColor Yellow
+    Read-Host "Press Enter to exit"
+    exit 1
+}
+
+Write-Host "Using ADB at: $adbPath" -ForegroundColor Gray
 Write-Host "Installing APKS..." -ForegroundColor Gray
-& $javaPath -jar $bundletoolPath install-apks --apks=$apksOutput
+& $javaPath -jar $bundletoolPath install-apks --apks=$apksOutput --adb=$adbPath
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host ""
