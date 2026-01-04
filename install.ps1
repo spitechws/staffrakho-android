@@ -149,7 +149,7 @@ Write-Host "Building APKS..." -ForegroundColor Gray
     --ks=$keystorePath `
     --ks-key-alias=$keyAlias `
     --ks-pass=pass:$keystorePassword `
-    --key-pass=$keyPassword `
+    --key-pass=pass:$keyPassword `
     --mode=universal
 
 if ($LASTEXITCODE -ne 0) {
