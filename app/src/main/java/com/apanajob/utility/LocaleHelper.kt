@@ -57,29 +57,7 @@ object LocaleHelper {
      * @param localeCode Language code ("en" for English, "hi" for Hindi)
      */
     fun changeLanguage(activity: Activity, localeCode: String) {
-        val sessionManager = SessionManager(activity)
-        
-        // Validate locale code
-        val validLocaleCode = when (localeCode.lowercase()) {
-            "en", "english" -> "en"
-            "hi", "hindi" -> "hi"
-            else -> {
-                throw IllegalArgumentException("Invalid locale code: $localeCode. Use 'en' or 'hi'")
-            }
-        }
-
-        // Get language string resource
-        val languageString = when (validLocaleCode) {
-            "en" -> activity.getString(R.string.english)
-            "hi" -> activity.getString(R.string.hindi)
-            else -> "English"
-        }
-
-        // Save language preferences
-        sessionManager.setLanguage(languageString)
-        sessionManager.setLocaleCode(validLocaleCode)
-
-        // Clean restart with new locale (no recreate(), no duplicate restart)
+        SessionManager(activity).setLocaleCode(code)
         val intent = Intent(activity, activity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
         activity.finish()

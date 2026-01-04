@@ -79,19 +79,20 @@ Write-Host "Starting Release Build and Install" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
-# Step 1: Clean build
-Write-Host "[1/4] Cleaning build..." -ForegroundColor Yellow
+# Step 1: Clean build (non-fatal - continue even if clean fails)
+Write-Host "[1/5] Cleaning build..." -ForegroundColor Yellow
 & .\gradlew.bat clean
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "ERROR: Clean failed!" -ForegroundColor Red
-    Read-Host "Press Enter to exit"
-    exit $LASTEXITCODE
+    Write-Host "WARNING: Clean failed (some files may be locked). Continuing with build..." -ForegroundColor Yellow
+    Write-Host "If you see build issues, try closing Android Studio or other processes using the build directory." -ForegroundColor Yellow
+    Write-Host ""
+} else {
+    Write-Host "Clean completed successfully!" -ForegroundColor Green
+    Write-Host ""
 }
-Write-Host "Clean completed successfully!" -ForegroundColor Green
-Write-Host ""
 
 # Step 2: Build release AAB
-Write-Host "[2/4] Building release AAB..." -ForegroundColor Yellow
+Write-Host "[2/5] Building release AAB..." -ForegroundColor Yellow
 & .\gradlew.bat bundleRelease
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERROR: Build failed!" -ForegroundColor Red
@@ -102,7 +103,7 @@ Write-Host "Build completed successfully!" -ForegroundColor Green
 Write-Host ""
 
 # Step 3: Build APKS using bundletool
-Write-Host "[3/4] Building APKS from AAB..." -ForegroundColor Yellow
+Write-Host "[3/5] Building APKS from AAB..." -ForegroundColor Yellow
 
 # Check for AAB file
 $aabPath = "app\build\outputs\bundle\release\app-release.aab"

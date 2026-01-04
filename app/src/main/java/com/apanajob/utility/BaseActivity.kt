@@ -30,15 +30,26 @@ import androidx.core.graphics.drawable.toDrawable
 
 open class BaseActivity : AppCompatActivity() {
     
-    /**
-     * Apply locale in attachBaseContext - BEST PRACTICE for production-ready locale switching.
-     * This ensures locale is applied before any resources are loaded.
-     * Works in debug, release, AAB, and after app restart.
-     */
     override fun attachBaseContext(newBase: Context) {
         val sessionManager = SessionManager(newBase)
-        val langCode = sessionManager.getLocaleCode().takeIf { it.isNotEmpty() } ?: "en"
-        val context = LocaleHelper.applyLocale(newBase, langCode)
+        val langCode = sessionManager.getLocaleCode() ?: "en"
+
+        val locale = Locale(langCode)
+        Locale.setDefault(locale)
+
+        val config = Configuration(newBase.resources.configuration)
+        config.setLocale(locale)
+
+        val context = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            newBase.createConfigurationContext(config)
+        } else {
+            newBase.resources.updateConfiguration(
+                config,
+                newBase.resources.displayMetrics
+            )
+            newBase
+        }
+
         super.attachBaseContext(context)
     }
 
