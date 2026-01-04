@@ -57,7 +57,7 @@ object LocaleHelper {
      * @param localeCode Language code ("en" for English, "hi" for Hindi)
      */
     fun changeLanguage(activity: Activity, localeCode: String) {
-        SessionManager(activity).setLocaleCode(code)
+        SessionManager(activity).setLocaleCode(localeCode)
         val intent = Intent(activity, activity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
         activity.finish()
