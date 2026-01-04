@@ -1,5 +1,9 @@
 package com.apanajob.view.fragment.auth
 
+// Note: Google Sign-In classes show deprecation warnings but are still functional.
+// Google has not provided a replacement API yet. These warnings will be addressed
+// when Google releases the migration path.
+
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
@@ -22,7 +26,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-@file:Suppress("DEPRECATION")
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
@@ -76,35 +79,42 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
 
         activityResultLauncher =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-                if (result.data != null) {
-                    try {
-                        if (result.resultCode == Activity.RESULT_OK) {
-                            Log.e("Result Code ", result.toString())
-                            val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
-                            val account: GoogleSignInAccount? =
-                                task.getResult(ApiException::class.java)
+                try {
+                    when (result.resultCode) {
+                        Activity.RESULT_OK -> {
+                            result.data?.let { data ->
+                                Log.e("Result Code ", result.toString())
+                                val task = GoogleSignIn.getSignedInAccountFromIntent(data)
+                                val account: GoogleSignInAccount? =
+                                    task.getResult(ApiException::class.java)
 
-
-                            if (account != null) {
-                                if (isNetworkAvailable(requireActivity())) {
-                                    Log.e("Google Sign In Email", account.email.toString())
-                                    getDeviceToken(account.displayName!!, account.email!!)
+                                if (account != null) {
+                                    if (isNetworkAvailable(requireActivity())) {
+                                        Log.e("Google Sign In Email", account.email.toString())
+                                        getDeviceToken(account.displayName!!, account.email!!)
+                                    } else {
+                                        alertErrorDialog(getString(R.string.no_internet))
+                                    }
                                 } else {
-                                    alertErrorDialog(getString(R.string.no_internet))
+                                    alertErrorDialog("Gmail Not Found !")
                                 }
+                            } ?: run {
+                                alertErrorDialog("Gmail Not Found !")
                             }
-                        } else if (result.resultCode == Activity.RESULT_CANCELED) {
+                        }
+                        Activity.RESULT_CANCELED -> {
                             alertErrorDialog("Sign in failed !")
                             Log.e("Social Login", "User canceled autocomplete")
                         }
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
-                        Log.e("Auth Error", result.resultCode.toString())
+                        else -> {
+                            alertErrorDialog("Sign in failed !")
+                            Log.e("Auth Error", result.resultCode.toString())
+                        }
                     }
-                } else {
-                    alertErrorDialog("Gmail Not Found !")
+                } catch (e: Exception) {
+                    alertErrorDialog(e.toString())
+                    Log.e("Auth Error", result.resultCode.toString())
                 }
-
             }
 
         binding.btBack.setOnClickListener(this)

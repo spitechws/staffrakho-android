@@ -219,6 +219,7 @@ open class BaseFragment : Fragment() {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString()
         } else {
+            @Suppress("DEPRECATION")
             Html.fromHtml(html).toString()
         }
     }

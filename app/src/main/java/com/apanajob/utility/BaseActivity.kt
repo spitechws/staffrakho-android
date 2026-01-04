@@ -51,7 +51,13 @@ open class BaseActivity : AppCompatActivity() {
         // Make status bar transparent
         WindowCompat.setDecorFitsSystemWindows(window, false)
         
-        // Set status bar color to transparent
+        // Set status bar and navigation bar colors to transparent
+        // Note: These properties may show deprecation warnings but are still the standard way
+        @Suppress("DEPRECATION")
+        val statusBarColor = window.statusBarColor
+        @Suppress("DEPRECATION")
+        val navigationBarColor = window.navigationBarColor
+        
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
         

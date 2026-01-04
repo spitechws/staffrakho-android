@@ -250,7 +250,8 @@ class ChatAdapter(
 
 
 
-            Glide.with(requireContect)
+            // Use context from itemView instead of Activity to avoid deprecation
+            Glide.with(itemView.context)
                 .load(AppConstant.MEDIA_BASE_URL + message.attachment)
                 .into(tvImageShow)
 

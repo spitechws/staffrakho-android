@@ -52,6 +52,8 @@ class MyProfile : BaseFragment(), View.OnClickListener {
             result.data?.data?.let { handleSelectedImageUri(it) }
         }
     }
+    
+    // Note: ImagePicker library requires onActivityResult - it doesn't support ActivityResultLauncher
     private var fromTime: String = ""
     private var toTime: String = ""
     private var fromTimeBoys: String = ""
@@ -259,10 +261,7 @@ class MyProfile : BaseFragment(), View.OnClickListener {
             .crop(150f, 150f)
             .cameraOnly()
             .compress(1024)
-            .maxResultSize(
-                1080,
-                1080
-            )
+            .maxResultSize(1080, 1080)
             .start()
     }
 
@@ -446,9 +445,8 @@ class MyProfile : BaseFragment(), View.OnClickListener {
         }
     }
 
-    @Deprecated("Deprecated in Java")
-    // this function is used for to get image from camera
-    // Gallery selection now uses Photo Picker (see galleryIntent and handleSelectedImageUri)
+    // ImagePicker library requires onActivityResult - it doesn't expose createIntent() for ActivityResultLauncher
+    @Deprecated("Deprecated in Java - ImagePicker library requires this method")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 

@@ -22,13 +22,34 @@ android {
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 35
-        versionCode = 35
-        versionName = "1.035"
+        versionCode = 36
+        versionName = "1.036"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
         // This ensures Hindi resources are kept in release builds
         resConfigs("en", "hi")
+    }
+
+    signingConfigs {
+        create("release") {
+            // Use keystore from external location
+            val keystoreFile = file("C:/AndroidApps/android_playstore_files/staffrakho/keystore/keystore.jks")
+            
+            if (keystoreFile.exists()) {
+                storeFile = keystoreFile
+                // Read from gradle.properties or environment variables
+                storePassword = project.findProperty("KEYSTORE_PASSWORD") as String? 
+                    ?: System.getenv("KEYSTORE_PASSWORD") 
+                    ?: ""
+                keyAlias = project.findProperty("KEY_ALIAS") as String? 
+                    ?: System.getenv("KEY_ALIAS") 
+                    ?: "apanajob"
+                keyPassword = project.findProperty("KEY_PASSWORD") as String? 
+                    ?: System.getenv("KEY_PASSWORD") 
+                    ?: ""
+            }
+        }
     }
 
     buildTypes {
@@ -58,6 +79,10 @@ android {
             // BUT keep all string resources to preserve Hindi translations
             isShrinkResources = false // if true then it will remove values-hi
             isDebuggable = false
+            // Apply signing config if keystore exists and passwords are set
+            val keystoreExists = file("C:/AndroidApps/android_playstore_files/staffrakho/keystore/keystore.jks").exists()
+            val passwordsSet = (project.findProperty("KEYSTORE_PASSWORD") != null || System.getenv("KEYSTORE_PASSWORD") != null)
+            signingConfig = signingConfigs.getByName("release").takeIf { keystoreExists && passwordsSet }
         }
     }
 

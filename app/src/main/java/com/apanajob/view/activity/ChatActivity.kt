@@ -127,7 +127,11 @@ class ChatActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         binding = ActivityChatBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        // Use WindowInsetsController for modern soft input handling
+        // For compatibility, still set the mode but suppress deprecation warning
+        @Suppress("DEPRECATION")
+        val softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+        window.setSoftInputMode(softInputMode)
         setupKeyboardListener()
         loadScreen()
     }

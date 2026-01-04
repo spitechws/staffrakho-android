@@ -69,6 +69,9 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
             result.data?.data?.let { handleSelectedImageUri(it) }
         }
     }
+    
+    // Note: ImagePicker library requires onActivityResult - it doesn't support ActivityResultLauncher
+    // Note: selectPDF uses ACTION_OPEN_DOCUMENT which doesn't require permissions
 
     private val resultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -480,17 +483,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
         builder.show()
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onRequestPermissionsResult(
-        requestCode: Int, permissions: Array<String>, grantResults: IntArray,
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == 1 && grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            selectPDF()
-        } else {
-            alertErrorDialog("Permission Denied")
-        }
-    }
+    // onRequestPermissionsResult removed - now using ActivityResultLauncher (requestPermissionLauncher)
 
     // this function is used for open the camera
     private fun cameraIntent() {
@@ -540,9 +533,8 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
         }
     }
 
-    @Deprecated("Deprecated in Java")
-    // this function is used for to get image from camera
-    // Gallery selection now uses Photo Picker (see galleryIntent and handleSelectedImageUri)
+    // ImagePicker library requires onActivityResult - it doesn't expose createIntent() for ActivityResultLauncher
+    @Deprecated("Deprecated in Java - ImagePicker library requires this method")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 

@@ -4,6 +4,7 @@ import android.util.Log
 import com.apanajob.utility.AppConstant
 import com.google.gson.GsonBuilder
 import okhttp3.*
+import okhttp3.ResponseBody.Companion.toResponseBody
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
@@ -42,7 +43,7 @@ object RetrofitClient {
         Log.d("API_LOG", logMessage)
 
         // Rebuild the response with a fresh response body
-        val newResponseBody = ResponseBody.create(contentType, responseBodyString)
+        val newResponseBody = responseBodyString.toResponseBody(contentType)
         response.newBuilder().body(newResponseBody).build()
     }
 
