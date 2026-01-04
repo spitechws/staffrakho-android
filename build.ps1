@@ -1,5 +1,31 @@
 # Build and Install Release APK Script for PowerShell
-# This script cleans, builds, and installs the release APK
+# This script cleans, builds AAB, creates APKS with bundletool, and installs it
+
+# Function to find Java executable
+function Find-Java {
+    # First, try if java is in PATH
+    $javaInPath = Get-Command java -ErrorAction SilentlyContinue
+    if ($javaInPath) {
+        return $javaInPath.Path
+    }
+    
+    # Common Java locations
+    $possiblePaths = @(
+        "$env:JAVA_HOME\bin\java.exe",
+        "$env:ProgramFiles\Java\*\bin\java.exe",
+        "$env:ProgramFiles(x86)\Java\*\bin\java.exe"
+    )
+    
+    # Check each possible path
+    foreach ($pathPattern in $possiblePaths) {
+        $paths = Get-ChildItem -Path $pathPattern -ErrorAction SilentlyContinue
+        if ($paths) {
+            return $paths[0].FullName
+        }
+    }
+    
+    return $null
+}
 
 # Function to find ADB executable
 function Find-Adb {
@@ -53,7 +79,8 @@ Write-Host "Starting Release Build and Install" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
-Write-Host "[1/3] Cleaning build..." -ForegroundColor Yellow
+# Step 1: Clean build
+Write-Host "[1/4] Cleaning build..." -ForegroundColor Yellow
 & .\gradlew.bat clean
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERROR: Clean failed!" -ForegroundColor Red
@@ -63,8 +90,9 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "Clean completed successfully!" -ForegroundColor Green
 Write-Host ""
 
-Write-Host "[2/3] Building release APK..." -ForegroundColor Yellow
-& .\gradlew.bat assembleRelease
+# Step 2: Build release AAB
+Write-Host "[2/4] Building release AAB..." -ForegroundColor Yellow
+& .\gradlew.bat bundleRelease
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERROR: Build failed!" -ForegroundColor Red
     Read-Host "Press Enter to exit"
@@ -73,88 +101,78 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "Build completed successfully!" -ForegroundColor Green
 Write-Host ""
 
-Write-Host "[3/3] Installing APK to device..." -ForegroundColor Yellow
-$signedApkPath = "app\build\outputs\apk\release\app-release.apk"
-$unsignedApkPath = "app\build\outputs\apk\release\app-release-unsigned.apk"
+# Step 3: Build APKS using bundletool
+Write-Host "[3/4] Building APKS from AAB..." -ForegroundColor Yellow
 
-# Prefer signed APK, but check both
-$apkPath = $null
-if (Test-Path $signedApkPath) {
-    $apkPath = $signedApkPath
-    Write-Host "Found signed APK" -ForegroundColor Green
-} elseif (Test-Path $unsignedApkPath) {
-    Write-Host ""
-    Write-Host "WARNING: Only unsigned APK found!" -ForegroundColor Yellow
-    Write-Host "Unsigned APKs cannot be installed on devices." -ForegroundColor Yellow
-    Write-Host ""
-    Write-Host "To install the APK, you need to:" -ForegroundColor Yellow
-    Write-Host "  1. Configure signing in your build.gradle.kts" -ForegroundColor Yellow
-    Write-Host "  2. Or manually sign the APK using jarsigner or apksigner" -ForegroundColor Yellow
-    Write-Host ""
-    Write-Host "Unsigned APK location:" -ForegroundColor Yellow
-    Write-Host "  $((Get-Item $unsignedApkPath).FullName)" -ForegroundColor Yellow
-    Write-Host ""
-    Write-Host "Skipping installation. Build completed successfully!" -ForegroundColor Green
-    Read-Host "Press Enter to exit"
-    exit 0
-} else {
-    Write-Host "ERROR: APK not found!" -ForegroundColor Red
-    Write-Host "Checked locations:" -ForegroundColor Yellow
-    Write-Host "  - $signedApkPath" -ForegroundColor Yellow
-    Write-Host "  - $unsignedApkPath" -ForegroundColor Yellow
+# Check for AAB file
+$aabPath = "app\build\outputs\bundle\release\app-release.aab"
+if (-not (Test-Path $aabPath)) {
+    Write-Host "ERROR: AAB not found at $aabPath!" -ForegroundColor Red
     Write-Host "Please check the build output directory." -ForegroundColor Red
     Read-Host "Press Enter to exit"
     exit 1
 }
 
-# Find ADB
-$adbPath = Find-Adb
-if (-not $adbPath) {
-    Write-Host ""
-    Write-Host "ERROR: ADB not found!" -ForegroundColor Red
-    Write-Host ""
-    Write-Host "ADB (Android Debug Bridge) is required to install the APK." -ForegroundColor Yellow
-    Write-Host "Please do one of the following:" -ForegroundColor Yellow
-    Write-Host "  1. Add ADB to your system PATH" -ForegroundColor Yellow
-    Write-Host "  2. Set ANDROID_HOME environment variable to your Android SDK path" -ForegroundColor Yellow
-    Write-Host "  3. Update local.properties with your SDK path" -ForegroundColor Yellow
-    Write-Host ""
-    Write-Host "ADB is typically located at:" -ForegroundColor Yellow
-    Write-Host "  %LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe" -ForegroundColor Yellow
-    Write-Host ""
-    Write-Host "You can manually install the APK later from:" -ForegroundColor Yellow
-    Write-Host "  $((Get-Item $apkPath).FullName)" -ForegroundColor Yellow
+# Check for bundletool
+$bundletoolPath = "bundletool.jar"
+if (-not (Test-Path $bundletoolPath)) {
+    Write-Host "ERROR: bundletool.jar not found in project root!" -ForegroundColor Red
+    Write-Host "Please download bundletool.jar and place it in the project root." -ForegroundColor Yellow
     Read-Host "Press Enter to exit"
     exit 1
 }
 
-Write-Host "Using ADB at: $adbPath" -ForegroundColor Gray
-
-# Try to install with replace flag first
-Write-Host "Installing APK..." -ForegroundColor Gray
-$installOutput = & $adbPath install -r $apkPath 2>&1 | Out-String
-$installResult = $LASTEXITCODE
-
-# If installation failed due to signature mismatch, uninstall and retry
-if ($installResult -ne 0) {
-    if ($installOutput -match "INSTALL_FAILED_UPDATE_INCOMPATIBLE|signatures do not match") {
-        Write-Host ""
-        Write-Host "Signature mismatch detected. Uninstalling existing app..." -ForegroundColor Yellow
-        & $adbPath uninstall com.apanajob | Out-Null
-        if ($LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq 1) {
-            # Exit code 1 means app wasn't installed, which is fine
-            Write-Host "Uninstalled successfully. Installing new version..." -ForegroundColor Green
-            & $adbPath install $apkPath
-            $installResult = $LASTEXITCODE
-        } else {
-            Write-Host "Failed to uninstall. Trying to install anyway..." -ForegroundColor Yellow
-            & $adbPath install $apkPath
-            $installResult = $LASTEXITCODE
-        }
-    }
+# Find Java
+$javaPath = Find-Java
+if (-not $javaPath) {
+    Write-Host "ERROR: Java not found!" -ForegroundColor Red
+    Write-Host "Please install Java or set JAVA_HOME environment variable." -ForegroundColor Yellow
+    Read-Host "Press Enter to exit"
+    exit 1
 }
 
-if ($installResult -ne 0) {
+# Keystore configuration
+$keystorePath = "C:\AndroidApps\android_playstore_files\staffrakho\keystore\keystore.jks"
+$keyAlias = "apanajob"
+$keystorePassword = "Meta@190712"
+$keyPassword = "Meta@190712"
+$apksOutput = "staffrakho.apks"
+
+Write-Host "Using Java at: $javaPath" -ForegroundColor Gray
+Write-Host "Using bundletool at: $bundletoolPath" -ForegroundColor Gray
+Write-Host "Building APKS..." -ForegroundColor Gray
+
+# Build APKS with bundletool
+& $javaPath -jar $bundletoolPath build-apks `
+    --bundle=$aabPath `
+    --output=$apksOutput `
+    --ks=$keystorePath `
+    --ks-key-alias=$keyAlias `
+    --ks-pass=pass:$keystorePassword `
+    --key-pass=$keyPassword `
+    --mode=universal
+
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "ERROR: APKS build failed!" -ForegroundColor Red
+    Read-Host "Press Enter to exit"
+    exit $LASTEXITCODE
+}
+Write-Host "APKS built successfully!" -ForegroundColor Green
+Write-Host ""
+
+# Step 4: Install APKS using bundletool
+Write-Host "[4/4] Installing APKS to device..." -ForegroundColor Yellow
+
+if (-not (Test-Path $apksOutput)) {
+    Write-Host "ERROR: APKS file not found at $apksOutput!" -ForegroundColor Red
+    Read-Host "Press Enter to exit"
+    exit 1
+}
+
+Write-Host "Installing APKS..." -ForegroundColor Gray
+& $javaPath -jar $bundletoolPath install-apks --apks=$apksOutput
+
+if ($LASTEXITCODE -ne 0) {
     Write-Host ""
     Write-Host "ERROR: Installation failed!" -ForegroundColor Red
     Write-Host "Make sure:" -ForegroundColor Yellow
@@ -162,13 +180,14 @@ if ($installResult -ne 0) {
     Write-Host "  2. USB debugging is enabled on your device" -ForegroundColor Yellow
     Write-Host "  3. You have authorized the computer on your device" -ForegroundColor Yellow
     Write-Host ""
-    Write-Host "You can manually install the APK later from:" -ForegroundColor Yellow
-    Write-Host "  $((Get-Item $apkPath).FullName)" -ForegroundColor Yellow
+    Write-Host "You can manually install the APKS later from:" -ForegroundColor Yellow
+    Write-Host "  $((Get-Item $apksOutput).FullName)" -ForegroundColor Yellow
     Read-Host "Press Enter to exit"
-    exit $installResult
+    exit $LASTEXITCODE
 }
 Write-Host ""
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "SUCCESS! Release APK installed!" -ForegroundColor Green
+Write-Host "SUCCESS! Release APKS installed!" -ForegroundColor Green
 Write-Host "========================================" -ForegroundColor Cyan
+Read-Host "Press Enter to exit"
