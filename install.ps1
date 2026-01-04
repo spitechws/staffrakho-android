@@ -216,10 +216,10 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "Installation completed successfully!" -ForegroundColor Green
 Write-Host ""
 
-# Step 5: Show final APKS file path
-Write-Host "[5/5] Final APKS file location:" -ForegroundColor Yellow
-$apksFullPath = (Get-Item $apksOutput).FullName
-Write-Host "  $apksFullPath" -ForegroundColor Cyan
+# Step 5: Show final AAB file path (for Play Store deployment)
+Write-Host "[5/5] Final AAB file location (for Play Store):" -ForegroundColor Yellow
+$aabFullPath = (Get-Item $aabPath).FullName
+Write-Host "  $aabFullPath" -ForegroundColor Cyan
 Write-Host ""
 
 Write-Host "========================================" -ForegroundColor Cyan
