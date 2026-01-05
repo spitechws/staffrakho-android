@@ -23,6 +23,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
@@ -42,6 +44,7 @@ import com.apanajob.view.activity.JobseekerHomeActivity
 import com.apanajob.databinding.FragmentRegisterBinding
 import com.apanajob.viewModel.AuthViewModel
 import com.apanajob.viewModel.CommonViewModel
+import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.AppHelper
 import com.apanajob.utility.BaseFragment
@@ -49,6 +52,8 @@ import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 import com.apanajob.view.BaseApplication
+import com.apanajob.data.models.CityList
+import com.apanajob.data.models.StateList
 import com.google.gson.Gson
 import kotlinx.coroutines.launch
 
@@ -58,9 +63,12 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
     private lateinit var sessionManager: SessionManager
     private lateinit var authViewModel: AuthViewModel
     private lateinit var commonViewModel: CommonViewModel
+    private lateinit var jobSeekerViewModel: JobSeekerViewModel
     private var confirmEye = false
     private var eye = false
     private lateinit var activityResultLauncher: ActivityResultLauncher<Intent>
+    private var selectedStateId: String? = null
+    private var selectedCityId: String? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -79,6 +87,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         sessionManager = SessionManager(requireContext())
         authViewModel = ViewModelProvider(this)[AuthViewModel::class.java]
         commonViewModel = ViewModelProvider(this)[CommonViewModel::class.java]
+        jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
         loadScreen()
     }
 
@@ -158,8 +167,133 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         binding.confirmEye.setOnClickListener(this)
         binding.Eye.setOnClickListener(this)
         screenText()
+        setupLocationDropdowns()
         logInButtonClickable()
         setupTermsAndConditionsText()
+    }
+
+    private fun setupLocationDropdowns() {
+        // State/City should be available for both Job Seeker and Employer signup
+        getStateListForRegister()
+    }
+
+    private fun getStateListForRegister() {
+        var start = 0
+        lifecycleScope.launch {
+            jobSeekerViewModel.getStateList(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = AppHelper.checkResponse(
+                        context = requireContext(),
+                        jsonObject = jsonObject,
+                        onError = { AppHelper.alertErrorDialog(requireContext(), it) }
+                    )
+                    if (jsonObjectData != null) {
+                        try {
+                            val stateList = Gson().fromJson(jsonObjectData, StateList::class.java)
+                            val stateNames = mutableListOf("Select")
+                            stateNames.addAll(stateList.data.map { it.state_name.toString() })
+
+                            val adapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                stateNames
+                            )
+                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerState.adapter = adapter
+
+                            binding.spinnerState.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        if (position > 0) {
+                                            selectedStateId = stateList.data[position - 1].id
+                                            selectedCityId = null
+                                            if (start == 0) {
+                                                start = 1
+                                                getCityListForRegister(stateList.data[position - 1].id)
+                                            } else {
+                                                getCityListForRegister(stateList.data[position - 1].id)
+                                            }
+                                        } else {
+                                            selectedStateId = null
+                                            selectedCityId = null
+                                            // Clear city spinner
+                                            val emptyCityAdapter = ArrayAdapter(
+                                                requireContext(),
+                                                android.R.layout.simple_spinner_item,
+                                                listOf("Select")
+                                            )
+                                            emptyCityAdapter.setDropDownViewResource(
+                                                android.R.layout.simple_spinner_dropdown_item
+                                            )
+                                            binding.spinnerCity.adapter = emptyCityAdapter
+                                        }
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+                        } catch (e: Exception) {
+                            AppHelper.alertErrorDialog(requireContext(), e)
+                        }
+                    }
+                }
+        }
+    }
+
+    private fun getCityListForRegister(stateId: String) {
+        lifecycleScope.launch {
+            jobSeekerViewModel.getCityList(sessionManager.getBearerToken(), stateId)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = AppHelper.checkResponse(
+                        context = requireContext(),
+                        jsonObject = jsonObject,
+                        onError = { AppHelper.alertErrorDialog(requireContext(), it) }
+                    )
+                    if (jsonObjectData != null) {
+                        try {
+                            val cityList = Gson().fromJson(jsonObjectData, CityList::class.java)
+                            val cityNames = mutableListOf("Select")
+                            cityNames.addAll(cityList.data.map { it.city_name.toString() })
+
+                            val adapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                cityNames
+                            )
+                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerCity.adapter = adapter
+
+                            binding.spinnerCity.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        selectedCityId = if (position > 0) {
+                                            cityList.data[position - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+                        } catch (e: Exception) {
+                            AppHelper.alertErrorDialog(requireContext(), e)
+                        }
+                    }
+                }
+        }
     }
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -260,6 +394,12 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         } else if (!ValidationData.isPhoneNumber(binding.etPhone.text.toString())) {
             alertErrorDialog(getString(R.string.fill_valid_phone))
             return false
+        } else if (selectedStateId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_state))
+            return false
+        } else if (selectedCityId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_city))
+            return false
         } else if (binding.etCompnayName.text.toString().isEmpty()) {
             alertErrorDialog("Please enter the company name ")
             return false
@@ -304,6 +444,8 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 gender,
                 binding.etDob.text.toString(),
                 binding.etOTP.text.toString(),
+                selectedStateId,
+                selectedCityId,
             ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
@@ -464,10 +606,12 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
     private fun openHomeScreen() {
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
             val intent = Intent(requireContext(), JobseekerHomeActivity::class.java)
+            intent.putExtra(AppConstant.OPEN_PROFILE_ON_START, true)
             startActivity(intent)
             requireActivity().finish()
         } else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON) {
             val intent = Intent(requireContext(), EmployerHomeActivity::class.java)
+            intent.putExtra(AppConstant.OPEN_PROFILE_ON_START, true)
             startActivity(intent)
             requireActivity().finish()
         } else {
@@ -599,6 +743,12 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             return false
         } else if (!ValidationData.isPhoneNumber(binding.etPhone.text.toString())) {
             alertErrorDialog(getString(R.string.fill_valid_phone))
+            return false
+        } else if (selectedStateId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_state))
+            return false
+        } else if (selectedCityId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_city))
             return false
         } else if (!binding.btMale.isChecked && !binding.btFemale.isChecked) {
             alertErrorDialog(getString(R.string.select_gender))

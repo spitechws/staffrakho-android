@@ -152,10 +152,12 @@ class OtpVerificationScreen : BaseFragment(), View.OnClickListener {
     private fun openHomeScreen() {
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON){
             val intent = Intent(requireContext() , JobseekerHomeActivity::class.java)
+            intent.putExtra(AppConstant.OPEN_PROFILE_ON_START, true)
             startActivity(intent)
             requireActivity().finish()
         }else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON){
             val intent = Intent(requireContext() , EmployerHomeActivity::class.java)
+            intent.putExtra(AppConstant.OPEN_PROFILE_ON_START, true)
             startActivity(intent)
             requireActivity().finish()
         }else{

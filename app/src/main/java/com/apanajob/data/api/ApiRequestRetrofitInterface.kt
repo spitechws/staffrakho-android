@@ -40,6 +40,8 @@ interface ApiRequestRetrofitInterface {
         @Field("gender") gender: String,
         @Field("dob") dob: String,
         @Field("otp") otp: String,
+        @Field("state_id") stateId: String?,
+        @Field("city_id") cityId: String?,
     ): Call<JsonObject?>
 
 

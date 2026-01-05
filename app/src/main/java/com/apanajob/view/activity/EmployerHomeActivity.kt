@@ -33,6 +33,14 @@ class EmployerHomeActivity : BaseActivity(), View.OnClickListener {
         binding.btMenuBottomMenu.setOnClickListener(this)
 
         openHomeScreen()
+
+        // If coming from fresh signup, open profile screen first
+        if (intent.getBooleanExtra(com.apanajob.utility.AppConstant.OPEN_PROFILE_ON_START, false)) {
+            val bundle = android.os.Bundle().apply {
+                putString(com.apanajob.utility.AppConstant.SOURCE_FRAGMENT, com.apanajob.utility.AppConstant.HOME_SCREEN)
+            }
+            findNavController(R.id.fragmentEmployerContainerView).navigate(R.id.openProfileScreen, bundle)
+        }
     }
 
     private fun setupWindowInsets() {

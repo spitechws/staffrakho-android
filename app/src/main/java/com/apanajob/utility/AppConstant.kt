@@ -83,6 +83,7 @@ object AppConstant {
     const val ABOUT_US = "aboutUs"
     const val CONTACT_US = "contactUS"
     const val PROFILE_TYPE = "profileType"
+    const val OPEN_PROFILE_ON_START = "openProfileOnStart"
     
     // Gallery Photo Upload Feature Toggle
     // Set to true to enable gallery photo upload, false to disable

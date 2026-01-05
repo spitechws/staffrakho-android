@@ -89,16 +89,7 @@
         app:layout_constraintTop_toBottomOf="@id/searchJobJobRecycleView"
         app:layout_constraintBottom_toBottomOf="parent">
 
-        <TextView
-            android:id="@+id/no_job_english"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/subhead_text"
-            android:gravity="center"
-            android:text="@string/no_job_found"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_12sdp"
-            android:padding="@dimen/_10sdp"/>
+       
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -107,8 +98,7 @@
             android:text="@string/no_job_found_hindi"
             android:textColor="@color/black"
             android:textSize="@dimen/_12sdp"
-            android:padding="@dimen/_10sdp"
-            app:layout_constraintTop_toBottomOf="@id/no_job_english" />
+            android:padding="@dimen/_10sdp" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

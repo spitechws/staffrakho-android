@@ -87,9 +87,17 @@ class ApiInterface {
     }
 
     fun register(
-        name: String, email: String, mobile: String, password: String, gender: String, dob: String,otp: String,
+        name: String,
+        email: String,
+        mobile: String,
+        password: String,
+        gender: String,
+        dob: String,
+        otp: String,
+        stateId: String?,
+        cityId: String?,
     ): Call<JsonObject?> {
-        return apiRequestRetrofitInterface.register(name, email, mobile, password, gender, dob,otp)
+        return apiRequestRetrofitInterface.register(name, email, mobile, password, gender, dob, otp, stateId, cityId)
     }
 
     fun employerRegister(

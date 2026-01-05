@@ -16,6 +16,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
+import com.google.gson.GsonBuilder
+import com.google.gson.JsonSyntaxException
 import com.google.gson.reflect.TypeToken
 import com.apanajob.R
 import com.apanajob.data.models.JobList
@@ -115,12 +117,32 @@ class JobDetailsFragment : BaseFragment() {
         
         val arrayType = object : TypeToken<JobList>() {}.type
         val jobDetails: JobList = try {
-            Gson().fromJson(arrayListJson, arrayType) ?: run {
-                alertErrorDialog("Invalid job details", Exception("Failed to parse job details"))
+            // Log the JSON for debugging
+            Log.d("JobDetailsFragment", "Parsing job details JSON: $arrayListJson")
+            
+            val gson = GsonBuilder()
+                .setLenient()
+                .serializeNulls()
+                .create()
+            
+            val parsed = gson.fromJson<JobList>(arrayListJson, arrayType)
+            
+            if (parsed == null) {
+                Log.e("JobDetailsFragment", "Parsed job details is null")
+                alertErrorDialog("Invalid job details", Exception("Failed to parse job details - result is null"))
                 return
             }
+            
+            parsed
+        } catch (e: com.google.gson.JsonSyntaxException) {
+            Log.e("JobDetailsFragment", "JSON syntax error: ${e.message}", e)
+            Log.e("JobDetailsFragment", "JSON content: $arrayListJson")
+            alertErrorDialog("Error parsing JSON: ${e.message}", e)
+            return
         } catch (e: Exception) {
-            alertErrorDialog("Error parsing job details", e)
+            Log.e("JobDetailsFragment", "Error parsing job details: ${e.message}", e)
+            Log.e("JobDetailsFragment", "JSON content: $arrayListJson")
+            alertErrorDialog("Error parsing job details: ${e.message}", e)
             return
         }
         
