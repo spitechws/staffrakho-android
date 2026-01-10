@@ -35,11 +35,19 @@ class JobseekerHomeActivity : BaseActivity(), View.OnClickListener {
         openHomeScreen()
 
         // If coming from fresh signup, open profile screen first
+        // Delay navigation to ensure navigation graph is ready
         if (intent.getBooleanExtra(com.apanajob.utility.AppConstant.OPEN_PROFILE_ON_START, false)) {
-            val bundle = android.os.Bundle().apply {
-                putString(com.apanajob.utility.AppConstant.SOURCE_FRAGMENT, com.apanajob.utility.AppConstant.HOME_SCREEN)
+            binding.fragmentJobContainerView.post {
+                try {
+                    val bundle = android.os.Bundle().apply {
+                        putString(com.apanajob.utility.AppConstant.SOURCE_FRAGMENT, com.apanajob.utility.AppConstant.HOME_SCREEN)
+                    }
+                    findNavController(R.id.fragmentJobContainerView).navigate(R.id.openProfileScreen, bundle)
+                } catch (e: Exception) {
+                    // If navigation fails, log error but don't crash
+                    android.util.Log.e("JobseekerHomeActivity", "Failed to navigate to profile: ${e.message}")
+                }
             }
-            findNavController(R.id.fragmentJobContainerView).navigate(R.id.openProfileScreen, bundle)
         }
     }
 
