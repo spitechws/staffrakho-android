@@ -66,11 +66,25 @@ class JobDetailsFragment : BaseFragment() {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
+                    val sourceFragment = sessionManager.getSourceFragment()
+                    
+                    // For search screens, use popBackStack to maintain search state
+                    if (sourceFragment == AppConstant.SEARCH_JOB_SCREEN) {
+                        try {
+                            if (findNavController().previousBackStackEntry != null) {
+                                findNavController().popBackStack()
+                                return
+                            }
+                        } catch (e: Exception) {
+                            // Fallback to navigate if popBackStack fails
+                        }
+                    }
+                    
+                    if (sourceFragment == AppConstant.HOME_SCREEN) {
                         findNavController().navigate(R.id.openHomeScreen)
-                    } else if (sessionManager.getSourceFragment() == AppConstant.JOB_APPLIED_SCREEN) {
+                    } else if (sourceFragment == AppConstant.JOB_APPLIED_SCREEN) {
                         findNavController().navigate(R.id.openAppliedJobScreen)
-                    } else if (sessionManager.getSourceFragment() == AppConstant.SEARCH_JOB_SCREEN) {
+                    } else if (sourceFragment == AppConstant.SEARCH_JOB_SCREEN) {
                         val bundle = Bundle()
                         bundle.putString(
                             AppConstant.CATEGORY_ID,

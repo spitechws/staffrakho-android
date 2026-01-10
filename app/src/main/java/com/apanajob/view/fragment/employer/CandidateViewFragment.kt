@@ -235,6 +235,20 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
             return
         }
 
+        // For search screens, use popBackStack to maintain search state
+        val sourceFragment = sessionManager.getSourceFragment()
+        if (sourceFragment == AppConstant.SEARCH_EMPLOYEE_SCREEN) {
+            // Use popBackStack to go back to search results with all filters preserved
+            try {
+                if (findNavController().previousBackStackEntry != null) {
+                    findNavController().popBackStack()
+                    return
+                }
+            } catch (e: Exception) {
+                // Fallback to navigate if popBackStack fails
+            }
+        }
+
         val sourceToDestinationMap = mapOf(
             AppConstant.HOME_SCREEN to R.id.openHomeScreen,
             AppConstant.APPLICANTS_SCREEN to R.id.openApplicantsScreen,
@@ -242,10 +256,10 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
             AppConstant.NEW_PROFILE_SCREEN to R.id.openNewProfileFragment,
             AppConstant.VISITED_PROFILE_SCREEN to R.id.openVisitedProfileFragment,
             AppConstant.SHORTLISTED_PROFILE_SCREEN to R.id.openShortListedProfileFragment,
-            AppConstant.SEARCH_EMPLOYEE_SCREEN to R.id.openHomeScreen,
+            AppConstant.SEARCH_EMPLOYEE_SCREEN to R.id.openSearchEmployeeScreen,
 
             )
-        val destination = sourceToDestinationMap[sessionManager.getSourceFragment()]
+        val destination = sourceToDestinationMap[sourceFragment]
         if (destination != null) {
             try {
                 findNavController().navigate(destination)
