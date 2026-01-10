@@ -41,8 +41,10 @@ class AuthViewModel : ViewModel() {
         password: String,
         cName: String,
         otp: String,
+        stateId: String?,
+        cityId: String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return authRepository.employerRegister(name, email ,mobile , password,cName,otp)
+        return authRepository.employerRegister(name, email ,mobile , password,cName,otp,stateId,cityId)
     }
 
 

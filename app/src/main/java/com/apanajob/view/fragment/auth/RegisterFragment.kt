@@ -492,7 +492,9 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 binding.etPhone.text.toString(),
                 binding.etPassword.text.toString(),
                 binding.etCompnayName.text.toString(),
-                binding.etOTP.text.toString()
+                binding.etOTP.text.toString(),
+                selectedStateId,
+                selectedCityId
             ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE

@@ -35,6 +35,7 @@ import com.apanajob.utility.AppHelper.openEmail
 import com.apanajob.utility.AppHelper.openWhatsApp
 import com.apanajob.view.activity.ChatActivity
 import com.apanajob.viewModel.EmployerViewModel
+import com.google.gson.JsonObject
 
 
 class JobDetailsFragment : BaseFragment() {
@@ -235,6 +236,29 @@ class JobDetailsFragment : BaseFragment() {
         } else {
             lifecycleScope.launch {
                 jobSeekerViewModel.visitedJob(sessionManager.getBearerToken(), jobDetails.id)
+                    .observe(viewLifecycleOwner) { jsonObject ->
+                        // Handle response without triggering logout for this tracking call
+                        // This is just a tracking call, so we don't want to interrupt the user
+                        if (!jsonObject.isIsError) {
+                            if (jsonObject.response != null) {
+                                try {
+                                    val jsonObjectData: JsonObject = jsonObject.response!!
+                                    val status = jsonObjectData["success"].asBoolean
+                                    if (!status) {
+                                        // Log but don't show error for tracking call
+                                        Log.d("JobDetailsFragment", "visitedJob tracking failed: ${jsonObjectData["message"].asString}")
+                                    }
+                                } catch (e: Exception) {
+                                    Log.e("JobDetailsFragment", "Error parsing visitedJob response: ${e.message}")
+                                }
+                            }
+                        } else {
+                            // Log error but don't trigger logout for this non-critical tracking call
+                            Log.e("JobDetailsFragment", "visitedJob API call failed: ${jsonObject.message}")
+                            // Only trigger logout if it's a session-related error that requires immediate action
+                            // For now, we'll silently fail this tracking call
+                        }
+                    }
             }
         }
 

@@ -55,6 +55,8 @@ interface ApiRequestRetrofitInterface {
         @Field("password") password: String,
         @Field("cname") gender: String,
         @Field("otp") otp: String,
+        @Field("state_id") stateId: String?,
+        @Field("city_id") cityId: String?,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
