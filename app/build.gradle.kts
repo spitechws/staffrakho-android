@@ -22,8 +22,8 @@ android {
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 35
-        versionCode = 42
-        versionName = "1.042"
+        versionCode = 45
+        versionName = "1.045"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
@@ -72,6 +72,16 @@ android {
             val keystoreExists = file("C:/AndroidApps/android_playstore_files/staffrakho/keystore/keystore.jks").exists()
             val passwordsSet = (project.findProperty("KEYSTORE_PASSWORD") != null || System.getenv("KEYSTORE_PASSWORD") != null)
             signingConfig = signingConfigs.getByName("release").takeIf { keystoreExists && passwordsSet }
+        }
+    }
+
+    // CRITICAL: Disable language splitting for Play Store
+    // This ensures ALL language resources (English and Hindi) are included in a single APK/AAB
+    // Without this, Play Store splits by language and users only get their device's default language
+    // This breaks runtime language switching functionality
+    bundle {
+        language {
+            enableSplit = false
         }
     }
 
