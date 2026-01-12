@@ -54,29 +54,18 @@ android {
 
     buildTypes {
         debug {
-            // Enable ProGuard/R8 for debug builds to catch issues early
-            // Use less aggressive optimization for faster builds
-            isMinifyEnabled = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
-                "proguard-debug.pro"
-            )
-            // Disable resource shrinking for debug builds (faster builds)
+            // R8/ProGuard disabled - no minification or obfuscation
+            isMinifyEnabled = false
+            // Disable resource shrinking for debug builds
             isShrinkResources = false
             // Keep debug symbols for better crash reports
             isDebuggable = true
         }
         
         release {
-            // Full optimization for release builds
-            isMinifyEnabled = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-            // Enable resource shrinking for smaller APK size
-            // BUT keep all string resources to preserve Hindi translations
+            // R8/ProGuard disabled - no minification or obfuscation
+            isMinifyEnabled = false
+            // Disable resource shrinking to preserve all resources including Hindi translations
             isShrinkResources = false // if true then it will remove values-hi
             isDebuggable = false
             // Apply signing config if keystore exists and passwords are set
