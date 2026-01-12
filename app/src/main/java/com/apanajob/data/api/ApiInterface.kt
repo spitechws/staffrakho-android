@@ -8,8 +8,8 @@ import okhttp3.Interceptor
 import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
-import okhttp3.ResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.Buffer
 import retrofit2.Call
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -27,7 +27,7 @@ class ApiInterface {
 
             // Log Request Details
             val requestBody = request.body
-            val requestBuffer = okio.Buffer()
+            val requestBuffer = Buffer()
             requestBody?.writeTo(requestBuffer)
             val requestBodyString = requestBuffer.readUtf8()
 
@@ -101,9 +101,20 @@ class ApiInterface {
     }
 
     fun employerRegister(
-        name: String, email: String, mobile: String, password: String, cname: String,otp: String,
+        name: String,
+        email: String,
+        mobile: String,
+        password: String,
+        cname: String,
+        otp: String,
+        stateId: String?,
+        cityId: String?,
     ): Call<JsonObject?> {
-        return apiRequestRetrofitInterface.employerRegister(name, email, mobile, password, cname,otp)
+        return apiRequestRetrofitInterface.employerRegister(
+            name, email, mobile, password, cname, otp,
+            stateId = stateId,
+            cityId = cityId
+        )
     }
 
     fun savedTheJob(
