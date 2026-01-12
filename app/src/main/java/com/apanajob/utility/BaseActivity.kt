@@ -32,25 +32,11 @@ open class BaseActivity : AppCompatActivity() {
     
     override fun attachBaseContext(newBase: Context) {
         val sessionManager = SessionManager(newBase)
-        val langCode = sessionManager.getLocaleCode() ?: "en"
-
-        val locale = Locale(langCode)
-        Locale.setDefault(locale)
-
-        val config = Configuration(newBase.resources.configuration)
-        config.setLocale(locale)
-
-        val context = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            newBase.createConfigurationContext(config)
-        } else {
-            newBase.resources.updateConfiguration(
-                config,
-                newBase.resources.displayMetrics
-            )
-            newBase
-        }
-
-        super.attachBaseContext(context)
+        val langCode = sessionManager.getLocaleCode().takeIf { it.isNotEmpty() } ?: "en"
+        
+        // Use LocaleHelper for consistency - ensures locale works in both debug and release builds
+        val contextWithLocale = LocaleHelper.applyLocale(newBase, langCode)
+        super.attachBaseContext(contextWithLocale)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

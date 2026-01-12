@@ -22,8 +22,8 @@ android {
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 35
-        versionCode = 41
-        versionName = "1.041"
+        versionCode = 45
+        versionName = "1.045"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
@@ -54,35 +54,34 @@ android {
 
     buildTypes {
         debug {
-            // Enable ProGuard/R8 for debug builds to catch issues early
-            // Use less aggressive optimization for faster builds
-            isMinifyEnabled = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
-                "proguard-debug.pro"
-            )
-            // Disable resource shrinking for debug builds (faster builds)
+            // R8/ProGuard disabled - no minification or obfuscation
+            isMinifyEnabled = false
+            // Disable resource shrinking for debug builds
             isShrinkResources = false
             // Keep debug symbols for better crash reports
             isDebuggable = true
         }
         
         release {
-            // Full optimization for release builds
-            isMinifyEnabled = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-            // Enable resource shrinking for smaller APK size
-            // BUT keep all string resources to preserve Hindi translations
+            // R8/ProGuard disabled - no minification or obfuscation
+            isMinifyEnabled = false
+            // Disable resource shrinking to preserve all resources including Hindi translations
             isShrinkResources = false // if true then it will remove values-hi
             isDebuggable = false
             // Apply signing config if keystore exists and passwords are set
             val keystoreExists = file("C:/AndroidApps/android_playstore_files/staffrakho/keystore/keystore.jks").exists()
             val passwordsSet = (project.findProperty("KEYSTORE_PASSWORD") != null || System.getenv("KEYSTORE_PASSWORD") != null)
             signingConfig = signingConfigs.getByName("release").takeIf { keystoreExists && passwordsSet }
+        }
+    }
+
+    // CRITICAL: Disable language splitting for Play Store
+    // This ensures ALL language resources (English and Hindi) are included in a single APK/AAB
+    // Without this, Play Store splits by language and users only get their device's default language
+    // This breaks runtime language switching functionality
+    bundle {
+        language {
+            enableSplit = false
         }
     }
 

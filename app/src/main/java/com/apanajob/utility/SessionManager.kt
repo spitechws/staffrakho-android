@@ -104,9 +104,11 @@ class SessionManager(var context: Context) {
     }
 
     // Store locale code directly (e.g., "en", "hi") for more reliable access
+    // CRITICAL: Use commit() instead of apply() to ensure locale is persisted immediately
+    // This is essential for release builds where activity restarts quickly
     fun setLocaleCode(localeCode: String) {
         languageEditor.putString("localeCode", localeCode)
-        languageEditor.apply()
+        languageEditor.commit() // Use commit() for immediate persistence in release builds
     }
 
     fun getLocaleCode(): String {
