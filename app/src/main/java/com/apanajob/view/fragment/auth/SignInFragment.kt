@@ -1,4 +1,8 @@
-package com.apanajob.view.fragment.Auth
+package com.apanajob.view.fragment.auth
+
+// Note: Google Sign-In classes show deprecation warnings but are still functional.
+// Google has not provided a replacement API yet. These warnings will be addressed
+// when Google releases the migration path.
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -26,7 +30,6 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
-import com.google.firebase.messaging.FirebaseMessaging
 import com.apanajob.R
 import com.apanajob.view.activity.EmployerHomeActivity
 import com.apanajob.view.activity.IdentityActivity
@@ -39,6 +42,7 @@ import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
 import com.apanajob.utility.ValidationData.isNetworkAvailable
+import com.apanajob.view.BaseApplication
 import kotlinx.coroutines.launch
 
 class SignInFragment : BaseFragment(), View.OnClickListener {
@@ -75,35 +79,42 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
 
         activityResultLauncher =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-                if (result.data != null) {
-                    try {
-                        if (result.resultCode == Activity.RESULT_OK) {
-                            Log.e("Result Code ", result.toString())
-                            val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
-                            val account: GoogleSignInAccount? =
-                                task.getResult(ApiException::class.java)
+                try {
+                    when (result.resultCode) {
+                        Activity.RESULT_OK -> {
+                            result.data?.let { data ->
+                                Log.e("Result Code ", result.toString())
+                                val task = GoogleSignIn.getSignedInAccountFromIntent(data)
+                                val account: GoogleSignInAccount? =
+                                    task.getResult(ApiException::class.java)
 
-
-                            if (account != null) {
-                                if (isNetworkAvailable(requireActivity())) {
-                                    Log.e("Google Sign In Email", account.email.toString())
-                                    getDeviceToken(account.displayName!!, account.email!!)
+                                if (account != null) {
+                                    if (isNetworkAvailable(requireActivity())) {
+                                        Log.e("Google Sign In Email", account.email.toString())
+                                        getDeviceToken(account.displayName!!, account.email!!)
+                                    } else {
+                                        alertErrorDialog(getString(R.string.no_internet))
+                                    }
                                 } else {
-                                    alertErrorDialog(getString(R.string.no_internet))
+                                    alertErrorDialog("Gmail Not Found !")
                                 }
+                            } ?: run {
+                                alertErrorDialog("Gmail Not Found !")
                             }
-                        } else if (result.resultCode == Activity.RESULT_CANCELED) {
+                        }
+                        Activity.RESULT_CANCELED -> {
                             alertErrorDialog("Sign in failed !")
                             Log.e("Social Login", "User canceled autocomplete")
                         }
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
-                        Log.e("Auth Error", result.resultCode.toString())
+                        else -> {
+                            alertErrorDialog("Sign in failed !")
+                            Log.e("Auth Error", result.resultCode.toString())
+                        }
                     }
-                } else {
-                    alertErrorDialog("Gmail Not Found !")
+                } catch (e: Exception) {
+                    alertErrorDialog(e.toString())
+                    Log.e("Auth Error", result.resultCode.toString())
                 }
-
             }
 
         binding.btBack.setOnClickListener(this)
@@ -198,6 +209,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                         if(data["photo"].toString()!="null"){
                             sessionManager.setUserPhoto(MEDIA_BASE_URL+data["photo"].asString)
                         }
+                        
                         openHomeScreen()
                     } catch (e: Exception) {
                         alertErrorDialog(
@@ -306,15 +318,9 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
 
     // This function is used for get device token of firebase
     private fun getDeviceToken(displayName: String, email: String) {
-
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                socialLogIn(displayName, email, task.result!!)
-            } else {
-                Log.e("Token Error", task.exception?.message.toString())
-            }
-        }
-
+        // Firebase Messaging removed - calling social login directly with empty token
+        // If your backend requires a device token, you may need to add Firebase Messaging back
+        socialLogIn(displayName, email, "")
     }
 
     // This function is used for social login
@@ -338,6 +344,7 @@ class SignInFragment : BaseFragment(), View.OnClickListener {
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())
+                        
                         openHomeScreen()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())

@@ -213,22 +213,13 @@ open class BaseFragment : Fragment() {
         }
     }
 
-    fun setLocale(languageCode: String) {
-        val locale = Locale(languageCode)
-        Locale.setDefault(locale)
-        val config = Configuration()
-        config.setLocale(locale)
-        requireActivity().resources.updateConfiguration(
-            config,
-            requireActivity().resources.displayMetrics
-        )
-    }
 
     @SuppressLint("ObsoleteSdkInt")
     fun htmlToPlainText(html: String): String {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString()
         } else {
+            @Suppress("DEPRECATION")
             Html.fromHtml(html).toString()
         }
     }

@@ -123,7 +123,9 @@ class AuthRepository {
         password: String,
         gender: String,
         dob: String,
-
+        otp: String,
+        stateId: String?,
+        cityId: String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
 
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
@@ -137,7 +139,10 @@ class AuthRepository {
             mobile,
             password,
             gender,
-            dob
+            dob,
+            otp,
+            stateId,
+            cityId
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,
@@ -180,7 +185,10 @@ class AuthRepository {
         email: String,
         mobile: String,
         password: String,
-        cName: String
+        cName: String,
+        otp: String,
+        stateId: String?,
+        cityId: String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
 
         val data: SingleLiveEvent<BaseResponse<JsonObject>> = SingleLiveEvent()
@@ -194,6 +202,9 @@ class AuthRepository {
             mobile,
             password,
             cName,
+            otp,
+            stateId,
+            cityId
         ).enqueue(object : Callback<JsonObject?> {
             override fun onResponse(
                 call: Call<JsonObject?>,

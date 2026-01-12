@@ -49,6 +49,7 @@ data class UserData(
 
 
 data class EmployerData(
+    val name: String,
     val companyName: String,
     val contactNumber: String,
     val address: String,

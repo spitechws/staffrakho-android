@@ -2,6 +2,7 @@ package com.apanajob.view.fragment.commonScreen
 
 import android.annotation.SuppressLint
 import android.app.Dialog
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
@@ -20,9 +21,10 @@ import com.apanajob.databinding.FragmentMenuBinding
 import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
-import com.apanajob.utility.SessionManager
+import com.apanajob.utility.LocaleHelper
 import kotlinx.coroutines.launch
 import androidx.core.graphics.drawable.toDrawable
+import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 
 
@@ -64,8 +66,21 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
         binding.btBack.setOnClickListener(this)
         binding.btLanguageChange.setOnClickListener(this)
 
-        binding.tvLanguage.text = sessionManager.getLanguage()
+        updateLanguageLabel()
 
+    }
+    
+    private fun updateLanguageLabel() {
+        // Get current locale to determine which language name to show
+        val currentLocale = resources.configuration.locales[0]
+        val languageCode = currentLocale.language
+        
+        // Show the language name based on current locale
+        binding.tvLanguage.text = if (languageCode == "hi") {
+            getString(R.string.hindi) // Show "हिन्‍दी" when in Hindi locale
+        } else {
+            getString(R.string.english) // Show "English" when in English locale
+        }
     }
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -116,17 +131,8 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
             }
 
             R.id.btLanguageChange -> {
-                if (sessionManager.getLanguage() == getString(R.string.english)) {
-                    setLocale("hi")
-                    binding.tvLanguage.text = getString(R.string.hindi)
-                    sessionManager.setLanguage(getString(R.string.hindi))
-                    findNavController().navigate(R.id.openMenuScreen)
-                } else {
-                    setLocale("eng")
-                    binding.tvLanguage.text = getString(R.string.english)
-                    sessionManager.setLanguage(getString(R.string.english))
-                    findNavController().navigate(R.id.openMenuScreen)
-                }
+                // Toggle between English and Hindi
+                LocaleHelper.toggleLanguage(this)
             }
 
         }
@@ -135,6 +141,9 @@ class MenuFragment : BaseFragment(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
+        // Update language label when fragment resumes (after activity restart)
+        updateLanguageLabel()
+        
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
             val activity = requireActivity() as JobseekerHomeActivity
             activity.openMenuScreen()

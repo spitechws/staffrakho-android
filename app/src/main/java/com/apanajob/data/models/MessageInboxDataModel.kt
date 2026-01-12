@@ -9,6 +9,7 @@ data class MessageInboxDataModel(
 data class MessageInboxList(
     val id: String,
     val name: String,
+    val role: String? = null,
     val photo: String? = null,
     val chat_with: String? = null,
     val last_message: String? = null,

@@ -47,7 +47,10 @@ object ValidationData {
                 }
             }
         } else {
+            // For older Android versions, use the deprecated API as fallback
+            @Suppress("DEPRECATION")
             val activeNetworkInfo = connectivityManager.activeNetworkInfo
+            @Suppress("DEPRECATION")
             if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
                 return true
             }

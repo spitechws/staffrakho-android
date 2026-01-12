@@ -19,7 +19,9 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AlertDialog
+import android.os.Build
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -59,6 +61,17 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
     private lateinit var sessionManager: SessionManager
     private lateinit var jobSeekerViewModel: JobSeekerViewModel
     private var resumeUrl: String = ""
+
+    // Photo Picker launcher for gallery selection (no permission required)
+    // Using ACTION_GET_CONTENT which doesn't require READ_MEDIA_IMAGES permission
+    private val photoPickerLauncher by lazy {
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            result.data?.data?.let { handleSelectedImageUri(it) }
+        }
+    }
+    
+    // Note: ImagePicker library requires onActivityResult - it doesn't support ActivityResultLauncher
+    // Note: selectPDF uses ACTION_OPEN_DOCUMENT which doesn't require permissions
 
     private val resultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -311,7 +324,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
                             resumeUrl = AppConstant.MEDIA_BASE_URL + checkFieldSting(data.asJsonObject["resume"])
 
                             binding.btDownload.text = getString(R.string.View)
-                            binding.btDownload.setTextColor(resources.getColor(R.color.blueTextColor))
+                            binding.btDownload.setTextColor(ContextCompat.getColor(requireContext(),R.color.blueTextColor))
                             binding.tvFileName.text =
                                 resumeUrl.substring(resumeUrl.lastIndexOf('/') + 1)
 
@@ -438,13 +451,18 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
     // this function is used for open the menu for opening gallery of camera
     private fun browseCameraAndGallery() {
-        val items = arrayOf<CharSequence>("Take Photo", "Choose Image", "Cancel")
+        val items = mutableListOf<CharSequence>("Take Photo")
+        if (AppConstant.ENABLE_GALLERY_PHOTO_UPLOAD) {
+            items.add("Choose Image")
+        }
+        items.add("Cancel")
+        
         val builder = AlertDialog.Builder(
             requireContext()
         )
         builder.setTitle("Choose File")
         builder.setItems(
-            items
+            items.toTypedArray()
         ) { dialog: DialogInterface, item: Int ->
             if (items[item] == "Take Photo") {
                 try {
@@ -465,17 +483,7 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
         builder.show()
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onRequestPermissionsResult(
-        requestCode: Int, permissions: Array<String>, grantResults: IntArray,
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == 1 && grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            selectPDF()
-        } else {
-            alertErrorDialog("Permission Denied")
-        }
-    }
+    // onRequestPermissionsResult removed - now using ActivityResultLauncher (requestPermissionLauncher)
 
     // this function is used for open the camera
     private fun cameraIntent() {
@@ -485,35 +493,83 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
     // this function is used for open the gallery
+    // Uses ACTION_GET_CONTENT which doesn't require READ_MEDIA_IMAGES permission
+    // This approach works on all Android versions and is compliant with Google Play policy
     private fun galleryIntent() {
-        ImagePicker.with(this).crop(150f, 150f).galleryOnly().compress(1024).maxResultSize(
-            1080, 1080
-        ).start()
+        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+            type = "image/*"
+            addCategory(Intent.CATEGORY_OPENABLE)
+        }
+        photoPickerLauncher.launch(Intent.createChooser(intent, "Select Image"))
+    }
+    
+    // Handle selected image URI from Photo Picker
+    private fun handleSelectedImageUri(uri: Uri) {
+        try {
+            if (!isNetworkAvailable(requireActivity())) {
+                alertErrorDialog(getString(R.string.no_internet))
+            } else {
+                val imagePath = MediaUtility.getPath(requireContext(), uri)
+                if (imagePath != null) {
+                    updateProfilePicture(File(imagePath))
+                } else {
+                    // Fallback: copy URI content to a temporary file
+                    val inputStream = requireContext().contentResolver.openInputStream(uri)
+                    inputStream?.let {
+                        val tempFile = File(requireContext().cacheDir, "selected_image_${System.currentTimeMillis()}.jpg")
+                        FileOutputStream(tempFile).use { outputStream ->
+                            it.copyTo(outputStream)
+                        }
+                        it.close()
+                        updateProfilePicture(tempFile)
+                    } ?: run {
+                        alertErrorDialog("Failed to load image")
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            alertErrorDialog("Error loading image: ${e.message}")
+        }
     }
 
-    @Deprecated("Deprecated in Java")
-    // this function is used for to get image from camera or gallery
+    // ImagePicker library requires onActivityResult - it doesn't expose createIntent() for ActivityResultLauncher
+    @Deprecated("Deprecated in Java - ImagePicker library requires this method")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
         if (requestCode == ImagePicker.REQUEST_CODE) {
             data?.let {
-                onSelectFromGalleryResultant(it)
+                // This is only for camera now (gallery uses Photo Picker)
+                onSelectFromCameraResultant(it)
             }
         }
-
-
     }
 
-    // this function is used for to get image from gallery
-    private fun onSelectFromGalleryResultant(data: Intent) {
+    // this function is used for to get image from camera
+    private fun onSelectFromCameraResultant(data: Intent) {
         try {
             if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
-                updateProfilePicture(File(MediaUtility.getPath(requireContext(), data.data!!)))
+                data.data?.let { uri ->
+                    val imagePath = MediaUtility.getPath(requireContext(), uri)
+                    if (imagePath != null) {
+                        updateProfilePicture(File(imagePath))
+                    } else {
+                        // Fallback: copy URI content to a temporary file
+                        val inputStream = requireContext().contentResolver.openInputStream(uri)
+                        inputStream?.let {
+                            val tempFile = File(requireContext().cacheDir, "camera_image_${System.currentTimeMillis()}.jpg")
+                            FileOutputStream(tempFile).use { outputStream ->
+                                it.copyTo(outputStream)
+                            }
+                            it.close()
+                            updateProfilePicture(tempFile)
+                        }
+                    }
+                }
             }
-
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
         }
@@ -552,34 +608,31 @@ class ProfileFragment : BaseFragment(), View.OnClickListener {
 
     // This Function is used for update Resume
     private fun updateResume(pdf: File?) {
-        val pdfRequestBody = pdf?.asRequestBody("application/pdf".toMediaType())
-
-        val pdfPart = pdfRequestBody?.let {
-            MultipartBody.Part.createFormData("resume", pdf.name, it)
+        if (pdf == null) {
+            alertErrorDialog(getString(R.string.file_not_selected))
+            return
         }
 
-        lifecycleScope.launch {
-            jobSeekerViewModel.updateResume(
-                sessionManager.getBearerToken(), pdfPart
-            ).observe(viewLifecycleOwner) { jsonObject ->
-                val jsonObjectData = checkResponse(jsonObject)
-                Log.e("Edit Profile", "True")
-                if (jsonObjectData != null) {
-                    try {
-                        Toast.makeText(
-                            requireContext(),
-                            checkFieldSting(jsonObjectData["message"]),
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        loadScreen()
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
-                    }
-                }
+        val pdfRequestBody = pdf.asRequestBody("application/pdf".toMediaType())
+        val pdfPart = MultipartBody.Part.createFormData("resume", pdf.name, pdfRequestBody)
 
+        jobSeekerViewModel.updateResume(
+            sessionManager.getBearerToken(), pdfPart
+        ).observe(viewLifecycleOwner) { jsonObject ->
+            val jsonObjectData = checkResponse(jsonObject)
+            if (jsonObjectData != null) {
+                try {
+                    Toast.makeText(
+                        requireContext(),
+                        checkFieldSting(jsonObjectData["message"]),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    loadScreen()
+                } catch (e: Exception) {
+                    alertErrorDialog(e.toString())
+                }
             }
         }
-
     }
 
 

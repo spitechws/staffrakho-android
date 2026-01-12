@@ -3,6 +3,9 @@ package com.apanajob.view.activity
 import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.navigation.findNavController
 import com.apanajob.R
 import com.apanajob.databinding.ActivityEmpolyeerActivotyBinding
@@ -15,16 +18,14 @@ class EmployerHomeActivity : BaseActivity(), View.OnClickListener {
     lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        sessionManager = SessionManager(this)
+        // Locale is set in attachBaseContext() via BaseActivity
         super.onCreate(savedInstanceState)
         binding = ActivityEmpolyeerActivotyBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        sessionManager = SessionManager(this)
 
-        if (sessionManager.getLanguage() == getString(R.string.english)) {
-            setLocale("eng")
-        } else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
-            setLocale("hi")
-        }
+        // Handle window insets for system bars
+        setupWindowInsets()
 
         binding.btHomeBottomMenu.setOnClickListener(this)
         binding.btMyJobsBottomMenu.setOnClickListener(this)
@@ -32,6 +33,41 @@ class EmployerHomeActivity : BaseActivity(), View.OnClickListener {
         binding.btMenuBottomMenu.setOnClickListener(this)
 
         openHomeScreen()
+
+        // If coming from fresh signup, open profile screen first
+        // Delay navigation to ensure navigation graph is ready
+        if (intent.getBooleanExtra(com.apanajob.utility.AppConstant.OPEN_PROFILE_ON_START, false)) {
+            binding.fragmentEmployerContainerView.post {
+                try {
+                    val bundle = android.os.Bundle().apply {
+                        putString(com.apanajob.utility.AppConstant.SOURCE_FRAGMENT, com.apanajob.utility.AppConstant.HOME_SCREEN)
+                    }
+                    findNavController(R.id.fragmentEmployerContainerView).navigate(R.id.openProfileScreen, bundle)
+                } catch (e: Exception) {
+                    // If navigation fails, log error but don't crash
+                    android.util.Log.e("EmployerHomeActivity", "Failed to navigate to profile: ${e.message}")
+                }
+            }
+        }
+    }
+
+    private fun setupWindowInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val navigationBarInsets = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            
+            // Add padding to bottom navigation to avoid system navigation bar
+            binding.bottomSheet.updatePadding(
+                bottom = navigationBarInsets.bottom
+            )
+            
+            // Add padding to fragment container to avoid status bar/notch
+            binding.fragmentEmployerContainerView.updatePadding(
+                top = systemBars.top
+            )
+            
+            insets
+        }
     }
 
     // This Function is used for open Home Screen

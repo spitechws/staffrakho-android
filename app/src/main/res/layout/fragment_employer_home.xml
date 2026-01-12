@@ -14,7 +14,8 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:paddingHorizontal="@dimen/_10sdp">
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:paddingBottom="@dimen/_70sdp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/header"
@@ -91,6 +92,7 @@
                 android:scaleType="fitXY"/>
 
             <TextView
+                android:background="@color/bgColor2"
                 android:layout_marginTop="30dp"
                 android:id="@+id/marqueeText"
                 android:layout_width="match_parent"
@@ -102,7 +104,7 @@
                 android:focusable="true"
                 android:focusableInTouchMode="true"
                 android:scrollHorizontally="true"
-                android:textColor="@android:color/holo_red_dark"
+                android:textColor="@android:color/black"
                 android:textSize="16sp" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -134,7 +136,15 @@
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                  tools:itemCount="2"
                 tools:listitem="@layout/item_user_profile" />
-
+            <TextView
+                android:id="@+id/tvEmptyProfileMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/no_profile_match_found"
+                android:gravity="center"
+                android:padding="16dp"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:visibility="gone" />
 
 
         </LinearLayout>

@@ -7,6 +7,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -44,17 +48,31 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
         sessionManager = SessionManager(requireContext())
         jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
 
+        // Setup window insets to handle notch and system bars
+        setupWindowInsets()
+
+        // Check if we're in profile context (no job details) or job context (with job details)
+        val isProfileContext = requireArguments().getString(AppConstant.JOB_DETAIL).isNullOrEmpty()
+        Log.d("CompanyDetailFragment", "Context: ${if (isProfileContext) "Profile" else "Job"}, Arguments: ${requireArguments().keySet()}")
+
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    val bundle = Bundle()
-                    bundle.putString(AppConstant.JOB_DETAIL , requireArguments().getString(AppConstant.JOB_DETAIL))
-                    findNavController().navigate(R.id.openJobDetailsScreen,bundle)
+                    if (isProfileContext) {
+                        // When accessed from profile context (nav_graph_open_profile), 
+                        // just finish the activity since this is a standalone view
+                        requireActivity().finish()
+                    } else {
+                        // Navigate back to job details screen when accessed from job context
+                        val jobDetail = requireArguments().getString(AppConstant.JOB_DETAIL)
+                        val bundle = Bundle()
+                        bundle.putString(AppConstant.JOB_DETAIL, jobDetail)
+                        findNavController().navigate(R.id.openJobDetailsScreen, bundle)
+                    }
                 }
             }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
-
 
         binding.btBack.setOnClickListener(this)
         binding.btDetails.setOnClickListener(this)
@@ -70,7 +88,7 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
             binding.tvProgressBar.visibility = View.VISIBLE
 
             jobSeekerViewModel.getCompanyDetails(sessionManager.getBearerToken() ,
-                requireArguments().getString(AppConstant.COMPANY_ID).toString()
+                requireArguments().getString(AppConstant.USER_ID).toString()
             )
                 .observe(viewLifecycleOwner) { jsonObject ->
                     val jsonObjectData = checkResponse(jsonObject)
@@ -178,16 +196,16 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
 
     // This Function is used for display details screen
     private fun showDetails() {
-        binding.btDetails.setTextColor(resources.getColor(R.color.blueTextColor))
-        binding.btPhotos.setTextColor(resources.getColor(R.color.lightTextColor))
+        binding.btDetails.setTextColor(ContextCompat.getColor(requireContext(),R.color.blueTextColor))
+        binding.btPhotos.setTextColor(ContextCompat.getColor(requireContext(),R.color.lightTextColor))
         binding.tvPersonalDetail.visibility = View.VISIBLE
         binding.tvPhotosBox.visibility = View.GONE
     }
 
     // This Function is used for display photos screen
     private fun showPhotos() {
-        binding.btDetails.setTextColor(resources.getColor(R.color.lightTextColor))
-        binding.btPhotos.setTextColor(resources.getColor(R.color.blueTextColor))
+        binding.btDetails.setTextColor(ContextCompat.getColor(requireContext(),R.color.lightTextColor))
+        binding.btPhotos.setTextColor(ContextCompat.getColor(requireContext(),R.color.blueTextColor))
         binding.tvPhotosBox.visibility = View.VISIBLE
         binding.tvPersonalDetail.visibility = View.GONE
     }
@@ -196,9 +214,20 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
         when (p0!!.id) {
 
             R.id.btBack -> {
-                val bundle = Bundle()
-                bundle.putString(AppConstant.JOB_DETAIL , requireArguments().getString(AppConstant.JOB_DETAIL))
-                findNavController().navigate(R.id.openJobDetailsScreen,bundle)
+                // Check if we're in profile context (no job details) or job context (with job details)
+                val isProfileContext = requireArguments().getString(AppConstant.JOB_DETAIL).isNullOrEmpty()
+                
+                if (isProfileContext) {
+                    // When accessed from profile context (nav_graph_open_profile), 
+                    // just finish the activity since this is a standalone view
+                    requireActivity().finish()
+                } else {
+                    // Navigate back to job details screen when accessed from job context
+                    val jobDetail = requireArguments().getString(AppConstant.JOB_DETAIL)
+                    val bundle = Bundle()
+                    bundle.putString(AppConstant.JOB_DETAIL, jobDetail)
+                    findNavController().navigate(R.id.openJobDetailsScreen, bundle)
+                }
             }
 
             R.id.btDetails -> {
@@ -209,6 +238,21 @@ class CompanyDetailFragment : BaseFragment() , View.OnClickListener {
                 showPhotos()
             }
 
+        }
+    }
+
+    private fun setupWindowInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            // Convert 20dp to pixels (approximately 20 * density)
+            val extraPadding = (20 * resources.displayMetrics.density).toInt()
+            
+            // Add top padding to header to avoid notch/status bar
+            binding.header.updatePadding(
+                top = systemBars.top + extraPadding
+            )
+            
+            insets
         }
     }
 

@@ -1,4 +1,4 @@
-package com.apanajob.view.fragment.Auth
+package com.apanajob.view.fragment.auth
 
 import android.app.Dialog
 import android.graphics.Color
@@ -20,7 +20,6 @@ import com.apanajob.viewModel.AuthViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
-import com.apanajob.utility.ValidationData
 import com.apanajob.utility.ValidationData.isNetworkAvailable
 import kotlinx.coroutines.launch
 
@@ -75,10 +74,6 @@ class ResetPasswordScreen : BaseFragment()  , View.OnClickListener {
                 if (binding.etPassword.text.isEmpty()) {
                     alertErrorDialog(getString(R.string.fill_password))
                     binding.etPassword.requestFocus()
-                } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
-                    alertErrorDialog(getString(R.string.password_validation_text))
-                } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
-                    alertErrorDialog(getString(R.string.confirm_password_validation_text))
                 } else  if (!isNetworkAvailable(requireActivity())) {
                     alertErrorDialog(getString(R.string.no_internet))
                 }else{

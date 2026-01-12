@@ -37,7 +37,7 @@
                 android:layout_height="@dimen/_130sdp"
                 android:layout_marginTop="@dimen/_30sdp"
                 app:cardCornerRadius="@dimen/_100sdp"
-                app:cardElevation="@dimen/_55sdp"
+                app:cardElevation="0dp"
                 android:layout_marginLeft="@dimen/_20sdp"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -46,7 +46,10 @@
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:src="@drawable/logo" />
+                    android:scaleType="fitCenter"
+                    android:adjustViewBounds="true"
+                    android:elevation="0dp"
+                    android:src="@mipmap/ic_launcher_foreground" />
 
             </androidx.cardview.widget.CardView>
 

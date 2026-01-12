@@ -22,16 +22,11 @@ class SplashActivity : BaseActivity() {
     lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        sessionManager = SessionManager(this)
+        // Locale is set in attachBaseContext() via BaseActivity
         super.onCreate(savedInstanceState)
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        sessionManager = SessionManager(this)
-
-        if(sessionManager.getLanguage() == getString(R.string.english)){
-            setLocale("eng")
-        }else if (sessionManager.getLanguage() == getString(R.string.hindi)) {
-            setLocale("hi")
-        }
 
         Handler(Looper.myLooper()!!).postDelayed({
             if (sessionManager.getBearerToken() == "Bearer " || sessionManager.getUserType() == "")

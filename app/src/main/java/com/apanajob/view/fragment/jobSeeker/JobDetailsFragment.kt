@@ -10,11 +10,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
+import com.google.gson.GsonBuilder
+import com.google.gson.JsonSyntaxException
 import com.google.gson.reflect.TypeToken
 import com.apanajob.R
 import com.apanajob.data.models.JobList
@@ -32,6 +35,7 @@ import com.apanajob.utility.AppHelper.openEmail
 import com.apanajob.utility.AppHelper.openWhatsApp
 import com.apanajob.view.activity.ChatActivity
 import com.apanajob.viewModel.EmployerViewModel
+import com.google.gson.JsonObject
 
 
 class JobDetailsFragment : BaseFragment() {
@@ -63,11 +67,25 @@ class JobDetailsFragment : BaseFragment() {
         val callback: OnBackPressedCallback =
             object : OnBackPressedCallback(true /* enabled by default */) {
                 override fun handleOnBackPressed() {
-                    if (sessionManager.getSourceFragment() == AppConstant.HOME_SCREEN) {
+                    val sourceFragment = sessionManager.getSourceFragment()
+                    
+                    // For search screens, use popBackStack to maintain search state
+                    if (sourceFragment == AppConstant.SEARCH_JOB_SCREEN) {
+                        try {
+                            if (findNavController().previousBackStackEntry != null) {
+                                findNavController().popBackStack()
+                                return
+                            }
+                        } catch (e: Exception) {
+                            // Fallback to navigate if popBackStack fails
+                        }
+                    }
+                    
+                    if (sourceFragment == AppConstant.HOME_SCREEN) {
                         findNavController().navigate(R.id.openHomeScreen)
-                    } else if (sessionManager.getSourceFragment() == AppConstant.JOB_APPLIED_SCREEN) {
+                    } else if (sourceFragment == AppConstant.JOB_APPLIED_SCREEN) {
                         findNavController().navigate(R.id.openAppliedJobScreen)
-                    } else if (sessionManager.getSourceFragment() == AppConstant.SEARCH_JOB_SCREEN) {
+                    } else if (sourceFragment == AppConstant.SEARCH_JOB_SCREEN) {
                         val bundle = Bundle()
                         bundle.putString(
                             AppConstant.CATEGORY_ID,
@@ -103,8 +121,46 @@ class JobDetailsFragment : BaseFragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
 
         val arrayListJson = requireArguments().getString(AppConstant.JOB_DETAIL)
+        
+        if (arrayListJson.isNullOrEmpty()) {
+            // Handle case when JOB_DETAIL is not provided
+            // This can happen when navigating from nav_graph_open_profile context
+            Log.e("JobDetailsFragment", "JOB_DETAIL argument is null or empty. Arguments: ${requireArguments().keySet()}")
+            alertErrorDialog("Job details not available", Exception("Job details not provided. This fragment requires job details to function properly."))
+            return
+        }
+        
         val arrayType = object : TypeToken<JobList>() {}.type
-        val jobDetails: JobList = Gson().fromJson(arrayListJson, arrayType)
+        val jobDetails: JobList = try {
+            // Log the JSON for debugging
+            Log.d("JobDetailsFragment", "Parsing job details JSON: $arrayListJson")
+            
+            val gson = GsonBuilder()
+                .setLenient()
+                .serializeNulls()
+                .create()
+            
+            val parsed = gson.fromJson<JobList>(arrayListJson, arrayType)
+            
+            if (parsed == null) {
+                Log.e("JobDetailsFragment", "Parsed job details is null")
+                alertErrorDialog("Invalid job details", Exception("Failed to parse job details - result is null"))
+                return
+            }
+            
+            parsed
+        } catch (e: com.google.gson.JsonSyntaxException) {
+            Log.e("JobDetailsFragment", "JSON syntax error: ${e.message}", e)
+            Log.e("JobDetailsFragment", "JSON content: $arrayListJson")
+            alertErrorDialog("Error parsing JSON: ${e.message}", e)
+            return
+        } catch (e: Exception) {
+            Log.e("JobDetailsFragment", "Error parsing job details: ${e.message}", e)
+            Log.e("JobDetailsFragment", "JSON content: $arrayListJson")
+            alertErrorDialog("Error parsing job details: ${e.message}", e)
+            return
+        }
+        
         employerId = jobDetails.user_id
         setScreen(jobDetails)
 
@@ -149,14 +205,14 @@ class JobDetailsFragment : BaseFragment() {
         binding.tvDefalutImage.setOnClickListener(){
             val bundle = Bundle()
             bundle.putString(AppConstant.JOB_DETAIL , requireArguments().getString(AppConstant.JOB_DETAIL))
-            bundle.putString(AppConstant.COMPANY_ID , jobDetails.company_id)
+            bundle.putString(AppConstant.USER_ID , employerId)
             findNavController().navigate(R.id.openCompanyDetailFragment, bundle)
         }
 
         binding.tvViewCompany.setOnClickListener(){
             val bundle = Bundle()
             bundle.putString(AppConstant.JOB_DETAIL , requireArguments().getString(AppConstant.JOB_DETAIL))
-            bundle.putString(AppConstant.COMPANY_ID , jobDetails.company_id)
+            bundle.putString(AppConstant.USER_ID , employerId)
             findNavController().navigate(R.id.openCompanyDetailFragment, bundle)
         }
 
@@ -180,6 +236,29 @@ class JobDetailsFragment : BaseFragment() {
         } else {
             lifecycleScope.launch {
                 jobSeekerViewModel.visitedJob(sessionManager.getBearerToken(), jobDetails.id)
+                    .observe(viewLifecycleOwner) { jsonObject ->
+                        // Handle response without triggering logout for this tracking call
+                        // This is just a tracking call, so we don't want to interrupt the user
+                        if (!jsonObject.isIsError) {
+                            if (jsonObject.response != null) {
+                                try {
+                                    val jsonObjectData: JsonObject = jsonObject.response!!
+                                    val status = jsonObjectData["success"].asBoolean
+                                    if (!status) {
+                                        // Log but don't show error for tracking call
+                                        Log.d("JobDetailsFragment", "visitedJob tracking failed: ${jsonObjectData["message"].asString}")
+                                    }
+                                } catch (e: Exception) {
+                                    Log.e("JobDetailsFragment", "Error parsing visitedJob response: ${e.message}")
+                                }
+                            }
+                        } else {
+                            // Log error but don't trigger logout for this non-critical tracking call
+                            Log.e("JobDetailsFragment", "visitedJob API call failed: ${jsonObject.message}")
+                            // Only trigger logout if it's a session-related error that requires immediate action
+                            // For now, we'll silently fail this tracking call
+                        }
+                    }
             }
         }
 
@@ -203,7 +282,9 @@ class JobDetailsFragment : BaseFragment() {
                                 val intent = Intent(requireActivity(), ChatActivity::class.java)
                                 intent.putExtra(AppConstant.CHANNEL_ID, channelId)
                                 intent.putExtra(AppConstant.RECEIVER_NAME, dataItem.company_name)
-                                intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE, AppConstant.MEDIA_BASE_URL +dataItem.company_logo)
+                                intent.putExtra(AppConstant.RECEIVER_PROFILE_PICTURE, dataItem.company_logo)
+                                intent.putExtra(AppConstant.USER_ROLE, AppConstant.USER_ROLE_EMPLOYER)
+                                intent.putExtra(AppConstant.USER_ID, employerId)
                                 requireActivity().startActivity(intent)
                             }
                     }
@@ -249,74 +330,74 @@ class JobDetailsFragment : BaseFragment() {
             when (Random.nextInt(1, 11)) {
                 1 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor1
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor1))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor1))
                 }
 
                 2 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor2
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor2))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor2))
                 }
 
                 3 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor3
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor3))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor3))
                 }
 
                 4 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor4
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor4))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor4))
                 }
 
                 5 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor5
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor5))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor5))
                 }
 
                 6 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor6
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor6))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor6))
                 }
 
                 7 -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor7
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor7))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor7))
                 }
 
                 else -> {
                     binding.tvDefalutImage.setBackgroundColor(
-                        resources.getColor(
+                        ContextCompat.getColor(requireContext(),
                             R.color.bgColor8
                         )
                     )
-                    binding.tvDefalutImage.setTextColor(resources.getColor(R.color.textColor8))
+                    binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext(),R.color.textColor8))
                 }
             }
 
@@ -330,13 +411,13 @@ class JobDetailsFragment : BaseFragment() {
 
         if (dataItem.already_applied == "0") {
             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+            binding.btStatus.setTextColor(ContextCompat.getColor(requireContext(),R.color.white))
             binding.btStatus.text = getString(R.string.Apply)
         }
 
         if (dataItem.already_applied == "1") {
             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+            binding.btStatus.setTextColor(ContextCompat.getColor(requireContext(),R.color.white))
             binding.btStatus.text = getString(R.string.Applied)
         }
 
@@ -382,7 +463,7 @@ class JobDetailsFragment : BaseFragment() {
                     if (jsonObjectData != null) {
                         try {
                             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-                            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+                            binding.btStatus.setTextColor(ContextCompat.getColor(requireContext(),R.color.white))
                             binding.btStatus.text = getString(R.string.Applied)
                             Toast.makeText(
                                 requireContext(),

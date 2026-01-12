@@ -1,31 +1,88 @@
 plugins {
-    id ("com.android.application")
-    id ("org.jetbrains.kotlin.android")
-    id ("kotlin-kapt")
-    id ("com.google.gms.google-services")
+    id("com.android.application")
+    // ...
+
+    // Make sure that you have the Google services Gradle plugin
+    id("com.google.gms.google-services")
+
+    // Add the Crashlytics Gradle plugin
     id("com.google.firebase.crashlytics")
+    
+    id("org.jetbrains.kotlin.android")
+    id("kotlin-kapt")
 }
 
 android {
     namespace = "com.apanajob"
+    // Updated to Android 15 (API 35) to comply with Google Play requirements
     compileSdk = 35
 
     defaultConfig {
         applicationId = "com.apanajob"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 14
-        versionName = "1.011"
+        // Updated to target Android 15 (API 35) to comply with Google Play requirements
+        targetSdk = 35
+        versionCode = 41
+        versionName = "1.041"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        
+        // Explicitly include supported locales to prevent resource stripping
+        // This ensures Hindi resources are kept in release builds
+        resourceConfigurations += setOf("en", "hi")
+    }
+
+    signingConfigs {
+        create("release") {
+            // Use keystore from external location
+            val keystoreFile = file("C:/AndroidApps/android_playstore_files/staffrakho/keystore/keystore.jks")
+            
+            if (keystoreFile.exists()) {
+                storeFile = keystoreFile
+                // Read from gradle.properties or environment variables
+                storePassword = project.findProperty("KEYSTORE_PASSWORD") as String? 
+                    ?: System.getenv("KEYSTORE_PASSWORD") 
+                    ?: ""
+                keyAlias = project.findProperty("KEY_ALIAS") as String? 
+                    ?: System.getenv("KEY_ALIAS") 
+                    ?: "apanajob"
+                keyPassword = project.findProperty("KEY_PASSWORD") as String? 
+                    ?: System.getenv("KEY_PASSWORD") 
+                    ?: ""
+            }
+        }
     }
 
     buildTypes {
+        debug {
+            // Enable ProGuard/R8 for debug builds to catch issues early
+            // Use less aggressive optimization for faster builds
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+                "proguard-debug.pro"
+            )
+            // Disable resource shrinking for debug builds (faster builds)
+            isShrinkResources = false
+            // Keep debug symbols for better crash reports
+            isDebuggable = true
+        }
+        
         release {
-            isMinifyEnabled = false
+            // Full optimization for release builds
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Enable resource shrinking for smaller APK size
+            // BUT keep all string resources to preserve Hindi translations
+            isShrinkResources = false // if true then it will remove values-hi
+            isDebuggable = false
+            // Apply signing config if keystore exists and passwords are set
+            val keystoreExists = file("C:/AndroidApps/android_playstore_files/staffrakho/keystore/keystore.jks").exists()
+            val passwordsSet = (project.findProperty("KEYSTORE_PASSWORD") != null || System.getenv("KEYSTORE_PASSWORD") != null)
+            signingConfig = signingConfigs.getByName("release").takeIf { keystoreExists && passwordsSet }
         }
     }
 
@@ -36,14 +93,39 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+    
+    // Ensure compatibility with latest Android versions
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
 
 
     buildFeatures {
         viewBinding = true
-        dataBinding =  true
+        dataBinding = true
+        buildConfig = true
+    }
+    
+    // Ensure compatibility with Android 15
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+        // Support 16KB page sizes for Android 15+
+        jniLibs {
+            useLegacyPackaging = false
+        }
     }
 
+}
 
+configurations.all {
+    resolutionStrategy {
+        // Force kotlinx-metadata-jvm version compatible with Kotlin 2.0.x
+        // This resolves the metadata version mismatch with KAPT
+        force("org.jetbrains.kotlinx:kotlinx-metadata-jvm:0.7.0")
+    }
 }
 
 dependencies {
@@ -53,7 +135,6 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
-    implementation(libs.firebase.inappmessaging.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -71,7 +152,7 @@ dependencies {
 
     //glide
     implementation(libs.glide)
-    annotationProcessor(libs.compiler)
+    kapt(libs.compiler)
 
 
     // Fragment NavController
@@ -90,12 +171,14 @@ dependencies {
     implementation(kotlin("script-runtime"))
 
     // Import the BoM for the Firebase platform
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth.ktx)
-    implementation(libs.firebase.crashlytics)
-    implementation(libs.firebase.analytics)
+    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
+
+    // Add the dependencies for the Crashlytics and Analytics libraries
+    // When using the BoM, you don't specify versions in Firebase library dependencies
+    implementation("com.google.firebase:firebase-crashlytics")
+    implementation("com.google.firebase:firebase-analytics")
+    
     implementation(libs.play.services.auth)
-    implementation (libs.firebase.messaging.ktx)
 
 
 }

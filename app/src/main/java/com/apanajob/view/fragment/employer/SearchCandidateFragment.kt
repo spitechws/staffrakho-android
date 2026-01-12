@@ -174,23 +174,15 @@ class SearchCandidateFragment : BaseFragment() {
                         val list = Gson().fromJson(jsonObjectData, UserProfileDataModel::class.java)
                         userProfileAdapter.addItems(list.data)
 
-                        if (list.data.isEmpty()){
-                            binding.noRecordDataBox.visibility = View.VISIBLE
-                        }else{
-                            binding.noRecordDataBox.visibility = View.GONE
 
-                        }
 
                         if (list.pagination != null) {
                             totPage = list.pagination.total_pages
                         }
 
                     } catch (e: Exception) {
-                        binding.noRecordDataBox.visibility = View.VISIBLE
                         alertErrorDialog(e.message.toString())
                     }
-                }else{
-                    binding.noRecordDataBox.visibility = View.VISIBLE
                 }
             }
 

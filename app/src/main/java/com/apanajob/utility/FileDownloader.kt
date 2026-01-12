@@ -19,7 +19,8 @@ object FileDownloader {
 
     fun downloadFile(fileUrl: String, context: Context) {
 
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || Build.VERSION.SDK_INT < Build.VERSION_CODES.GINGERBREAD) {
+        // Check for minimum Android version (API 21 - Lollipop)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
             Toast.makeText(context, "Feature not supported on this version of Android", Toast.LENGTH_SHORT).show()
             return
         }
@@ -29,6 +30,7 @@ object FileDownloader {
         var mimeType = "application/msword"
 
         // Create the download directory
+        // Note: This uses public downloads directory which is still supported in Android 15
         val directory = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
             "MeraJobs"

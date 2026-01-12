@@ -107,6 +107,7 @@ class EmployerProfileEditBottomSheet(private var employerDataModel: EmployerData
     private fun loadData(){
         getCategoryList()
 
+        binding.etName.setText(employerDataModel!!.name)
         binding.etCompanyName.setText(employerDataModel!!.companyName)
         binding.etContactNumber.text = employerDataModel!!.contactNumber
         binding.etAddress.setText(employerDataModel!!.address)
@@ -395,6 +396,7 @@ class EmployerProfileEditBottomSheet(private var employerDataModel: EmployerData
                 employerViewModel.editEmployerProfile(
                     sessionManager.getBearerToken(),
                     binding.etCompanyName.text.toString(),
+                    binding.etName.text.toString(),
                     binding.etAddress.text.toString(),
                     selectCityId,
                     binding.etZip.text.toString(),

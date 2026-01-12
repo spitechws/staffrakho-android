@@ -1,5 +1,6 @@
 package com.apanajob.view.fragment.employer
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -8,6 +9,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -16,10 +21,13 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.apanajob.R
+import com.apanajob.data.models.FamilyDataModel
 import com.apanajob.view.activity.ChatActivity
+import com.apanajob.view.activity.OpenProfileActivity
 import com.apanajob.view.adapter.FamilyRelationAdapter
 import com.apanajob.view.adapter.WorkExperienceAdapter
 import com.apanajob.data.models.UserData
+import com.apanajob.data.models.WorkExperienceDataModel
 import com.apanajob.databinding.FragmentUserProfileViewBinding
 import com.apanajob.viewModel.EmployerViewModel
 import com.apanajob.utility.AppConstant
@@ -63,6 +71,9 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
         sessionManager = SessionManager(requireContext())
         employerViewModel = ViewModelProvider(this)[EmployerViewModel::class.java]
 
+        // Setup window insets to handle notch and system bars
+        setupWindowInsets()
+
         val callback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 goBack()
@@ -70,28 +81,20 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
         }
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, callback)
-
-
-        val arrayListJson = requireArguments().getString(AppConstant.USER_DETAIL)
-        val type = object : TypeToken<UserData>() {}.type
-        val userData: UserData = Gson().fromJson(arrayListJson, type)
-
-        isShortListed = userData.is_shortlisted
-        userId = userData.id
-
+        userId = requireArguments().getString(AppConstant.USER_ID)?.toInt() ?: 0
         if (isShortListed == 1) {
             binding.btStatus.text = getString(R.string.already_shortlist)
         } else {
             binding.btStatus.text = getString(R.string.shortlist)
         }
 
-        setProfile(userData)
+        loadProfile(userId)
 
         binding.btBack.setOnClickListener(this)
         binding.btViewResume.setOnClickListener(this)
         binding.btStatus.setOnClickListener(this)
         binding.btMessage.setOnClickListener{
-            createChannelList(userData)
+           createChannelList()
         }
 
         if (!isNetworkAvailable(requireActivity())) {
@@ -101,11 +104,151 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                 employerViewModel.visitedUser(sessionManager.getBearerToken(), userId)
             }
         }
-
-
     }
 
+    @SuppressLint("SetTextI18n")
+    private fun loadProfile(userId: Int) {
+
+        lifecycleScope.launch {
+            binding.tvProgressBar.visibility = View.VISIBLE
+
+            employerViewModel.candidateProfileView(sessionManager.getBearerToken(),userId)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = checkResponse(jsonObject)
+                    if (jsonObjectData != null) {
+                        binding.tvProgressBar.visibility = View.GONE
+                        try {
+
+                            val data = jsonObjectData["data"].asJsonObject
+
+                            userName =  checkFieldSting(data["name"])
+                            userProfielPicture = checkFieldSting(data["avatar"])
+                            resumeUrl = checkFieldSting(data["resume"])
+                            val fieldMappings = listOf(
+                                binding.etName to "name",
+                                binding.etGender to "gender_label",
+                                binding.txtMaritalStatus to "marrital_status_label",
+                                binding.etDob to "dob",
+                                binding.txtAge to "age_range_label",
+                                binding.etEmail to "email",
+                                binding.etPhone to "mobile",
+                                binding.txtState to "state_name",
+                                binding.txtCity to "city_name",
+                                binding.txtZip to "zip",
+                                binding.txtSubDistrict to "sub_district",
+                                binding.txtVillage to "village",
+                                binding.txtAddress to "address",
+                                binding.etBio to "bio",
+                                binding.etTransport to "transport_facility",
+                                binding.etSkill to "skills",
+                                binding.etPhysically to "physically_fit",
+                                binding.etDisability to "disability",
+                                binding.etProfileType to "profile_type",
+                                binding.etRole to "role",
+                                binding.txtShortTermJob to "interested_for_short_term_jobs",
+                                binding.txtCurrentJobStatus to "job_looking_status_label",
+                                binding.txtWorkExperience to "work_experience_label",
+                                binding.txtExpectedSalary to "salary_expectation_label",
+                                binding.txtJobPreference to "job_preference_label",
+                                binding.txtExperiencedBusinessType to "experienced_business_type_label",
+                            )
+
+                            fieldMappings.forEach { (view, key) ->
+                                view.text = checkFieldSting(data[key])
+                            }
+
+                            binding.etPhone.setOnClickListener() {
+                                openCall(requireContext(),binding.etPhone.text.toString())
+                            }
+
+                            binding.etEmail.setOnClickListener() {
+                                openEmail(requireContext(),binding.etEmail.text.toString())
+                            }
+
+                            Glide.with(requireActivity())
+                                .load(AppConstant.MEDIA_BASE_URL + userProfielPicture)
+                                .placeholder(R.drawable.demo_user).into(binding.tvProfile)
+
+
+                            // work_experience
+                            val workExperienceJsonElement = data["work_experience"]
+                            if (workExperienceJsonElement != null && workExperienceJsonElement.isJsonArray) {
+                                val workExperienceArray = workExperienceJsonElement.asJsonArray
+
+                                if (workExperienceArray.size() == 0) {
+                                    binding.tvNoWorkExperience.visibility = View.VISIBLE
+                                    binding.workExprienceRecycleView.visibility = View.GONE
+                                } else {
+                                    // Convert JsonArray to ArrayList<WorkExperienceDataModel>
+                                    val type = object : TypeToken<ArrayList<WorkExperienceDataModel>>() {}.type
+                                    val workExperienceList: ArrayList<WorkExperienceDataModel> = Gson().fromJson(workExperienceArray, type)
+
+                                    binding.workExprienceRecycleView.adapter = WorkExperienceAdapter(workExperienceList, requireContext(), 0)
+                                    binding.workExprienceRecycleView.layoutManager = LinearLayoutManager(requireContext())
+                                    binding.tvNoWorkExperience.visibility = View.GONE
+                                    binding.workExprienceRecycleView.visibility = View.VISIBLE
+                                }
+                            } else {
+                                binding.tvNoWorkExperience.visibility = View.VISIBLE
+                                binding.workExprienceRecycleView.visibility = View.GONE
+                            }
+
+                            // family
+                            val familyJsonElement = data["family"]
+                            if (familyJsonElement != null && familyJsonElement.isJsonArray) {
+                                val familyArray = familyJsonElement.asJsonArray
+
+                                if (familyArray.size() == 0) {
+                                    binding.tvNoFamilyRecord.visibility = View.VISIBLE
+                                    binding.familyBackgroundRecycleView.visibility = View.GONE
+                                } else {
+                                    // Convert JsonArray to ArrayList<WorkExperienceDataModel>
+                                    val type = object : TypeToken<ArrayList<FamilyDataModel>>() {}.type
+                                    val familyList: ArrayList<FamilyDataModel> = Gson().fromJson(familyArray, type)
+
+                                    binding.familyBackgroundRecycleView.adapter = FamilyRelationAdapter(familyList, requireContext(), 0)
+                                    binding.familyBackgroundRecycleView.layoutManager = LinearLayoutManager(requireContext())
+                                    binding.tvNoFamilyRecord.visibility = View.GONE
+                                    binding.familyBackgroundRecycleView.visibility = View.VISIBLE
+                                }
+                            } else {
+                                binding.tvNoFamilyRecord.visibility = View.VISIBLE
+                                binding.familyBackgroundRecycleView.visibility = View.GONE
+                            }
+
+
+                        } catch (e: Throwable) {
+                            alertErrorDialog(e.toString(),e)
+                        }
+                    }
+                }
+
+        }
+    }
+
+
     private fun goBack() {
+        // Check if we're in OpenProfileActivity (standalone activity opened from Chat)
+        // If so, just finish the activity instead of trying to navigate
+        if (requireActivity() is OpenProfileActivity) {
+            requireActivity().finish()
+            return
+        }
+
+        // For search screens, use popBackStack to maintain search state
+        val sourceFragment = sessionManager.getSourceFragment()
+        if (sourceFragment == AppConstant.SEARCH_EMPLOYEE_SCREEN) {
+            // Use popBackStack to go back to search results with all filters preserved
+            try {
+                if (findNavController().previousBackStackEntry != null) {
+                    findNavController().popBackStack()
+                    return
+                }
+            } catch (e: Exception) {
+                // Fallback to navigate if popBackStack fails
+            }
+        }
+
         val sourceToDestinationMap = mapOf(
             AppConstant.HOME_SCREEN to R.id.openHomeScreen,
             AppConstant.APPLICANTS_SCREEN to R.id.openApplicantsScreen,
@@ -113,10 +256,10 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
             AppConstant.NEW_PROFILE_SCREEN to R.id.openNewProfileFragment,
             AppConstant.VISITED_PROFILE_SCREEN to R.id.openVisitedProfileFragment,
             AppConstant.SHORTLISTED_PROFILE_SCREEN to R.id.openShortListedProfileFragment,
-            AppConstant.SEARCH_EMPLOYEE_SCREEN to R.id.openHomeScreen,
+            AppConstant.SEARCH_EMPLOYEE_SCREEN to R.id.openSearchEmployeeScreen,
 
             )
-        val destination = sourceToDestinationMap[sessionManager.getSourceFragment()]
+        val destination = sourceToDestinationMap[sourceFragment]
         if (destination != null) {
             try {
                 findNavController().navigate(destination)
@@ -124,102 +267,23 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                 alertErrorDialog("Navigation path invalid or not found.")
             }
         } else {
-            alertErrorDialog("Path Not Found")
+            // If no source fragment is set and we're not in OpenProfileActivity,
+            // try to navigate back using the navigation controller's back stack
+            try {
+                if (findNavController().previousBackStackEntry != null) {
+                    findNavController().popBackStack()
+                } else {
+                    // If there's no back stack, finish the activity
+                    requireActivity().finish()
+                }
+            } catch (e: Exception) {
+                // Fallback: finish the activity if navigation fails
+                requireActivity().finish()
+            }
         }
 
 
     }
-
-    // This Function is used for set screen
-    private fun setProfile(userData: UserData) {
-        userName = userData.name
-        userProfielPicture = userData.avatar
-
-        binding.etName.text = userData.name
-
-        binding.etGender.text = userData.gender_label
-        binding.txtMaritalStatus.text = userData.marrital_status_label
-        binding.etDob.text = userData.dob
-        binding.txtAge.text = userData.age_range_label
-        binding.etEmail.text = userData.email
-        binding.etPhone.text = userData.mobile
-        binding.txtState.text = userData.state_name
-        binding.txtCity.text = userData.city_name
-        binding.txtZip.text = userData.zip
-        binding.txtSubDistrict.text = userData.sub_district
-        binding.txtVillage.text = userData.village
-        binding.txtAddress.text = userData.address
-        binding.etBio.text = userData.bio
-        binding.etTransport.text = userData.transport_facility
-        binding.etSkill.text = userData.skills
-        binding.etPhysically.text = userData.physically_fit
-        binding.etDisability.text = userData.disability
-        binding.etProfileType.text = userData.profile_type
-        binding.etRole.text = userData.role
-        binding.txtShortTermJob.text = userData.interested_for_short_term_jobs
-        binding.txtCurrentJobStatus.text = userData.job_looking_status_label
-
-        binding.txtWorkExperience.text = userData.work_experience_label
-        binding.txtExpectedSalary.text = userData.salary_expectation_label
-        binding.txtJobPreference.text = userData.job_preference_label
-        binding.txtExperiencedBusinessType.text = userData.experienced_business_type_label
-
-        resumeUrl = userData.resume
-
-        binding.etPhone.setOnClickListener() {
-            openCall(requireContext(),binding.etPhone.text.toString())
-        }
-
-        binding.etEmail.setOnClickListener() {
-            openEmail(requireContext(),binding.etEmail.text.toString())
-        }
-
-        Glide.with(requireActivity())
-            .load(AppConstant.MEDIA_BASE_URL + userProfielPicture)
-            .placeholder(R.drawable.demo_user).into(binding.tvProfile)
-
-
-        if (userData.workExperience != null) {
-            if (userData.workExperience.isEmpty()) {
-                binding.tvNoWorkExperience.visibility = View.VISIBLE
-                binding.workExprienceRecycleView.visibility = View.GONE
-            } else {
-                binding.workExprienceRecycleView.adapter =
-                    WorkExperienceAdapter(userData.workExperience, requireContext(), 0)
-                binding.workExprienceRecycleView.layoutManager =
-                    LinearLayoutManager(requireContext())
-                binding.tvNoWorkExperience.visibility = View.GONE
-                binding.workExprienceRecycleView.visibility = View.VISIBLE
-            }
-
-        } else {
-            binding.tvNoWorkExperience.visibility = View.VISIBLE
-            binding.workExprienceRecycleView.visibility = View.GONE
-        }
-
-
-        if (userData.family != null) {
-            if (userData.family.isEmpty()) {
-                binding.tvNoFamilyRecord.visibility = View.VISIBLE
-                binding.familyBackgroundRecycleView.visibility = View.GONE
-
-            } else {
-                binding.familyBackgroundRecycleView.adapter =
-                    FamilyRelationAdapter(userData.family, requireContext(), 0)
-                binding.familyBackgroundRecycleView.layoutManager =
-                    LinearLayoutManager(requireContext())
-
-                binding.tvNoFamilyRecord.visibility = View.GONE
-                binding.familyBackgroundRecycleView.visibility = View.VISIBLE
-            }
-
-        } else {
-            binding.tvNoFamilyRecord.visibility = View.VISIBLE
-            binding.familyBackgroundRecycleView.visibility = View.GONE
-        }
-
-    }
-
 
     override fun onClick(v: View?) {
         when (v!!.id) {
@@ -283,7 +347,7 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                     if (jsonObjectData != null) {
                         try {
                             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-                            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+                            binding.btStatus.setTextColor(ContextCompat.getColor(requireContext(),R.color.white))
                             binding.btStatus.text = getString(R.string.already_shortlist)
                             isShortListed = 1
                             Toast.makeText(
@@ -300,7 +364,7 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-    private fun createChannelList(userData: UserData) {
+    private fun createChannelList() {
         binding.tvProgressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
@@ -320,11 +384,13 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                                 val channelId = checkFieldSting(data.get("id"))
                                 val intent = Intent(requireActivity(), ChatActivity::class.java)
                                 intent.putExtra(AppConstant.CHANNEL_ID, channelId)
-                                intent.putExtra(AppConstant.RECEIVER_NAME, userData.name)
+                                intent.putExtra(AppConstant.RECEIVER_NAME, userName)
+                                intent.putExtra(AppConstant.USER_ID, userId)
                                 intent.putExtra(
                                     AppConstant.RECEIVER_PROFILE_PICTURE,
-                                    AppConstant.MEDIA_BASE_URL +userData.avatar
+                                    userProfielPicture
                                 )
+                                intent.putExtra(AppConstant.USER_ROLE, AppConstant.USER_ROLE_SEEKER)
                                 requireActivity().startActivity(intent)
                             }
 
@@ -350,7 +416,7 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
                     if (jsonObjectData != null) {
                         try {
                             binding.btStatus.setBackgroundResource(R.drawable.btdark_blue_bg)
-                            binding.btStatus.setTextColor(resources.getColor(R.color.white))
+                            binding.btStatus.setTextColor(ContextCompat.getColor(requireContext(),R.color.white))
                             binding.btStatus.text = getString(R.string.shortlist)
                             isShortListed = 0
                             Toast.makeText(
@@ -367,7 +433,19 @@ class CandidateViewFragment : BaseFragment(), View.OnClickListener {
 
     }
 
-
-
+    private fun setupWindowInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            // Convert 20dp to pixels (approximately 20 * density)
+            val extraPadding = (20 * resources.displayMetrics.density).toInt()
+            
+            // Add top padding to header to avoid notch/status bar
+            binding.header.updatePadding(
+                top = systemBars.top + extraPadding
+            )
+            
+            insets
+        }
+    }
 
 }

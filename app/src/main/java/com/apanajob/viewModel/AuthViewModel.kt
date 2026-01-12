@@ -28,8 +28,11 @@ class AuthViewModel : ViewModel() {
         password: String,
         gender: String,
         dob: String,
+        otp: String,
+        stateId: String?,
+        cityId: String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return authRepository.register(name, email ,mobile , password,gender,dob)
+        return authRepository.register(name, email ,mobile , password,gender,dob,otp,stateId,cityId)
     }
     fun employerRegister(
         name: String,
@@ -37,8 +40,11 @@ class AuthViewModel : ViewModel() {
         mobile: String,
         password: String,
         cName: String,
+        otp: String,
+        stateId: String?,
+        cityId: String?,
     ): SingleLiveEvent<BaseResponse<JsonObject>> {
-        return authRepository.employerRegister(name, email ,mobile , password,cName)
+        return authRepository.employerRegister(name, email ,mobile , password,cName,otp,stateId,cityId)
     }
 
 

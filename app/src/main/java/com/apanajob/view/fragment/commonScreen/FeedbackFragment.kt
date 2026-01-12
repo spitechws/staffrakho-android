@@ -11,7 +11,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import android.net.Uri
+import android.os.Build
+import java.io.FileOutputStream
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -43,6 +47,16 @@ class FeedbackFragment : BaseFragment() {
     lateinit var jobSeekerViewModel: JobSeekerViewModel
     lateinit var commonViewModel: CommonViewModel
     var imageFile: File? = null
+
+    // Photo Picker launcher for gallery selection (no permission required)
+    // Using ACTION_GET_CONTENT which doesn't require READ_MEDIA_IMAGES permission
+    private val photoPickerLauncher by lazy {
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            result.data?.data?.let { handleSelectedImageUri(it) }
+        }
+    }
+    
+    // Note: ImagePicker library requires onActivityResult - it doesn't support ActivityResultLauncher
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -89,13 +103,18 @@ class FeedbackFragment : BaseFragment() {
 
     // this function is used for open the menu for opening gallery of camera
     private fun browseCameraAndGallery() {
-        val items = arrayOf<CharSequence>("Take Photo", "Choose Image", "Cancel")
+        val items = mutableListOf<CharSequence>("Take Photo")
+        if (AppConstant.ENABLE_GALLERY_PHOTO_UPLOAD) {
+            items.add("Choose Image")
+        }
+        items.add("Cancel")
+        
         val builder = AlertDialog.Builder(
             requireContext()
         )
         builder.setTitle("Choose File")
         builder.setItems(
-            items
+            items.toTypedArray()
         ) { dialog: DialogInterface, item: Int ->
             if (items[item] == "Take Photo") {
                 try {
@@ -126,36 +145,87 @@ class FeedbackFragment : BaseFragment() {
     }
 
     // this function is used for open the gallery
+    // Uses ACTION_GET_CONTENT which doesn't require READ_MEDIA_IMAGES permission
+    // This approach works on all Android versions and is compliant with Google Play policy
     private fun galleryIntent() {
-        ImagePicker.with(this).crop(150f, 150f).galleryOnly().compress(1024).maxResultSize(
-            1080, 1080
-        ).start()
+        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+            type = "image/*"
+            addCategory(Intent.CATEGORY_OPENABLE)
+        }
+        photoPickerLauncher.launch(Intent.createChooser(intent, "Select Image"))
+    }
+    
+    // Handle selected image URI from Photo Picker
+    private fun handleSelectedImageUri(uri: Uri) {
+        try {
+            if (!isNetworkAvailable(requireActivity())) {
+                alertErrorDialog(getString(R.string.no_internet))
+            } else {
+                val imagePath = MediaUtility.getPath(requireContext(), uri)
+                if (imagePath != null) {
+                    imageFile = File(imagePath)
+                    Glide.with(requireActivity()).load(imageFile).into(binding.imgPhoto)
+                } else {
+                    // Fallback: copy URI content to a temporary file
+                    val inputStream = requireContext().contentResolver.openInputStream(uri)
+                    inputStream?.let {
+                        val tempFile = File(requireContext().cacheDir, "selected_image_${System.currentTimeMillis()}.jpg")
+                        FileOutputStream(tempFile).use { outputStream ->
+                            it.copyTo(outputStream)
+                        }
+                        it.close()
+                        imageFile = tempFile
+                        Glide.with(requireActivity()).load(imageFile).into(binding.imgPhoto)
+                    } ?: run {
+                        alertErrorDialog("Failed to load image")
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            alertErrorDialog("Error loading image: ${e.message}")
+        }
     }
 
-    @Deprecated("Deprecated in Java")
-    // this function is used for to get image from camera or gallery
+    // ImagePicker library requires onActivityResult - it doesn't expose createIntent() for ActivityResultLauncher
+    @Deprecated("Deprecated in Java - ImagePicker library requires this method")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
         if (requestCode == ImagePicker.REQUEST_CODE) {
             data?.let {
-                onSelectFromGalleryResultant(it)
+                // This is only for camera now (gallery uses Photo Picker)
+                onSelectFromCameraResultant(it)
             }
         }
-
-
     }
 
-    // this function is used for to get image from gallery
-    private fun onSelectFromGalleryResultant(data: Intent) {
+    // this function is used for to get image from camera
+    private fun onSelectFromCameraResultant(data: Intent) {
         try {
             if (!isNetworkAvailable(requireActivity())) {
                 alertErrorDialog(getString(R.string.no_internet))
             } else {
-                imageFile = File(MediaUtility.getPath(requireContext(), data.data!!))
-                Glide.with(requireActivity()).load(imageFile).into(binding.imgPhoto)
+                data.data?.let { uri ->
+                    val imagePath = MediaUtility.getPath(requireContext(), uri)
+                    if (imagePath != null) {
+                        imageFile = File(imagePath)
+                        Glide.with(requireActivity()).load(imageFile).into(binding.imgPhoto)
+                    } else {
+                        // Fallback: copy URI content to a temporary file
+                        val inputStream = requireContext().contentResolver.openInputStream(uri)
+                        inputStream?.let {
+                            val tempFile = File(requireContext().cacheDir, "camera_image_${System.currentTimeMillis()}.jpg")
+                            FileOutputStream(tempFile).use { outputStream ->
+                                it.copyTo(outputStream)
+                            }
+                            it.close()
+                            imageFile = tempFile
+                            Glide.with(requireActivity()).load(imageFile).into(binding.imgPhoto)
+                        }
+                    }
+                }
             }
-
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
         }

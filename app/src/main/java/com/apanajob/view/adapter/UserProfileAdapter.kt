@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
@@ -51,74 +52,82 @@ class UserProfileAdapter(
                 when (Random.nextInt(1, 11)) {
                     1 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor1
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor1))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor1))
                     }
 
                     2 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor2
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor2))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor2))
                     }
 
                     3 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor3
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor3))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor3))
                     }
 
                     4 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor4
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor4))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor4))
                     }
 
                     5 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor5
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor5))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor5))
                     }
 
                     6 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor6
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor6))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor6))
                     }
 
                     7 -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor7
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor7))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor7))
                     }
 
                     else -> {
                         binding.tvDefalutImage.setBackgroundColor(
-                            requireContext.resources.getColor(
+                            ContextCompat.getColor(
+                                requireContext,
                                 R.color.bgColor8
                             )
                         )
-                        binding.tvDefalutImage.setTextColor(requireContext.resources.getColor(R.color.textColor8))
+                        binding.tvDefalutImage.setTextColor(ContextCompat.getColor(requireContext, R.color.textColor8))
                     }
                 }
 
@@ -126,7 +135,7 @@ class UserProfileAdapter(
                 binding.tvLogo.visibility = View.VISIBLE
                 binding.tvDefalutImage.visibility = View.GONE
 
-                Glide.with(requireContext)
+                Glide.with(binding.root)
                     .load(AppConstant.MEDIA_BASE_URL + dataItem.avatar)
                     .into(binding.tvLogo)
             }
@@ -148,7 +157,8 @@ class UserProfileAdapter(
         holder.itemView.setOnClickListener {
             sessionManager.setSourceFragment(sourceFragment)
             val bundle = Bundle()
-            bundle.putString(AppConstant.USER_DETAIL, Gson().toJson(dataItem))
+            //bundle.putString(AppConstant.USER_DETAIL, Gson().toJson(dataItem))
+            bundle.putString(AppConstant.USER_ID, dataItem.id.toString())
             Navigation.findNavController(holder.itemView)
                 .navigate(R.id.openUserProfileViewScreen, bundle)
         }

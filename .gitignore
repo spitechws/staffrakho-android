@@ -16,3 +16,6 @@ local.properties
 /.scannerwork
 /.idea
 /.idea
+/.kotlin
+*.apks
+*.apks

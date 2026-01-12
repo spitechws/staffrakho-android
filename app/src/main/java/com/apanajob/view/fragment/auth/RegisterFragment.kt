@@ -1,4 +1,8 @@
-package com.apanajob.view.fragment.Auth
+package com.apanajob.view.fragment.auth
+
+// Note: Google Sign-In classes show deprecation warnings but are still functional.
+// Google has not provided a replacement API yet. These warnings will be addressed
+// when Google releases the migration path.
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -18,8 +22,10 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -31,19 +37,24 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
-import com.google.firebase.messaging.FirebaseMessaging
 import com.apanajob.R
 import com.apanajob.view.activity.EmployerHomeActivity
 import com.apanajob.view.activity.IdentityActivity
 import com.apanajob.view.activity.JobseekerHomeActivity
 import com.apanajob.databinding.FragmentRegisterBinding
 import com.apanajob.viewModel.AuthViewModel
+import com.apanajob.viewModel.CommonViewModel
+import com.apanajob.viewModel.JobSeekerViewModel
 import com.apanajob.utility.AppConstant
 import com.apanajob.utility.AppHelper
 import com.apanajob.utility.BaseFragment
 import com.apanajob.utility.SessionManager
 import com.apanajob.utility.ValidationData
 import com.apanajob.utility.ValidationData.isNetworkAvailable
+import com.apanajob.view.BaseApplication
+import com.apanajob.data.models.CityList
+import com.apanajob.data.models.StateList
+import com.google.gson.Gson
 import kotlinx.coroutines.launch
 
 class RegisterFragment : BaseFragment(), View.OnClickListener {
@@ -51,9 +62,13 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
     private lateinit var binding: FragmentRegisterBinding
     private lateinit var sessionManager: SessionManager
     private lateinit var authViewModel: AuthViewModel
+    private lateinit var commonViewModel: CommonViewModel
+    private lateinit var jobSeekerViewModel: JobSeekerViewModel
     private var confirmEye = false
     private var eye = false
     private lateinit var activityResultLauncher: ActivityResultLauncher<Intent>
+    private var selectedStateId: String? = null
+    private var selectedCityId: String? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -71,6 +86,8 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         super.onViewCreated(view, savedInstanceState)
         sessionManager = SessionManager(requireContext())
         authViewModel = ViewModelProvider(this)[AuthViewModel::class.java]
+        commonViewModel = ViewModelProvider(this)[CommonViewModel::class.java]
+        jobSeekerViewModel = ViewModelProvider(this)[JobSeekerViewModel::class.java]
         loadScreen()
     }
 
@@ -86,35 +103,42 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
         activityResultLauncher =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-                if (result.data != null) {
-                    try {
-                        if (result.resultCode == Activity.RESULT_OK) {
-                            Log.e("Result Code ", result.toString())
-                            val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
-                            val account: GoogleSignInAccount? =
-                                task.getResult(ApiException::class.java)
+                try {
+                    when (result.resultCode) {
+                        Activity.RESULT_OK -> {
+                            result.data?.let { data ->
+                                Log.e("Result Code ", result.toString())
+                                val task = GoogleSignIn.getSignedInAccountFromIntent(data)
+                                val account: GoogleSignInAccount? =
+                                    task.getResult(ApiException::class.java)
 
-
-                            if (account != null) {
-                                if (isNetworkAvailable(requireActivity())) {
-                                    Log.e("Google Sign In Email", account.email.toString())
-                                    getDeviceToken(account.displayName!!, account.email!!)
+                                if (account != null) {
+                                    if (isNetworkAvailable(requireActivity())) {
+                                        Log.e("Google Sign In Email", account.email.toString())
+                                        getDeviceToken(account.displayName!!, account.email!!)
+                                    } else {
+                                        alertErrorDialog(getString(R.string.no_internet))
+                                    }
                                 } else {
-                                    alertErrorDialog(getString(R.string.no_internet))
+                                    alertErrorDialog("Gmail Not Found !")
                                 }
+                            } ?: run {
+                                alertErrorDialog("Gmail Not Found !")
                             }
-                        } else if (result.resultCode == Activity.RESULT_CANCELED) {
+                        }
+                        Activity.RESULT_CANCELED -> {
                             alertErrorDialog("Sign in failed !")
                             Log.e("Social Login", "User canceled autocomplete")
                         }
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
-                        Log.e("Auth Error", result.resultCode.toString())
+                        else -> {
+                            alertErrorDialog("Sign in failed !")
+                            Log.e("Auth Error", result.resultCode.toString())
+                        }
                     }
-                } else {
-                    alertErrorDialog("Gmail Not Found !")
+                } catch (e: Exception) {
+                    alertErrorDialog(e.toString())
+                    Log.e("Auth Error", result.resultCode.toString())
                 }
-
             }
 
 
@@ -124,7 +148,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             binding.txtComponentConfirmPassword,
             getString(R.string.confirmPassword),
             true,
-            getString(R.string.password_validation_text)
+            getString(R.string.fill_password)
         )
 
         AppHelper.setTextViewHint(
@@ -132,7 +156,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             binding.txtComponentPassword,
             getString(R.string.password),
             true,
-            getString(R.string.password_validation_text)
+            getString(R.string.fill_password)
         )
 
 
@@ -143,7 +167,133 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         binding.confirmEye.setOnClickListener(this)
         binding.Eye.setOnClickListener(this)
         screenText()
+        setupLocationDropdowns()
         logInButtonClickable()
+        setupTermsAndConditionsText()
+    }
+
+    private fun setupLocationDropdowns() {
+        // State/City should be available for both Job Seeker and Employer signup
+        getStateListForRegister()
+    }
+
+    private fun getStateListForRegister() {
+        var start = 0
+        lifecycleScope.launch {
+            jobSeekerViewModel.getStateList(sessionManager.getBearerToken())
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = AppHelper.checkResponse(
+                        context = requireContext(),
+                        jsonObject = jsonObject,
+                        onError = { AppHelper.alertErrorDialog(requireContext(), it) }
+                    )
+                    if (jsonObjectData != null) {
+                        try {
+                            val stateList = Gson().fromJson(jsonObjectData, StateList::class.java)
+                            val stateNames = mutableListOf("Select")
+                            stateNames.addAll(stateList.data.map { it.state_name.toString() })
+
+                            val adapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                stateNames
+                            )
+                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerState.adapter = adapter
+
+                            binding.spinnerState.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        if (position > 0) {
+                                            selectedStateId = stateList.data[position - 1].id
+                                            selectedCityId = null
+                                            if (start == 0) {
+                                                start = 1
+                                                getCityListForRegister(stateList.data[position - 1].id)
+                                            } else {
+                                                getCityListForRegister(stateList.data[position - 1].id)
+                                            }
+                                        } else {
+                                            selectedStateId = null
+                                            selectedCityId = null
+                                            // Clear city spinner
+                                            val emptyCityAdapter = ArrayAdapter(
+                                                requireContext(),
+                                                android.R.layout.simple_spinner_item,
+                                                listOf("Select")
+                                            )
+                                            emptyCityAdapter.setDropDownViewResource(
+                                                android.R.layout.simple_spinner_dropdown_item
+                                            )
+                                            binding.spinnerCity.adapter = emptyCityAdapter
+                                        }
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+                        } catch (e: Exception) {
+                            AppHelper.alertErrorDialog(requireContext(), e)
+                        }
+                    }
+                }
+        }
+    }
+
+    private fun getCityListForRegister(stateId: String) {
+        lifecycleScope.launch {
+            jobSeekerViewModel.getCityList(sessionManager.getBearerToken(), stateId)
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    val jsonObjectData = AppHelper.checkResponse(
+                        context = requireContext(),
+                        jsonObject = jsonObject,
+                        onError = { AppHelper.alertErrorDialog(requireContext(), it) }
+                    )
+                    if (jsonObjectData != null) {
+                        try {
+                            val cityList = Gson().fromJson(jsonObjectData, CityList::class.java)
+                            val cityNames = mutableListOf("Select")
+                            cityNames.addAll(cityList.data.map { it.city_name.toString() })
+
+                            val adapter = ArrayAdapter(
+                                requireContext(),
+                                android.R.layout.simple_spinner_item,
+                                cityNames
+                            )
+                            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                            binding.spinnerCity.adapter = adapter
+
+                            binding.spinnerCity.onItemSelectedListener =
+                                object : AdapterView.OnItemSelectedListener {
+                                    override fun onItemSelected(
+                                        parent: AdapterView<*>,
+                                        view: View?,
+                                        position: Int,
+                                        id: Long,
+                                    ) {
+                                        selectedCityId = if (position > 0) {
+                                            cityList.data[position - 1].id
+                                        } else {
+                                            null
+                                        }
+                                    }
+
+                                    override fun onNothingSelected(parent: AdapterView<*>) {
+                                        // Do nothing
+                                    }
+                                }
+                        } catch (e: Exception) {
+                            AppHelper.alertErrorDialog(requireContext(), e)
+                        }
+                    }
+                }
+        }
     }
 
     @SuppressLint("UseRequireInsteadOfGet")
@@ -223,6 +373,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
             }
 
+
         }
     }
 
@@ -243,18 +394,27 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         } else if (!ValidationData.isPhoneNumber(binding.etPhone.text.toString())) {
             alertErrorDialog(getString(R.string.fill_valid_phone))
             return false
+        } else if (selectedStateId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_state))
+            return false
+        } else if (selectedCityId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_city))
+            return false
         } else if (binding.etCompnayName.text.toString().isEmpty()) {
-            alertErrorDialog("Please enter the company nae ")
+            alertErrorDialog("Please enter the company name ")
             return false
         } else if (binding.etPassword.text.isEmpty()) {
             alertErrorDialog(getString(R.string.fill_password))
             binding.etPassword.requestFocus()
             return false
-        } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
-            alertErrorDialog(getString(R.string.password_validation_text))
+        } else if (binding.etPassword.text.isEmpty()) {
+            alertErrorDialog(getString(R.string.fill_password))
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))
+            return false
+        } else if (!binding.cbTermsConditions.isChecked) {
+            alertErrorDialog(getString(R.string.accept_term_condition))
             return false
         } else if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
@@ -283,26 +443,35 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 binding.etPassword.text.toString(),
                 gender,
                 binding.etDob.text.toString(),
+                binding.etOTP.text.toString(),
+                selectedStateId,
+                selectedCityId,
             ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
 
-                val jsonObjectData = checkResponse(jsonObject)
-
-                if (jsonObjectData != null) {
-                    try {
-                        Log.e("Sign Up Response", jsonObjectData.toString())
-                        val data = jsonObjectData["data"].asJsonObject
-                        sessionManager.setUserID(data["id"].asString)
-                        sessionManager.setBearerToken(data["token"].asString)
-                        sessionManager.setUserType(data["user_type"].asString)
-                        Log.e("Token", sessionManager.getBearerToken())
-                        userRegisterSuccessFullAlertBox()
-                    } catch (e: Exception) {
-                        alertErrorDialog(e.toString())
+                val jsonObjectData = checkResponse(jsonObject)             
+                    if (jsonObjectData != null) {
+                        try {
+                            binding.otpBox.visibility = View.VISIBLE
+                            Log.e("Sign Up Response", jsonObjectData.toString())
+                            
+                            if (jsonObjectData.has("data") && !jsonObjectData["data"].isJsonNull) {
+                                val data = jsonObjectData["data"].asJsonObject
+                                sessionManager.setUserID(data["id"].asString)
+                                sessionManager.setBearerToken(data["token"].asString)
+                                sessionManager.setUserType(data["user_type"].asString)
+                                Log.e("Token", sessionManager.getBearerToken())
+                                
+                                userRegisterSuccessFullAlertBox()
+                            } else {
+                                alertErrorDialog(jsonObjectData["message"].asString)
+                            }
+                        } catch (e: Exception) {
+                            alertErrorDialog(e.toString())
+                            binding.otpBox.visibility = View.GONE
+                        }
                     }
-
-                }
 
             }
 
@@ -323,6 +492,9 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 binding.etPhone.text.toString(),
                 binding.etPassword.text.toString(),
                 binding.etCompnayName.text.toString(),
+                binding.etOTP.text.toString(),
+                selectedStateId,
+                selectedCityId
             ).observe(viewLifecycleOwner) { jsonObject ->
 
                 binding.tvProgressBar.visibility = View.GONE
@@ -331,24 +503,88 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
                 if (jsonObjectData != null) {
                     try {
+                        binding.otpBox.visibility=View.VISIBLE
                         Log.e("Sign Up Response", jsonObjectData.toString())
-                        val data = jsonObjectData["data"].asJsonObject
-                        sessionManager.setUserID(data["id"].asString)
-                        sessionManager.setBearerToken(data["token"].asString)
-                        sessionManager.setUserType(data["user_type"].asString)
-                        Log.e("Token", sessionManager.getBearerToken())
-                        userRegisterSuccessFullAlertBox()
+                        if (jsonObjectData.has("data") && !jsonObjectData["data"].isJsonNull) {
+                            val data = jsonObjectData["data"].asJsonObject
+                            sessionManager.setUserID(data["id"].asString)
+                            sessionManager.setBearerToken(data["token"].asString)
+                            sessionManager.setUserType(data["user_type"].asString)
+                            Log.e("Token", sessionManager.getBearerToken())
+                            
+                            userRegisterSuccessFullAlertBox()
+                        } else {
+                            alertErrorDialog(jsonObjectData["message"].asString)
+                        }
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())
+                        binding.otpBox.visibility=View.GONE
                     }
 
                 }
 
             }
 
+        }
 
         }
 
+    // This function is used to show Terms and Conditions dialog
+    private fun showTermsAndConditionsDialog() {
+        val termsDialog = Dialog(requireContext())
+        termsDialog.setContentView(R.layout.dialog_terms_conditions)
+        termsDialog.setCancelable(true)
+
+        termsDialog.window?.let { window ->
+            val layoutParams = window.attributes
+            layoutParams.width = WindowManager.LayoutParams.MATCH_PARENT
+            layoutParams.height = WindowManager.LayoutParams.WRAP_CONTENT
+            window.attributes = layoutParams
+        }
+
+        val tvTitle: TextView = termsDialog.findViewById(R.id.tv_title)
+        val tvContent: TextView = termsDialog.findViewById(R.id.tv_content)
+        val btnClose: TextView = termsDialog.findViewById(R.id.btn_close)
+
+        btnClose.setOnClickListener {
+            termsDialog.dismiss()
+        }
+
+        termsDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        termsDialog.show()
+
+        // Load CMS content
+        lifecycleScope.launch {
+            commonViewModel.getCMSByPageName("terms_conditions")
+                .observe(viewLifecycleOwner) { jsonObject ->
+                    if (!jsonObject.isIsError) {
+                        if (jsonObject.response != null) {
+                            try {
+                                val jsonObjectData: com.google.gson.JsonObject = jsonObject.response!!
+                                val status = jsonObjectData["success"].asBoolean
+                                if (status) {
+                                    val data = jsonObjectData["data"].asJsonObject
+                                    tvTitle.text = data["page_title"].asString
+                                    // Display HTML content using htmlToPlainText helper
+                                    tvContent.text = htmlToPlainText(data["page_content"].asString)
+                                } else {
+                                    alertErrorDialog(jsonObjectData["message"].asString)
+                                    termsDialog.dismiss()
+                                }
+                            } catch (e: Exception) {
+                                alertErrorDialog("Failed to load terms and conditions: ${e.message}")
+                                termsDialog.dismiss()
+                            }
+                        } else {
+                            alertErrorDialog("Failed to load terms and conditions")
+                            termsDialog.dismiss()
+                        }
+                    } else {
+                        alertErrorDialog(jsonObject.message)
+                        termsDialog.dismiss()
+                    }
+                }
+        }
     }
 
     // This function is used for register successFull Alert Box
@@ -372,10 +608,12 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
     private fun openHomeScreen() {
         if (sessionManager.getUserType() == AppConstant.JOB_PERSON) {
             val intent = Intent(requireContext(), JobseekerHomeActivity::class.java)
+            intent.putExtra(AppConstant.OPEN_PROFILE_ON_START, true)
             startActivity(intent)
             requireActivity().finish()
         } else if (sessionManager.getUserType() == AppConstant.BUSINESS_PERSON) {
             val intent = Intent(requireContext(), EmployerHomeActivity::class.java)
+            intent.putExtra(AppConstant.OPEN_PROFILE_ON_START, true)
             startActivity(intent)
             requireActivity().finish()
         } else {
@@ -414,6 +652,45 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                 requireActivity().finish()
             }
         }
+    }
+
+    // This function is used to setup Terms and Conditions text with clickable link
+    private fun setupTermsAndConditionsText() {
+        val termsText = getString(R.string.i_agree_to_accept_terms_and_conditions)
+        val clickHereText = getString(R.string.click_here)
+        val fullText = "$termsText $clickHereText"
+        
+        val spannedString = SpannableString(fullText)
+        
+        val clickableSpan = object : ClickableSpan() {
+            override fun onClick(p0: View) {
+                if (isNetworkAvailable(requireActivity())) {
+                    showTermsAndConditionsDialog()
+                } else {
+                    alertErrorDialog(getString(R.string.no_internet))
+                }
+            }
+            
+            override fun updateDrawState(ds: TextPaint) {
+                super.updateDrawState(ds)
+                ds.color = ContextCompat.getColor(requireContext(), R.color.blueTextColor)
+                ds.isUnderlineText = false
+                ds.typeface = android.graphics.Typeface.DEFAULT_BOLD
+            }
+        }
+        
+        val linkStartIndex = fullText.indexOf(clickHereText)
+        val linkEndIndex = linkStartIndex + clickHereText.length
+        
+        spannedString.setSpan(
+            clickableSpan,
+            linkStartIndex,
+            linkEndIndex,
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+        
+        binding.tvTermsText.text = spannedString
+        binding.tvTermsText.movementMethod = LinkMovementMethod.getInstance()
     }
 
     // This function is used for log in button Clickable
@@ -469,6 +746,12 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         } else if (!ValidationData.isPhoneNumber(binding.etPhone.text.toString())) {
             alertErrorDialog(getString(R.string.fill_valid_phone))
             return false
+        } else if (selectedStateId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_state))
+            return false
+        } else if (selectedCityId == null) {
+            alertErrorDialog(getString(R.string.please_select_the_city))
+            return false
         } else if (!binding.btMale.isChecked && !binding.btFemale.isChecked) {
             alertErrorDialog(getString(R.string.select_gender))
             return false
@@ -485,6 +768,9 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
             alertErrorDialog(getString(R.string.confirm_password_validation_text))
             return false
+        } else if (!binding.cbTermsConditions.isChecked) {
+            alertErrorDialog(getString(R.string.accept_term_condition))
+            return false
         } else if (!isNetworkAvailable(requireActivity())) {
             alertErrorDialog(getString(R.string.no_internet))
             return false
@@ -495,15 +781,9 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
 
     // This function is used for get device token of firebase
     private fun getDeviceToken(displayName: String, email: String) {
-
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                socialLogIn(displayName, email, task.result!!)
-            } else {
-                Log.e("Token Error", task.exception?.message.toString())
-            }
-        }
-
+        // Firebase Messaging removed - calling social login directly with empty token
+        // If your backend requires a device token, you may need to add Firebase Messaging back
+        socialLogIn(displayName, email, "")
     }
 
     // This function is used for social login
@@ -527,6 +807,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
                         sessionManager.setBearerToken(data["token"].asString)
                         sessionManager.setUserType(data["user_type"].asString)
                         Log.e("Token", sessionManager.getBearerToken())
+                        
                         userRegisterSuccessFullAlertBox()
                     } catch (e: Exception) {
                         alertErrorDialog(e.toString())

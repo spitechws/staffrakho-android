@@ -1,4 +1,4 @@
-package com.apanajob.view.fragment.Auth
+package com.apanajob.view.fragment.auth
 
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -89,13 +89,10 @@ class ForgetPasswordFragment : BaseFragment(), View.OnClickListener {
                 sessionManager.getUserType()
             ).observe(viewLifecycleOwner) { jsonObject ->
                 val jsonObjectData = checkResponse(jsonObject)
+                binding.tvProgressBar.visibility = View.GONE
                 if (jsonObjectData != null) {
-                    binding.tvProgressBar.visibility = View.GONE
                     try {
-                        val data = jsonObjectData["message"].asString
-                        val regex = Regex("OTP\\s*=\\s*(\\d+)")
-                        val matchResult = regex.find(data)
-                        val otp = matchResult?.groups?.get(1)?.value
+                        val otp = jsonObjectData["message"].asString
                         Log.e("OTP",otp.toString())
                         val bundle = Bundle()
                         bundle.putString(

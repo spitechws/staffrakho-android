@@ -8,7 +8,8 @@ import okhttp3.Interceptor
 import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
-import okhttp3.ResponseBody
+import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.Buffer
 import retrofit2.Call
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -26,7 +27,7 @@ class ApiInterface {
 
             // Log Request Details
             val requestBody = request.body
-            val requestBuffer = okio.Buffer()
+            val requestBuffer = Buffer()
             requestBody?.writeTo(requestBuffer)
             val requestBodyString = requestBuffer.readUtf8()
 
@@ -54,7 +55,7 @@ class ApiInterface {
 
             // Create a new response because response body can be read only once
             response.newBuilder()
-                .body(ResponseBody.create(responseBody?.contentType(), responseBodyString))
+                .body(responseBodyString.toResponseBody(responseBody?.contentType()))
                 .build()
         }
 
@@ -86,15 +87,34 @@ class ApiInterface {
     }
 
     fun register(
-        name: String, email: String, mobile: String, password: String, gender: String, dob: String,
+        name: String,
+        email: String,
+        mobile: String,
+        password: String,
+        gender: String,
+        dob: String,
+        otp: String,
+        stateId: String?,
+        cityId: String?,
     ): Call<JsonObject?> {
-        return apiRequestRetrofitInterface.register(name, email, mobile, password, gender, dob)
+        return apiRequestRetrofitInterface.register(name, email, mobile, password, gender, dob, otp, stateId, cityId)
     }
 
     fun employerRegister(
-        name: String, email: String, mobile: String, password: String, cname: String,
+        name: String,
+        email: String,
+        mobile: String,
+        password: String,
+        cname: String,
+        otp: String,
+        stateId: String?,
+        cityId: String?,
     ): Call<JsonObject?> {
-        return apiRequestRetrofitInterface.employerRegister(name, email, mobile, password, cname)
+        return apiRequestRetrofitInterface.employerRegister(
+            name, email, mobile, password, cname, otp,
+            stateId = stateId,
+            cityId = cityId
+        )
     }
 
     fun savedTheJob(
@@ -160,6 +180,13 @@ class ApiInterface {
         bearerToken: String,
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.getUserEmployerProfile(bearerToken)
+    }
+
+    fun candidateProfileView(
+        bearerToken: String,
+        userId:Int
+    ): Call<JsonObject?> {
+        return apiRequestRetrofitInterface.candidateProfileView(bearerToken,userId)
     }
 
     fun getRecentProfiles(
@@ -271,6 +298,7 @@ class ApiInterface {
     fun editEmployerProfile(
         bearerToken: String,
         companyName: String,
+        name: String,
         address: String,
         cityId: String?,
         zip: String,
@@ -294,6 +322,7 @@ class ApiInterface {
         return apiRequestRetrofitInterface.editEmployerProfile(
             bearerToken,
             companyName,
+            name,
             address,
             cityId,
             zip,
@@ -699,6 +728,10 @@ class ApiInterface {
         return apiRequestRetrofitInterface.getCMS(bearerToken)
     }
 
+    fun getCMSByPageName(pageName: String): Call<JsonObject?> {
+        return apiRequestRetrofitInterface.getCMSByPageName(pageName)
+    }
+
     fun getSubCategoryList(bearerToken: String, categoryId: String): Call<JsonObject?> {
         return apiRequestRetrofitInterface.getSubCategoryList(bearerToken, categoryId)
     }
@@ -879,10 +912,10 @@ class ApiInterface {
     }
 
     fun getCompanyDetails(
-        bearerToken: String, companyId: String,
+        bearerToken: String, employerUserId: String,
     ): Call<JsonObject?> {
         return apiRequestRetrofitInterface.getCompanyDetails(
-            bearerToken, companyId
+            bearerToken, employerUserId
         )
     }
 

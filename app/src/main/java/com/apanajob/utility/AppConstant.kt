@@ -17,6 +17,7 @@ object AppConstant {
 
     const val USER_DETAIL = "userDetails"
     const val JOB_DETAIL = "jobDetails"
+    const val USER_ID = "userId"
     const val EMAIL = "email"
     const val COMPANY_ID = "companyID"
     const val USER_TYPE = "userType"
@@ -51,6 +52,9 @@ object AppConstant {
     const val CHANNEL_ID = "channelID"
     const val RECEIVER_NAME = "userName"
     const val RECEIVER_PROFILE_PICTURE = "userProfilePicture"
+    const val USER_ROLE = "user_role"
+    const val USER_ROLE_EMPLOYER = "employer"
+    const val USER_ROLE_SEEKER = "seeker"
 
 
     // Validation On Search
@@ -79,8 +83,10 @@ object AppConstant {
     const val ABOUT_US = "aboutUs"
     const val CONTACT_US = "contactUS"
     const val PROFILE_TYPE = "profileType"
-
-
-
+    const val OPEN_PROFILE_ON_START = "openProfileOnStart"
+    
+    // Gallery Photo Upload Feature Toggle
+    // Set to true to enable gallery photo upload, false to disable
+    const val ENABLE_GALLERY_PHOTO_UPLOAD = false
 
 }

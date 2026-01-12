@@ -39,6 +39,9 @@ interface ApiRequestRetrofitInterface {
         @Field("password") password: String,
         @Field("gender") gender: String,
         @Field("dob") dob: String,
+        @Field("otp") otp: String,
+        @Field("state_id") stateId: String?,
+        @Field("city_id") cityId: String?,
     ): Call<JsonObject?>
 
 
@@ -51,6 +54,9 @@ interface ApiRequestRetrofitInterface {
         @Field("mobile") mobile: String,
         @Field("password") password: String,
         @Field("cname") gender: String,
+        @Field("otp") otp: String,
+        @Field("state_id") stateId: String?,
+        @Field("city_id") cityId: String?,
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
@@ -130,6 +136,7 @@ interface ApiRequestRetrofitInterface {
     fun editEmployerProfile(
         @Header("Authorization") bearerToken: String,
         @Field("cname") companyName: String,
+        @Field("name") name: String,
         @Field("address") address: String,
         @Field("city_id") cityId: String?,
         @Field("zip") zip: String,
@@ -417,6 +424,12 @@ interface ApiRequestRetrofitInterface {
     ): Call<JsonObject?>
 
 
+    @GET("profile/view/{id}")
+    fun candidateProfileView(
+        @Header("Authorization") bearerToken: String,
+        @Path("id") id: Int,
+    ): Call<JsonObject?>
+
     @GET("profile/recent-profiles")
     fun getRecentProfiles(
         @Header("Authorization") bearerToken: String,
@@ -484,6 +497,12 @@ interface ApiRequestRetrofitInterface {
     @GET("data/cms")
     fun getCMS(
         @Header("Authorization") bearerToken: String,
+    ): Call<JsonObject?>
+
+    @Headers("Accept: application/json")
+    @GET("data/cms")
+    fun getCMSByPageName(
+        @Query("page_name") pageName: String,
     ): Call<JsonObject?>
 
 
@@ -661,10 +680,10 @@ interface ApiRequestRetrofitInterface {
     ): Call<JsonObject?>
 
     @Headers("Accept: application/json")
-    @GET("company/{company_id}")
+    @GET("company/{user_id}")
     fun getCompanyDetails(
         @Header("Authorization") bearerToken: String,
-        @Path("company_id") companyId: String,
+        @Path("user_id") employerUserId: String,
     ): Call<JsonObject?>
 
 
