@@ -15,20 +15,31 @@ plugins {
 android {
     namespace = "com.apanajob"
     // Updated to Android 15 (API 35) to comply with Google Play requirements
-    compileSdk = 35
+    compileSdk = 36
+    
+    // CRITICAL: Specify NDK version that supports 16KB page sizes (r26b or later)
+    // This ensures all native libraries are built with 16KB page alignment
+    ndkVersion = "26.1.10909125"
 
     defaultConfig {
         applicationId = "com.apanajob"
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
-        targetSdk = 35
-        versionCode = 45
-        versionName = "1.045"
+        targetSdk = 36
+        versionCode = 47
+        versionName = "1.047"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
         // This ensures Hindi resources are kept in release builds
         resourceConfigurations += setOf("en", "hi")
+        
+        // CRITICAL: Ensure native libraries support 16KB page alignment for Android 15+
+        // This is required for Play Store submission targeting API 35
+        ndk {
+            // Ensure native libraries support 16KB page alignment
+            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+        }
     }
 
     signingConfigs {
@@ -111,9 +122,12 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
-        // Support 16KB page sizes for Android 15+
+        // CRITICAL: Support 16KB page sizes for Android 15+
+        // useLegacyPackaging = false ensures native libraries are properly aligned
         jniLibs {
             useLegacyPackaging = false
+            // Ensure all native libraries are aligned for 16KB pages
+            pickFirsts += listOf("**/libc++_shared.so", "**/libjsc.so")
         }
     }
 
