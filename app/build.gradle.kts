@@ -17,10 +17,6 @@ android {
     // Updated to Android 15 (API 35) to comply with Google Play requirements
     compileSdk = 36
     
-    // CRITICAL: Specify NDK version that supports 16KB page sizes (r26b or later)
-    // This ensures all native libraries are built with 16KB page alignment
-    ndkVersion = "26.1.10909125"
-
     defaultConfig {
         applicationId = "com.apanajob"
         minSdk = 24
@@ -131,6 +127,11 @@ android {
         }
     }
 
+}
+
+// Disable stripDebugDebugSymbols task to avoid llvm-strip issues
+tasks.matching { it.name == "stripDebugDebugSymbols" }.configureEach {
+    enabled = false
 }
 
 configurations.all {

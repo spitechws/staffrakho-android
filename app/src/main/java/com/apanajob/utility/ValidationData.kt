@@ -5,7 +5,6 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
-import java.util.regex.Pattern
 
 object ValidationData {
 
@@ -19,11 +18,9 @@ object ValidationData {
         return input.matches(phoneNumberPattern)
     }
 
-    fun passCheck(pass : String) : Boolean {
-        val passwordRegex = "^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\":{}|<>])[A-Za-z\\d!@#$%^&*(),.?\":{}|<>]{8,}$"
-        val patternPass = Pattern.compile(passwordRegex)
-        val password = patternPass.matcher(pass)
-        return  password.matches()
+    fun passCheck(pass: String): Boolean {
+        // Password strength validation removed; only require non-empty.
+        return pass.isNotBlank()
     }
 
     fun isNetworkAvailable(context: Activity): Boolean {
