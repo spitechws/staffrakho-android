@@ -23,10 +23,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.apanajob" />
-                  <option name="mobileSdkAppId" value="1:187996355633:android:3729b7410000e5f2532910" />
-                  <option name="projectId" value="apanajob-new" />
-                  <option name="projectNumber" value="187996355633" />
+                  <option name="appId" value="PLACEHOLDER" />
+                  <option name="mobileSdkAppId" value="" />
+                  <option name="projectId" value="" />
+                  <option name="projectNumber" value="" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

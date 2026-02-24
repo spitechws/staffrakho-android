@@ -94,14 +94,14 @@
                 android:layout_marginTop="@dimen/_20sdp"
                 android:visibility="visible">
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/full_name"/>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                    style="@style/et_box">
 
-                    <com.apanajob.view.customView.CustomTextView
+                    <staffrakho.view.customView.CustomTextView
                         style="@style/et_box_text"
                         android:id="@+id/etName"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -111,7 +111,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/type_of_work" />
 
@@ -127,7 +127,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/ready_for_short_term_job"/>
 
@@ -142,7 +142,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/current_job_status"/>
 
@@ -157,7 +157,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/e_mail" />
 
@@ -175,7 +175,7 @@
                         app:layout_constraintBaseline_toBottomOf="parent"
                         app:layout_constraintTop_toTopOf="parent"/>
 
-                    <com.apanajob.view.customView.CustomTextView
+                    <staffrakho.view.customView.CustomTextView
                         style="@style/et_box_text"
                         android:id="@+id/etEmail"
                         android:paddingStart="@dimen/_20sdp"
@@ -186,7 +186,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                      style="@style/textView"
                     android:text="@string/phone"
                     />
@@ -215,7 +215,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/state"/>
 
@@ -230,7 +230,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/city"/>
 
@@ -245,7 +245,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/zip"/>
 
@@ -260,7 +260,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/sub_district"/>
 
@@ -275,7 +275,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/village"/>
 
@@ -290,7 +290,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/address"/>
 
@@ -301,14 +301,14 @@
                     tools:ignore="MissingConstraints" />
 
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                   style="@style/textView"
                     android:text="@string/gender1"/>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                   style="@style/et_box">
 
-                    <com.apanajob.view.customView.CustomTextView
+                    <staffrakho.view.customView.CustomTextView
                         android:id="@+id/etGender"
                        style="@style/et_box_text"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -317,7 +317,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/date_of_birth1"/>
 
@@ -332,7 +332,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/age"/>
 
@@ -347,7 +347,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/marital_status"/>
 
@@ -362,7 +362,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/skill1"/>
 
@@ -372,14 +372,14 @@
                     style="@style/et_box_multiline_text"
                     tools:ignore="MissingConstraints" />
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/transport_facility1" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                    style="@style/et_box">
 
-                    <com.apanajob.view.customView.CustomTextView
+                    <staffrakho.view.customView.CustomTextView
                         style="@style/et_box_text"
                         android:id="@+id/etTransport"
                         tools:ignore="MissingConstraints"
@@ -389,14 +389,14 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                    style="@style/textView"
                     android:text="@string/physically_fit1"/>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     style="@style/et_box">
 
-                    <com.apanajob.view.customView.CustomTextView
+                    <staffrakho.view.customView.CustomTextView
                         style="@style/et_box_text"
                         android:id="@+id/etPhysically"
                         tools:ignore="MissingConstraints"
@@ -405,7 +405,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                    style="@style/textView"
                     android:text="@string/profile_type1"/>
 
@@ -419,7 +419,7 @@
                         tools:ignore="MissingConstraints" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/any_disability1" />
 
@@ -433,7 +433,7 @@
                         tools:ignore="MissingConstraints"/>
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/work_experiance"/>
 
@@ -447,7 +447,7 @@
                         tools:ignore="MissingConstraints"/>
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/expected_salary"/>
 
@@ -462,7 +462,7 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/job_preferences"/>
 
@@ -476,7 +476,7 @@
                         tools:ignore="MissingConstraints"/>
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/experienced_on_business_type"/>
 
@@ -491,7 +491,7 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:text="@string/about1"/>
 
@@ -513,7 +513,7 @@
                 android:weightSum="2">
 
 
-                <com.apanajob.view.customView.CustomTextView
+                <staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:fontFamily="@font/subhead_text"
                     android:gravity="center"

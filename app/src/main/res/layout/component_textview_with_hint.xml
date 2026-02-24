@@ -6,7 +6,7 @@
     android:gravity="center_vertical"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <com.apanajob.view.customView.CustomTextView
+    <staffrakho.view.customView.CustomTextView
         style="@style/textView"
         app:required="true"
         android:id="@+id/componentText1"

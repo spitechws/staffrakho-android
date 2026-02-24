@@ -40,32 +40,32 @@
 -keep interface retrofit2.http.* { *; }
 
 # Keep all Retrofit interfaces with their generic signatures - DO NOT obfuscate
--keep interface com.apanajob.data.api.ApiRequestRetrofitInterface { *; }
--keep interface com.apanajob.data.api.ApiService { *; }
+-keep interface org.staffrakho.data.api.ApiRequestRetrofitInterface { *; }
+-keep interface org.staffrakho.data.api.ApiService { *; }
 
 # CRITICAL: Keep ApiInterface wrapper class and ALL its methods
 # This class wraps the Retrofit interface and must preserve method signatures
--keep class com.apanajob.data.api.ApiInterface { *; }
--keepclassmembers class com.apanajob.data.api.ApiInterface {
+-keep class org.staffrakho.data.api.ApiInterface { *; }
+-keepclassmembers class org.staffrakho.data.api.ApiInterface {
     <methods>;
     <fields>;
     <init>(...);
 }
--keepnames class com.apanajob.data.api.ApiInterface
+-keepnames class org.staffrakho.data.api.ApiInterface
 
 # Keep the entire API package to prevent any obfuscation issues
--keep class com.apanajob.data.api.** { *; }
--keep interface com.apanajob.data.api.** { *; }
+-keep class org.staffrakho.data.api.** { *; }
+-keep interface org.staffrakho.data.api.** { *; }
 
 # Prevent obfuscation of Retrofit interface class names and methods
--keepnames interface com.apanajob.data.api.ApiRequestRetrofitInterface
--keepnames interface com.apanajob.data.api.ApiService
--keepnames class com.apanajob.data.api.**
--keepnames interface com.apanajob.data.api.**
+-keepnames interface org.staffrakho.data.api.ApiRequestRetrofitInterface
+-keepnames interface org.staffrakho.data.api.ApiService
+-keepnames class org.staffrakho.data.api.**
+-keepnames interface org.staffrakho.data.api.**
 
 # Keep all methods in Retrofit interfaces (prevents method name obfuscation)
--keepclassmembers interface com.apanajob.data.api.ApiRequestRetrofitInterface { *; }
--keepclassmembers interface com.apanajob.data.api.ApiService { *; }
+-keepclassmembers interface org.staffrakho.data.api.ApiRequestRetrofitInterface { *; }
+-keepclassmembers interface org.staffrakho.data.api.ApiService { *; }
 
 # Keep Retrofit call adapters
 -keep class retrofit2.CallAdapter { *; }
@@ -113,28 +113,28 @@
 # ============================================
 
 # Keep ALL data models - DO NOT obfuscate (Gson needs to instantiate them)
--keepnames class com.apanajob.data.models.** { *; }
--keep class com.apanajob.data.models.** { *; }
--keepclassmembers class com.apanajob.data.models.** { *; }
+-keepnames class org.staffrakho.data.models.** { *; }
+-keep class org.staffrakho.data.models.** { *; }
+-keepclassmembers class org.staffrakho.data.models.** { *; }
 
 # CRITICAL: Keep BaseResponse class - Gson needs to instantiate it
--keep class com.apanajob.data.models.BaseResponse { *; }
--keepclassmembers class com.apanajob.data.models.BaseResponse {
+-keep class org.staffrakho.data.models.BaseResponse { *; }
+-keepclassmembers class org.staffrakho.data.models.BaseResponse {
     <init>();
     <init>(...);
     <fields>;
     <methods>;
 }
--keepnames class com.apanajob.data.models.BaseResponse
+-keepnames class org.staffrakho.data.models.BaseResponse
 
 # Ensure all data models can be instantiated by Gson (preserve constructors)
--keepclassmembers class com.apanajob.data.models.** {
+-keepclassmembers class org.staffrakho.data.models.** {
     <init>();
     <init>(...);
 }
 
 # Keep all fields in data models (Gson needs them for deserialization)
--keepclassmembers class com.apanajob.data.models.** {
+-keepclassmembers class org.staffrakho.data.models.** {
     <fields>;
 }
 
@@ -144,41 +144,41 @@
 # ============================================
 
 # Keep BaseApplication and locale-related methods
--keep class com.apanajob.view.BaseApplication { *; }
--keepclassmembers class com.apanajob.view.BaseApplication {
+-keep class org.staffrakho.view.BaseApplication { *; }
+-keepclassmembers class org.staffrakho.view.BaseApplication {
     *;
 }
 
 # Keep SessionManager locale methods - CRITICAL
--keep class com.apanajob.utility.SessionManager { *; }
--keepclassmembers class com.apanajob.utility.SessionManager {
+-keep class org.staffrakho.utility.SessionManager { *; }
+-keepclassmembers class org.staffrakho.utility.SessionManager {
     *;
 }
--keepnames class com.apanajob.utility.SessionManager
+-keepnames class org.staffrakho.utility.SessionManager
 
 # Keep BaseActivity and BaseFragment locale methods
--keep class com.apanajob.utility.BaseActivity { *; }
--keep class com.apanajob.utility.BaseFragment { *; }
--keepclassmembers class com.apanajob.utility.BaseActivity {
+-keep class org.staffrakho.utility.BaseActivity { *; }
+-keep class org.staffrakho.utility.BaseFragment { *; }
+-keepclassmembers class org.staffrakho.utility.BaseActivity {
     *;
 }
--keepclassmembers class com.apanajob.utility.BaseFragment {
+-keepclassmembers class org.staffrakho.utility.BaseFragment {
     *;
 }
--keepnames class com.apanajob.utility.BaseActivity
--keepnames class com.apanajob.utility.BaseFragment
+-keepnames class org.staffrakho.utility.BaseActivity
+-keepnames class org.staffrakho.utility.BaseFragment
 
 # CRITICAL: Keep attachBaseContext method in BaseActivity
--keepclassmembers class com.apanajob.utility.BaseActivity {
+-keepclassmembers class org.staffrakho.utility.BaseActivity {
     android.content.Context attachBaseContext(android.content.Context);
 }
 
 # Keep IdentityActivity - language switching screen
--keep class com.apanajob.view.activity.IdentityActivity { *; }
--keepclassmembers class com.apanajob.view.activity.IdentityActivity {
+-keep class org.staffrakho.view.activity.IdentityActivity { *; }
+-keepclassmembers class org.staffrakho.view.activity.IdentityActivity {
     *;
 }
--keepnames class com.apanajob.view.activity.IdentityActivity
+-keepnames class org.staffrakho.view.activity.IdentityActivity
 
 # Preserve Locale and Configuration classes
 -keep class java.util.Locale { *; }
@@ -190,8 +190,8 @@
 -keep class android.content.res.AssetManager { *; }
 
 # Keep LocaleHelper - CRITICAL for language switching
--keep class com.apanajob.utility.LocaleHelper { *; }
--keepclassmembers class com.apanajob.utility.LocaleHelper {
+-keep class org.staffrakho.utility.LocaleHelper { *; }
+-keepclassmembers class org.staffrakho.utility.LocaleHelper {
     *;
 }
 -keepclassmembers class android.content.Context {
@@ -237,7 +237,7 @@
 #    -keepnames class **
 #    -keep class ** { *; }
 # These rules prevent R8 from properly analyzing and shrinking unused resources.
-# Always use specific package/class patterns instead (e.g., com.apanajob.data.models.**)
+# Always use specific package/class patterns instead (e.g., org.staffrakho.data.models.**)
 # ============================================
 
 # ============================================

@@ -6,12 +6,12 @@
 
     <fragment
         android:id="@+id/openUserProfileViewScreen"
-        android:name="com.apanajob.view.fragment.employer.CandidateViewFragment"
+        android:name="staffrakho.view.fragment.employer.CandidateViewFragment"
         android:label="User Profile" />
 
     <fragment
         android:id="@+id/openCompanyDetailFragment"
-        android:name="com.apanajob.view.fragment.jobSeeker.CompanyDetailFragment"
+        android:name="staffrakho.view.fragment.jobSeeker.CompanyDetailFragment"
         android:label="Company Detail">
         
         <action
@@ -22,7 +22,7 @@
 
     <fragment
         android:id="@+id/jobDetailsScreen"
-        android:name="com.apanajob.view.fragment.jobSeeker.JobDetailsFragment"
+        android:name="staffrakho.view.fragment.jobSeeker.JobDetailsFragment"
         android:label="Job Details Screen">
         
         <action

@@ -74,7 +74,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <com.apanajob.view.customView.CustomTextView
+        <staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -90,7 +90,7 @@
                 tools:ignore="MissingConstraints" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <com.apanajob.view.customView.CustomTextView
+        <staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -107,7 +107,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <com.apanajob.view.customView.CustomTextView
+        <staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -124,7 +124,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <com.apanajob.view.customView.CustomTextView
+        <staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -140,7 +140,7 @@
             android:maxLength="6"
             android:paddingStart="@dimen/_10sdp" />
 
-        <com.apanajob.view.customView.CustomTextView
+        <staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -154,7 +154,7 @@
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:paddingStart="@dimen/_10sdp" />
 
-        <com.apanajob.view.customView.CustomTextView
+        <staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -173,7 +173,7 @@
                 android:paddingStart="@dimen/_10sdp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <com.apanajob.view.customView.CustomTextView
+        <staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -192,7 +192,7 @@
                 android:paddingStart="@dimen/_10sdp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <com.apanajob.view.customView.CustomTextView
+        <staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -211,7 +211,7 @@
                 android:paddingStart="@dimen/_10sdp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <com.apanajob.view.customView.CustomTextView
+        <staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -230,7 +230,7 @@
                 android:paddingStart="@dimen/_10sdp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <com.apanajob.view.customView.CustomTextView
+        <staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -269,7 +269,7 @@
             android:visibility="gone">
 
 
-            <com.apanajob.view.customView.CustomTextView
+            <staffrakho.view.customView.CustomTextView
                 style="@style/textView"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:text="@string/gender_filter" />

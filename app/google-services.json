@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "187996355633",
-    "project_id": "apanajob-new",
-    "storage_bucket": "apanajob-new.firebasestorage.app"
+    "project_number": "807986978138",
+    "project_id": "staffrakho-app",
+    "storage_bucket": "staffrakho-app.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:187996355633:android:3729b7410000e5f2532910",
+        "mobilesdk_app_id": "1:807986978138:android:b9008efc801db482da6763",
         "android_client_info": {
-          "package_name": "com.apanajob"
+          "package_name": "org.staffrakho"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "187996355633-6sb8524nq62tk0i7ct13ekhd3nogjkkd.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyB74El37pcAUnMDPSwMgWIT8PM4DyO4dhc"
+          "current_key": "AIzaSyDxp1QWWJD1i1GRLQ6GZqkIo9B7_T5r2PU"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "187996355633-6sb8524nq62tk0i7ct13ekhd3nogjkkd.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

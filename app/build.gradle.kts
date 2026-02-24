@@ -13,17 +13,17 @@ plugins {
 }
 
 android {
-    namespace = "com.apanajob"
+    namespace = "org.staffrakho"
     // Updated to Android 15 (API 35) to comply with Google Play requirements
     compileSdk = 36
     
     defaultConfig {
-        applicationId = "com.apanajob"
+        applicationId = "org.staffrakho"
         minSdk = 24
         // Updated to target Android 15 (API 35) to comply with Google Play requirements
         targetSdk = 36
-        versionCode = 47
-        versionName = "1.047"
+        versionCode = 4
+        versionName = "1.0004"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // Explicitly include supported locales to prevent resource stripping
@@ -51,7 +51,7 @@ android {
                     ?: ""
                 keyAlias = project.findProperty("KEY_ALIAS") as String? 
                     ?: System.getenv("KEY_ALIAS") 
-                    ?: "apanajob"
+                    ?: "staffrakho"
                 keyPassword = project.findProperty("KEY_PASSWORD") as String? 
                     ?: System.getenv("KEY_PASSWORD") 
                     ?: ""
