@@ -25,8 +25,8 @@
     <string name="select_gender"> लिंग </string>
     <string name="select_dob">जन्मतिथि </string>
     <string name="fill_password">पासवर्ड का फ़ील्ड खाली नहीं हो सकता!</string>
-    <string name="password_validation_text">कम से कम 1 संख्या, 1 अक्षर और 1 विशेष वर्ण दर्ज करें।</string>
-    <string name="confirm_password_validation_text">पासवर्ड और पुष्टि पासवर्ड मेल नहीं खाते</string>
+    <string name="password_required_text">कृपया पासवर्ड दर्ज करें।</string>
+    <string name="confirm_password_mismatch_text">पासवर्ड और पुष्टि पासवर्ड मेल नहीं खाते</string>
     <string name="fill_message">संदेश आवश्यक है!</string>
     <string name="accept_term_condition">शर्तों और नियमों को स्वीकार करें</string>
     <string name="fill_otp">ओटीपी आवश्यक है  !</string>

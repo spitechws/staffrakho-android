@@ -411,7 +411,7 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             alertErrorDialog(getString(R.string.fill_password))
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
-            alertErrorDialog(getString(R.string.confirm_password_validation_text))
+            alertErrorDialog(getString(R.string.confirm_password_mismatch_text))
             return false
         } else if (!binding.cbTermsConditions.isChecked) {
             alertErrorDialog(getString(R.string.accept_term_condition))
@@ -763,10 +763,10 @@ class RegisterFragment : BaseFragment(), View.OnClickListener {
             binding.etPassword.requestFocus()
             return false
         } else if (!ValidationData.passCheck(binding.etPassword.text.toString())) {
-            alertErrorDialog(getString(R.string.password_validation_text))
+            alertErrorDialog(getString(R.string.password_required_text))
             return false
         } else if (binding.etPassword.text.toString() != binding.etConfirmPassword.text.toString()) {
-            alertErrorDialog(getString(R.string.confirm_password_validation_text))
+            alertErrorDialog(getString(R.string.confirm_password_mismatch_text))
             return false
         } else if (!binding.cbTermsConditions.isChecked) {
             alertErrorDialog(getString(R.string.accept_term_condition))

@@ -25,8 +25,8 @@
     <string name="select_gender">Please select the gender</string>
     <string name="select_dob">Please select the Date of Birth</string>
     <string name="fill_password">Password field can\'t be empty!</string>
-    <string name="password_validation_text">Password must have 1 Number, 1 Capital Letter, 1 Special Character</string>
-    <string name="confirm_password_validation_text">Password and confirm password is not match</string>
+    <string name="password_required_text">Please enter password</string>
+    <string name="confirm_password_mismatch_text">Password and confirm password is not match</string>
     <string name="fill_message">Message field can\'t be empty!</string>
     <string name="accept_term_condition">"Please accept the terms and condition"</string>
     <string name="i_agree_to_accept_terms_and_conditions">I agree to accept terms and conditions</string>
