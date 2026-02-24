@@ -152,7 +152,7 @@
             android:orientation="horizontal"
             android:weightSum="3">
 
-            <staffrakho.view.customView.CustomTextView
+            <org.staffrakho.view.customView.CustomTextView
                 app:required="false"
                 style="@style/textView"
                 android:layout_width="0dp"

@@ -23,10 +23,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="org.staffrakho" />
+                  <option name="mobileSdkAppId" value="1:807986978138:android:b9008efc801db482da6763" />
+                  <option name="projectId" value="staffrakho-app" />
+                  <option name="projectNumber" value="807986978138" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

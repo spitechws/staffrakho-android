@@ -73,7 +73,7 @@
                 android:textSize="@dimen/_12sdp" />
 
 
-            <staffrakho.view.customView.CustomTextView
+            <org.staffrakho.view.customView.CustomTextView
                 style="@style/textView"
                 android:textAlignment="center"
                 android:id="@+id/tvHead"
@@ -98,7 +98,7 @@
 
             </androidx.cardview.widget.CardView>
 
-            <staffrakho.view.customView.CustomTextView
+            <org.staffrakho.view.customView.CustomTextView
                 style="@style/textView"
                 android:layout_marginTop="@dimen/_10sdp"
                 android:text="@string/write_your_feedback"/>
@@ -112,7 +112,7 @@
                 android:paddingStart="@dimen/_10sdp"
                 android:inputType="textMultiLine"/>
 
-            <staffrakho.view.customView.CustomTextView
+            <org.staffrakho.view.customView.CustomTextView
                 android:layout_marginTop="@dimen/_20sdp"
                 android:id="@+id/btnSubmit"
                 android:layout_width="match_parent"

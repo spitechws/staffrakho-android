@@ -48,7 +48,7 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ViewOrange" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             app:required="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -71,7 +71,7 @@
 
 
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -94,7 +94,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -117,7 +117,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -136,7 +136,7 @@
             android:maxLength="6"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
@@ -156,7 +156,7 @@
             android:inputType="text"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
@@ -201,7 +201,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
            style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -313,7 +313,7 @@
             android:maxLength="10"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -349,7 +349,7 @@
             android:gravity="center_vertical"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -370,7 +370,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -392,7 +392,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -415,7 +415,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             android:id="@+id/DetailofDisabilityHead"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -462,7 +462,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -482,7 +482,7 @@
             android:paddingStart="@dimen/_10sdp" />
 
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -500,7 +500,7 @@
             android:paddingStart="@dimen/_10sdp" />
 
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -521,7 +521,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -542,7 +542,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -563,7 +563,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -584,7 +584,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -605,7 +605,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"

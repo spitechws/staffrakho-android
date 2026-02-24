@@ -48,7 +48,7 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ViewOrange" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -67,7 +67,7 @@
             android:gravity="center_vertical"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
           style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -147,7 +147,7 @@
             android:maxLength="10"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -167,7 +167,7 @@
             android:paddingStart="@dimen/_10sdp" />
 
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -190,7 +190,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -213,7 +213,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -232,7 +232,7 @@
             android:maxLength="6"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
@@ -248,7 +248,7 @@
             style="@style/editText"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="true"
             android:layout_marginTop="@dimen/_5sdp"
@@ -271,7 +271,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
@@ -290,7 +290,7 @@
             android:maxLength="6"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
@@ -312,7 +312,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
@@ -400,14 +400,14 @@
 
         </LinearLayout>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp"
             android:text="@string/opening_hours1"/>
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
@@ -425,7 +425,7 @@
             android:hint="@string/hh_mm"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
@@ -443,7 +443,7 @@
             android:hint="@string/hh_mm"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
@@ -471,7 +471,7 @@
             android:paddingStart="@dimen/_10sdp" />
 
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"
@@ -495,7 +495,7 @@
             android:layout_marginTop="@dimen/_5sdp"
             android:paddingHorizontal="@dimen/_20sdp">
 
-            <staffrakho.view.customView.CustomTextView
+            <org.staffrakho.view.customView.CustomTextView
                 style="@style/textView"
                 app:required="false"
                 android:text="@string/working_hours_girls1"
@@ -534,7 +534,7 @@
             android:hint="@string/hh_mm"
             android:paddingStart="@dimen/_10sdp" />
 
-        <staffrakho.view.customView.CustomTextView
+        <org.staffrakho.view.customView.CustomTextView
             style="@style/textView"
             app:required="false"
             android:layout_marginTop="@dimen/_5sdp"

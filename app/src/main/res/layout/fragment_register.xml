@@ -68,7 +68,7 @@
                 android:textColor="@color/lightTextColor"
                 android:textSize="@dimen/_12sdp" />
 
-            <staffrakho.view.customView.CustomTextView
+            <org.staffrakho.view.customView.CustomTextView
                 app:required="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -248,7 +248,7 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <staffrakho.view.customView.CustomTextView
+            <org.staffrakho.view.customView.CustomTextView
                 app:required="true"
                 android:id="@+id/genderLable"
                 android:layout_width="match_parent"
@@ -538,7 +538,7 @@
                style="@style/linearLayoutVertical"
                android:visibility="gone">
 
-               <staffrakho.view.customView.CustomTextView
+               <org.staffrakho.view.customView.CustomTextView
                    app:required="true"
                    android:id="@+id/otpLable"
                    android:layout_width="match_parent"

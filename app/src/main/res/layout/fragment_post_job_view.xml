@@ -501,7 +501,7 @@
                     android:text="@string/city1"
                     android:textSize="@dimen/_10sdp" />
 
-                <staffrakho.view.customView.CustomTextView
+                <org.staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:id="@+id/tvCity"
                     android:layout_width="0dp"
@@ -525,7 +525,7 @@
                     android:text="@string/sub_district"
                     android:textSize="@dimen/_10sdp" />
 
-                <staffrakho.view.customView.CustomTextView
+                <org.staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:id="@+id/tvSubDistrict"
                     android:layout_width="0dp"
@@ -549,7 +549,7 @@
                     android:text="@string/village"
                     android:textSize="@dimen/_10sdp" />
 
-                <staffrakho.view.customView.CustomTextView
+                <org.staffrakho.view.customView.CustomTextView
                     style="@style/textView"
                     android:id="@+id/tvVillage"
                     android:layout_width="0dp"
