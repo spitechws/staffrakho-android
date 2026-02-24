@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/HomeScreen"
-        android:name="staffrakho.view.fragment.employer.Dashboard"
+        android:name="org.staffrakho.view.fragment.employer.Dashboard"
         android:label="Home Screen"
         tools:layout="@layout/fragment_employer_home">
         <action
@@ -48,7 +48,7 @@
 
     <fragment
         android:id="@+id/searchEmployeeScreen"
-        android:name="staffrakho.view.fragment.employer.SearchCandidateFragment"
+        android:name="org.staffrakho.view.fragment.employer.SearchCandidateFragment"
         android:label="Search Employee Screen"
         tools:layout="@layout/fragment_search_employee">
 
@@ -70,7 +70,7 @@
 
     <fragment
         android:id="@+id/postJobScreen"
-        android:name="staffrakho.view.fragment.employer.MyJobsFragment"
+        android:name="org.staffrakho.view.fragment.employer.MyJobsFragment"
         android:label="Post Job Screen"
         tools:layout="@layout/fragment_post_job">
 
@@ -99,7 +99,7 @@
 
     <fragment
         android:id="@+id/postJobViewScreen"
-        android:name="staffrakho.view.fragment.employer.JobViewFragment"
+        android:name="org.staffrakho.view.fragment.employer.JobViewFragment"
         android:label="Post job View Screen"
         tools:layout="@layout/fragment_post_job_view">
 
@@ -111,7 +111,7 @@
 
     <fragment
         android:id="@+id/applicantsScreen"
-        android:name="staffrakho.view.fragment.employer.ApplicantsFragment"
+        android:name="org.staffrakho.view.fragment.employer.ApplicantsFragment"
         android:label="Applicants Screen"
         tools:layout="@layout/fragment_applicants">
 
@@ -128,7 +128,7 @@
 
     <fragment
         android:id="@+id/visitedProfileFragment"
-        android:name="staffrakho.view.fragment.employer.VisitedProfileFragment"
+        android:name="org.staffrakho.view.fragment.employer.VisitedProfileFragment"
         android:label="VisitedProfileFragment"
         tools:layout="@layout/fragment_visted_profile">
 
@@ -145,7 +145,7 @@
     </fragment>
     <fragment
         android:id="@+id/newProfileFragment"
-        android:name="staffrakho.view.fragment.employer.NewProfileFragment"
+        android:name="org.staffrakho.view.fragment.employer.NewProfileFragment"
         android:label="NewProfileFragment"
         tools:layout="@layout/fragment_new_profile">
 
@@ -163,7 +163,7 @@
 
     <fragment
         android:id="@+id/shortListedProfileFragment"
-        android:name="staffrakho.view.fragment.employer.ShortListedProfileFragment"
+        android:name="org.staffrakho.view.fragment.employer.ShortListedProfileFragment"
         android:label="ShortListedProfileFragment"
         tools:layout="@layout/fragment_short_listed_profile">
 
@@ -181,7 +181,7 @@
 
     <fragment
         android:id="@+id/messageScreen"
-        android:name="staffrakho.view.fragment.commonScreen.MessageChannelFragment"
+        android:name="org.staffrakho.view.fragment.commonScreen.MessageChannelFragment"
         android:label="Message Screen"
         tools:layout="@layout/fragment_message_inbox">
         <action
@@ -193,7 +193,7 @@
 
     <fragment
         android:id="@+id/menuScreen"
-        android:name="staffrakho.view.fragment.commonScreen.MenuFragment"
+        android:name="org.staffrakho.view.fragment.commonScreen.MenuFragment"
         android:label="MenuScreen"
         tools:layout="@layout/fragment_menu">
         <action
@@ -226,7 +226,7 @@
 
     <fragment
         android:id="@+id/FeedbackScreen"
-        android:name="staffrakho.view.fragment.commonScreen.FeedbackFragment"
+        android:name="org.staffrakho.view.fragment.commonScreen.FeedbackFragment"
         android:label="Feedback Screen"
         tools:layout="@layout/fragment_cms">
         <action
@@ -237,7 +237,7 @@
 
     <fragment
         android:id="@+id/profileScreen"
-        android:name="staffrakho.view.fragment.employer.MyProfile"
+        android:name="org.staffrakho.view.fragment.employer.MyProfile"
         android:label="Profile  Screen"
         tools:layout="@layout/fragment_profile_business">
         <action
@@ -256,7 +256,7 @@
 
     <fragment
         android:id="@+id/CMSScreen"
-        android:name="staffrakho.view.fragment.commonScreen.CMSFragment"
+        android:name="org.staffrakho.view.fragment.commonScreen.CMSFragment"
         android:label="CMS Screen"
         tools:layout="@layout/fragment_cms">
         <action
@@ -267,7 +267,7 @@
 
     <fragment
         android:id="@+id/accountSettingFragment"
-        android:name="staffrakho.view.fragment.commonScreen.AccountSettingFragment"
+        android:name="org.staffrakho.view.fragment.commonScreen.AccountSettingFragment"
         android:label="Account Setting Fragment"
         tools:layout="@layout/fragment_account_setting">
         <action
@@ -279,7 +279,7 @@
 
     <fragment
         android:id="@+id/userProfileViewScreen"
-        android:name="staffrakho.view.fragment.employer.CandidateViewFragment"
+        android:name="org.staffrakho.view.fragment.employer.CandidateViewFragment"
         android:label="User Profile Screen"
         tools:layout="@layout/fragment_user_profile_view">
         <action
@@ -318,7 +318,7 @@
 
     <fragment
         android:id="@+id/PDFScreen"
-        android:name="staffrakho.view.fragment.commonScreen.PdfViewerFragment"
+        android:name="org.staffrakho.view.fragment.commonScreen.PdfViewerFragment"
         android:label="PDF Screen"
         tools:layout="@layout/fragment_pdf_viewer">
 
